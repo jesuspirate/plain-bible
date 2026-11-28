@@ -418,6 +418,7 @@ function audio(): HTMLAudioElement {
   // the reading goes on with it, highlight and all, rather than the voice
   // carrying on alone while the app thinks it's paused.
   a.addEventListener('playing', () => {
+    retries = 0
     if (!now || now.playing || !held?.times || !recorded() || a.muted) return
     playsAlone('the player started again by itself')
   })
@@ -476,6 +477,24 @@ function lost(my: number) {
   // One failure can report twice (the player's error and play() refusing):
   // only the first goes on, or the verse is queued twice.
   const mine = ++run
+  // Out of sight (the screen off, another app or the car's screen in front),
+  // the phone's own voice can't be heard on an iPhone: it was silence, and
+  // the reading stopped. In a car the connection comes and goes (a tunnel, a
+  // stretch with no signal), so the recording is tried again, a few times,
+  // from where it was; after that it waits, paused, on its own recording,
+  // and the lock screen's (or the car's) play button carries on.
+  if (held && player && document.visibilityState === 'hidden') {
+    const a = player
+    noteError(`read along: recording lost out of sight (try ${retries + 1}, ${navigator.onLine === false ? 'offline, ' : ''}error ${a.error?.code ?? '-'}, ready ${a.readyState}, at ${a.currentTime.toFixed(1)}s)`)
+    if (retries < AGAIN.length) {
+      const at = a.currentTime
+      setTimeout(() => tryAgain(mine, at), AGAIN[retries++])
+      return
+    }
+    retries = 0
+    return pauseListening()
+  }
+  retries = 0
   unreachable = true
   hush(); held = undefined; keep = false; lockButtons(false)
   cur = undefined; resumeAt = 0
@@ -483,6 +502,25 @@ function lost(my: number) {
   counted(silentNow() || !synth ? 'silent' : 'voice')
   emit()
   next(mine)
+}
+
+// Out of sight, a recording that couldn't be had is tried again after these waits.
+const AGAIN = [2000, 5000, 10000]
+let retries = 0
+
+/** The recording again, after it was lost out of sight: the same chapter,
+ * from the same moment, with the sound on (muted is silence to an iPhone). */
+function tryAgain(my: number, at: number) {
+  const a = player, h = held
+  if (my !== run || !now?.playing || !a || !h) return
+  // Its times never came: start the chapter over, as from the one before.
+  if (!h.times) return hear(my, true)
+  a.src = h.url // set again, even unchanged, it loads again
+  a.muted = false
+  if (at > 0) a.addEventListener('loadedmetadata', () => { if (my === run && held === h) a.currentTime = at }, { once: true })
+  a.playbackRate = rate()
+  // A refusal shows up as the player's own error too, which comes back to lost().
+  a.play()?.catch(() => {})
 }
 
 /** Play the recording of the chapter from the verse we're at; `flow`: on
@@ -494,7 +532,9 @@ function hear(my: number, flow = false) {
   if (!url) return lost(my)
   const a = audio()
   // Paused a moment ago, nothing changed: go on from that very moment.
-  const resume = keep && held?.url === url && held.rec === rec && !!held.times
+  // A player that failed (the connection went) can't just go on: it loads again.
+  const broken = !!a.error
+  const resume = keep && held?.url === url && held.rec === rec && !!held.times && !broken
   keep = false
   // On from the chapter before, at its top: straight on, with the sound on,
   // from where the chapter's announcement starts when that's known already.
@@ -525,7 +565,7 @@ function hear(my: number, flow = false) {
         placed = true
       } else a.muted = true
     } else {
-      if (a.src !== url) a.src = url
+      if (a.src !== url || broken) a.src = url
       // Start inside the tap (iPhones ask for that), silently, until the verse's place is known.
       a.muted = true
     }
@@ -718,6 +758,7 @@ function begin() {
   if (!now) return
   const my = ++run
   now = { ...now, playing: true, trouble: undefined }
+  retries = 0
   unreachable = typeof navigator !== 'undefined' && navigator.onLine === false
   const rec = recorded()
   counted(rec ? rec.id : silentNow() || !synth ? 'silent' : 'voice')
