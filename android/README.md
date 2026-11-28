@@ -68,3 +68,20 @@ the repository, and `android/fdroid/com.myquietbible.app.yml` is the draft
 build recipe to send to F-Droid. Someone with the Google Play version can't
 update to the F-Droid one (the keys differ); they remove the app and install
 again.
+
+## Amazon Appstore and Huawei AppGallery
+
+Fire tablets and Huawei phones have no Chrome, so the Trusted Web Activity
+can't open there. The `nochrome` build type (`app/src/nochrome/`) opens the
+site in the device's own WebView instead, full screen, with the microphone
+allowed for praying out loud and file picking for imports. Links to other
+sites open outside the app. The site hides the Support page there, as in the
+Play app (user agent `QuietBibleAndroid/`).
+
+Actions → **Release to Google Play (Android)** → Run workflow → **Build for
+Amazon and Huawei** makes a signed `.apk` (same upload key). Pull requests
+also build a test `.apk` signed with Android's test key. The Google Play
+build (`bundleRelease`) is unchanged: no microphone permission, no WebView.
+
+The WebView keeps its own storage, apart from any browser on the device.
+Passkeys and web notifications don't work in a WebView; email sign-in does.

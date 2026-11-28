@@ -36,6 +36,8 @@ const PLAY_KEY = 'plain-bible:play-app'
 export const fromPlayStore = () => {
   try {
     if (typeof document !== 'undefined' && document.referrer.startsWith('android-app://com.myquietbible.app')) sessionStorage.setItem(PLAY_KEY, '1')
+    // The Amazon and Huawei app (its own WebView, no Chrome) says so in its user agent.
+    if (typeof navigator !== 'undefined' && /QuietBibleAndroid\//.test(navigator.userAgent)) return true
     return sessionStorage.getItem(PLAY_KEY) === '1'
   } catch { return false }
 }

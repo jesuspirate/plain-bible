@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="webBar">#16161A</color>
+    <style name="WebTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/webBar</item>
+        <item name="android:statusBarColor">@color/webBar</item>
+        <item name="android:navigationBarColor">@color/webBar</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
