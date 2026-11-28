@@ -53,6 +53,14 @@
 	</array>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>My Quiet Bible records the prayers you speak, when you tap the prayer button. They stay on this device unless you choose to share them.</string>
+	<!-- Reading aloud goes on with the screen off or another app in front
+	     (CarPlay, Maps), and picks up again after Siri, a navigation prompt
+	     or a call. Without this, the phone could stop the app once the
+	     sound paused, so it never came back. -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
