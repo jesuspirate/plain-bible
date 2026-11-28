@@ -9,11 +9,16 @@
 #     ANDROID_KEY_PASSWORD (a long password you choose and keep).
 #   - "Build for Google Play": a signed .aab to upload to Play Console. Needs
 #     ANDROID_KEY_PASSWORD and ANDROID_KEYSTORE_BASE64.
+#   - "Build for Amazon and Huawei": a signed .apk for the Amazon Appstore
+#     (Fire tablets) and Huawei AppGallery. Those devices have no Chrome, so
+#     this one shows the site in its own WebView screen (android/app/src/nochrome).
+#     Same key and secrets as Google Play.
 name: Release to Google Play (Android)
 # The list of runs shows the version each build got, like "Google Play 1.0.7".
 run-name: >-
   ${{ github.event_name == 'pull_request' && format('Android check: {0}', github.event.pull_request.title)
   || inputs.task == 'Make upload key' && 'Make upload key'
+  || inputs.task == 'Build for Amazon and Huawei' && format('Amazon and Huawei 1.0.{0}', github.run_number)
   || format('Google Play 1.0.{0}', github.run_number) }}
 
 on:
@@ -24,7 +29,7 @@ on:
       task:
         description: What to do
         type: choice
-        options: ['Build for Google Play', 'Make upload key']
+        options: ['Build for Google Play', 'Build for Amazon and Huawei', 'Make upload key']
         default: 'Build for Google Play'
 
 permissions:
@@ -71,7 +76,7 @@ jobs:
           retention-days: 1
 
   build:
-    if: github.event_name == 'pull_request' || inputs.task == 'Build for Google Play'
+    if: github.event_name == 'pull_request' || inputs.task == 'Build for Google Play' || inputs.task == 'Build for Amazon and Huawei'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -100,16 +105,40 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ github.event_name == 'workflow_dispatch' && secrets.ANDROID_KEY_PASSWORD || '' }}
           # Every upload to Google Play needs a higher version number.
           ANDROID_VERSION_CODE: ${{ github.run_number }}
-        run: ./gradlew --no-daemon bundleRelease
+          TASK: ${{ github.event_name == 'pull_request' && 'bundleRelease assembleNochrome' || inputs.task == 'Build for Amazon and Huawei' && 'assembleNochrome' || 'bundleRelease' }}
+        run: ./gradlew --no-daemon $TASK
       - if: github.event_name == 'workflow_dispatch'
         run: rm -f "$RUNNER_TEMP/upload.keystore"
-      - if: github.event_name == 'workflow_dispatch'
+      # A pull request's Amazon/Huawei build, signed with Android's test key,
+      # to try on a Fire tablet or an emulator (kept a week).
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-amazon-huawei-apk
+          path: android/app/build/outputs/apk/nochrome/*.apk
+          retention-days: 7
+      - if: github.event_name == 'workflow_dispatch' && inputs.task == 'Build for Amazon and Huawei'
+        uses: actions/upload-artifact@v7
+        with:
+          name: my-quiet-bible-amazon-huawei-${{ github.run_number }}
+          path: android/app/build/outputs/apk/nochrome/*.apk
+      - if: github.event_name == 'workflow_dispatch' && inputs.task == 'Build for Amazon and Huawei'
+        env:
+          RUN: ${{ github.run_number }}
+        run: |
+          {
+            echo "## Ready for Amazon and Huawei (version 1.0.$RUN)"
+            echo "1. Scroll down to **Artifacts** and download **my-quiet-bible-amazon-huawei-$RUN** (a .zip)."
+            echo "2. Unzip it: inside is the .apk file."
+            echo "3. Upload the same .apk to the Amazon Developer Console and to Huawei AppGallery Connect."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - if: github.event_name == 'workflow_dispatch' && inputs.task == 'Build for Google Play'
         uses: actions/upload-artifact@v7
         with:
           name: my-quiet-bible-${{ github.run_number }}
           path: android/app/build/outputs/bundle/release/*.aab
       # GitHub can't send it to Google by itself: say plainly what to do next.
-      - if: github.event_name == 'workflow_dispatch'
+      - if: github.event_name == 'workflow_dispatch' && inputs.task == 'Build for Google Play'
         env:
           RUN: ${{ github.run_number }}
         run: |

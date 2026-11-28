@@ -15,6 +15,7 @@
  */
 package com.myquietbible.app;
 
+import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.net.Uri;
 import android.os.Build;
@@ -28,9 +29,27 @@ public class LauncherActivity
 
     
 
+    // The "nochrome" build (Amazon, Huawei: no Chrome on those devices) opens
+    // its own WebView screen instead of Chrome. The Google Play build never does.
+    private boolean ownWebView() {
+        return getResources().getBoolean(R.bool.ownWebView);
+    }
+
+    @Override
+    protected boolean shouldLaunchImmediately() {
+        return !ownWebView() && super.shouldLaunchImmediately();
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (ownWebView() && !isFinishing()) {
+            Intent open = new Intent(Intent.ACTION_VIEW, getIntent().getData())
+                    .setClassName(this, "com.myquietbible.app.WebActivity");
+            startActivity(open);
+            finish();
+            return;
+        }
         // Setting an orientation crashes the app due to the transparent background on Android 8.0
         // Oreo and below. We only set the orientation on Oreo and above. This only affects the
         // splash screen and Chrome will still respect the orientation.

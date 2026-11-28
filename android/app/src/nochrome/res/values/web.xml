@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Behind the status and navigation bars: sepia, the reading colour. -->
+    <color name="webBar">#F4ECD8</color>
+    <style name="WebTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/webBar</item>
+        <item name="android:statusBarColor">@color/webBar</item>
+        <item name="android:navigationBarColor">@color/webBar</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

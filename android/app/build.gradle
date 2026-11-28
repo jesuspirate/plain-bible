@@ -153,6 +153,9 @@ android {
         resValue "bool", "enableSiteSettingsShortcut", twaManifest.enableSiteSettingsShortcut
         resValue "string", "orientation", twaManifest.orientation
 
+        // Only the "nochrome" build below sets this to true.
+        resValue "bool", "ownWebView", "false"
+
         
     }
     // The upload key comes from the build machine (GitHub secrets in
@@ -171,6 +174,18 @@ android {
         release {
             minifyEnabled true
             if (System.getenv('ANDROID_KEYSTORE_PATH')) signingConfig signingConfigs.release
+        }
+        // For the Amazon Appstore (Fire tablets) and Huawei AppGallery: those
+        // devices have no Chrome, so this build shows the site in its own
+        // WebView screen, microphone included (src/nochrome/). It is built with
+        // ./gradlew assembleNochrome (an .apk); Google Play's build is untouched.
+        nochrome {
+            initWith release
+            matchingFallbacks = ['release']
+            resValue "bool", "ownWebView", "true"
+            // A pull request's test build has no upload key: Android's test
+            // key lets it install on a tablet or an emulator to try it.
+            signingConfig System.getenv('ANDROID_KEYSTORE_PATH') ? signingConfigs.release : signingConfigs.debug
         }
     }
     compileOptions {
