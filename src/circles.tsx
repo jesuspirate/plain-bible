@@ -28,7 +28,7 @@ import { ASK_PRAYED, go, openCircles, openSettings, pickVerses, prayFor, prayedN
 import { hasNews, leadNews, leadSeen, markSeen, seenAt, useCircleNews } from './lib/circleNews'
 import { byDay, dayOf } from './lib/circleDays'
 import { BackIcon, BellIcon, BookIcon, BookmarkIcon, CircleIcon, CloseIcon, NoteIcon, PauseIcon, PlayIcon, ReturnIcon } from './icons'
-import { keepSpot, playParts, spotOf, type PartsPlayer } from './lib/parts'
+import { keepSpot, playParts, spotOf, tapPlayer, type PartsPlayer } from './lib/parts'
 import { SeekBar } from './seekbar'
 import { blockedHelp, clearNotifications, prepareKey, pushOn, pushSupport, turnOff, turnOn } from './lib/push'
 import { Sheet } from './ui'
@@ -1559,12 +1559,13 @@ function PrayerPlayer({ circle, item, onError }: { circle: string; item: FeedIte
     if (ctl) { state === 'paused' ? ctl.resume() : ctl.pause(); return }
     if (state !== 'idle') return
     setState('loading')
+    // Made on the tap: the first time, the prayer is fetched before it plays.
+    const el = tapPlayer()
     let parts
-    try { parts = await prayerAudio(circle, item) } catch (e) { setState('idle'); onError(message(e)); return }
+    try { parts = await prayerAudio(circle, item) } catch (e) { el.pause(); setState('idle'); onError(message(e)); return }
     const ms = item.body.k === 'prayer' ? item.body.parts.map(p => p.ms) : []
     // One plain file per part: an iPhone stops a fragmented recording early.
     const urls = parts.map(p => audioUrl(playable(p.audio, p.type), p.type))
-    const el = new Audio()
     nowPlaying(t('Prayer'))
     setState('playing')
     const player = playParts(el, urls, urls.map((_, i) => ms[i] ?? 0), { time: setPos, playing: on => setState(on ? 'playing' : 'paused'), end: release, fail: release },

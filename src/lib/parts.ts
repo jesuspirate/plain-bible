@@ -30,6 +30,30 @@ export function keepSpot(name: string, ms?: number) {
   writeSpots(s)
 }
 
+// A moment of silence (a tiny WAV), played on the tap itself.
+let hush: string | undefined
+const silence = () => {
+  if (hush) return hush
+  const n = 80, b = new Uint8Array(44 + n), v = new DataView(b.buffer)
+  const text = (o: number, x: string) => { for (let k = 0; k < x.length; k++) b[o + k] = x.charCodeAt(k) }
+  text(0, 'RIFF'); v.setUint32(4, 36 + n, true); text(8, 'WAVEfmt '); v.setUint32(16, 16, true)
+  v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true)
+  v.setUint16(32, 1, true); v.setUint16(34, 8, true); text(36, 'data'); v.setUint32(40, n, true)
+  b.fill(128, 44)
+  return hush = URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))
+}
+/** The player for a tap that plays a prayer, made and started on the tap
+ *  itself. Safari (a Mac above all) only lets a player sound when a tap
+ *  started it, and a prayer heard here for the first time is fetched first:
+ *  started after that wait, Play did nothing, and only a second tap (the
+ *  prayer kept by then) played it. A player a tap started may play anything
+ *  later. */
+export function tapPlayer(): HTMLAudioElement {
+  const el = new Audio()
+  try { el.src = silence(); el.play().catch(() => {}) } catch { /* plays when it can */ }
+  return el
+}
+
 export function playParts(el: HTMLAudioElement, urls: string[], ms: number[], on: {
   time: (ms: number) => void
   playing: (on: boolean) => void
@@ -43,7 +67,12 @@ export function playParts(el: HTMLAudioElement, urls: string[], ms: number[], on
   // A jump into a part not loaded yet waits for it to open.
   let want: number | undefined
   const keep = () => { if (opts.spot) { keptAt = Date.now(); keepSpot(opts.spot, now) } }
-  const play = () => { el.play().catch(on.fail) }
+  // Not allowed to sound yet (no tap started it): it waits, paused, and the
+  // next tap carries on. Cut off by the next part or a jump: nothing wrong.
+  const play = () => { el.play().catch((e: unknown) => {
+    const name = (e as DOMException)?.name
+    if (name === 'NotAllowedError') on.playing(false); else if (name !== 'AbortError') on.fail()
+  }) }
   const tell = (to: number) => {
     now = to; on.time(to)
     // Every few seconds while it plays, in case the app is closed mid-prayer.

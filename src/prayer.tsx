@@ -15,7 +15,7 @@ import { Circle, circlesWithAll, loadShared, SHARED_EVENT, SharedIn } from './li
 import { go, canShareInCircles as inCircles, openCircles, openSettings, parseHash, pickVerses, PrayAt, PRAY_EVENT, readPath, prayHere, MARK_HERE, shareWithCircle, takePrayNow, useApp, verseToPrayOver, takePrayFor, type PrayFor, ASK_PRAYED, setPrayedNow, setPrayingOver } from './state'
 import { pauseListening, readingAt } from './listen'
 import { BackIcon, CircleIcon, CloseIcon, PauseIcon } from './icons'
-import { allSpots, keepSpot, playParts, spotOf, type PartsPlayer } from './lib/parts'
+import { allSpots, keepSpot, playParts, spotOf, tapPlayer, type PartsPlayer } from './lib/parts'
 import { SeekBar } from './seekbar'
 import type { Journal } from './lib/prayerJournal'
 import { byMonth, finds, longDuration, TOPICS, topicsOf, topicsOfPrayer } from './lib/prayerJournal'
@@ -613,14 +613,14 @@ function PrayerList({ list, onChange, onClose, onRead, onPick }: {
     const ctl = playing === p.id && audio.current?.ctl
     if (ctl) { paused ? ctl.resume() : ctl.pause(); return }
     release()
-    start(p.id, [], new Audio())
+    start(p.id, [], tapPlayer())
   }
   const playAll = (ps: PrayerInfo[]) => {
     const was = inTurn
     release()
     if (was || !ps.length) return
     setInTurn(true)
-    start(ps[0].id, ps.slice(1).map(p => p.id), new Audio())
+    start(ps[0].id, ps.slice(1).map(p => p.id), tapPlayer())
   }
   // Send it to someone, or keep your own copy: the share sheet on phones
   // (Messages, Files, Voice Memos…), a download elsewhere. Each part is its own file.
