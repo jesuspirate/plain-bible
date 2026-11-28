@@ -1,0 +1,41 @@
+# Draft build recipe for F-Droid. It is not used by our own builds: it gets
+# sent to F-Droid (gitlab.com/fdroid/fdroiddata, file metadata/com.myquietbible.app.yml)
+# as a merge request, and F-Droid then builds the app from this repository.
+# The store text and pictures come from fastlane/ at the top of the repository.
+#
+# Before sending: tag the commit to build (git tag android-v1.0.100) and put the
+# tag under "commit". F-Droid signs with its own key; after its first build, add
+# that key's SHA-256 to the repository variable ANDROID_CERT_SHA256 so the app
+# opens without an address bar (see android/README.md).
+
+Categories:
+  - Reading
+License: AGPL-3.0-only
+AuthorName: My Quiet Bible
+WebSite: https://myquietbible.com
+SourceCode: https://github.com/jesuspirate/plain-bible
+IssueTracker: https://github.com/jesuspirate/plain-bible/issues
+Donate: https://myquietbible.com/support/
+
+AutoName: Quiet Bible
+
+RepoType: git
+Repo: https://github.com/jesuspirate/plain-bible.git
+
+Builds:
+  - versionName: 1.0.100
+    versionCode: 100
+    commit: android-v1.0.100
+    subdir: android/app
+    # Our Google Play workflow passes the version number in ANDROID_VERSION_CODE;
+    # F-Droid builds without it, so write the number into build.gradle instead.
+    prebuild: sed -i -e "s/?:[[:space:]]'1'/?:'$$VERCODE$$'/" build.gradle
+    gradle:
+      - yes
+
+# The version number is set at build time, so F-Droid can't read it from the
+# code; new versions are added to this file by hand for now.
+AutoUpdateMode: None
+UpdateCheckMode: None
+CurrentVersion: 1.0.100
+CurrentVersionCode: 100

@@ -59,3 +59,12 @@ Bubblewrap: the lamp with no square tile, on leather brown (ink in dark mode).
 
 `bubblewrap update` overwrites the icon and splash files, so put these back
 after running it.
+
+## F-Droid
+
+F-Droid builds this same folder from source and signs it with its own key.
+The store text and pictures are in `fastlane/metadata/android/` at the top of
+the repository, and `android/fdroid/com.myquietbible.app.yml` is the draft
+build recipe to send to F-Droid. Someone with the Google Play version can't
+update to the F-Droid one (the keys differ); they remove the app and install
+again.
