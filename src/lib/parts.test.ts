@@ -46,6 +46,28 @@ describe('playParts', () => {
     expect(playing).toBe(true)
   })
 
+  it('waits, paused, when the browser won’t let it sound yet, and the next tap carries on', async () => {
+    const el = fakeAudio()
+    el.play = () => Promise.reject(new DOMException('no tap', 'NotAllowedError'))
+    let playing: boolean | undefined, failed = false
+    const p = playParts(el, ['a'], [3000], { time: () => {}, playing: on => { playing = on }, end: () => {}, fail: () => { failed = true } })
+    await Promise.resolve(); await Promise.resolve()
+    expect(playing).toBe(false)
+    expect(failed).toBe(false)
+    el.play = () => { el.paused = false; el.onplay?.(new Event('play')); return Promise.resolve() }
+    p.resume()
+    expect(playing).toBe(true)
+  })
+
+  it('still gives up on audio that can’t be played', async () => {
+    const el = fakeAudio()
+    el.play = () => Promise.reject(new DOMException('bad file', 'NotSupportedError'))
+    let failed = false
+    playParts(el, ['a'], [3000], { time: () => {}, playing: () => {}, end: () => {}, fail: () => { failed = true } })
+    await Promise.resolve(); await Promise.resolve()
+    expect(failed).toBe(true)
+  })
+
   it('says nothing more once stopped', () => {
     const el = fakeAudio()
     let calls = 0
