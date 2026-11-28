@@ -1,0 +1,14 @@
+<p>Read, pray, share, repeat.</p>
+<p>My Quiet Bible is just the Bible, in many versions and languages, with thorough search and a quiet place to pray. No reading plans, no devotionals, no ads, no cookies.</p>
+<ul>
+<li><b>162 versions in 85 languages</b>, all public domain or openly licensed, including the KJV, the Berean Standard Bible, Louis Segond 1910, Reina-Valera 1909, Luther 1545, the Hebrew and Greek texts, and the Ethiopian canon.</li>
+<li><b>Search</b> across one or many versions at once, with results by book.</li>
+<li><b>Strong's numbers</b>: tap a word to see the Hebrew or Greek.</li>
+<li><b>Listen</b> to the Bible read aloud in several languages.</li>
+<li><b>Pray</b>: record a prayer with one button, and keep a quiet journal.</li>
+<li><b>Prayer circles</b>: small private groups to pray for one another.</li>
+<li><b>Works offline</b> once a version is downloaded.</li>
+<li>The app speaks more than 70 languages.</li>
+</ul>
+<p>An account is optional and only needed for sync and prayer circles. The sync server's code is open too, in the same repository.</p>
+<p>The app opens myquietbible.com full screen in your browser, so it is always up to date and works offline.</p>
