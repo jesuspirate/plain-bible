@@ -55,5 +55,11 @@ jobs:
           xcodebuild -project ios/QuietBible.xcodeproj -scheme QuietBible -configuration Debug \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO -quiet build
+
+  watch:
+    # The watch check stays on the Mac that has watch simulators ready.
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
       - name: Start a prayer in the watch app (watch simulator)
         run: bash ios/watch-smoke.sh

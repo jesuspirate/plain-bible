@@ -10,10 +10,10 @@ BUNDLE=com.myquietbible.ios
 
 # The newest Xcode 27 or later, whatever its folder is called.
 xcode=$(for x in /Applications/Xcode*.app; do
-  case "$x" in *[Bb]eta*) continue;; esac
+  [[ "$x" == *[Bb]eta* ]] && continue
   v=$(defaults read "$x/Contents/Info" CFBundleShortVersionString 2>/dev/null) || continue
   b=$(defaults read "$x/Contents/version" ProductBuildVersion 2>/dev/null) || continue
-  case "$b" in *[a-z]) continue;; esac
+  [[ "$b" =~ [a-z]$ ]] && continue
   echo "$v $x"; done | sort -V | awk '$1 >= 27 {x=$2} END {print x}')
 for x in /Applications/Xcode*.app; do echo "$x: $(defaults read "$x/Contents/Info" CFBundleShortVersionString 2>/dev/null)"; done > "$out/xcodes.txt"
 if [ -z "$xcode" ]; then echo "No Xcode 27 on this Mac:"; cat "$out/xcodes.txt"; exit 1; fi
