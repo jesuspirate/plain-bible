@@ -9,7 +9,9 @@
 #   3. scripts/zapstore_publish.sh --dry-run   (signs nothing, sends nothing)
 #      scripts/zapstore_publish.sh             (signs on the phone in Amber)
 #
-# Needs gh and zsp (go install github.com/zapstore/zsp@latest).
+# Needs gh and zsp 2.x (github.com/zapstore/zsp/releases).
+# The first time, run `zsp` by hand: it proves the app is yours with the
+# upload keystore (done 2026-11-29, valid until 2028-11-28).
 # Signer: SIGN_WITH if set, else the private file in QUIET_BIBLE_ZAPSTORE_SIGNER
 # (a bunker:// line from Amber, owner-only), else zsp's browser signer.
 # Never print SIGN_WITH: a bunker:// line carries the pairing secret.
@@ -27,7 +29,7 @@ while [ $# -gt 0 ]; do
 done
 
 command -v gh >/dev/null || { echo "gh is needed" >&2; exit 1; }
-command -v zsp >/dev/null || { echo "zsp is needed: go install github.com/zapstore/zsp@latest" >&2; exit 1; }
+command -v zsp >/dev/null || { echo "zsp 2.x is needed: github.com/zapstore/zsp/releases" >&2; exit 1; }
 
 repo=jesuspirate/plain-bible
 if [ -z "$run_id" ]; then
@@ -48,19 +50,9 @@ cp "$apk" "$out/app-nochrome.apk"
 echo "APK from run $run_id: $(shasum -a 256 "$out/app-nochrome.apk" | cut -d' ' -f1)"
 
 if [ "$dry_run" = 1 ]; then
-  pubkey=$(sed -n 's/^pubkey:[[:space:]]*//p' zapstore.yaml)
-  [ -n "$pubkey" ] || { echo "zapstore.yaml has no pubkey for a dry run" >&2; exit 1; }
-  SIGN_WITH="$pubkey" zsp publish zapstore.yaml --offline --quiet --skip-preview > "$tmp/events.json"
-  python3 -I - "$tmp/events.json" <<'PY'
-import json, sys
-for line in open(sys.argv[1]):
-    if not line.strip():
-        continue
-    for e in (lambda x: x if isinstance(x, list) else [x])(json.loads(line)):
-        tags = {t[0]: t[1] for t in e.get('tags', []) if len(t) > 1}
-        print(e['kind'], tags.get('d') or tags.get('i'), tags.get('version', ''), tags.get('apk_certificate_hash', ''))
-PY
-  echo "Dry run: nothing signed or sent."
+  # Read-only: shows the APK, whether it is listed, the ownership proof and
+  # the next step. Signs and sends nothing.
+  zsp check
   exit 0
 fi
 
@@ -76,6 +68,6 @@ case "${SIGN_WITH:-}" in
   bunker://*)
     # Amber: no prompts here; every signature is still approved on the phone.
     echo "Approve each signature in Amber on the phone."
-    zsp publish zapstore.yaml --quiet --skip-preview ;;
-  *) zsp publish zapstore.yaml --skip-preview ;;
+    zsp publish --quiet ;;
+  *) zsp publish --skip-preview ;;
 esac
