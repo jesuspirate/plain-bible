@@ -1,0 +1,47 @@
+# Puts the App Store pictures in ios/store-pictures/ (iPhone, iPad, iPhone
+# Duo) on the iOS version being prepared in App Store Connect, in place of
+# the ones there now, so nothing has to be dragged in by hand.
+#
+# Run it by hand: Actions → "App Store pictures" → Run workflow.
+#   check   only lists what is there now (changes nothing)
+#   upload  replaces the pictures (English listing; other languages show it)
+# First add the next version in App Store Connect (the + next to iOS App).
+# Uses the same three secrets as "Release to App Store" (see ios/README.md).
+# The product page header and search picture live in the Asset Library and
+# are still picked there by hand.
+name: App Store pictures
+run-name: App Store pictures (${{ inputs.mode }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check = only look, upload = replace the pictures'
+        required: true
+        default: check
+        type: choice
+        options: [check, upload]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-pictures
+  cancel-in-progress: false
+
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyjwt==2.10.1 cryptography==44.0.2
+      - name: ${{ inputs.mode == 'upload' && 'Replace the pictures' || 'Look at the pictures there now' }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 ios/store-pictures/upload.py "${{ inputs.mode }}"
