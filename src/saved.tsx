@@ -204,6 +204,31 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
     }
   }, [!keys.length])
   useEffect(() => setLimit(PAGE), [color, find, recent])
+  // A card dims when you press it, not when your finger lands on it to
+  // scroll: iPhone kept :active on every card the finger dragged over, so the
+  // list went pale in patches as it moved. A short wait before dimming lets a
+  // scroll start first, and the scroll (pointercancel) or any real move lifts it.
+  useEffect(() => {
+    let card: Element | null = null, timer = 0, x = 0, y = 0
+    const lift = () => { clearTimeout(timer); card?.classList.remove('pressed'); card = null }
+    const down = (e: PointerEvent) => {
+      lift()
+      const li = (e.target as Element).closest?.('.saved-list li.go')
+      if (!li || (e.target as Element).closest('button, a, .saved-palette, .confirm-card')) return
+      card = li; x = e.clientX; y = e.clientY
+      if (e.pointerType === 'mouse') li.classList.add('pressed')
+      else timer = window.setTimeout(() => card?.classList.add('pressed'), 90)
+    }
+    const move = (e: PointerEvent) => { if (card && Math.hypot(e.clientX - x, e.clientY - y) > 8) lift() }
+    document.addEventListener('pointerdown', down, { passive: true })
+    document.addEventListener('pointermove', move, { passive: true })
+    for (const n of ['pointerup', 'pointercancel', 'scroll'] as const) document.addEventListener(n, lift, { passive: true, capture: true })
+    return () => {
+      lift()
+      document.removeEventListener('pointerdown', down); document.removeEventListener('pointermove', move)
+      for (const n of ['pointerup', 'pointercancel', 'scroll'] as const) document.removeEventListener(n, lift, { capture: true })
+    }
+  }, [])
 
   const verseText = (book: string, chapter: number, vs: number[]) => vs.map(v => {
     const raw = bible?.books[book]?.[chapter - 1]?.[v - 1]
