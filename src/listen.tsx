@@ -45,11 +45,15 @@ interface Now extends Spot { playing: boolean; bible: Bible; trouble?: string }
 
 const synth = typeof speechSynthesis === 'undefined' ? undefined : speechSynthesis
 export const canListen = !!synth && typeof SpeechSynthesisUtterance !== 'undefined'
+// In the iPhone app the phone's voice is the system's own speech engine
+// (ios/QuietBible/SpeechBridge.swift): heard with the screen locked, in the
+// car, and with the side switch on Silent.
+const nativeVoice = () => !!(synth as { native?: boolean } | undefined)?.native && !silentNow()
 const ANDROID = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent)
 // On Android the page plays silence while the phone's voice reads, so it
-// isn't put to sleep with the screen locked (lib/silence.ts), and the lock
-// screen's play and pause work the voice.
-const keptVoice = () => ANDROID && !!synth && !silentNow() && !recorded()
+// isn't put to sleep with the screen locked (lib/silence.ts). Either way, the
+// lock screen's (and the car's) play and pause work the voice.
+const keptVoice = () => nativeVoice() || (ANDROID && !!synth && !silentNow() && !recorded())
 
 const EVENT = 'qb-listen'
 let now: Now | undefined
@@ -770,7 +774,10 @@ function begin() {
   const rec = recorded()
   counted(rec ? rec.id : silentNow() || !synth ? 'silent' : 'voice')
   if (rec) { synth?.cancel(); emit(); return hear(my) }
-  hush(); held = undefined; lockButtons(keptVoice())
+  hush(); held = undefined
+  // The phone's voice: in the iPhone app and on Android it goes on with the
+  // screen locked, so the lock screen's (and the car's) play and pause work it too.
+  lockButtons(keptVoice())
   if (silentNow() || !synth) {
     // Silently, pick up at the word where it was paused.
     synth?.cancel()
@@ -924,7 +931,7 @@ export function ListenPlayer({ floating = false }: { floating?: boolean }) {
   // times reading starts there.
   const [tip, setTip] = useState(false)
   useEffect(() => {
-    if (!n || !IPHONE || silentNow() || recorded()) return
+    if (!n || !IPHONE || silentNow() || recorded() || nativeVoice()) return
     const seen = Number(get(TIP_KEY)) || 0
     if (seen >= 5) return
     put(TIP_KEY, String(seen + 1))

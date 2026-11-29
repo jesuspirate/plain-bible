@@ -77,6 +77,7 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
     }
     private var wasSideways = false
     private let awake = AwakeBridge()
+    private let speech = SpeechBridge()
 
     override func loadView() {
         let config = WKWebViewConfiguration()
@@ -100,6 +101,12 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
         // The screen stays on while praying or listening (AwakeBridge.swift).
         config.userContentController.addUserScript(AwakeBridge.script)
         config.userContentController.add(awake, contentWorld: .page, name: AwakeBridge.name)
+        // The phone's own voice goes on with the screen locked and in the car (SpeechBridge.swift).
+        if !ProcessInfo.processInfo.isiOSAppOnMac {
+            config.userContentController.addUserScript(SpeechBridge.voices)
+            config.userContentController.addUserScript(SpeechBridge.script)
+            config.userContentController.add(speech, contentWorld: .page, name: SpeechBridge.name)
+        }
 
         // Behave exactly like the app on an iPhone Home Screen (no "Add to
         // Home Screen" tips, the keyboard's mic for voice search).
@@ -115,6 +122,7 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
 
         let web = WKWebView(frame: .zero, configuration: config)
         mic.web = web
+        speech.web = web
         web.navigationDelegate = self
         web.uiDelegate = self
         // Sideways swipes turn chapters; they must not go "back".
@@ -491,10 +499,12 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
 
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
         awake.reset() // a new page holds nothing yet
+        speech.reset()
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         awake.reset()
+        speech.reset()
         webView.reload()
     }
 
