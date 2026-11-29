@@ -1,4 +1,5 @@
 import AVFoundation
+import UIKit
 import WebKit
 
 /// The phone's own voice, with the screen locked.
@@ -27,6 +28,16 @@ import WebKit
 ///
 /// Not on a Mac (the iPad app there): no lock screen or car to keep going
 /// through, and its web voice already works, so nothing changes there.
+///
+/// With the screen on, the voice speaks the usual way, and says where each
+/// word starts (the page lights it). Apple's speech can stall mid-verse when
+/// the screen locks, even with the app's sound on (others report it on
+/// Apple's forums), so out of sight the voice is turned into sound first
+/// and played like a recording (`write` into `AVAudioEngine`), which goes on
+/// locked. A verse being spoken at the moment the screen locks goes on that
+/// way from its last word. Out of sight the page gets no words, only each
+/// verse's start and end; the page then moves its highlight at the voice's
+/// own pace, as it already does when a phone says nothing about words.
 final class SpeechBridge: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDelegate {
     static let name = "speech"
     static let script = WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true)
@@ -41,29 +52,70 @@ final class SpeechBridge: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerD
     }
 
     weak var web: WKWebView?
+
+    /// One verse from the page, as it asked for it.
+    private struct Item {
+        let id: Int
+        let text: String
+        let lang: String
+        let rate: Float, volume: Float, pitch: Float
+    }
+    /// The verses asked for, in order; the first is being spoken.
+    private var queue: [Item] = []
+    private var paused = false
+    /// Bumped whenever what's being spoken is dropped, so late callbacks stand down.
+    private var turn = 0
+
+    // With the screen on: spoken directly.
     private let synth = AVSpeechSynthesizer()
-    /// The page's number for each utterance being spoken or waiting.
-    private var ids: [ObjectIdentifier: Int] = [:]
-    private var interruption: NSObjectProtocol?
+    private var live: AVSpeechUtterance?
+    private var started = false
+    /// Where the last word started, in the verse (UTF-16), to go on from there.
+    private var lastWord = 0
+
+    // Out of sight: spoken into sound, then played.
+    private let writer = AVSpeechSynthesizer()
+    private let engine = AVAudioEngine()
+    private let player = AVAudioPlayerNode()
+    private var format: AVAudioFormat?
+    private var writing = false
+    private var written = false
+    private var playing = 0
+
+    private var observers: [NSObjectProtocol] = []
 
     override init() {
         super.init()
         synth.delegate = self
+        engine.attach(player)
+        let center = NotificationCenter.default
         // A phone call or Siri: stop, and the page waits, paused, where it was.
-        interruption = NotificationCenter.default.addObserver(
+        observers.append(center.addObserver(
             forName: AVAudioSession.interruptionNotification, object: AVAudioSession.sharedInstance(), queue: .main) { [weak self] note in
-            guard let self, !self.ids.isEmpty,
+            guard let self, !self.queue.isEmpty,
                   let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
                   AVAudioSession.InterruptionType(rawValue: raw) == .began else { return }
-            let gone = Array(self.ids.values)
-            self.ids.removeAll()
-            self.synth.stopSpeaking(at: .immediate)
+            let gone = self.queue.map(\.id)
+            self.stopAll()
             for id in gone { self.tell(["type": "error", "id": id, "error": "interrupted"]) }
-        }
+        })
+        // The screen locks or another app comes in front: the verse being
+        // spoken goes on as sound, from its last word.
+        observers.append(center.addObserver(
+            forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.goOnOutOfSight()
+        })
+        // The sound's way out changed (the car connected, headphones): the
+        // engine stops itself; start it again if a verse is playing.
+        observers.append(center.addObserver(
+            forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
+            guard let self, self.playing > 0, !self.paused else { return }
+            self.startEngine()
+        })
     }
 
     deinit {
-        if let interruption { NotificationCenter.default.removeObserver(interruption) }
+        for o in observers { NotificationCenter.default.removeObserver(o) }
     }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
@@ -72,24 +124,43 @@ final class SpeechBridge: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerD
         switch op {
         case "speak":
             guard let id = (body["id"] as? NSNumber)?.intValue, let text = body["text"] as? String else { return }
-            speak(id: id, text: text, lang: body["lang"] as? String ?? "",
-                  rate: (body["rate"] as? NSNumber)?.floatValue ?? 1,
-                  volume: (body["volume"] as? NSNumber)?.floatValue ?? 1,
-                  pitch: (body["pitch"] as? NSNumber)?.floatValue ?? 1)
+            queue.append(Item(id: id, text: text, lang: body["lang"] as? String ?? "",
+                              rate: (body["rate"] as? NSNumber)?.floatValue ?? 1,
+                              volume: (body["volume"] as? NSNumber)?.floatValue ?? 1,
+                              pitch: (body["pitch"] as? NSNumber)?.floatValue ?? 1))
+            if queue.count == 1 { begin() }
         case "cancel": reset()
-        case "pause": synth.pauseSpeaking(at: .immediate)
-        case "resume": synth.continueSpeaking()
+        case "pause":
+            paused = true
+            if live != nil { synth.pauseSpeaking(at: .immediate) } else { player.pause() }
+        case "resume":
+            paused = false
+            if live != nil { synth.continueSpeaking() } else if playing > 0 { startEngine() }
         default: return
         }
     }
 
     /// Everything stopped: the page cancelled, reloaded or went away.
     func reset() {
-        ids.removeAll()
-        if synth.isSpeaking || synth.isPaused { synth.stopSpeaking(at: .immediate) }
+        stopAll()
+        paused = false
+        if engine.isRunning { engine.stop() }
     }
 
-    private func speak(id: Int, text: String, lang: String, rate: Float, volume: Float, pitch: Float) {
+    private func stopAll() {
+        turn += 1
+        queue.removeAll()
+        live = nil
+        if synth.isSpeaking || synth.isPaused { synth.stopSpeaking(at: .immediate) }
+        if writing { writer.stopSpeaking(at: .immediate) }
+        writing = false; written = false; playing = 0
+        player.stop()
+    }
+
+    /// The first verse in the queue: spoken directly with the screen on, as sound out of sight.
+    private func begin() {
+        guard let item = queue.first else { return }
+        started = false; lastWord = 0
         // "Playback", spoken words: heard with the screen locked, in the car,
         // and on Silent; other apps' sound waits, as for a recording.
         let session = AVAudioSession.sharedInstance()
@@ -97,17 +168,104 @@ final class SpeechBridge: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerD
             try? session.setCategory(.playback, mode: .spokenAudio, options: [])
         }
         try? session.setActive(true)
+        if UIApplication.shared.applicationState == .background {
+            write(item, from: 0)
+        } else {
+            let u = utterance(item, item.text)
+            live = u
+            synth.speak(u)
+            if paused { synth.pauseSpeaking(at: .immediate) }
+        }
+    }
 
+    /// The verse is done: tell the page, and on to the next one it asked for.
+    private func finished() {
+        guard let item = queue.first else { return }
+        queue.removeFirst()
+        live = nil; writing = false; written = false
+        tell(["type": "end", "id": item.id])
+        begin()
+    }
+
+    private func goOnOutOfSight() {
+        guard live != nil, let item = queue.first else { return }
+        let text = item.text as NSString
+        let from = min(started ? lastWord : 0, text.length)
+        live = nil
+        turn += 1
+        synth.stopSpeaking(at: .immediate)
+        write(item, from: from)
+    }
+
+    private func utterance(_ item: Item, _ text: String) -> AVSpeechUtterance {
         let u = AVSpeechUtterance(string: text)
         // No voice is named, as on the web: the one picked for the language
         // in the phone's settings (Accessibility, Spoken Content, Voices).
-        u.voice = Self.voice(for: lang)
+        u.voice = Self.voice(for: item.lang)
         // The web's 1 is the normal pace; the system's normal is its default rate.
-        u.rate = min(max(rate * AVSpeechUtteranceDefaultSpeechRate, AVSpeechUtteranceMinimumSpeechRate), AVSpeechUtteranceMaximumSpeechRate)
-        u.volume = min(max(volume, 0), 1)
-        u.pitchMultiplier = min(max(pitch, 0.5), 2)
-        ids[ObjectIdentifier(u)] = id
-        synth.speak(u)
+        u.rate = min(max(item.rate * AVSpeechUtteranceDefaultSpeechRate, AVSpeechUtteranceMinimumSpeechRate), AVSpeechUtteranceMaximumSpeechRate)
+        u.volume = min(max(item.volume, 0), 1)
+        u.pitchMultiplier = min(max(item.pitch, 0.5), 2)
+        return u
+    }
+
+    // MARK: Out of sight: the voice as sound
+
+    private func write(_ item: Item, from: Int) {
+        let rest = (item.text as NSString).substring(from: from)
+        let my = turn
+        writing = true; written = false; playing = 0
+        writer.write(utterance(item, rest)) { [weak self] buffer in
+            guard let pcm = buffer as? AVAudioPCMBuffer else { return }
+            DispatchQueue.main.async { self?.heard(pcm, my) }
+        }
+    }
+
+    private func heard(_ pcm: AVAudioPCMBuffer, _ my: Int) {
+        guard my == turn, writing, let item = queue.first else { return }
+        // An empty buffer: the voice has said it all.
+        if pcm.frameLength == 0 { written = true; return checkDone() }
+        guard let sound = playable(pcm) else { return }
+        playing += 1
+        player.scheduleBuffer(sound, completionCallbackType: .dataPlayedBack) { [weak self] _ in
+            DispatchQueue.main.async {
+                guard let self, my == self.turn else { return }
+                self.playing -= 1
+                self.checkDone()
+            }
+        }
+        if !paused { startEngine() }
+        if !started { started = true; tell(["type": "start", "id": item.id]) }
+    }
+
+    private func checkDone() {
+        if written && playing <= 0 { finished() }
+    }
+
+    /// The voice's sound as the player takes it: plain 32-bit float, the
+    /// voice's own rate and channels.
+    private func playable(_ pcm: AVAudioPCMBuffer) -> AVAudioPCMBuffer? {
+        let src = pcm.format
+        guard let want = AVAudioFormat(standardFormatWithSampleRate: src.sampleRate, channels: src.channelCount) else { return nil }
+        if format != want {
+            if engine.isRunning { engine.stop() }
+            engine.disconnectNodeOutput(player)
+            engine.connect(player, to: engine.mainMixerNode, format: want)
+            format = want
+        }
+        if src == want { return pcm }
+        guard let convert = AVAudioConverter(from: src, to: want),
+              let out = AVAudioPCMBuffer(pcmFormat: want, frameCapacity: pcm.frameLength) else { return nil }
+        do { try convert.convert(to: out, from: pcm) } catch { return nil }
+        return out
+    }
+
+    private func startEngine() {
+        if !engine.isRunning {
+            engine.prepare()
+            do { try engine.start() } catch { return }
+        }
+        if !player.isPlaying { player.play() }
     }
 
     /// The phone's voice for a language tag like "fr-FR", or "sw": its own
@@ -124,36 +282,31 @@ final class SpeechBridge: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerD
         return same.first
     }
 
-    // MARK: What the voice says back
-
-    private func id(of u: AVSpeechUtterance) -> Int? { ids[ObjectIdentifier(u)] }
+    // MARK: With the screen on: what the voice says back
 
     // The system may call these on its own queue: everything here happens on the main one.
     func speechSynthesizer(_ s: AVSpeechSynthesizer, didStart u: AVSpeechUtterance) {
         DispatchQueue.main.async { [weak self] in
-            guard let self, let id = self.id(of: u) else { return }
-            self.tell(["type": "start", "id": id])
+            guard let self, u === self.live, let item = self.queue.first, !self.started else { return }
+            self.started = true
+            self.tell(["type": "start", "id": item.id])
         }
     }
 
     func speechSynthesizer(_ s: AVSpeechSynthesizer, willSpeakRangeOfSpeechString range: NSRange, utterance u: AVSpeechUtterance) {
         DispatchQueue.main.async { [weak self] in
-            guard let self, let id = self.id(of: u) else { return }
+            guard let self, u === self.live, let item = self.queue.first else { return }
+            self.lastWord = range.location
             // NSRange counts UTF-16 units, as JavaScript strings do.
-            self.tell(["type": "boundary", "id": id, "charIndex": range.location, "charLength": range.length])
+            self.tell(["type": "boundary", "id": item.id, "charIndex": range.location, "charLength": range.length])
         }
     }
 
     func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) {
         DispatchQueue.main.async { [weak self] in
-            guard let self, let id = self.ids.removeValue(forKey: ObjectIdentifier(u)) else { return }
-            self.tell(["type": "end", "id": id])
+            guard let self, u === self.live else { return }
+            self.finished()
         }
-    }
-
-    func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) {
-        // Cancelled by the page: it already knows (see the script's cancel()).
-        DispatchQueue.main.async { [weak self] in self?.ids.removeValue(forKey: ObjectIdentifier(u)) }
     }
 
     private func tell(_ event: [String: Any]) {
