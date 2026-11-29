@@ -90,5 +90,7 @@
 "listenP": "Tapnite vrstico, nato Poslušaj. Bere od tam naprej, dokler ga ne ustavite, in vsaka beseda zasveti, ko je prebrana. Pravi bralci berejo BSB, King James in Louis Segond. Za avto, kuhinjo ali utrujene oči.",
 "orMac": "V sistemu Windows ali Linux:",
 "macStore": "Na Macu:",
-"msStore": "{svg}<span><small>Prenesite iz</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Prenesite iz</small> Microsoft Store</span>",
+"orZap": "Ali iz trgovine Zapstore, trgovine z aplikacijami brez Googla:",
+"zapStore": "{svg}<span><small>Prenesite iz</small> Zapstore</span>"
 }

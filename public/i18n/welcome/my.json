@@ -90,5 +90,7 @@
 "listenP": "အခန်းငယ်တစ်ခုကို နှိပ်ပါ၊ ပြီးလျှင် နားထောင်ရန်။ ထိုနေရာမှ သင်ရပ်သည်အထိ ဖတ်ပေးပြီး ဖတ်နေစဉ် စကားလုံးတိုင်း လင်းလာမည်။ တကယ့်ဖတ်ကြားသူများက BSB၊ King James နှင့် Louis Segond ကို ဖတ်ကြားသည်။ ကားထဲ၊ မီးဖိုချောင် သို့မဟုတ် ပင်ပန်းသောမျက်လုံးများအတွက်။",
 "orMac": "Windows သို့မဟုတ် Linux တွင် —",
 "macStore": "Mac တွင် —",
-"msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
+"orZap": "သို့မဟုတ် Google မပါသော app store ဖြစ်သည့် Zapstore မှ —",
+"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>"
 }

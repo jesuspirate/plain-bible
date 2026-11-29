@@ -90,5 +90,7 @@
 "listenP": "Thinta ivesi, ubusuthinte Lalela. Ibala kusukela lapho uze uyimise, njalo ilizwi ngalinye liyakhanya lisabalwa. Abafundi beqiniso babala iBSB, iKing James leLouis Segond. Okwemota, ekhitshini, kumbe amehlo adiniweyo.",
 "orMac": "KuWindows kumbe Linux:",
 "macStore": "KuMac:",
-"msStore": "{svg}<span><small>Dawuniloda ku</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Dawuniloda ku</small> Microsoft Store</span>",
+"orZap": "Kumbe kuZapstore, isitolo sama-app esingelaGoogle:",
+"zapStore": "{svg}<span><small>Dawuniloda ku</small> Zapstore</span>"
 }

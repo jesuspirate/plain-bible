@@ -90,5 +90,7 @@
 "listenP": "एखाद्या वचनावर टॅप करा, मग ऐका. तिथून तुम्ही थांबवेपर्यंत वाचत राहते, आणि वाचताना प्रत्येक शब्द उजळतो. खरे वाचक BSB, King James आणि Louis Segond वाचतात. गाडीसाठी, स्वयंपाकघरासाठी किंवा थकलेल्या डोळ्यांसाठी.",
 "orMac": "Windows किंवा Linux वर:",
 "macStore": "Mac वर:",
-"msStore": "{svg}<span><small>मिळवा</small> Microsoft Store वरून</span>"
+"msStore": "{svg}<span><small>मिळवा</small> Microsoft Store वरून</span>",
+"orZap": "किंवा Google शिवायच्या ॲप स्टोअर Zapstore वरून:",
+"zapStore": "{svg}<span><small>मिळवा</small> Zapstore</span>"
 }

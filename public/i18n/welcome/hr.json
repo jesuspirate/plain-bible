@@ -90,5 +90,7 @@
 "listenP": "Dodirnite redak, zatim Slušaj. Čita odande dalje dok ga ne zaustavite, a svaka riječ zasvijetli dok se čita. Pravi čitači čitaju BSB, King James i Louis Segond. Za auto, kuhinju ili umorne oči.",
 "orMac": "Na Windowsima ili Linuxu:",
 "macStore": "Na Macu:",
-"msStore": "{svg}<span><small>Preuzmite u</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Preuzmite u</small> Microsoft Store</span>",
+"orZap": "Ili iz Zapstorea, trgovine aplikacija bez Googlea:",
+"zapStore": "{svg}<span><small>Preuzmite u</small> Zapstore</span>"
 }

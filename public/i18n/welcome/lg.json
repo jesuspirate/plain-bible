@@ -90,5 +90,7 @@
 "listenP": "Kwata ku lunyiriri, oluvannyuma Wuliriza. Esoma okuva awo okutuusa lw’ogiyimiriza, buli kigambo kimulisibwa nga kisomebwa. Abasomi ab’amazima basoma BSB, King James ne Louis Segond. Ku lw’emmotoka, mu ffumbiro, oba amaaso amakoowu.",
 "orMac": "Ku Windows oba Linux:",
 "macStore": "Ku Mac:",
-"msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
+"orZap": "Oba okuva ku Zapstore, edduuka lya apps eritaliiko Google:",
+"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>"
 }

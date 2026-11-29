@@ -90,5 +90,7 @@
 "listenP": "Ketuk sebuah ayat, lalu Dengarkan. Bacaan berlanjut dari situ sampai Anda menghentikannya, dan setiap kata menyala saat dibacakan. Pembaca sungguhan membacakan BSB, King James, dan Louis Segond. Untuk di mobil, di dapur, atau mata yang lelah.",
 "orMac": "Di Windows atau Linux:",
 "macStore": "Di Mac:",
-"msStore": "{svg}<span><small>Dapatkan di</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Dapatkan di</small> Microsoft Store</span>",
+"orZap": "Atau dari Zapstore, toko aplikasi tanpa Google:",
+"zapStore": "{svg}<span><small>Dapatkan di</small> Zapstore</span>"
 }

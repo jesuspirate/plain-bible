@@ -90,5 +90,7 @@
 "listenP": "הקישו על פסוק ואז על „האזנה”. הקריאה ממשיכה משם עד שתעצרו, וכל מילה נדלקת בזמן שהיא נקראת. קריינים אמיתיים קוראים את BSB, King James ו־Louis Segond. לרכב, למטבח, או לעיניים עייפות.",
 "orMac": "ב־Windows או ב־Linux:",
 "macStore": "ב־Mac:",
-"msStore": "{svg}<span><small>להורדה ב־</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>להורדה ב־</small> Microsoft Store</span>",
+"orZap": "או מ־Zapstore, חנות אפליקציות בלי Google:",
+"zapStore": "{svg}<span><small>להורדה ב־</small> Zapstore</span>"
 }

@@ -90,5 +90,7 @@
 "listenP": "ಒಂದು ವಚನವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ ಆಲಿಸಿ. ಅಲ್ಲಿಂದ ನೀವು ನಿಲ್ಲಿಸುವವರೆಗೆ ಓದುತ್ತದೆ, ಓದುವಾಗ ಪ್ರತಿಯೊಂದು ಪದವೂ ಬೆಳಗುತ್ತದೆ. ನಿಜವಾದ ಓದುಗರು BSB, King James ಮತ್ತು Louis Segond ಓದುತ್ತಾರೆ. ಕಾರಿಗೆ, ಅಡುಗೆಮನೆಗೆ ಅಥವಾ ದಣಿದ ಕಣ್ಣುಗಳಿಗೆ.",
 "orMac": "Windows ಅಥವಾ Linux ನಲ್ಲಿ:",
 "macStore": "Mac ನಲ್ಲಿ:",
-"msStore": "{svg}<span><small>ಇದರಲ್ಲಿ ಪಡೆಯಿರಿ</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>ಇದರಲ್ಲಿ ಪಡೆಯಿರಿ</small> Microsoft Store</span>",
+"orZap": "ಅಥವಾ Google ಇಲ್ಲದ ಆ್ಯಪ್ ಸ್ಟೋರ್ Zapstore ನಿಂದ:",
+"zapStore": "{svg}<span><small>ಇದರಲ್ಲಿ ಪಡೆಯಿರಿ</small> Zapstore</span>"
 }

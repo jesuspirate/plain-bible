@@ -90,5 +90,7 @@
 "listenP": "Koppintson egy versre, majd a Meghallgatás gombra. Onnan olvas tovább, amíg le nem állítja, és minden szó felvillan, ahogy elhangzik. Igazi felolvasók olvassák a BSB-t, a King Jamest és a Louis Segondot. Autóba, konyhába vagy fáradt szemnek.",
 "orMac": "Windowson vagy Linuxon:",
 "macStore": "Macen:",
-"msStore": "{svg}<span><small>Letöltés a</small> Microsoft Store-ból</span>"
+"msStore": "{svg}<span><small>Letöltés a</small> Microsoft Store-ból</span>",
+"orZap": "Vagy a Zapstore-ból, a Google nélküli alkalmazásboltból:",
+"zapStore": "{svg}<span><small>Letöltés a</small> Zapstore</span>"
 }

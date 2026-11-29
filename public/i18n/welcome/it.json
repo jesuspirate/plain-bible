@@ -90,5 +90,7 @@
 "listenP": "Tocca un versetto, poi Ascolta. Legge da lì in poi finché non lo fermi, e ogni parola si illumina mentre viene letta. Veri lettori leggono la BSB, la King James e la Louis Segond. Per l’auto, la cucina o gli occhi stanchi.",
 "orMac": "Su Windows o Linux:",
 "macStore": "Su Mac:",
-"msStore": "{svg}<span><small>Scarica da</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Scarica da</small> Microsoft Store</span>",
+"orZap": "Oppure da Zapstore, un negozio di app senza Google:",
+"zapStore": "{svg}<span><small>Scarica da</small> Zapstore</span>"
 }

@@ -90,5 +90,7 @@
 "listenP": "किसी पद पर टैप करें, फिर सुनें. वहाँ से पढ़ता जाता है, जब तक आप रोकें नहीं, और पढ़ते समय हर शब्द चमक उठता है. असली वाचक BSB, King James और Louis Segond पढ़ते हैं. गाड़ी, रसोई या थकी आँखों के लिए.",
 "orMac": "Windows या Linux पर:",
 "macStore": "Mac पर:",
-"msStore": "{svg}<span><small>प्राप्त करें</small> Microsoft Store से</span>"
+"msStore": "{svg}<span><small>प्राप्त करें</small> Microsoft Store से</span>",
+"orZap": "या Zapstore से, Google के बिना एक ऐप स्टोर:",
+"zapStore": "{svg}<span><small>प्राप्त करें</small> Zapstore</span>"
 }

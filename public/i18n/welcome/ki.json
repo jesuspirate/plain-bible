@@ -90,5 +90,7 @@
 "listenP": "Hutia mũhari, thuutha ũcio Thikĩrĩria. Gĩthomaga kuuma hau nginya ũkĩrũgamie, na o kiugo nĩ kĩrĩkenaga kĩgĩthomwo. Athomi a ma nĩ mathomaga BSB, King James na Louis Segond. Nĩ ũndũ wa ngari, jikoni, kana maitho manogu.",
 "orMac": "Thĩinĩ wa Windows kana Linux:",
 "macStore": "Thĩinĩ wa Mac:",
-"msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
+"orZap": "Kana kuuma Zapstore, thoko ya app itarĩ na Google:",
+"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>"
 }

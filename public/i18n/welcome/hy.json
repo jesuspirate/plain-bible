@@ -90,5 +90,7 @@
 "listenP": "Հպեք համարին, ապա՝ «Լսել»։ Կարդում է այնտեղից, մինչև կանգնեցնեք, և ամեն բառ լուսավորվում է, երբ կարդացվում է։ Իսկական ընթերցողներ են կարդում BSB-ն, King James-ը և Louis Segond-ը։ Մեքենայի, խոհանոցի կամ հոգնած աչքերի համար։",
 "orMac": "Windows-ում կամ Linux-ում՝",
 "macStore": "Mac-ում՝",
-"msStore": "{svg}<span><small>Ներբեռնեք՝</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Ներբեռնեք՝</small> Microsoft Store</span>",
+"orZap": "Կամ Zapstore-ից՝ առանց Google-ի հավելվածների խանութից՝",
+"zapStore": "{svg}<span><small>Ներբեռնեք՝</small> Zapstore</span>"
 }

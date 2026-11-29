@@ -90,5 +90,7 @@
 "listenP": "Mia nkyekyem bi so, na afei Tie. Ɛkenkan fi hɔ kosi sɛ wobɛgyae, na asɛmfua biara hyerɛn bere a wɔrekenkan no. Akenkanfo ankasa kenkan BSB, King James ne Louis Segond. Ma kar mu, mukaase, anaa aniwa a abrɛ.",
 "orMac": "Windows anaa Linux so:",
 "macStore": "Mac so:",
-"msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
+"orZap": "Anaa fi Zapstore, app sotɔɔ a Google nni mu:",
+"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>"
 }

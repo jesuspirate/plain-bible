@@ -90,5 +90,7 @@
 "listenP": "Mul ndiko achiel, eka Winj. Somo chakre kanyo nyaka ichung’e, kendo wach ka wach rieny ka isome. Josomo madier somo BSB, King James gi Louis Segond. Ne gari, jikon, kata wenge mool.",
 "orMac": "E Windows kata Linux:",
 "macStore": "E Mac:",
-"msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
+"orZap": "Kata koa e Zapstore, duka mar app ma onge Google:",
+"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>"
 }

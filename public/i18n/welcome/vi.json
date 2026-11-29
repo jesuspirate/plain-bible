@@ -90,5 +90,7 @@
 "listenP": "Chạm vào một câu, rồi Nghe. Ứng dụng đọc tiếp từ đó cho đến khi bạn dừng, và từng chữ sáng lên khi được đọc. Người đọc thật đọc bản BSB, King James và Louis Segond. Cho lúc lái xe, trong bếp, hay khi mắt mỏi.",
 "orMac": "Trên Windows hoặc Linux:",
 "macStore": "Trên Mac:",
-"msStore": "{svg}<span><small>Tải về từ</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Tải về từ</small> Microsoft Store</span>",
+"orZap": "Hoặc từ Zapstore, kho ứng dụng không có Google:",
+"zapStore": "{svg}<span><small>Tải về từ</small> Zapstore</span>"
 }

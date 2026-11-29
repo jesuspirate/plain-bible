@@ -90,5 +90,7 @@
 "listenP": "Trykk på et vers og deretter på Lytt. Den leser videre derfra til du stopper den, og hvert ord lyser opp mens det blir lest. Ekte opplesere leser BSB, King James og Louis Segond. For bilen, kjøkkenet eller slitne øyne.",
 "orMac": "På Windows eller Linux:",
 "macStore": "På en Mac:",
-"msStore": "{svg}<span><small>Last ned fra</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Last ned fra</small> Microsoft Store</span>",
+"orZap": "Eller fra Zapstore, en appbutikk uten Google:",
+"zapStore": "{svg}<span><small>Last ned fra</small> Zapstore</span>"
 }

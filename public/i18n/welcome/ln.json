@@ -90,5 +90,7 @@
 "listenP": "Bɛtá vɛrsɛ moko, sima Yoká. Etángaka banda wana kino okotɛlɛmisa yango, mpe liloba nyonso ekongɛngɛ ntango bazali kotánga yango. Batángi ya solo batángaka BSB, King James mpe Louis Segond. Mpo na motuka, kuku, to miso oyo elɛmbi.",
 "orMac": "Na Windows to Linux:",
 "macStore": "Na Mac:",
-"msStore": "{svg}<span><small>Kitisa na</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Kitisa na</small> Microsoft Store</span>",
+"orZap": "To na Zapstore, magazini ya ba application oyo ezali na Google te:",
+"zapStore": "{svg}<span><small>Kitisa na</small> Zapstore</span>"
 }

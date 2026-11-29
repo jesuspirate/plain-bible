@@ -90,5 +90,7 @@
 "listenP": "Baya ndima, wozoti Teerera. Inoverenga kubva ipapo kusvikira waimisa, uye shoko rimwe nerimwe rinovheneka richiverengwa. Vaverengi chaivo vanoverenga BSB, King James naLouis Segond. Kwemota, mukicheni, kana maziso aneta.",
 "orMac": "PaWindows kana Linux:",
 "macStore": "PaMac:",
-"msStore": "{svg}<span><small>Dhawunirodha pa</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Dhawunirodha pa</small> Microsoft Store</span>",
+"orZap": "Kana kubva kuZapstore, chitoro chemaapp chisina Google:",
+"zapStore": "{svg}<span><small>Dhawunirodha pa</small> Zapstore</span>"
 }

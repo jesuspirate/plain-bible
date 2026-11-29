@@ -90,5 +90,7 @@
 "listenP": "Tuŝu verson, poste Aŭskulti. Ĝi legas de tie plu ĝis vi haltigas ĝin, kaj ĉiu vorto lumiĝas dum oni legas ĝin. Veraj legantoj legas la BSB, la King James kaj la Louis Segond. Por la aŭto, la kuirejo aŭ lacaj okuloj.",
 "orMac": "Ĉe Windows aŭ Linukso:",
 "macStore": "Ĉe Mac:",
-"msStore": "{svg}<span><small>Elŝutu el la</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Elŝutu el la</small> Microsoft Store</span>",
+"orZap": "Aŭ el Zapstore, aplikaĵa vendejo sen Google:",
+"zapStore": "{svg}<span><small>Elŝutu el la</small> Zapstore</span>"
 }

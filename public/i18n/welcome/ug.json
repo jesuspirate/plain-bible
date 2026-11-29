@@ -90,5 +90,7 @@
 "listenP": "بىر ئايەتنى چېكىڭ، ئاندىن «ئاڭلاش». ئۇ يەردىن سىز توختاتقۇچە ئوقۇيدۇ، ھەر بىر سۆز ئوقۇلغاندا يورۇيدۇ. ھەقىقىي ئوقۇغۇچىلار BSB، King James ۋە Louis Segond نى ئوقۇيدۇ. ماشىنا، ئاشخانا ياكى چارچىغان كۆزلەر ئۈچۈن.",
 "orMac": "Windows ياكى Linux دا:",
 "macStore": "Mac دا:",
-"msStore": "{svg}<span><small>چۈشۈرۈش:</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>چۈشۈرۈش:</small> Microsoft Store</span>",
+"orZap": "ياكى Google سىز ئەپ دۇكىنى Zapstore دىن:",
+"zapStore": "{svg}<span><small>چۈشۈرۈش:</small> Zapstore</span>"
 }

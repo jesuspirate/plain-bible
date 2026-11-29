@@ -90,5 +90,7 @@
 "listenP": "節をタップしてから「聞く」をタップします。そこから止めるまで読み続け、読まれている言葉が一語ずつ光ります。BSB、King James、Louis Segond は本物の朗読者が読みます。車の中や台所で、また目が疲れたときに。",
 "orMac": "Windows や Linux では：",
 "macStore": "Mac では：",
-"msStore": "{svg}<span><small>入手先</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>入手先</small> Microsoft Store</span>",
+"orZap": "または、Google を使わないアプリストア Zapstore から：",
+"zapStore": "{svg}<span><small>入手先</small> Zapstore</span>"
 }

@@ -90,5 +90,7 @@
 "listenP": "輕點一節經文，再輕點「收聽」。它會從那裡一直讀下去，直到你停止，讀到的每個字都會亮起來。BSB、King James 和 Louis Segond 由真人朗讀。適合在車裡、廚房裡，或眼睛疲倦的時候。",
 "orMac": "在 Windows 或 Linux 上：",
 "macStore": "在 Mac 上：",
-"msStore": "{svg}<span><small>取得自</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>取得自</small> Microsoft Store</span>",
+"orZap": "或從 Zapstore（不依賴 Google 的應用程式商店）取得：",
+"zapStore": "{svg}<span><small>取得自</small> Zapstore</span>"
 }

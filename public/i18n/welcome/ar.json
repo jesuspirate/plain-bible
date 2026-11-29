@@ -90,5 +90,7 @@
 "listenP": "اضغط آية، ثم «استماع». يقرأ من هناك حتى توقفه، وتضيء كل كلمة وهي تُقرأ. قرّاء حقيقيون يقرؤون BSB وKing James وLouis Segond. للسيارة، أو المطبخ، أو العيون المتعبة.",
 "orMac": "على Windows أو Linux:",
 "macStore": "على الماك:",
-"msStore": "{svg}<span><small>احصل عليه من</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>احصل عليه من</small> Microsoft Store</span>",
+"orZap": "أو من Zapstore، متجر تطبيقات بلا Google:",
+"zapStore": "{svg}<span><small>احصل عليه من</small> Zapstore</span>"
 }

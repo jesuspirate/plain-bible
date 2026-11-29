@@ -1,7 +1,9 @@
 # My Quiet Bible
 
 Live at https://myquietbible.com. Also in the App Store for iPhone, iPad, Mac and Apple Watch
-(https://apps.apple.com/app/my-quiet-bible/id6831915876), and in testing on Google Play.
+(https://apps.apple.com/app/my-quiet-bible/id6831915876), the Microsoft Store
+(https://apps.microsoft.com/detail/9P106B8N4X65) and Zapstore
+(https://zapstore.dev/apps/com.myquietbible.app); in review on Google Play.
 
 Read, pray, share, repeat. The Bible in many versions and languages, thorough search, and a quiet
 place to pray, with no reading plans, devotionals or curated content. An account is optional and
