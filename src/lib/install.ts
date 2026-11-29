@@ -1,5 +1,5 @@
 // Putting the Bible on the Home Screen. Opened in a phone's browser, the app
-// offers it once in a while (install.tsx shows how); on the Home Screen,
+// offers it now and then (install.tsx shows how); on the Home Screen,
 // never. Small and loaded with the app, so Chrome's one-tap install offer,
 // which comes only once, early, isn't missed.
 
@@ -76,9 +76,14 @@ export async function installNow(): Promise<boolean> {
 export const HOME_SCREEN_EVENT = 'plain-bible:home-screen'
 export const openHomeScreen = () => dispatchEvent(new Event(HOME_SCREEN_EVENT))
 
-// Shown by itself at most three times, three days apart; then only from Settings.
+// Shown by itself after the tour, then again now and then for whoever closed
+// it, further apart each time (2, 4, 7, 14, then every 30 days), so someone who
+// skipped it isn't left without it. Settings has it any time. Never once it's
+// on the Home Screen.
 const KEY = 'plain-bible:home-screen'
 const DAY = 864e5
+const GAPS = [0, 2, 4, 7, 14, 30]
+export const homeScreenGap = (n: number) => GAPS[Math.min(n, GAPS.length - 1)] * DAY
 type Seen = { n: number; at: number; done?: boolean }
 const seen = (): Seen => { try { return { n: 0, at: 0, ...JSON.parse(localStorage.getItem(KEY) || '{}') } } catch { return { n: 0, at: 0, done: true } } }
 const save = (s: Seen) => { try { localStorage.setItem(KEY, JSON.stringify(s)) } catch { /* ignore */ } }
@@ -86,6 +91,17 @@ function done() { save({ ...seen(), done: true }) }
 export function homeScreenDue(now = Date.now()) {
   if (!homeScreenHelps() || !(isIPhone() || isAndroid())) return false
   const s = seen()
-  return !s.done && s.n < 3 && now - s.at > 3 * DAY
+  return !s.done && now - s.at >= homeScreenGap(s.n)
 }
 export const markHomeScreenShown = (now = Date.now()) => { const s = seen(); save({ ...s, n: s.n + 1, at: now }) }
+
+/** On Android, in a browser other than Chrome (a phone maker's own browser, or
+ *  a page opened inside another app) where the microphone may never be
+ *  allowed: a link that opens the same page in Chrome, if it's there. */
+export function openInChrome(): string | undefined {
+  const ua = nav.userAgent ?? ''
+  if (!isAndroid() || installed() || inOtherApp()) return
+  const chrome = /Chrome\/[\d.]+ Mobile Safari\/[\d.]+$/.test(ua) && !/; wv\)|Version\/|SamsungBrowser/.test(ua)
+  if (chrome) return
+  return `intent://${location.host}${location.pathname}${location.search}#Intent;scheme=https;package=com.android.chrome;end`
+}

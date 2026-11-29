@@ -1373,5 +1373,8 @@
 "The Read along icon at its right end reads on from the verse at the top of the screen.": "오른쪽 끝의 ‘따라 읽기’ 아이콘은 화면 맨 위 절부터 읽습니다.",
 "Rename topic": "주제 이름 변경",
 "Find in your highlights": "내 하이라이트에서 찾기",
-"No highlight has “{words}” in it.": "‘{words}’이(가) 들어간 하이라이트가 없습니다."
+"No highlight has “{words}” in it.": "‘{words}’이(가) 들어간 하이라이트가 없습니다.",
+"You can put it on your Home Screen from here, any time.": "여기에서 언제든지 홈 화면에 추가할 수 있습니다.",
+"If it stays blocked, open My Quiet Bible in Chrome.": "계속 차단되어 있으면 Chrome에서 My Quiet Bible을 여세요.",
+"Open in Chrome": "Chrome에서 열기"
 }
