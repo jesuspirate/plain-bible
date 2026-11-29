@@ -45,7 +45,8 @@ APP=$(ls -d "$DD"/Build/Products/Debug-iphonesimulator/*.app | head -1)
 
 xcrun simctl boot "$udid"
 xcrun simctl bootstatus "$udid" -b >/dev/null
-open -a Simulator --args -CurrentDeviceUDID "$udid" || true
+SIMAPP="$(xcode-select -p)/Applications/Simulator.app"
+open -a "$SIMAPP" --args -CurrentDeviceUDID "$udid" || echo "could not open $SIMAPP"
 xcrun simctl status_bar "$udid" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 \
   --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100 || true
 xcrun simctl install "$udid" "$APP"
@@ -57,31 +58,17 @@ shot() { # $1 name: one picture per screen (the Duo has two)
   xcrun simctl io "$udid" screenshot "$out/$1.png" 2>/dev/null || true
   for d in 1 2 3; do xcrun simctl io "$udid" screenshot --display="$d" "$out/$1-screen$d.png" 2>/dev/null || true; done
 }
-shot 00-first-start
-# Escape closes the tour (Simulator passes the Mac keyboard on).
-osascript -e 'tell application "Simulator" to activate' -e 'delay 1' \
-  -e 'tell application "System Events" to key code 53' || echo "could not press Escape"
-sleep 3
-go() { xcrun simctl openurl "$udid" "$2"; sleep 8; shot "$1"; }
-go 01-reader-psalm-23 'quietbible://read/KJV/Ps/23'
-go 02-reader-john-3 'quietbible://read/KJV/John/3?v=16'
-go 03-pray 'quietbible://pray'
-go 04-circles 'quietbible://circles'
-go 05-reader-again 'quietbible://read/KJV/Ps/23'
-# Folded and unfolded: each screen off in turn, a picture of what remains.
-for d in 1 2; do
-  if xcrun simctl io "$udid" screenConfig --display="$d" power off; then
-    sleep 6; go "07-screen$d-off" 'quietbible://read/KJV/Ps/23'
-    xcrun simctl io "$udid" screenConfig --display="$d" power on || true; sleep 4
-  fi
-done
-# Turned sideways, when the Simulator lets System Events reach it.
-rotate() { osascript -e 'tell application "Simulator" to activate' -e 'delay 1' \
+rotate() { osascript -e 'tell application id "com.apple.iphonesimulator" to activate' -e 'delay 1' \
   -e "tell application \"System Events\" to key code $1 using command down"; }
-rotate 123 && sleep 6 && shot 06-sideways || echo "could not rotate"
+go() { xcrun simctl openurl "$udid" "$2"; sleep 8; shot "$1"; }
+shot 00-first-start
+sleep 5
+osascript -e 'tell application id "com.apple.iphonesimulator" to activate' -e 'delay 1' \
+  -e 'tell application "System Events" to key code 53' || echo "could not press Escape (Simulator not reachable)"
+screencapture -x "$out/mac-screen-start.png" || true
 # What the Simulator offers for the fold (menu names change between Xcodes).
 menus() { osascript -e 'tell application "System Events" to tell process "Simulator" to get {name, name of every menu item} of every menu of menu bar 1' 2>&1; }
-menus > "$out/simulator-menus.txt"
+menus > "$out/simulator-menus.txt" || true
 # Accept "Open in My Quiet Bible?" once, so links open the app.
 osascript -e 'tell application "System Events" to tell process "Simulator" to set frontmost to true' -e 'delay 1' -e 'tell application "System Events" to key code 36' || true
 unfold() { # clicks the first menu item that opens the phone like a book
@@ -112,7 +99,7 @@ tell application "System Events" to tell process "Simulator"
 end tell
 OSA
 }
-unfold | tee "$out/unfold.txt"
+unfold | tee "$out/unfold.txt" || true
 sleep 8
 screencapture -x "$out/mac-screen-unfolded.png" || true
 # Opened like a book: the inside screen on, the outside one off, held both
@@ -129,4 +116,15 @@ screencapture -x "$out/mac-screen-open-b.png" || true
 go 11-open-john 'quietbible://read/KJV/John/3?v=16'
 xcrun simctl io "$udid" recordVideo --display=3 --force "$out/12-open.mov" & rec=$!
 sleep 4; rotate 123 || true; sleep 6; kill -INT $rec 2>/dev/null; wait $rec 2>/dev/null || true
+# Escape closes the tour (Simulator passes the Mac keyboard on).
+osascript -e 'tell application id "com.apple.iphonesimulator" to activate' -e 'delay 1' \
+  -e 'tell application "System Events" to key code 53' || echo "could not press Escape"
+sleep 3
+go 01-reader-psalm-23 'quietbible://read/KJV/Ps/23'
+go 02-reader-john-3 'quietbible://read/KJV/John/3?v=16'
+go 03-pray 'quietbible://pray'
+go 04-circles 'quietbible://circles'
+go 05-reader-again 'quietbible://read/KJV/Ps/23'
+# Turned sideways, when the Simulator lets System Events reach it.
+rotate 123 && sleep 6 && shot 06-sideways || echo "could not rotate"
 for f in "$out"/*.png; do echo "$(basename "$f"): $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/ {printf "%s ", $2}')"; done | tee "$out/sizes.txt"
