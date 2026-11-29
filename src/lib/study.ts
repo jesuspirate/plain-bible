@@ -1,0 +1,153 @@
+// Study pages (study mode): whole pages of notes, written beside the Bible
+// during a sermon or a study session. They live in their own IndexedDB
+// database, apart from highlights and settings, and sync on their own,
+// sealed with the account's prayer key (see studySync). Loaded only when
+// study mode opens, so reading never pays for it.
+
+/** One study page. `t` is when it last changed here; `st` is the `t` the
+ *  account holds, so a page whose `t` differs still has to be sent. A
+ *  deleted page keeps its id and times (`gone`) so the deletion syncs. */
+export interface StudyPage {
+  id: string
+  title: string
+  text: string
+  /** created */
+  c: number
+  /** last changed */
+  t: number
+  /** the passage the Bible side showed last: "John.3" */
+  at?: string
+  /** the time the account holds for this page */
+  st?: number
+  gone?: true
+  /** the other version, when the page was changed on two devices at once */
+  earlier?: { title: string; text: string; t: number }
+}
+
+/** What travels, sealed: the page without its sync state. */
+export type SealedPage = Pick<StudyPage, 'title' | 'text' | 'c' | 't' | 'at'> & { earlier?: StudyPage['earlier'] }
+
+export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8)
+
+export function newPage(at?: string, now = Date.now()): StudyPage {
+  return { id: newId(), title: '', text: '', c: now, t: now, ...(at ? { at } : {}) }
+}
+
+/** A page that has nothing in it, which isn't kept. */
+export const isEmpty = (p: Pick<StudyPage, 'title' | 'text'>) => !p.title.trim() && !p.text.trim()
+
+/** The page as it is sent. */
+export const toSealed = (p: StudyPage): SealedPage =>
+  ({ title: p.title, text: p.text, c: p.c, t: p.t, ...(p.at ? { at: p.at } : {}), ...(p.earlier ? { earlier: p.earlier } : {}) })
+
+/** A sealed page as it came back, checked: anything odd in it is dropped. */
+export function fromSealed(id: string, v: unknown): StudyPage | undefined {
+  if (!v || typeof v !== 'object') return
+  const o = v as Record<string, unknown>
+  const str = (x: unknown, max: number) => typeof x === 'string' ? x.slice(0, max) : ''
+  const num = (x: unknown) => typeof x === 'number' && Number.isFinite(x) && x > 0 ? x : 0
+  const t = num(o.t)
+  if (!t) return
+  const page: StudyPage = { id, title: str(o.title, 300), text: str(o.text, 500_000), c: num(o.c) || t, t }
+  if (typeof o.at === 'string' && /^[\w]+\.\d{1,3}$/.test(o.at)) page.at = o.at
+  const e = o.earlier as Record<string, unknown> | undefined
+  if (e && typeof e === 'object' && num(e.t)) page.earlier = { title: str(e.title, 300), text: str(e.text, 500_000), t: num(e.t) }
+  return page
+}
+
+/** The same page met on two devices: `mine` changed here and `theirs` was
+ *  changed elsewhere since this device last synced it. Nothing is lost:
+ *  the newer one stays, and the other is kept as `earlier`. */
+export function bothChanged(mine: StudyPage, theirs: StudyPage, now = Date.now()): StudyPage {
+  const [front, back] = theirs.t > mine.t ? [theirs, mine] : [mine, theirs]
+  const same = front.title === back.title && front.text === back.text
+  return {
+    ...front, id: mine.id, st: mine.st, c: Math.min(mine.c, theirs.c),
+    t: Math.max(now, mine.t, theirs.t + 1),
+    ...(same ? {} : { earlier: { title: back.title, text: back.text, t: back.t } }),
+  }
+}
+
+/** Words found in a page, for the find box: every word typed must be in it. */
+export function matches(p: Pick<StudyPage, 'title' | 'text'>, query: string): boolean {
+  const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase()
+  const hay = fold(p.title + '\n' + p.text)
+  return fold(query).split(/\s+/).filter(Boolean).every(w => hay.includes(w))
+}
+
+/** A verse brought into a page: its words, then where it's from. */
+export const quote = (words: string, ref: string) => `${words.trim()} (${ref})`
+
+/** Put `piece` into `text` where the cursor is, on lines of its own. Gives
+ *  the new text and where the cursor goes, just after the piece. */
+export function insertAt(text: string, at: number, piece: string): { text: string; caret: number } {
+  at = Math.max(0, Math.min(at, text.length))
+  const before = text.slice(0, at), after = text.slice(at)
+  const lead = !before || before.endsWith('\n') ? '' : '\n'
+  const tail = after.startsWith('\n') ? '' : '\n'
+  const out = before + lead + piece + tail + after
+  return { text: out, caret: (before + lead + piece + tail).length }
+}
+
+// ---- the store -----------------------------------------------------------------
+
+const DB = 'plain-bible-study', STORE = 'pages'
+let db: Promise<IDBDatabase> | undefined
+function openDb(): Promise<IDBDatabase> {
+  return db ??= new Promise((resolve, reject) => {
+    const r = indexedDB.open(DB, 1)
+    r.onupgradeneeded = () => r.result.createObjectStore(STORE, { keyPath: 'id' })
+    r.onsuccess = () => resolve(r.result)
+    r.onerror = () => { db = undefined; reject(r.error) }
+  })
+}
+async function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+  const s = (await openDb()).transaction(STORE, mode).objectStore(STORE)
+  return new Promise((resolve, reject) => { const r = fn(s); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error) })
+}
+
+/** Told when pages change (here, or by sync), so open lists redraw. */
+export const STUDY_EVENT = 'plain-bible:study-pages'
+const changed = () => { try { dispatchEvent(new Event(STUDY_EVENT)) } catch { /* no window in tests */ } }
+
+export const studyPages = {
+  /** Every page, deleted ones too. */
+  all: () => tx<StudyPage[]>('readonly', s => s.getAll()),
+  /** The pages you have, newest change first. */
+  list: async () => (await studyPages.all()).filter(p => !p.gone).sort((a, b) => b.t - a.t),
+  get: (id: string) => tx<StudyPage | undefined>('readonly', s => s.get(id)),
+  put: async (p: StudyPage, quiet = false) => { await tx('readwrite', s => s.put(p)); if (!quiet) changed() },
+  /** Deleted here: kept as a mark, so the deletion reaches your other devices. */
+  remove: async (id: string, now = Date.now()) => {
+    const p = await studyPages.get(id)
+    if (!p) return
+    await studyPages.put({ id, title: '', text: '', c: p.c, t: Math.max(now, p.t + 1), gone: true, ...(p.st ? { st: p.st } : {}) })
+  },
+  /** Gone for good, once the account knows. */
+  forget: (id: string) => tx('readwrite', s => s.delete(id)).then(() => {}),
+}
+
+// ---- the copy that can't be lost ------------------------------------------------
+// Each letter typed is also written at once, synchronously, to a small copy
+// in localStorage. Should the page close before the database has it (the
+// battery dies mid-word), the copy is put back the next time.
+
+const DRAFT = 'plain-bible:study-draft'
+export function keepDraft(p: StudyPage) {
+  try { localStorage.setItem(DRAFT, JSON.stringify({ id: p.id, title: p.title, text: p.text, c: p.c, t: p.t, at: p.at })) } catch { /* full or blocked */ }
+}
+export function dropDraft(id: string) {
+  try { if (JSON.parse(localStorage.getItem(DRAFT) || 'null')?.id === id) localStorage.removeItem(DRAFT) } catch { /* ignore */ }
+}
+/** Put back a page whose last letters only the copy has. */
+export async function recoverDraft() {
+  let d: unknown
+  try { d = JSON.parse(localStorage.getItem(DRAFT) || 'null') } catch { return }
+  const id = (d as { id?: unknown } | null)?.id
+  if (typeof id !== 'string') return
+  const page = fromSealed(id, d)
+  if (!page) return
+  const kept = await studyPages.get(id)
+  if (kept?.gone) return dropDraft(id)
+  if (!kept || kept.t < page.t) await studyPages.put({ ...kept, ...page, ...(kept?.st ? { st: kept.st } : {}) })
+}
