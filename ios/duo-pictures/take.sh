@@ -10,7 +10,10 @@ BUNDLE=com.myquietbible.ios
 
 # The newest Xcode 27 or later, whatever its folder is called.
 xcode=$(for x in /Applications/Xcode*.app; do
+  case "$x" in *[Bb]eta*) continue;; esac
   v=$(defaults read "$x/Contents/Info" CFBundleShortVersionString 2>/dev/null) || continue
+  b=$(defaults read "$x/Contents/version" ProductBuildVersion 2>/dev/null) || continue
+  case "$b" in *[a-z]) continue;; esac
   echo "$v $x"; done | sort -V | awk '$1 >= 27 {x=$2} END {print x}')
 for x in /Applications/Xcode*.app; do echo "$x: $(defaults read "$x/Contents/Info" CFBundleShortVersionString 2>/dev/null)"; done > "$out/xcodes.txt"
 if [ -z "$xcode" ]; then echo "No Xcode 27 on this Mac:"; cat "$out/xcodes.txt"; exit 1; fi
@@ -73,6 +76,20 @@ for d in 1 2; do
   fi
 done
 # Turned sideways, when the Simulator lets System Events reach it.
-osascript -e 'tell application "Simulator" to activate' -e 'delay 1' \
-  -e 'tell application "System Events" to key code 123 using command down' && sleep 6 && shot 06-sideways || echo "could not rotate"
+rotate() { osascript -e 'tell application "Simulator" to activate' -e 'delay 1' \
+  -e "tell application \"System Events\" to key code $1 using command down"; }
+rotate 123 && sleep 6 && shot 06-sideways || echo "could not rotate"
+# Opened like a book: the inside screen on, the outside one off, held both
+# ways. This is where iOS 27.1 can put the clock in a strip down the side.
+xcrun simctl io "$udid" enumerate > "$out/screens-before-open.txt" 2>&1 || true
+for d in 2 3; do xcrun simctl io "$udid" screenConfig --display="$d" power on 2>>"$out/open.txt" || true; done
+xcrun simctl io "$udid" screenConfig --display=1 power off 2>>"$out/open.txt" || true
+sleep 10
+xcrun simctl io "$udid" enumerate > "$out/screens-open.txt" 2>&1 || true
+go 08-open-a 'quietbible://read/KJV/Ps/23'
+rotate 124 && sleep 8 && shot 09-open-b || true
+rotate 124 && sleep 8 && shot 10-open-c || true
+go 11-open-john 'quietbible://read/KJV/John/3?v=16'
+xcrun simctl io "$udid" recordVideo --display=3 --force "$out/12-open.mov" & rec=$!
+sleep 4; rotate 123 || true; sleep 6; kill -INT $rec 2>/dev/null; wait $rec 2>/dev/null || true
 for f in "$out"/*.png; do echo "$(basename "$f"): $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/ {printf "%s ", $2}')"; done | tee "$out/sizes.txt"
