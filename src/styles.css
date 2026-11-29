@@ -24,6 +24,20 @@
    shift sideways as it opens and closes. */
 html { -webkit-text-size-adjust: 100%; background: var(--bg); scrollbar-gutter: stable; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--sans); }
+/* The frame of the app is never text. The iPad app on a Mac picks the mouse
+   pointer by asking the page, a moment later, whether there are words that
+   could be picked near the mouse, even over empty space. Wherever the frame
+   could be picked (the top bar, the strip under the book, the sides and edge
+   of the screen) the answer was sometimes "yes", and the pointer flicked to
+   the text cursor. Patching one spot at a time (the spine, the chapter
+   number, the hidden pages) left the rest. So the frame can't be picked at
+   all: the page, the top bar, the main area's own edges and the search bar's
+   box. What sits inside the main area, and the cards and sheets that open,
+   pick as they always have. (:where adds no weight, so every rule already on
+   these still wins.) */
+html, body, header.top, main, .sb { -webkit-user-select: none; user-select: none; cursor: default; }
+:where(main > *, #app > :not(header, main, .sb)) { -webkit-user-select: text; user-select: text; cursor: auto; }
+:where(input, textarea, [contenteditable]) { -webkit-user-select: text; user-select: text; }
 a { color: var(--accent); }
 button, select, input { font: inherit; color: inherit; }
 button, select {
