@@ -88,6 +88,7 @@ button.pray-kept { cursor: pointer; }
 .pray-foot { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .pray-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .pray-pill { min-height: 50px; border: none; border-radius: 99px; padding: 10px 26px; font: 600 18px var(--sans); background: rgba(255, 255, 255, .92); color: #2a2218; }
+a.pray-pill { display: inline-flex; align-items: center; margin-top: 4px; text-decoration: none; }
 .pray-private { margin: 0; padding: 4px 12px; border-radius: 99px; font-size: 13px; color: rgba(255, 255, 255, .85); background: rgba(28, 22, 14, .7); }
 .pray-list {
   margin-top: auto; width: min(480px, 100%); max-height: min(64vh, 100%); overflow: auto; overscroll-behavior: contain;

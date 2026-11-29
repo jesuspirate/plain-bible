@@ -1483,5 +1483,8 @@
 "The Read along icon at its right end reads on from the verse at the top of the screen.": "Значок «Чтение с подсветкой» у её правого края читает со стиха вверху экрана.",
 "Rename topic": "Переименовать тему",
 "Find in your highlights": "Поиск в выделениях",
-"No highlight has “{words}” in it.": "Нет выделений со словами «{words}»."
+"No highlight has “{words}” in it.": "Нет выделений со словами «{words}».",
+"You can put it on your Home Screen from here, any time.": "Отсюда её можно в любой момент добавить на главный экран.",
+"If it stays blocked, open My Quiet Bible in Chrome.": "Если доступ так и не открылся, откройте My Quiet Bible в Chrome.",
+"Open in Chrome": "Открыть в Chrome"
 }

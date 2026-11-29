@@ -1373,5 +1373,8 @@
 "The Read along icon at its right end reads on from the verse at the top of the screen.": "এর ডান প্রান্তের “সঙ্গে পড়ুন” আইকনটি স্ক্রিনের উপরের পদ থেকে পড়ে।",
 "Rename topic": "বিষয়ের নাম পরিবর্তন করুন",
 "Find in your highlights": "আপনার হাইলাইটে খুঁজুন",
-"No highlight has “{words}” in it.": "কোনো হাইলাইটে “{words}” নেই।"
+"No highlight has “{words}” in it.": "কোনো হাইলাইটে “{words}” নেই।",
+"You can put it on your Home Screen from here, any time.": "এখান থেকে যেকোনো সময় এটি আপনার হোম স্ক্রিনে রাখতে পারেন।",
+"If it stays blocked, open My Quiet Bible in Chrome.": "যদি এটি বন্ধই থাকে, Chrome-এ My Quiet Bible খুলুন।",
+"Open in Chrome": "Chrome-এ খুলুন"
 }

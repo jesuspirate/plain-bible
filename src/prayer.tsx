@@ -6,6 +6,7 @@ import type { ComponentChildren } from 'preact'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { useLeave } from './motion'
 import { holdUpdate } from './lib/update'
+import { openInChrome } from './lib/install'
 import { AskApproval } from './approve'
 import { canRecord, duration, partsOf, prayers, PrayerInfo, recordingType } from './lib/prayers'
 import { plain } from './lib/text'
@@ -63,6 +64,8 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
   }, [])
   useEffect(() => { if (at) setView('circles') }, [at])
   const [note, setNote] = useState('')
+  // The microphone was refused: in some phones' own browsers it never can be.
+  const [chrome, setChrome] = useState<string>()
   // Praying for someone's request in a circle (see prayFor), and whether it
   // was marked prayed once this prayer was kept.
   const [forAsk, setForAsk] = useState<PrayFor>()
@@ -192,12 +195,13 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
 
   const start = async () => {
     if (!canRecord()) { setNote(t('This browser can’t record audio. Try Safari or Chrome.')); return }
-    setNote(''); setPhase('asking')
+    setNote(''); setChrome(undefined); setPhase('asking')
     let stream: MediaStream
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
     } catch (e) {
       setPhase('idle')
+      if ((e as DOMException)?.name === 'NotAllowedError') setChrome(openInChrome())
       setNote((e as DOMException)?.name === 'NotAllowedError'
         ? t('The microphone is blocked. Allow it for this app in your browser or phone settings, then tap again.')
         : t('No microphone could be found.'))
@@ -451,7 +455,9 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
             <svg viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12.5" rx="3.5" fill="currentColor" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" /></svg>
           </button>
           <div class="pray-words" aria-live="polite">
-            {note ? <p>{note}</p>
+            {note ? <><p>{note}</p>
+                {chrome && <><p>{t('If it stays blocked, open My Quiet Bible in Chrome.')}</p>
+                  <a class="pray-pill" href={chrome}>{t('Open in Chrome')}</a></>}</>
               : phase === 'recording' ? <><p class="pray-time">{duration(elapsed)}</p><p>{t('Tap when you’re done.')}</p></>
               : phase === 'asking' ? <p>…</p>
               : phase === 'paused' ? <>

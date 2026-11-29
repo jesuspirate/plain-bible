@@ -1373,5 +1373,8 @@
 "The Read along icon at its right end reads on from the verse at the top of the screen.": "यसको दायाँ छेउको “सँगै पढ्नुहोस्” चिह्नले स्क्रिनको माथिको पदबाट पढ्छ।",
 "Rename topic": "विषयको नाम बदल्नुहोस्",
 "Find in your highlights": "आफ्ना हाइलाइटहरूमा खोज्नुहोस्",
-"No highlight has “{words}” in it.": "कुनै हाइलाइटमा “{words}” छैन।"
+"No highlight has “{words}” in it.": "कुनै हाइलाइटमा “{words}” छैन।",
+"You can put it on your Home Screen from here, any time.": "तपाईं यहाँबाट जुनसुकै बेला यसलाई होम स्क्रिनमा राख्न सक्नुहुन्छ।",
+"If it stays blocked, open My Quiet Bible in Chrome.": "यदि यो रोकिएकै रह्यो भने, My Quiet Bible लाई Chrome मा खोल्नुहोस्।",
+"Open in Chrome": "Chrome मा खोल्नुहोस्"
 }

@@ -8,7 +8,7 @@ import { t } from './i18n'
 import { CloseIcon } from './icons'
 import { defaultSettings, loadSettings, markTourSeen as markSeen } from './state'
 import { canHear } from './listen'
-import { inStoreApp, isIPhone } from './lib/install'
+import { homeScreenHelps, inStoreApp, isAndroid, isIPhone } from './lib/install'
 import { nativeNotify } from './lib/nativeNotify'
 import { loadAccount } from './lib/sync'
 import { inFedi } from './lib/nostr'
@@ -112,7 +112,9 @@ function steps(): Step[] {
       ], after: hasWidget() ? t('A 🙏 widget for your Home Screen comes with the app.') : undefined,
       moves: [{ kind: 'tap', row: 0 }, { kind: 'hold', row: 1 }] },
     { title: t('Go back'), body: t('After you jump somewhere else, tap here to go back to where you were reading.'), find: onScreen('.history-btn'), moves: [tap] },
-    { title: t('Settings'), body: t('Your Bible, text size, theme, language and account are all here.') + ' ' + (sync ? t('Once signed in, your other devices offer to continue where you stopped reading.') + ' ' : '') + t('You can take this tour again from Settings.'), find: onScreen('.profile-btn'), moves: [tap] },
+    { title: t('Settings'), body: t('Your Bible, text size, theme, language and account are all here.') + ' ' + (sync ? t('Once signed in, your other devices offer to continue where you stopped reading.') + ' ' : '') + t('You can take this tour again from Settings.'), find: onScreen('.profile-btn'), moves: [tap],
+      // In a phone's browser: the Home Screen card comes after the tour, and is here too.
+      after: homeScreenHelps() && (isIPhone() || isAndroid()) ? t('You can put it on your Home Screen from here, any time.') : undefined },
   ]
   return all.filter((s): s is Step => !!s)
 }
