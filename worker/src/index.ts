@@ -1525,6 +1525,12 @@ const STARS = [
   ['50% 55%', '#cfe8ff', 1], ['19% 40%', '#ffffff', 1], ['72% 64%', '#ffffff', 1], ['96% 40%', '#cfe8ff', 1], ['3% 90%', '#ffffff', 1.2],
 // Faint on purpose: the stars sit far behind, the numbers come first.
 ].map(([at, c, r]) => `radial-gradient(${r}px ${r}px at ${at},${c}55 98%,transparent)`).join(',')
+// The Observatory's own tab picture: a small sky-blue blob, so its browser tab
+// is easy to tell apart from the app's flame. Drawn inline (nothing fetched);
+// the PNG is for browsers that don't show SVG tab pictures (older Safari).
+const STATS_ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M33 5C47 4 60 14 59 30C58 44 50 59 33 59C17 59 5 49 5 34C5 18 17 6 33 5Z" fill="#6fb7e8"/><ellipse cx="24" cy="22" rx="7" ry="5" fill="#fff" opacity=".45" transform="rotate(-30 24 22)"/></svg>'
+const STATS_ICON = `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(STATS_ICON_SVG)}">` +
+  '<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADvElEQVR4AdSXXWgTWRTHz5lp3HbtqrF1k9SlCLuwfZB9WHfZVXzpg9ZERAStKL6IKCg1sagoqFDUJ5HaNPrikyC+WPxANEn1QRBF/MAHX0SlCkpNphW1RZrYZOZ4bs2dzjSfUxrE4d6cO+ee8z+/ublzQxT4ztePCbDhIqkd/e9bgjFtXTCaPBSMa0dC0eT2PdEh/87rn9xOFrXiFRDCoWiigwtea/pFG1GN7DMEuowIx5HoKCCcJTSiLiU9zDA3g/Hk5i6isvplA8TThGLaFpeaegmIES64hn2zuRdsPK8CwgokuPAxrg0wyNqCgTlnSYBdt4fqg7HkdQA6j4ANuRwnZhGDXA3FkseKJRUF6Lg53FST1h8hwOpiyQ78h0OxxIlC8QUB9t4ebVR1/R4CthRKmp4P9wfjia1Tc/MAdjwmVzY9do0DF3E3208qwu9uF/y3sA6WN9eBt77GnKt4YGBPZ3xkvjU+D6B2WNvLAUu5m21erQL/LqyF5rku+NmF4FIQWhpngYACBxdv0DkGpQ5bU2wA+/qTYncftAbU1SD85amdKGr1I9/Uz7Kls6d8I4JN1iibQsagXSw81xowm4vw6ltdE+OMATD6RZ8YO/ngVfB2xof+kDk2AKbbKCekHf1iAMmbnGVQeKqlQUDkXI6MDvrfMsEECN760IyIS+SEtOM6wfP341yMYCxD8GYkAw8H0/z0vAQyyKFFUszj2gSAbCavuNRNfM7C3TcpeDCYgoGPGRBQcm561pgj8yYBkKZz0kkdR5YQx2XCJACQ7f2UAdWwZMArqTsJQEpWOqtvaUDWmARASkpnNS2/USMRv/eZrGECkKEOSmdVLcENQP6NzBUxARqaG+/zOTCa81fNoIKXreImQNdi3plIV6yTMz4m0Nxtv9pqmACiGILSzd8RN6jKxcKRLkTbCWYDCPs9T4HgHFTjIhhU53m6p0rbAMQkAR0gAvM1Eb4Z6YjbTi3D1FStPIBIwDdco7paOTDBfWYa0W5e3f5CYnkAIqi7reGtrqr/ANEdcT/tTmCwxu5wwHe6mEZBABF8euWCd26/t5UI9/O+0ITPSecN95p/XZeXKi70igKISbFjewOek+46z2+EtJGf5hIRlDwriOiFQdCZzhqLe/ye+0KnVC8JIBO7WjHbu8p3kZ9mfeKzZz4o8D//V2gnpA6OOfLNUjuiuqQ34PszEvD2nF3TNMZzZVtFAFaVvnbUw23eB2G/r4+hzoT93uPfrK+vZ9WCJ9bYSsaOASoRtcaUG38FAAD//+AbTXEAAAAGSURBVAMAfwA8UJ2m868AAAAASUVORK5CYII=">'
 const STATS_STYLE = `html{background:${STARS},#05060f;background-size:240px 240px;background-attachment:fixed;color-scheme:dark}
 body{font:20px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;max-width:46em;margin:0 auto;padding:28px 16px 56px;color:#eef3ff;background:transparent;min-height:100vh}
 body:before,body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none}
@@ -1616,7 +1622,7 @@ async function myVerse(env: Env): Promise<MyVerse | string> {
   } catch (e) { console.error('stats verse', e); return 'reading your bookmarks failed' }
 }
 const statsPage = (body: string, status = 200, verse: MyVerse | string = '') => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>MQB Observatory</title><style>${STATS_STYLE}</style></head><body><h1>MQB Observatory</h1>${verseLine(verse)}${body}</body></html>`,
+<meta name="robots" content="noindex"><title>MQB Observatory</title>${STATS_ICON}<style>${STATS_STYLE}</style></head><body><h1>MQB Observatory</h1>${verseLine(verse)}${body}</body></html>`,
   // Never shown inside another site's frame, where a page could line its own
   // buttons up over "Say yes" or "Remove" once the word is typed in.
   { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'Referrer-Policy': 'no-referrer',
