@@ -95,10 +95,13 @@ pictures as `fastlane/`), and what's new is `zapstore/release-notes.md`.
 
 1. Run **Build for Amazon and Huawei** (above).
 2. Edit `zapstore/release-notes.md`.
-3. `scripts/zapstore_publish.sh --dry-run` checks everything and signs nothing.
+3. `scripts/zapstore_publish.sh --dry-run` runs `zsp check`: read-only.
 4. `scripts/zapstore_publish.sh` publishes; approve each signature in Amber.
    It uses `SIGN_WITH`, or the owner-only file named in
    `QUIET_BIBLE_ZAPSTORE_SIGNER` (a `bunker://` line from Amber).
 
 Zapstore offers an update when the version number goes up, so each new
-build is a higher number by itself.
+build is a higher number by itself. Zapstore only lists an app whose
+signing key is proven to belong to the publisher: the upload key's proof
+was made with `zsp` (the wizard) and lasts until November 2028. Renew it
+the same way, by hand, with the keystore from Bitwarden.
