@@ -1,7 +1,8 @@
 # Zapstore listing (zapstore.dev). Publish with scripts/zapstore_publish.sh;
 # see android/README.md. Text matches the other stores (fastlane/).
 repository: https://github.com/jesuspirate/plain-bible
-# pubkey: npub1...   the Nostr key that publishes the app (signs in Amber)
+# Bitcrazy, the same developer key as Chama (signs in Amber).
+pubkey: npub1ytm3v8mkup6mnc9z2zjy0zz2czdsfd3kal7hcup6jgu5a5lm885qhup3z6
 release_source: android/app/build/outputs/apk/nochrome/app-nochrome.apk
 release_notes: ./zapstore/release-notes.md
 name: My Quiet Bible

@@ -72,5 +72,10 @@ if [ -z "${SIGN_WITH:-}" ] && [ -n "${QUIET_BIBLE_ZAPSTORE_SIGNER:-}" ]; then
   case "$SIGN_WITH" in bunker://*) ;; *) echo "The signer file must hold a bunker:// line." >&2; exit 1 ;; esac
   export SIGN_WITH
 fi
-echo "Approve each signature in Amber on the phone."
-zsp publish zapstore.yaml --skip-preview
+case "${SIGN_WITH:-}" in
+  bunker://*)
+    # Amber: no prompts here; every signature is still approved on the phone.
+    echo "Approve each signature in Amber on the phone."
+    zsp publish zapstore.yaml --quiet --skip-preview ;;
+  *) zsp publish zapstore.yaml --skip-preview ;;
+esac
