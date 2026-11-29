@@ -8,3 +8,6 @@ __pycache__
 public/audio-times/*.report.json
 social-out
 scripts/social/.post.mjs
+
+# Zapstore: the APK the publish script downloads
+android/app/build/outputs/

@@ -85,3 +85,20 @@ build (`bundleRelease`) is unchanged: no microphone permission, no WebView.
 
 The WebView keeps its own storage, apart from any browser on the device.
 Passkeys and web notifications don't work in a WebView; email sign-in does.
+
+## Zapstore
+
+Zapstore (zapstore.dev) is an app store on Nostr. It gets the same
+Amazon and Huawei `.apk`, since many Zapstore phones have no Google apps.
+The listing is `zapstore.yaml` at the top of the repository (same text and
+pictures as `fastlane/`), and what's new is `zapstore/release-notes.md`.
+
+1. Run **Build for Amazon and Huawei** (above).
+2. Edit `zapstore/release-notes.md`.
+3. `scripts/zapstore_publish.sh --dry-run` checks everything and signs nothing.
+4. `scripts/zapstore_publish.sh` publishes; approve each signature in Amber.
+   It uses `SIGN_WITH`, or the owner-only file named in
+   `QUIET_BIBLE_ZAPSTORE_SIGNER` (a `bunker://` line from Amber).
+
+Zapstore offers an update when the version number goes up, so each new
+build is a higher number by itself.

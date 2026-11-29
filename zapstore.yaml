@@ -1,0 +1,47 @@
+# Zapstore listing (zapstore.dev). Publish with scripts/zapstore_publish.sh;
+# see android/README.md. Text matches the other stores (fastlane/).
+repository: https://github.com/jesuspirate/plain-bible
+# pubkey: npub1...   the Nostr key that publishes the app (signs in Amber)
+release_source: android/app/build/outputs/apk/nochrome/app-nochrome.apk
+release_notes: ./zapstore/release-notes.md
+name: My Quiet Bible
+summary: A plain Bible in many versions and languages, with strong search and a quiet place to pray.
+description: |
+  Read, pray, share, repeat.
+
+  My Quiet Bible is just the Bible, in many versions and languages, with
+  thorough search and a quiet place to pray. No reading plans, no
+  devotionals, no ads, no cookies.
+
+  - 162 versions in 85 languages, all public domain or openly licensed,
+    including the KJV, the Berean Standard Bible, Louis Segond 1910,
+    Reina-Valera 1909, Luther 1545, the Hebrew and Greek texts, and the
+    Ethiopian canon.
+  - Search across one or many versions at once, with results by book.
+  - Strong's numbers: tap a word to see the Hebrew or Greek.
+  - Listen to the Bible read aloud in several languages.
+  - Pray: record a prayer with one button, and keep a quiet journal.
+  - Prayer circles: small private groups to pray for one another.
+  - Works offline once a version is downloaded.
+  - The app speaks more than 70 languages.
+
+  An account is optional and only needed for sync and prayer circles.
+
+  This app opens myquietbible.com in its own screen, so it does not need
+  Chrome and is always up to date.
+website: https://myquietbible.com
+icon: fastlane/metadata/android/en-US/images/icon.png
+images:
+  - fastlane/metadata/android/en-US/images/phoneScreenshots/1-read.jpg
+  - fastlane/metadata/android/en-US/images/phoneScreenshots/2-pray.jpg
+  - fastlane/metadata/android/en-US/images/phoneScreenshots/3-journal.jpg
+  - fastlane/metadata/android/en-US/images/phoneScreenshots/4-topics.jpg
+  - fastlane/metadata/android/en-US/images/phoneScreenshots/5-search.jpg
+  - fastlane/metadata/android/en-US/images/phoneScreenshots/6-languages.jpg
+tags:
+  - bible
+  - christian
+  - religion
+  - reading
+  - prayer
+license: AGPL-3.0-only
