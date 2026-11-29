@@ -33,6 +33,7 @@ import { Sheet } from './ui'
 import { locale, N_, t } from './i18n'
 import { noteError } from './lib/errors'
 import { heard } from './lib/heard'
+import { keepAwake } from './lib/silence'
 
 export interface Spot {
   version: string; lang: string; book: string; chapter: number; verse: number
@@ -48,6 +49,11 @@ export const canListen = !!synth && typeof SpeechSynthesisUtterance !== 'undefin
 // (ios/QuietBible/SpeechBridge.swift): heard with the screen locked, in the
 // car, and with the side switch on Silent.
 const nativeVoice = () => !!(synth as { native?: boolean } | undefined)?.native && !silentNow()
+const ANDROID = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent)
+// On Android the page plays silence while the phone's voice reads, so it
+// isn't put to sleep with the screen locked (lib/silence.ts). Either way, the
+// lock screen's (and the car's) play and pause work the voice.
+const keptVoice = () => nativeVoice() || (ANDROID && !!synth && !silentNow() && !recorded())
 
 const EVENT = 'qb-listen'
 let now: Now | undefined
@@ -82,6 +88,7 @@ const emit = () => {
     nowPlaying(formatRef({ book: now.book, chapter: now.chapter }), now.version, credit && { artist: credit.text, art: credit.logo })
   }
   stayAwake()
+  if (ANDROID) keepAwake(!now ? 'stop' : now.playing && keptVoice() ? 'play' : 'pause')
   // While it's on, a press held on a verse bookmarks it: no text selection or callout in the way.
   document.documentElement.classList.toggle('reading-aloud', !!now)
   if (now && !now.only) put(PLACE_KEY, JSON.stringify({ version: now.version, lang: now.lang, book: now.book, chapter: now.chapter, verse: now.verse }))
@@ -500,7 +507,7 @@ function lost(my: number) {
   }
   retries = 0
   unreachable = true
-  hush(); held = undefined; keep = false; lockButtons(nativeVoice())
+  hush(); held = undefined; keep = false; lockButtons(keptVoice())
   cur = undefined; resumeAt = 0
   if (typeof navigator !== 'undefined' && navigator.onLine === false) listenNote(t('No connection: the phone’s own voice'))
   counted(silentNow() || !synth ? 'silent' : 'voice')
@@ -768,9 +775,9 @@ function begin() {
   counted(rec ? rec.id : silentNow() || !synth ? 'silent' : 'voice')
   if (rec) { synth?.cancel(); emit(); return hear(my) }
   hush(); held = undefined
-  // The phone's voice: in the iPhone app it goes on with the screen locked,
-  // so the lock screen's (and the car's) play and pause work it too.
-  lockButtons(nativeVoice())
+  // The phone's voice: in the iPhone app and on Android it goes on with the
+  // screen locked, so the lock screen's (and the car's) play and pause work it too.
+  lockButtons(keptVoice())
   if (silentNow() || !synth) {
     // Silently, pick up at the word where it was paused.
     synth?.cancel()
