@@ -173,3 +173,10 @@ need a new upload.
 
 `.github/workflows/ios.yml` checks that the app still builds whenever `ios/`
 changes. `ios-release.yml` sends it to the App Store when asked.
+
+## App Store pictures
+
+The store pictures live in `ios/store-pictures/` (one folder per device, uploaded in name order).
+Actions → **App Store pictures** → Run workflow puts them on the iOS version being prepared in
+App Store Connect: `check` only lists what is there, `upload` replaces them. Add the next version
+in App Store Connect first. The product page header and search picture stay in the Asset Library.
