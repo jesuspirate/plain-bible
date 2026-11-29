@@ -31,8 +31,22 @@ export function enterPutsKeyboardAway(root: Window = window) {
     if (e.key !== 'Enter' || e.isComposing || e.shiftKey || e.altKey || e.metaKey || e.ctrlKey) return
     const input = e.target
     if (!(input instanceof HTMLInputElement) || !TEXT.has(input.type) || input.id === 'sb-input') return
-    // In a form: it submits by itself; then the keyboard goes.
-    if (input.form) return void setTimeout(() => { if (document.activeElement === input) input.blur() })
+    // In a form: send it now, with this keydown. Don't count on the browser's
+    // own submit: the iPhone keyboard's check (Done) sends its keypress later,
+    // after the box has already lost the keyboard, so Save never happened.
+    // A Save that is greyed out (nothing typed) only puts the keyboard away
+    // (a greyed-out button ignores the press).
+    if (input.form) {
+      const form = input.form
+      if (e.defaultPrevented) return void input.blur()
+      e.preventDefault()
+      const save = form.querySelector<HTMLButtonElement>('button:not([type]), button[type=submit], input[type=submit]')
+      if (save) save.click()
+      else if (form.requestSubmit) form.requestSubmit()
+      else form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }))
+      if (document.activeElement === input) input.blur()
+      return
+    }
     // A filter (its results show as you type): nothing to press, only the keyboard.
     if (!e.defaultPrevented && input.type !== 'search') {
       e.preventDefault()
