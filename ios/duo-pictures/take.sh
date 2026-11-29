@@ -79,6 +79,42 @@ done
 rotate() { osascript -e 'tell application "Simulator" to activate' -e 'delay 1' \
   -e "tell application \"System Events\" to key code $1 using command down"; }
 rotate 123 && sleep 6 && shot 06-sideways || echo "could not rotate"
+# What the Simulator offers for the fold (menu names change between Xcodes).
+menus() { osascript -e 'tell application "System Events" to tell process "Simulator" to get {name, name of every menu item} of every menu of menu bar 1' 2>&1; }
+menus > "$out/simulator-menus.txt"
+# Accept "Open in My Quiet Bible?" once, so links open the app.
+osascript -e 'tell application "System Events" to tell process "Simulator" to set frontmost to true' -e 'delay 1' -e 'tell application "System Events" to key code 36' || true
+unfold() { # clicks the first menu item that opens the phone like a book
+  osascript <<'OSA' 2>&1
+tell application "System Events" to tell process "Simulator"
+  set frontmost to true
+  repeat with m in menus of menu bar 1
+    repeat with i in menu items of m
+      try
+        set n to name of i
+        if n contains "Unfold" or n contains "Open Fully" or n contains "Flat" or n contains "Fully Open" then
+          click i
+          return "clicked " & n
+        end if
+      end try
+      try
+        repeat with j in menu items of menu 1 of i
+          set n to name of j
+          if n contains "Unfold" or n contains "Open Fully" or n contains "Flat" or n contains "Fully Open" or n is "Open" then
+            click j
+            return "clicked " & (name of i) & " > " & n
+          end if
+        end repeat
+      end try
+    end repeat
+  end repeat
+  return "no unfold item"
+end tell
+OSA
+}
+unfold | tee "$out/unfold.txt"
+sleep 8
+screencapture -x "$out/mac-screen-unfolded.png" || true
 # Opened like a book: the inside screen on, the outside one off, held both
 # ways. This is where iOS 27.1 can put the clock in a strip down the side.
 xcrun simctl io "$udid" enumerate > "$out/screens-before-open.txt" 2>&1 || true
@@ -89,6 +125,7 @@ xcrun simctl io "$udid" enumerate > "$out/screens-open.txt" 2>&1 || true
 go 08-open-a 'quietbible://read/KJV/Ps/23'
 rotate 124 && sleep 8 && shot 09-open-b || true
 rotate 124 && sleep 8 && shot 10-open-c || true
+screencapture -x "$out/mac-screen-open-b.png" || true
 go 11-open-john 'quietbible://read/KJV/John/3?v=16'
 xcrun simctl io "$udid" recordVideo --display=3 --force "$out/12-open.mov" & rec=$!
 sleep 4; rotate 123 || true; sleep 6; kill -INT $rec 2>/dev/null; wait $rec 2>/dev/null || true
