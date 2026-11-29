@@ -90,5 +90,7 @@
 "listenP": "لەسەر ئایەتێک دابگرە، پاشان «گوێگرتن». لەوێوە دەخوێنێتەوە تا ڕایدەگریت، هەر وشەیەک لە کاتی خوێندنەوەدا دەدرەوشێتەوە. خوێنەرانی ڕاستەقینە BSB و King James و Louis Segond دەخوێننەوە. بۆ ئۆتۆمبێل، چێشتخانە، یان چاوی ماندوو.",
 "orMac": "لەسەر Windows یان Linux:",
 "macStore": "لەسەر ماک:",
-"msStore": "{svg}<span><small>وەریبگرە لە</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>وەریبگرە لە</small> Microsoft Store</span>",
+"orZap": "یان لە Zapstore، فرۆشگایەکی ئەپ بێ Google:",
+"zapStore": "{svg}<span><small>وەریبگرە لە</small> Zapstore</span>"
 }

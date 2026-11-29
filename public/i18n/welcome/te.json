@@ -90,5 +90,7 @@
 "listenP": "ఒక వచనాన్ని నొక్కి, తర్వాత విను నొక్కండి. అక్కడి నుండి మీరు ఆపే వరకు చదువుతుంది, చదువుతున్నప్పుడు ప్రతి పదం వెలుగుతుంది. నిజమైన పాఠకులు BSB, King James, Louis Segond చదువుతారు. కారు, వంటగది లేదా అలసిన కళ్ళ కోసం.",
 "orMac": "Windows లేదా Linux లో:",
 "macStore": "Mac లో:",
-"msStore": "{svg}<span><small>ఇక్కడ పొందండి</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>ఇక్కడ పొందండి</small> Microsoft Store</span>",
+"orZap": "లేదా Google లేని యాప్ స్టోర్ Zapstore నుండి:",
+"zapStore": "{svg}<span><small>ఇక్కడ పొందండి</small> Zapstore</span>"
 }

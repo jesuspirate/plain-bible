@@ -90,5 +90,7 @@
 "listenP": "ஒரு வசனத்தைத் தட்டி, பிறகு கேள் என்பதைத் தட்டுங்கள். அங்கிருந்து நீங்கள் நிறுத்தும் வரை வாசிக்கும், வாசிக்கும்போது ஒவ்வொரு சொல்லும் ஒளிரும். உண்மையான வாசகர்கள் BSB, King James, Louis Segond ஆகியவற்றை வாசிக்கிறார்கள். காருக்கு, சமையலறைக்கு, அல்லது சோர்ந்த கண்களுக்கு.",
 "orMac": "Windows அல்லது Linux-இல்:",
 "macStore": "Mac-இல்:",
-"msStore": "{svg}<span><small>இதில் பெறவும்</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>இதில் பெறவும்</small> Microsoft Store</span>",
+"orZap": "அல்லது Google இல்லாத செயலி அங்காடி Zapstore-இலிருந்து:",
+"zapStore": "{svg}<span><small>இதில் பெறவும்</small> Zapstore</span>"
 }

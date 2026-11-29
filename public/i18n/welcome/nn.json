@@ -90,5 +90,7 @@
 "listenP": "Trykk på eit vers og så på Lytt. Han les vidare derifrå til du stoppar han, og kvart ord lyser opp medan det vert lese. Ekte opplesarar les BSB, King James og Louis Segond. For bilen, kjøkenet eller trøytte auge.",
 "orMac": "På Windows eller Linux:",
 "macStore": "På ein Mac:",
-"msStore": "{svg}<span><small>Last ned frå</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Last ned frå</small> Microsoft Store</span>",
+"orZap": "Eller frå Zapstore, ein appbutikk utan Google:",
+"zapStore": "{svg}<span><small>Last ned frå</small> Zapstore</span>"
 }

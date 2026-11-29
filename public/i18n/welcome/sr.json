@@ -90,5 +90,7 @@
 "listenP": "Додирните стих, па Слушај. Чита одатле даље док га не зауставите, и свака реч засветли док се чита. Прави читачи читају BSB, King James и Louis Segond. За ауто, кухињу или уморне очи.",
 "orMac": "На Windows-у или Linux-у:",
 "macStore": "На Mac-у:",
-"msStore": "{svg}<span><small>Преузмите у</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Преузмите у</small> Microsoft Store</span>",
+"orZap": "Или из Zapstore-а, продавнице апликација без Google-а:",
+"zapStore": "{svg}<span><small>Преузмите у</small> Zapstore</span>"
 }

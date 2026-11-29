@@ -90,5 +90,7 @@
 "listenP": "Πατήστε ένα εδάφιο και μετά Ακρόαση. Διαβάζει από εκεί μέχρι να το σταματήσετε, και κάθε λέξη φωτίζεται καθώς διαβάζεται. Αληθινοί αφηγητές διαβάζουν τη BSB, την King James και τη Louis Segond. Για το αυτοκίνητο, την κουζίνα ή τα κουρασμένα μάτια.",
 "orMac": "Σε Windows ή Linux:",
 "macStore": "Σε Mac:",
-"msStore": "{svg}<span><small>Λήψη από το</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Λήψη από το</small> Microsoft Store</span>",
+"orZap": "Ή από το Zapstore, ένα κατάστημα εφαρμογών χωρίς Google:",
+"zapStore": "{svg}<span><small>Λήψη από το</small> Zapstore</span>"
 }

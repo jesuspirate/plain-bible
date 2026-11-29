@@ -90,5 +90,7 @@
 "listenP": "कुनै पदमा ट्याप गर्नुहोस्, अनि सुन्नुहोस्. त्यहाँबाट तपाईंले नरोकेसम्म पढ्छ, र पढ्दै गर्दा हरेक शब्द चम्किन्छ. साँचो वाचकहरूले BSB, King James र Louis Segond पढ्छन्. गाडी, भान्सा वा थाकेका आँखाका लागि.",
 "orMac": "Windows वा Linux मा:",
 "macStore": "Mac मा:",
-"msStore": "{svg}<span><small>प्राप्त गर्नुहोस्</small> Microsoft Store बाट</span>"
+"msStore": "{svg}<span><small>प्राप्त गर्नुहोस्</small> Microsoft Store बाट</span>",
+"orZap": "वा Google बिनाको एप स्टोर Zapstore बाट:",
+"zapStore": "{svg}<span><small>प्राप्त गर्नुहोस्</small> Zapstore</span>"
 }

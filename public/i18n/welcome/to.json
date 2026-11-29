@@ -90,5 +90,7 @@
 "listenP": "Lomiʻi ha veesi, pea Fanongo. ʻOku lau mei ai kae ʻoua ke ke taʻofi, pea ʻoku ulo ʻa e foʻi lea taki taha ʻi hono lau. ʻOku lau ʻe he kau lau moʻoni ʻa e BSB, King James mo e Louis Segond. Ki he kaá, peitó, pe ngaahi mata kuo helaʻia.",
 "orMac": "ʻI he Windows pe Linux:",
 "macStore": "ʻI he Mac:",
-"msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
+"orZap": "Pe mei he Zapstore, ko ha falekoloa ʻapi ʻoku ʻikai ha Google ai:",
+"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>"
 }

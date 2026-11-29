@@ -90,5 +90,7 @@
 "listenP": "Pịa amaokwu, mgbe ahụ Gee ntị. Ọ na-agụ site ebe ahụ ruo mgbe ị kwụsịrị ya, okwu ọ bụla ga-enwu ka a na-agụ ya. Ezigbo ndị na-agụ na-agụ BSB, King James na Louis Segond. Maka ụgbọala, kichin, ma ọ bụ anya ike gwụrụ.",
 "orMac": "Na Windows ma ọ bụ Linux:",
 "macStore": "Na Mac:",
-"msStore": "{svg}<span><small>Budata na</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Budata na</small> Microsoft Store</span>",
+"orZap": "Ma ọ bụ site na Zapstore, ụlọ ahịa ngwa na-enweghị Google:",
+"zapStore": "{svg}<span><small>Budata na</small> Zapstore</span>"
 }

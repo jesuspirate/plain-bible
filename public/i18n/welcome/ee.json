@@ -90,5 +90,7 @@
 "listenP": "Ƒo kpe kpukpui aɖe, emegbe Ɖo to. Exlẽnɛ tso afi ma va se ɖe esime nàtɔ te, eye nya ɖesiaɖe klẽna ne wole exlẽm. Nuxlẽla vavãwo xlẽa BSB, King James kple Louis Segond. Na ʋua me, dzodoƒe, alo ŋku siwo ɖeɖi.",
 "orMac": "Le Windows alo Linux dzi:",
 "macStore": "Le Mac dzi:",
-"msStore": "{svg}<span><small>Xɔe le</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Xɔe le</small> Microsoft Store</span>",
+"orZap": "Alo tso Zapstore, app store si me Google mele o:",
+"zapStore": "{svg}<span><small>Xɔe le</small> Zapstore</span>"
 }

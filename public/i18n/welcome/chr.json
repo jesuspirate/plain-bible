@@ -90,5 +90,7 @@
 "listenP": "ᎯᏃᎮᏍᎩ ᏌᏉ ᎯᏯᏅᎥᎦ, ᎿᏉᏃ ᎯᏛᎦ. ᎾᎿ ᎢᏳᏓᎴᏅ ᎦᏬᏂᏍᎪ ᎬᏂ ᏣᏲᏍᏓ, ᏂᎦᏓᏃ ᎧᏁᏢᏍᏗ ᎦᎦᏛ ᎠᎪᎵᏰᏍᎬ. ᏚᏳᎪᏛ ᎠᏂᎪᎵᏯᏍᎩ ᎠᏂᎪᎵᏰᏍᎪ BSB, King James ᎠᎴ Louis Segond. ᏐᏈᎵ ᏧᎳᏏᏕᏂ, ᎦᏁᏍᏙᏗᏱ, ᎠᎴ ᏗᎦᏙᎵ ᎤᏕᏯᏔᏁᎸ.",
 "orMac": "Windows ᎠᎴ Linux ᎾᎿᎢ:",
 "macStore": "Mac ᎾᎿᎢ:",
-"msStore": "{svg}<span><small>ᏗᏛᏓᏍᏓ</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>ᏗᏛᏓᏍᏓ</small> Microsoft Store</span>",
+"orZap": "ᎠᎴ Zapstore ᏗᏓᎴᏂᏍᎬ, Google ᏂᎨᏒᎾ:",
+"zapStore": "{svg}<span><small>ᏗᏛᏓᏍᏓ</small> Zapstore</span>"
 }

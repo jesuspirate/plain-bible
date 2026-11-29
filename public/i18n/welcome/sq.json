@@ -90,5 +90,7 @@
 "listenP": "Prekni një varg, pastaj Dëgjo. Lexon prej andej derisa ta ndalni, dhe çdo fjalë ndizet ndërsa lexohet. Lexues të vërtetë lexojnë BSB, King James dhe Louis Segond. Për makinën, kuzhinën ose sytë e lodhur.",
 "orMac": "Në Windows ose Linux:",
 "macStore": "Në Mac:",
-"msStore": "{svg}<span><small>Shkarkoje në</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Shkarkoje në</small> Microsoft Store</span>",
+"orZap": "Ose nga Zapstore, një dyqan aplikacionesh pa Google:",
+"zapStore": "{svg}<span><small>Shkarkoje në</small> Zapstore</span>"
 }

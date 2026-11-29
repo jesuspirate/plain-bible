@@ -90,5 +90,7 @@
 "listenP": "Toque num versículo e depois em Ouvir. Lê a partir daí até você parar, e cada palavra se acende enquanto é lida. Narradores de verdade leem a BSB, a King James e a Louis Segond. Para o carro, a cozinha ou os olhos cansados.",
 "orMac": "No Windows ou Linux:",
 "macStore": "No Mac:",
-"msStore": "{svg}<span><small>Baixar na</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Baixar na</small> Microsoft Store</span>",
+"orZap": "Ou pela Zapstore, uma loja de apps sem Google:",
+"zapStore": "{svg}<span><small>Baixar na</small> Zapstore</span>"
 }

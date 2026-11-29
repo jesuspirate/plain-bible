@@ -90,5 +90,7 @@
 "listenP": "Dinani vesi, kenako Mverani. Imawerenga kuchokera pamenepo mpaka mutayimitsa, ndipo liwu lililonse limawala likamawerengedwa. Owerenga enieni amawerenga BSB, King James ndi Louis Segond. Kwa galimoto, kukhitchini, kapena maso otopa.",
 "orMac": "Pa Windows kapena Linux:",
 "macStore": "Pa Mac:",
-"msStore": "{svg}<span><small>Tsitsani pa</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Tsitsani pa</small> Microsoft Store</span>",
+"orZap": "Kapena kuchokera ku Zapstore, sitolo ya mapulogalamu yopanda Google:",
+"zapStore": "{svg}<span><small>Tsitsani pa</small> Zapstore</span>"
 }

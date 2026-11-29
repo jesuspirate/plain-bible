@@ -90,5 +90,7 @@
 "listenP": "Tryck på en vers och sedan på Lyssna. Den läser vidare därifrån tills du stoppar den, och varje ord lyser upp medan det läses. Riktiga uppläsare läser BSB, King James och Louis Segond. För bilen, köket eller trötta ögon.",
 "orMac": "På Windows eller Linux:",
 "macStore": "På en Mac:",
-"msStore": "{svg}<span><small>Hämta i</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Hämta i</small> Microsoft Store</span>",
+"orZap": "Eller från Zapstore, en appbutik utan Google:",
+"zapStore": "{svg}<span><small>Hämta i</small> Zapstore</span>"
 }

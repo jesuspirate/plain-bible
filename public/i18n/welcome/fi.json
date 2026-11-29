@@ -90,5 +90,7 @@
 "listenP": "Napauta jaetta ja sitten Kuuntele. Se lukee siitä eteenpäin, kunnes pysäytät sen, ja jokainen sana syttyy sitä luettaessa. Oikeat lukijat lukevat BSB:n, King Jamesin ja Louis Segondin. Autoon, keittiöön tai väsyneille silmille.",
 "orMac": "Windowsissa tai Linuxissa:",
 "macStore": "Macilla:",
-"msStore": "{svg}<span><small>Lataa</small> Microsoft Storesta</span>"
+"msStore": "{svg}<span><small>Lataa</small> Microsoft Storesta</span>",
+"orZap": "Tai Zapstoresta, sovelluskaupasta ilman Googlea:",
+"zapStore": "{svg}<span><small>Lataa</small> Zapstore</span>"
 }

@@ -90,5 +90,7 @@
 "listenP": "Tryk på et vers og derefter på Lyt. Den læser videre derfra, til du stopper den, og hvert ord lyser op, mens det bliver læst. Rigtige oplæsere læser BSB, King James og Louis Segond. Til bilen, køkkenet eller trætte øjne.",
 "orMac": "På Windows eller Linux:",
 "macStore": "På en Mac:",
-"msStore": "{svg}<span><small>Hent i</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Hent i</small> Microsoft Store</span>",
+"orZap": "Eller fra Zapstore, en appbutik uden Google:",
+"zapStore": "{svg}<span><small>Hent i</small> Zapstore</span>"
 }

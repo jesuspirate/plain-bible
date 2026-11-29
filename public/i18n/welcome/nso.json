@@ -90,5 +90,7 @@
 "listenP": "Kgoma temana, ka morago Theeletša. E bala go tloga moo go fihlela o e emiša, gomme lentšu le lengwe le le lengwe le a bonega ge le balwa. Babadi ba nnete ba bala BSB, King James le Louis Segond. Bakeng sa koloi, khitšhing, goba mahlo a lapilego.",
 "orMac": "Go Windows goba Linux:",
 "macStore": "Go Mac:",
-"msStore": "{svg}<span><small>Laiša go</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Laiša go</small> Microsoft Store</span>",
+"orZap": "Goba go tšwa go Zapstore, lebenkele la di-app le se nago Google:",
+"zapStore": "{svg}<span><small>Laiša go</small> Zapstore</span>"
 }

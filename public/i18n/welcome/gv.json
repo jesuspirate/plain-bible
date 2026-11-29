@@ -90,5 +90,7 @@
 "listenP": "Bwoaill rish rann, as eisht Clasht. Lhaih eh veih shen derrey nee oo eh y stappal, as soilshee dagh fockle myr t’eh lhaiht. Ta lhaihderyn firrinagh lhaih yn BSB, yn King James as yn Louis Segond. Son y ghleashtan, y chishtey, ny sooillyn skee.",
 "orMac": "Er Windows ny Linux:",
 "macStore": "Er Mac:",
-"msStore": "{svg}<span><small>Lhieggal neose veih’n</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Lhieggal neose veih’n</small> Microsoft Store</span>",
+"orZap": "Ny veih Zapstore, shapp app gyn Google:",
+"zapStore": "{svg}<span><small>Lhieggal neose veih’n</small> Zapstore</span>"
 }

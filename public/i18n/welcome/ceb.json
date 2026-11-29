@@ -90,5 +90,7 @@
 "listenP": "I-tap ang usa ka bersikulo, unya Paminaw. Magbasa kini gikan didto hangtod nimo hunongon, ug ang matag pulong mosiga samtang gibasa. Tinuod nga mga magbabasa ang mobasa sa BSB, King James ug Louis Segond. Para sa sakyanan, kusina, o kapoy nga mata.",
 "orMac": "Sa Windows o Linux:",
 "macStore": "Sa Mac:",
-"msStore": "{svg}<span><small>Kuhaa sa</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Kuhaa sa</small> Microsoft Store</span>",
+"orZap": "O gikan sa Zapstore, usa ka app store nga walay Google:",
+"zapStore": "{svg}<span><small>Kuhaa sa</small> Zapstore</span>"
 }

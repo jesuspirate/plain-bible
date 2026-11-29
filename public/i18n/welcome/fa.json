@@ -90,5 +90,7 @@
 "listenP": "روی یک آیه بزنید، سپس «شنیدن». از همان‌جا می‌خواند تا آن را متوقف کنید و هر کلمه هنگام خوانده شدن روشن می‌شود. گویندگان واقعی BSB و King James و Louis Segond را می‌خوانند. برای ماشین، آشپزخانه یا چشم‌های خسته.",
 "orMac": "روی Windows یا Linux:",
 "macStore": "روی مک:",
-"msStore": "{svg}<span><small>دریافت از</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>دریافت از</small> Microsoft Store</span>",
+"orZap": "یا از Zapstore، یک فروشگاه برنامه بدون Google:",
+"zapStore": "{svg}<span><small>دریافت از</small> Zapstore</span>"
 }

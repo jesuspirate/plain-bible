@@ -90,5 +90,7 @@
 "listenP": "Touche yon vèsè, apre sa Koute. Li kontinye li apati la jiskaske ou kanpe l, epi chak mo limen pandan y ap li l. Vrè lektè li BSB a, King James la ak Louis Segond lan. Pou machin nan, kizin nan, oswa je ki fatige.",
 "orMac": "Sou Windows oswa Linux:",
 "macStore": "Sou yon Mac:",
-"msStore": "{svg}<span><small>Telechaje sou</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Telechaje sou</small> Microsoft Store</span>",
+"orZap": "Oswa nan Zapstore, yon magazen aplikasyon san Google:",
+"zapStore": "{svg}<span><small>Telechaje sou</small> Zapstore</span>"
 }

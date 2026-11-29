@@ -90,5 +90,7 @@
 "listenP": "এটা পদত টিপক, তাৰ পিছত শুনক. তাৰ পৰা পঢ়ি যায়, যেতিয়ালৈকে আপুনি বন্ধ নকৰে, আৰু পঢ়োঁতে প্ৰতিটো শব্দ জিলিকি উঠে. প্ৰকৃত পাঠকে BSB, King James আৰু Louis Segond পঢ়ে. গাড়ী, পাকঘৰ বা ভাগৰুৱা চকুৰ বাবে.",
 "orMac": "Windows বা Linuxত:",
 "macStore": "Macত:",
-"msStore": "{svg}<span><small>ইয়াৰ পৰা লওক</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>ইয়াৰ পৰা লওক</small> Microsoft Store</span>",
+"orZap": "অথবা Zapstoreৰ পৰা, Google নথকা এখন এপ ষ্ট’ৰ:",
+"zapStore": "{svg}<span><small>ইয়াৰ পৰা লওক</small> Zapstore</span>"
 }

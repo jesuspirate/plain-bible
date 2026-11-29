@@ -90,5 +90,7 @@
 "listenP": "Dotknij wersetu, a potem Słuchaj. Czyta stamtąd dalej, dopóki nie zatrzymasz, a każde słowo rozświetla się podczas czytania. Prawdziwi lektorzy czytają BSB, King James i Louis Segond. Do auta, do kuchni albo dla zmęczonych oczu.",
 "orMac": "W systemie Windows lub Linux:",
 "macStore": "Na Macu:",
-"msStore": "{svg}<span><small>Pobierz ze sklepu</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Pobierz ze sklepu</small> Microsoft Store</span>",
+"orZap": "Albo z Zapstore, sklepu z aplikacjami bez Google:",
+"zapStore": "{svg}<span><small>Pobierz ze sklepu</small> Zapstore</span>"
 }

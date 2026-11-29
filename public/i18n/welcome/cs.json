@@ -90,5 +90,7 @@
 "listenP": "Klepněte na verš a pak na Poslechnout. Čte odtud dál, dokud to nezastavíte, a každé slovo se rozsvítí, když zazní. Skuteční předčítači čtou BSB, King James a Louis Segond. Do auta, do kuchyně nebo pro unavené oči.",
 "orMac": "Ve Windows nebo Linuxu:",
 "macStore": "Na Macu:",
-"msStore": "{svg}<span><small>Získejte v</small> Microsoft Store</span>"
+"msStore": "{svg}<span><small>Získejte v</small> Microsoft Store</span>",
+"orZap": "Nebo ze Zapstore, obchodu s aplikacemi bez Googlu:",
+"zapStore": "{svg}<span><small>Získejte v</small> Zapstore</span>"
 }
