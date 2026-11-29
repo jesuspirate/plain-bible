@@ -44,6 +44,10 @@ interface Now extends Spot { playing: boolean; bible: Bible; trouble?: string }
 
 const synth = typeof speechSynthesis === 'undefined' ? undefined : speechSynthesis
 export const canListen = !!synth && typeof SpeechSynthesisUtterance !== 'undefined'
+// In the iPhone app the phone's voice is the system's own speech engine
+// (ios/QuietBible/SpeechBridge.swift): heard with the screen locked, in the
+// car, and with the side switch on Silent.
+const nativeVoice = () => !!(synth as { native?: boolean } | undefined)?.native && !silentNow()
 
 const EVENT = 'qb-listen'
 let now: Now | undefined
@@ -496,7 +500,7 @@ function lost(my: number) {
   }
   retries = 0
   unreachable = true
-  hush(); held = undefined; keep = false; lockButtons(false)
+  hush(); held = undefined; keep = false; lockButtons(nativeVoice())
   cur = undefined; resumeAt = 0
   if (typeof navigator !== 'undefined' && navigator.onLine === false) listenNote(t('No connection: the phone’s own voice'))
   counted(silentNow() || !synth ? 'silent' : 'voice')
@@ -763,7 +767,10 @@ function begin() {
   const rec = recorded()
   counted(rec ? rec.id : silentNow() || !synth ? 'silent' : 'voice')
   if (rec) { synth?.cancel(); emit(); return hear(my) }
-  hush(); held = undefined; lockButtons(false)
+  hush(); held = undefined
+  // The phone's voice: in the iPhone app it goes on with the screen locked,
+  // so the lock screen's (and the car's) play and pause work it too.
+  lockButtons(nativeVoice())
   if (silentNow() || !synth) {
     // Silently, pick up at the word where it was paused.
     synth?.cancel()
@@ -917,7 +924,7 @@ export function ListenPlayer({ floating = false }: { floating?: boolean }) {
   // times reading starts there.
   const [tip, setTip] = useState(false)
   useEffect(() => {
-    if (!n || !IPHONE || silentNow() || recorded()) return
+    if (!n || !IPHONE || silentNow() || recorded() || nativeVoice()) return
     const seen = Number(get(TIP_KEY)) || 0
     if (seen >= 5) return
     put(TIP_KEY, String(seen + 1))
