@@ -19,9 +19,10 @@ import { CheckIcon, CloseIcon, NoteIcon, TrashIcon } from './icons'
 import './study.css'
 
 type Place = { book: string; chapter: number }
-type Mode = 'bible' | 'both' | 'notes'
+/** On a phone: one side at a time, the whole screen, swiped between. */
+type Mode = 'bible' | 'notes'
 
-const SPLIT = 'plain-bible:study-split', STACK = 'plain-bible:study-stack', MODE = 'plain-bible:study-mode'
+const SPLIT = 'plain-bible:study-split', MODE = 'plain-bible:study-side'
 const readNum = (k: string, d: number) => { try { const v = Number(localStorage.getItem(k)); return v > 0 && v < 1 ? v : d } catch { return d } }
 const keep = (k: string, v: string | number) => { try { localStorage.setItem(k, String(v)) } catch { /* ignore */ } }
 /** Wide enough for the Bible and the page side by side. */
@@ -52,10 +53,9 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
   const version = settings.version
   const info = byId.get(version)
   const wide = useWide()
-  const [mode, setModeState] = useState<Mode>(() => { try { return (localStorage.getItem(MODE) as Mode) || 'both' } catch { return 'both' } })
+  const [mode, setModeState] = useState<Mode>(() => { try { return localStorage.getItem(MODE) === 'notes' ? 'notes' : 'bible' } catch { return 'bible' } })
   const setMode = (m: Mode) => { setModeState(m); keep(MODE, m) }
   const [split, setSplit] = useState(() => readNum(SPLIT, 0.5))
-  const [stack, setStack] = useState(() => readNum(STACK, 0.42))
 
   // ---- the page ---------------------------------------------------------------
   const [page, setPage] = useState<StudyPage>()
@@ -106,7 +106,7 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
     setListing(false)
     const at = parsePlace(p.at)
     if (at) setPlace(at)
-    if (!wide && mode === 'bible') setMode('both')
+    if (!wide) setMode('notes')
   }
   const startNew = () => openPage(newPage(placeKey(place)))
 
@@ -244,7 +244,7 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
     caret.current = out.caret
     setLit([v])
     setFlash(v)
-    if (!wide && mode === 'bible') setMode('both')
+    if (!wide) setMode('notes')
     requestAnimationFrame(() => {
       const a = area.current
       if (!a) return
@@ -271,7 +271,7 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
   }, [page?.text])
   const openMention = (m: Mention) => {
     setPlace({ book: m.book, chapter: m.chapter }, m.from, m.to)
-    if (!wide && mode === 'notes') setMode('both')
+    if (!wide) setMode('bible')
   }
 
   // ---- dragging the line between the two sides --------------------------------
@@ -285,26 +285,84 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
     const r = el.getBoundingClientRect()
     const rtl = document.documentElement.dir === 'rtl'
     const move = (ev: PointerEvent) => {
-      if (wide) {
-        let f = (ev.clientX - r.left) / r.width
-        if (rtl) f = 1 - f
-        setSplit(Math.min(0.72, Math.max(0.28, f)))
-      } else setStack(Math.min(0.75, Math.max(0.2, (ev.clientY - r.top) / r.height)))
+      let f = (ev.clientX - r.left) / r.width
+      if (rtl) f = 1 - f
+      setSplit(Math.min(0.72, Math.max(0.28, f)))
     }
     const up = () => {
       handle.removeEventListener('pointermove', move); handle.removeEventListener('pointerup', up); handle.removeEventListener('pointercancel', up)
-      setSplit(s => { keep(SPLIT, s); return s }); setStack(s => { keep(STACK, s); return s })
+      setSplit(s => { keep(SPLIT, s); return s })
     }
     handle.addEventListener('pointermove', move); handle.addEventListener('pointerup', up); handle.addEventListener('pointercancel', up)
   }
   /** The keyboard can move the line too. */
   const nudge = (e: KeyboardEvent) => {
-    const by = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -0.04 : e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 0.04 : 0
+    const by = e.key === 'ArrowLeft' ? -0.04 : e.key === 'ArrowRight' ? 0.04 : 0
     if (!by) return
     e.preventDefault()
-    if (wide) setSplit(s => { const n = Math.min(0.72, Math.max(0.28, s + (document.documentElement.dir === 'rtl' ? -by : by))); keep(SPLIT, n); return n })
-    else setStack(s => { const n = Math.min(0.75, Math.max(0.2, s + by)); keep(STACK, n); return n })
+    setSplit(s => { const n = Math.min(0.72, Math.max(0.28, s + (document.documentElement.dir === 'rtl' ? -by : by))); keep(SPLIT, n); return n })
   }
+
+  // ---- on a phone: swiping between the Bible and your page ----------------------
+  // The whole screen follows the finger sideways; a short swipe or a quick
+  // flick is enough. Up and down still scrolls as usual.
+  const track = useRef<HTMLDivElement>(null)
+  const modeNow = useRef(mode)
+  modeNow.current = mode
+  useEffect(() => {
+    const el = body.current, tr = track.current
+    if (wide || !el || !tr) return
+    let x0 = 0, y0 = 0, t0 = 0, dx = 0, state: 'idle' | 'maybe' | 'side' | 'no' = 'idle'
+    const base = () => modeNow.current === 'notes' ? -el.clientWidth : 0
+    const start = (e: TouchEvent) => {
+      state = 'no'
+      if (e.touches.length !== 1) return
+      const a = document.activeElement as HTMLInputElement | null
+      // Leave selecting words alone.
+      if (a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT') && a.selectionStart !== a.selectionEnd && a.contains(e.target as Node)) return
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); dx = 0; state = 'maybe'
+    }
+    const move = (e: TouchEvent) => {
+      if (state === 'no' || state === 'idle') return
+      const x = e.touches[0].clientX - x0, y = e.touches[0].clientY - y0
+      if (state === 'maybe') {
+        if (Math.abs(x) < 12 && Math.abs(y) < 12) return
+        if (Math.abs(x) < Math.abs(y) * 1.5) { state = 'no'; return }
+        state = 'side'
+        tr.style.transition = 'none'
+      }
+      e.preventDefault()
+      dx = x
+      const w = el.clientWidth
+      // Past either end it only gives a little.
+      let to = base() + dx
+      if (to > 0) to = to / 4
+      if (to < -w) to = -w + (to + w) / 4
+      tr.style.transform = `translateX(${to}px)`
+    }
+    const end = () => {
+      const was = state
+      state = 'idle'
+      if (was !== 'side') return
+      tr.style.transition = ''
+      tr.style.transform = ''
+      const w = el.clientWidth, fast = Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.4
+      if (dx < 0 && (dx < -w * 0.25 || fast) && modeNow.current === 'bible') setMode('notes')
+      else if (dx > 0 && (dx > w * 0.25 || fast) && modeNow.current === 'notes') setMode('bible')
+    }
+    el.addEventListener('touchstart', start, { passive: true })
+    el.addEventListener('touchmove', move, { passive: false })
+    el.addEventListener('touchend', end)
+    el.addEventListener('touchcancel', end)
+    return () => {
+      el.removeEventListener('touchstart', start); el.removeEventListener('touchmove', move)
+      el.removeEventListener('touchend', end); el.removeEventListener('touchcancel', end)
+    }
+  }, [wide])
+  // The keyboard belongs to the page: put it away when the Bible slides in.
+  useEffect(() => {
+    if (!wide && mode === 'bible' && document.activeElement && track.current?.contains(document.activeElement)) (document.activeElement as HTMLElement).blur()
+  }, [mode, wide])
 
   // On a phone the keyboard takes the bottom of the screen: study mode keeps
   // to the part that's left, so the line being typed stays in view.
@@ -341,12 +399,12 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
     else document.documentElement.requestFullscreen?.().catch(() => {})
   }
 
-  const showBible = wide || mode !== 'notes', showPage = wide || mode !== 'bible'
-  const both = wide || mode === 'both'
   const dir = info?.rtl ? 'rtl' : 'ltr'
+  /** The track is laid out left to right; each side keeps the app's own direction. */
+  const uiDir = document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr'
 
-  const biblePane = showBible && (
-    <section class="st-bible" style={both ? (wide ? { flexBasis: `${split * 100}%` } : { flexBasis: `${stack * 100}%` }) : undefined} aria-label={t('Bible')}>
+  const biblePane = (
+    <section class="st-bible" style={wide ? { flexBasis: `${split * 100}%` } : undefined} dir={wide ? undefined : uiDir} aria-label={t('Bible')} aria-hidden={!wide && mode !== 'bible'} inert={!wide && mode !== 'bible'}>
       <div class="st-nav">
         <button class="st-round" disabled={!hasPrev} onClick={() => step(-1)} aria-label={t('Previous')}><Chevron back /></button>
         {going
@@ -370,13 +428,13 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
     </section>
   )
 
-  const handle = both && (
-    <div class={'st-handle' + (wide ? '' : ' flat')} role="separator" tabIndex={0} aria-orientation={wide ? 'vertical' : 'horizontal'}
+  const handle = wide && (
+    <div class="st-handle" role="separator" tabIndex={0} aria-orientation="vertical"
       aria-label={t('Drag to make either side wider')} onPointerDown={drag as never} onKeyDown={nudge as never}><i /></div>
   )
 
-  const pagePane = showPage && (
-    <section class="st-side" aria-label={t('Notes')}>
+  const pagePane = (
+    <section class="st-side" dir={wide ? undefined : uiDir} aria-label={t('Notes')} aria-hidden={!wide && mode !== 'notes'} inert={!wide && mode !== 'notes'}>
       {listing ? <PageList current={page?.id} onOpen={openPage} onNew={startNew} onClose={() => setListing(false)} />
         : page && <div class="st-paper">
           {page.earlier && <Earlier page={page} onSwap={() => {
@@ -405,7 +463,7 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
         <button class={'st-round soft' + (listing ? ' on' : '')} onClick={() => listing ? setListing(false) : flush().then(() => setListing(true))}
           aria-label={t('Your pages')} title={t('Your pages')}><NoteIcon size={24} /></button>
         {!wide && <div class="st-seg" role="tablist">
-          {([['bible', t('Bible')], ['both', t('Both')], ['notes', t('Notes')]] as [Mode, string][]).map(([m, label]) =>
+          {([['bible', t('Bible')], ['notes', t('Notes')]] as [Mode, string][]).map(([m, label]) =>
             <button role="tab" aria-selected={mode === m} class={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{label}</button>)}
         </div>}
         <span class="st-sp" />
@@ -414,9 +472,11 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
           <FullIcon out={full} /></button>}
         <button class="close-btn" onClick={close} aria-label={t('Close')}><CloseIcon size={24} /></button>
       </div>
-      <div class={'st-body' + (wide ? ' wide' : ' stacked')} ref={body}>
-        {biblePane}{handle}{pagePane}
-      </div>
+      {wide
+        ? <div class="st-body wide" ref={body}>{biblePane}{handle}{pagePane}</div>
+        : <div class="st-body one" ref={body}>
+            <div class={'st-track' + (mode === 'notes' ? ' at-notes' : '')} ref={track}>{biblePane}{pagePane}</div>
+          </div>}
     </div>
   )
 }

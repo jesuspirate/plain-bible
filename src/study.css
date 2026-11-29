@@ -22,14 +22,17 @@ html.studying, html.studying body { overflow: hidden; }
 .st-seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
 
 .st-body { flex: 1; min-height: 0; display: flex; }
-.st-body.stacked { flex-direction: column; }
+.st-body.one { overflow: hidden; position: relative; }
+/* Phone: the Bible and the page side by side off screen, one shown at a time. */
+.st-track { position: absolute; inset: 0; width: 200%; display: flex; direction: ltr; transition: transform .28s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+.st-track.at-notes { transform: translateX(-50%); }
+.st-track > section { flex: 0 0 50%; width: 50%; }
+@media (prefers-reduced-motion: reduce) { .st-track { transition: none; } }
 .st-bible { flex: 1 1 50%; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .st-body.wide .st-bible, .st-body.wide .st-side { margin: 12px 0 12px 12px; }
 .st-body.wide .st-side { margin: 12px 12px 12px 0; }
 .st-body.wide .st-bible { background: var(--surface); border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.06); flex-grow: 0; flex-shrink: 0; }
 .st-side { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
-.st-body.stacked .st-bible:only-child, .st-body.stacked .st-side:only-child { flex: 1; }
-.st-body.stacked .st-bible { flex-grow: 0; flex-shrink: 0; }
 
 .st-nav { flex: none; display: flex; align-items: center; gap: 6px; padding: 8px 10px 4px; }
 .st-place {
@@ -55,8 +58,6 @@ html.studying, html.studying body { overflow: hidden; }
 
 .st-handle { flex: none; width: 16px; display: grid; place-items: center; cursor: col-resize; touch-action: none; }
 .st-handle i { width: 5px; height: 56px; border-radius: 3px; background: var(--line); }
-.st-handle.flat { width: auto; height: 22px; cursor: row-resize; border-top: 1px solid var(--line); }
-.st-handle.flat i { width: 56px; height: 5px; }
 .st-handle:hover i { background: var(--muted); }
 
 .st-paper { flex: 1; min-height: 0; overflow-y: auto; background: var(--surface); padding: 22px clamp(18px, 4vw, 40px) 60px; overscroll-behavior: contain; }
