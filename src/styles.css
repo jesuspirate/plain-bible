@@ -1717,3 +1717,8 @@ dialog.sheet[open]::backdrop { animation: sb-fade .22s ease-out; }
 .miss-verse h2 { padding: 0 48px; }
 .miss-close { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; }
 :root[dir='rtl'] .miss-close { right: auto; left: 10px; }
+/* Study pages in Saved → Notes */
+.saved-sub { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; font: 600 15px var(--sans); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.study-name { font: 600 18px var(--serif); }
+.study-when { margin: 2px 0 0; font-size: 14px; }
+.study-first { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

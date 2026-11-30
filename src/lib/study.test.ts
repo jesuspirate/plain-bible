@@ -82,3 +82,16 @@ describe('simple editing', () => {
     expect(nextMark('plain')).toBeUndefined()
   })
 })
+
+import { pageName } from './study'
+describe('page names', () => {
+  it('uses the title, else the day, with the time when the day has two pages', () => {
+    const a = { id: 'a', title: '', c: new Date(2026, 10, 30, 9, 5).getTime() }
+    const b = { id: 'b', title: '', c: new Date(2026, 10, 30, 19, 40).getTime() }
+    const c = { id: 'c', title: 'Born again', c: new Date(2026, 10, 29).getTime() }
+    expect(pageName(c, [a, b, c], 'en-US')).toBe('Born again')
+    expect(pageName(a, [a, c], 'en-US')).toBe('Monday, November 30')
+    expect(pageName(a, [a, b, c], 'en-US')).toBe('Monday, November 30 · 9:05 AM')
+    expect(pageName(a, [a, { ...b, gone: true as const }], 'en-US')).toBe('Monday, November 30')
+  })
+})

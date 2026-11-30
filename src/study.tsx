@@ -4,7 +4,7 @@
 // written in the page open on the Bible side. Loaded only when opened.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { forwardRef } from 'preact/compat'
-import { useApp } from './state'
+import { go as goTo, readPath, useApp, useRoute } from './state'
 import { t, tn, locale } from './i18n'
 import { Bible } from './lib/data'
 import { BOOKS } from './lib/books'
@@ -13,11 +13,11 @@ import { plain } from './lib/text'
 import { findMentions, Mention } from './lib/notelinks'
 import {
   dropDraft, insertAt, isEmpty, keepDraft, linesOf, ListKind, matches, newPage, nextMark, quote, recoverDraft, STUDY_EVENT, StudyPage, studyPages,
-  toggleList,
+  toggleList, pageName, pageTime,
 } from './lib/study'
 import { syncStudy } from './lib/studySync'
 import { CheckIcon, CloseIcon, NoteIcon, SearchIcon, TrashIcon } from './icons'
-import { VerseText } from './ui'
+import { recentVersions, rememberVersion, VerseText, VersionPicker } from './ui'
 import { call, searchText } from './searchClient'
 import type { PageResponse, PageVerse, SearchResponse } from './search.worker'
 import './study.css'
@@ -52,7 +52,7 @@ function useWide() {
   return wide
 }
 
-export function Study({ start, onClose }: { start?: Place; onClose: () => void }) {
+export function Study({ start, pageId, onClose }: { start?: Place; pageId?: string; onClose: () => void }) {
   const { settings, data, byId } = useApp()
   const version = settings.version
   const info = byId.get(version)
@@ -151,29 +151,36 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
     if (p && isEmpty(p) && await studyPages.get(p.id)) await studyPages.remove(p.id)
   }
 
-  // Open: put back anything only the safety copy had, then the page you
-  // were just writing in, or a new one.
+  // Every page, for names ("Monday · 9:05 AM" when a day has two).
+  const [all, setAll] = useState<StudyPage[]>([])
+  const loadAll = () => { studyPages.list().then(setAll).catch(() => {}) }
+  useEffect(() => { addEventListener(STUDY_EVENT, loadAll); return () => removeEventListener(STUDY_EVENT, loadAll) }, [])
+
+  // Open: put back anything only the safety copy had, then your pages first
+  // (a page opened from Saved opens straight away; with no pages yet, a new one).
   useEffect(() => {
     let live = true
     ;(async () => {
       await recoverDraft().catch(() => {})
       const list = await studyPages.list().catch(() => [] as StudyPage[])
       if (!live) return
-      const recent = list[0] && Date.now() - list[0].t < RECENT_MS ? list[0] : undefined
-      const p = recent ?? newPage(placeKey(place))
+      setAll(list)
+      const chosen = pageId ? list.find(p => p.id === pageId) : undefined
+      const p = chosen ?? newPage(placeKey(place))
       cur.current = p
       setPage(p)
-      const at = recent && parsePlace(recent.at)
-      if (at && !start) setPlace(at)
+      if (chosen) {
+        const at = parsePlace(chosen.at)
+        if (at) setPlace(at)
+        if (!wide) setMode('notes')
+      } else {
+        // Your pages first; with none yet, straight to a new one.
+        if (list.length) setListing(true)
+        if (!wide) setMode('notes')
+      }
       if (!(await syncStudy()) || !live) return
-      // Pages written on your other devices came in: the one you were just
-      // writing in there opens here, if nothing is written here yet.
-      const now = cur.current, newest = (await studyPages.list().catch(() => []))[0]
-      if (now && isEmpty(now) && newest && newest.id !== now.id && Date.now() - newest.t < RECENT_MS) {
-        cur.current = newest; setPage(newest)
-        const at = parsePlace(newest.at)
-        if (at && !start) setPlace(at)
-      } else reload()
+      loadAll()
+      reload()
     })()
     return () => { live = false }
   }, [])
@@ -224,6 +231,8 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
   const [place, setPlaceState] = useState<Place>(() => start ?? { book: 'John', chapter: 1 })
   const [bible, setBible] = useState<Bible>()
   const [lit, setLit] = useState<number[]>([])
+  /** Verses tapped to bring into the page together. */
+  const [picked, setPicked] = useState<number[]>([])
   const versesBox = useRef<HTMLDivElement>(null)
   const scrollTo = useRef<number>()
   const [moved, setMoved] = useState(0)
@@ -232,6 +241,7 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
     scrollTo.current = verse
     setMoved(m => m + 1)
     setLit(verse ? Array.from({ length: Math.max(1, (upTo ?? verse) - verse + 1) }, (_, i) => verse + i) : [])
+    setPicked([])
     setPlaceState(p)
     if (cur.current && cur.current.at !== placeKey(p) && !isEmpty(cur.current)) change({ at: placeKey(p) })
   }
@@ -268,6 +278,7 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
     const q = text.trim()
     if (!q) return
     const r = /\d/.test(q) ? parseRef(q) : undefined
+    if (!wide) setMode('bible')
     if (r && bible?.books[r.book]?.[r.chapter - 1]) {
       setPlace({ book: r.book, chapter: r.chapter }, r.verse, r.verseEnd)
       setGoing(false); setGoText(''); setGoBad(false); setFound(undefined)
@@ -305,17 +316,30 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
   }
   const leaveSearch = () => { searchSeq.current++; setFound(undefined); setGoText('') }
 
-  /** A verse tapped: into the page, where the cursor was. */
-  const bring = (v: number) => {
-    const words = verses?.[v - 1]
-    if (!words || !cur.current) return
+  /** A verse tapped: picked, or not any more. */
+  const pick = (v: number) => setPicked(p => p.includes(v) ? p.filter(x => x !== v) : [...p, v].sort((a, b) => a - b))
+  /** The picked verses as runs of neighbours: [[3,4,5],[8]]. */
+  const runs = useMemo(() => picked.reduce<number[][]>((out, v) => {
+    const last = out[out.length - 1]
+    if (last && v === last[last.length - 1] + 1) last.push(v); else out.push([v])
+    return out
+  }, []), [picked])
+  const pickedRef = runs.map(r => formatRef({ book: place.book, chapter: place.chapter, verse: r[0], ...(r.length > 1 ? { verseEnd: r[r.length - 1] } : {}) })).join(', ')
+  /** The picked verses into the page, where the cursor was: each run of
+   *  neighbours as one quote with where it's from. */
+  const bring = () => {
+    if (!verses || !cur.current || !runs.length) return
+    const piece = runs.map(r => quote(r.map(v => plain(verses[v - 1] ?? '')).join(' '),
+      formatRef({ book: place.book, chapter: place.chapter, verse: r[0], ...(r.length > 1 ? { verseEnd: r[r.length - 1] } : {}) }))).join('\n')
     const text = cur.current.text
     const at = caret.current ?? text.length
-    const out = insertAt(text, at, quote(plain(words), formatRef({ book: place.book, chapter: place.chapter, verse: v })))
+    const out = insertAt(text, at, piece)
     change({ text: out.text, at: placeKey(place) }, 'step')
     caret.current = out.caret
-    setLit([v])
-    setFlash(v)
+    setLit(picked)
+    setFlash(picked[0])
+    setPicked([])
+    if (listing) setListing(false)
     if (!wide) setMode('notes')
     requestAnimationFrame(() => {
       const a = area.current
@@ -497,7 +521,8 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
   useEffect(() => {
     const vv = window.visualViewport, el = root.current
     if (!vv || !el) return
-    const fit = () => { el.style.height = `${vv.height}px`; el.style.transform = `translateY(${vv.offsetTop}px)` }
+    // `top`, not a transform: a moved layer can draw its words soft while they scroll.
+    const fit = () => { el.style.height = `${Math.round(vv.height)}px`; el.style.top = `${Math.round(vv.offsetTop)}px` }
     fit()
     vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit)
     return () => { vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit) }
@@ -509,6 +534,7 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
       if (e.key !== 'Escape') return
       if (going) { setGoing(false); setGoBad(false) }
       else if (found) leaveSearch()
+      else if (picked.length) setPicked([])
       else if (listing) setListing(false)
     }
     addEventListener('keydown', esc)
@@ -531,26 +557,39 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
   /** The track is laid out left to right; each side keeps the app's own direction. */
   const uiDir = document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr'
 
+  /** The search box at the top: study mode's own, on every screen. */
+  const searchBox = (
+    <div class="st-search">
+      {going
+        ? <form class="st-go" role="search" onSubmit={e => { e.preventDefault(); go() }}>
+            <SearchIcon size={20} />
+            <input autoFocus type="search" enterKeyHint="search" class={goBad ? 'bad' : ''} value={goText} placeholder={t('Search')}
+              aria-label={t('Search')} onInput={e => { setGoText((e.target as HTMLInputElement).value); setGoBad(false) }}
+              onBlur={() => { if (!goText.trim()) setGoing(false) }} />
+          </form>
+        : <button class="st-place" onClick={() => { if (!found) setGoText(''); setGoing(true) }} aria-label={t('Search')}>
+            <SearchIcon size={20} />
+            <span class="st-place-t">{found ? found.q : formatRef(place)}</span>
+          </button>}
+      {found && !going
+        ? <button class="st-clear" onClick={leaveSearch} aria-label={t('Close')}><CloseIcon size={20} /></button>
+        : !going && <Switch version={version} place={place} />}
+    </div>
+  )
+  const arrows = (which: 'back' | 'on') => which === 'back'
+    ? <button class="st-round" disabled={!hasPrev || !!found} onClick={() => step(-1)} aria-label={t('Previous')}><Chevron back /></button>
+    : <button class="st-round" disabled={!hasNext || !!found} onClick={() => step(1)} aria-label={t('Next')}><Chevron /></button>
+  const undoBtn = (
+    <button class="st-round soft" disabled={!canUndo || listing} onMouseDown={e => e.preventDefault()} onClick={undo} aria-label={t('Undo')} title={t('Undo')}><UndoIcon /></button>
+  )
+
   const biblePane = (
     <section class="st-bible" style={wide ? { flexBasis: `${split * 100}%` } : undefined} dir={wide ? undefined : uiDir} aria-label={t('Bible')} aria-hidden={!wide && mode !== 'bible'} inert={!wide && mode !== 'bible'}>
-      <div class="st-nav">
-        {!found && <button class="st-round" disabled={!hasPrev} onClick={() => step(-1)} aria-label={t('Previous')}><Chevron back /></button>}
-        {going
-          ? <form class="st-go" role="search" onSubmit={e => { e.preventDefault(); go() }}>
-              <SearchIcon size={20} />
-              <input autoFocus type="search" enterKeyHint="search" class={goBad ? 'bad' : ''} value={goText} placeholder={t('Search')}
-                aria-label={t('Search')} onInput={e => { setGoText((e.target as HTMLInputElement).value); setGoBad(false) }}
-                onBlur={() => { if (!goText.trim()) setGoing(false) }} />
-            </form>
-          : <button class="st-place" onClick={() => { if (!found) setGoText(''); setGoing(true) }} aria-label={t('Search')}>
-              <SearchIcon size={20} />
-              <span class="st-place-t">{found ? found.q : formatRef(place)}</span>
-              {!found && <span class="st-ver">{version}</span>}
-            </button>}
-        {found
-          ? <button class="st-round soft" onClick={leaveSearch} aria-label={t('Close')}><CloseIcon size={22} /></button>
-          : <button class="st-round" disabled={!hasNext} onClick={() => step(1)} aria-label={t('Next')}><Chevron /></button>}
-      </div>
+      {wide && !found && <div class="st-nav">
+        {arrows('back')}
+        <span class="st-chap">{formatRef(place)}</span>
+        {arrows('on')}
+      </div>}
       {found && <div class="st-verses st-found" dir={dir} lang={info?.lang}>
         {found.busy && <p class="muted center">{found.busy}</p>}
         {found.error && <p class="muted center">{found.error}</p>}
@@ -567,15 +606,27 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
         {found.hits && found.shown.length > 0 && found.shown.length < found.hits.length / 4 &&
           <button class="more" onClick={() => more(found.q, found.hits!, found.shown.length)}>{t('Show more ({n} left)', { n: found.hits.length / 4 - found.shown.length })}</button>}
       </div>}
-      <div class="st-verses" ref={versesBox} dir={dir} lang={info?.lang} hidden={!!found}>
-        {!verses ? <p class="muted center">{t('Loading…')}</p> : verses.map((v, i) => v && (
-          <p key={i} data-v={i + 1} class={'st-v' + (lit.includes(i + 1) ? ' lit' : '') + (flash === i + 1 ? ' flash' : '')}>
-            <button class="st-vbtn" onMouseDown={e => { if (typing.current) e.preventDefault() }} onClick={() => bring(i + 1)}>
-              <sup>{i + 1}</sup>{plain(v)}
-            </button>
-          </p>
-        ))}
+      <div class={'st-verses' + (wide ? '' : ' flow')} ref={versesBox} dir={dir} lang={info?.lang} hidden={!!found}>
+        {!verses ? <p class="muted center">{t('Loading…')}</p> : wide
+          // A big screen: one verse a line.
+          ? verses.map((v, i) => v && (
+              <p key={i} data-v={i + 1} class={verseClass(i + 1)}>
+                <button class="st-vbtn" aria-pressed={picked.includes(i + 1)} onMouseDown={e => { if (typing.current) e.preventDefault() }} onClick={() => pick(i + 1)}>
+                  <sup>{i + 1}</sup>{plain(v)}
+                </button>
+              </p>))
+          // A phone: the chapter flows as in the reader.
+          : <p class="st-para">{verses.map((v, i) => v && (
+              <span key={i} data-v={i + 1} class={verseClass(i + 1)} role="button" tabIndex={0} aria-pressed={picked.includes(i + 1)}
+                onClick={() => pick(i + 1)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i + 1) } }}>
+                <sup>{i + 1}</sup>{plain(v)}{' '}
+              </span>))}</p>}
       </div>
+      {picked.length > 0 && !found && <div class="st-pickbar">
+        <button class="primary st-bring" onMouseDown={e => e.preventDefault()} onClick={bring}>
+          <span>{t('Add to notes')}</span><small>{pickedRef}</small></button>
+        <button class="st-round soft" onClick={() => setPicked([])} aria-label={t('Clear selection')} title={t('Clear selection')}><CloseIcon size={22} /></button>
+      </div>}
     </section>
   )
 
@@ -584,18 +635,19 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
       aria-label={t('Drag to make either side wider')} onPointerDown={drag as never} onKeyDown={nudge as never}><i /></div>
   )
 
+  const name = page ? pageName(page, all.some(p => p.id === page.id) ? all : [...all, page], locale()) : ''
   const pagePane = (
     <section class="st-side" ref={side} dir={wide ? undefined : uiDir} aria-label={t('Notes')} aria-hidden={!wide && mode !== 'notes'} inert={!wide && mode !== 'notes'}>
-      {listing ? <PageList current={page?.id} onOpen={openPage} onNew={startNew} onClose={() => setListing(false)} />
+      {listing ? <PageList current={page?.id} onOpen={openPage} onNew={startNew} />
         : page && <div class="st-paper">
           {page.earlier && <Earlier page={page} onSwap={() => {
             const e = page.earlier!
             change({ title: e.title, text: e.text, earlier: { title: page.title, text: page.text, t: page.t } })
           }} onDrop={() => change({ earlier: undefined })} />}
-          <input class="st-title" value={page.title} placeholder={day(page.c)} enterKeyHint="next"
+          <input class="st-title" value={page.title} placeholder={name} enterKeyHint="next"
             onInput={e => change({ title: (e.target as HTMLInputElement).value })}
             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); area.current?.focus() } }} />
-          <p class="st-meta">{page.title ? day(page.c) : ' '}</p>
+          <p class="st-meta">{page.title ? `${day(page.c)} · ${pageTime(page.c, locale())}` : ' '}</p>
           <AutoArea ref={area} value={page.text} placeholder={t('Write here. Tap a verse to bring it in.')}
             onInput={v => change({ text: v })} onCaret={c => { caret.current = c }} onFocus={on => { typing.current = on }} onSel={onSel} />
           {sel && <div class="st-tools" role="toolbar" aria-label={t('Notes')} onMouseDown={e => e.preventDefault()}>
@@ -616,25 +668,80 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
   return (
     <div class="study" ref={root} role="dialog" aria-modal="true" aria-label={t('Study mode')}>
       <div class="st-top">
-        <button class={'st-round soft' + (listing ? ' on' : '')} onClick={() => listing ? setListing(false) : flush().then(() => setListing(true))}
+        <button class={'st-round soft' + (listing ? ' on' : '')} onClick={() => listing ? setListing(false) : flush().then(() => { loadAll(); setListing(true); if (!wide) setMode('notes') })}
           aria-label={t('Your pages')} title={t('Your pages')}><NoteIcon size={24} /></button>
-        {!wide && <div class="st-seg" role="tablist">
-          {([['bible', t('Bible')], ['notes', t('Notes')]] as [Mode, string][]).map(([m, label]) =>
-            <button role="tab" aria-selected={mode === m} class={mode === m ? 'on' : ''} onClick={() => m === 'notes' ? toNotes() : setMode(m)}>{label}</button>)}
-        </div>}
-        {(wide || mode === 'notes') && !listing && page &&
-          <button class="st-round soft" disabled={!canUndo} onMouseDown={e => e.preventDefault()} onClick={undo} aria-label={t('Undo')} title={t('Undo')}><UndoIcon /></button>}
-        <span class="st-sp" />
-        {wide && <span class="st-saved" aria-live="polite">{saved ? <><CheckIcon size={18} /> {t('Saved')}</> : ' '}</span>}
+        {wide && undoBtn}
+        {searchBox}
+        {wide && <span class="st-saved" aria-live="polite">{saved ? <><CheckIcon size={18} /> {t('Saved')}</> : ' '}</span>}
         {canFull && wide && <button class="st-round soft" onClick={toggleFull} aria-label={full ? t('Leave full screen') : t('Full screen')} title={full ? t('Leave full screen') : t('Full screen')}>
           <FullIcon out={full} /></button>}
         <button class="close-btn" onClick={close} aria-label={t('Close')}><CloseIcon size={24} /></button>
       </div>
+      {!wide && <div class="st-sub">
+        {mode === 'bible' ? arrows('back') : undoBtn}
+        <div class="st-seg" role="tablist">
+          {([['bible', t('Bible')], ['notes', t('Notes')]] as [Mode, string][]).map(([m, label]) =>
+            <button role="tab" aria-selected={mode === m} class={mode === m ? 'on' : ''} onClick={() => m === 'notes' ? toNotes() : setMode(m)}>{label}</button>)}
+        </div>
+        {mode === 'bible' ? arrows('on') : <span class="st-gap" />}
+      </div>}
       {wide
         ? <div class="st-body wide" ref={body}>{biblePane}{handle}{pagePane}</div>
         : <div class="st-body one" ref={body}>
             <div class={'st-track' + (mode === 'notes' ? ' at-notes' : '')} ref={track}>{biblePane}{pagePane}</div>
           </div>}
+    </div>
+  )
+
+  function verseClass(v: number) {
+    return 'st-v' + (picked.includes(v) ? ' picked' : lit.includes(v) ? ' lit' : '') + (flash === v ? ' flash' : '')
+  }
+}
+
+/** The Bible you read, beside the place in the search box. A tap goes to the
+ *  one you read before (and back again); press and hold, or right-click, for
+ *  your Bibles and the full list. Your pick becomes your Bible, as anywhere. */
+function Switch({ version, place }: { version: string; place: Place }) {
+  const { settings, update, byId } = useApp()
+  const route = useRoute()
+  const [open, setOpen] = useState(false)
+  const [all, setAllOpen] = useState(false)
+  const hold = useRef<{ timer: number; fired: boolean }>()
+  const box = useRef<HTMLDivElement>(null)
+  const before = recentVersions().find(id => id !== version && byId.has(id))
+  const yours = [...new Set([version, ...recentVersions(), ...settings.myVersions])].filter(id => byId.has(id)).slice(0, 5)
+  const choose = (v: string) => {
+    setOpen(false)
+    if (v === version) return
+    rememberVersion(version); rememberVersion(v)
+    update({ version: v, parallel: settings.parallel.filter(id => id !== v) })
+    // The reader behind follows, so closing study mode shows the same Bible.
+    if (route.path[0] === 'read') goTo(readPath(v, place.book, place.chapter), true)
+  }
+  useEffect(() => {
+    if (!open) return
+    const away = (e: Event) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
+    addEventListener('pointerdown', away)
+    return () => removeEventListener('pointerdown', away)
+  }, [open])
+  return (
+    <div class="st-switch" ref={box}>
+      <button type="button" class={'st-ver' + (open ? ' on' : '')} aria-expanded={open}
+        aria-label={before ? t('Switch to {version}. Hold for your Bibles', { version: before }) : t('Bible versions')}
+        title={before ? t('Switch to {version} · hold for more', { version: before }) : t('Bible versions')}
+        onPointerDown={() => { hold.current = { fired: false, timer: window.setTimeout(() => { hold.current!.fired = true; setOpen(true) }, 450) } }}
+        onPointerUp={() => clearTimeout(hold.current?.timer)} onPointerLeave={() => clearTimeout(hold.current?.timer)}
+        onContextMenu={e => { e.preventDefault(); clearTimeout(hold.current?.timer); setOpen(true) }}
+        onClick={() => { const held = hold.current?.fired; hold.current = undefined; if (held) return; if (before && !open) choose(before); else setOpen(o => !o) }}>
+        {version}
+      </button>
+      {open && <div class="st-peek" role="menu">
+        {yours.map(id => <button role="menuitemradio" aria-checked={id === version} class={id === version ? 'on' : ''} onClick={() => choose(id)}>
+          <strong>{id}</strong><span>{byId.get(id)?.name}</span></button>)}
+        <button role="menuitem" class="st-all" onClick={() => { setOpen(false); setAllOpen(true) }}>{t('All {n} versions, by language', { n: byId.size })}</button>
+      </div>}
+      {all && <VersionPicker title={t('Bible versions')} selected={[version]} startAll onClose={() => setAllOpen(false)}
+        onChange={ids => { if (ids[0]) choose(ids[0]); setAllOpen(false) }} />}
     </div>
   )
 }
@@ -716,7 +823,7 @@ function Earlier({ page, onSwap, onDrop }: { page: StudyPage; onSwap: () => void
 }
 
 /** Your study pages: a new one, a find box, and the list, newest first. */
-function PageList({ current, onOpen, onNew, onClose }: { current?: string; onOpen: (p: StudyPage) => void; onNew: () => void; onClose: () => void }) {
+function PageList({ current, onOpen, onNew }: { current?: string; onOpen: (p: StudyPage) => void; onNew: () => void }) {
   const [pages, setPages] = useState<StudyPage[]>()
   const [find, setFind] = useState('')
   const [asking, setAsking] = useState<string>()
@@ -727,7 +834,6 @@ function PageList({ current, onOpen, onNew, onClose }: { current?: string; onOpe
     <div class="st-list">
       <div class="st-list-top">
         <button class="st-new primary" onClick={onNew}><PlusIcon /> {t('New page')}</button>
-        <button class="close-btn" onClick={onClose} aria-label={t('Close')}><CloseIcon size={24} /></button>
       </div>
       {(pages?.length ?? 0) > 1 && <input class="st-find" type="search" value={find} placeholder={t('Find in your pages')} aria-label={t('Find in your pages')}
         onInput={e => setFind((e.target as HTMLInputElement).value)} />}

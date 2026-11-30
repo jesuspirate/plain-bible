@@ -190,3 +190,17 @@ export function nextMark(line: string): { mark: string } | { end: true } | undef
   if (!m[5].trim()) return { end: true }
   return { mark: m[1] + (m[3] ? `${+m[3] + 1}${m[4]} ` : `${m[2]} `) }
 }
+
+// ---- names ----------------------------------------------------------------------
+
+export const pageDay = (ms: number, loc?: string) => new Date(ms).toLocaleDateString(loc, { weekday: 'long', month: 'long', day: 'numeric' })
+export const pageTime = (ms: number, loc?: string) => new Date(ms).toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' })
+const sameDate = (a: number, b: number) => new Date(a).toDateString() === new Date(b).toDateString()
+
+/** What a page is called: its title, or the day it was started, with the
+ *  time too when another page was started that same day. */
+export function pageName(p: Pick<StudyPage, 'id' | 'title' | 'c'>, all: Pick<StudyPage, 'id' | 'c' | 'gone'>[], loc?: string): string {
+  if (p.title.trim()) return p.title.trim()
+  const twin = all.some(o => o.id !== p.id && !o.gone && sameDate(o.c, p.c))
+  return twin ? `${pageDay(p.c, loc)} · ${pageTime(p.c, loc)}` : pageDay(p.c, loc)
+}

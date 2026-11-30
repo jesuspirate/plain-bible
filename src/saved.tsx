@@ -5,12 +5,13 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import { Bible } from './lib/data'
 import { afterUsing, colorsByUse, compareKeys, hasContent, Mark, Marks, notesOf, PALETTE, parseKey, tidy } from './lib/marks'
 import { CheckMark, NotesSheet, NotesTarget, verseRanges } from './reader'
-import { BookmarkIcon, EditIcon, HighlightIcon, NoteIcon, TrashIcon } from './icons'
+import { BookmarkIcon, EditIcon, HighlightIcon, NoteIcon, StudyIcon, TrashIcon } from './icons'
 import { bookName } from './lib/books'
 import { plain } from './lib/text'
 import { inMacApp } from './lib/install'
-import { readPath, useApp } from './state'
-import { N_, t } from './i18n'
+import { openStudy, readPath, useApp } from './state'
+import type { StudyPage } from './lib/study'
+import { locale, N_, t } from './i18n'
 
 const PAGE = 60
 /** How many cards the lists beside yours show, ready to slide in. */
@@ -80,7 +81,17 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
     return notesOf(marks[key]).map(x => ({ ...x, key, book: r.book, chapter: r.chapter, verses: x.v ?? [r.verse] }))
   }), [keys])
   const bookmarks = useMemo(() => bookmarkRuns(keys, marks), [keys])
-  const counts: Record<Tab, number> = { highlights: runs.length, notes: notes.length, bookmarks: bookmarks.length }
+  // Study pages are notes too: listed first under Notes, each opening in
+  // study mode. Their code loads only once Saved is open.
+  const [studies, setStudies] = useState<StudyPage[]>([])
+  const studyLib = useRef<typeof import('./lib/study')>()
+  useEffect(() => {
+    let live = true
+    const load = () => studyLib.current?.studyPages.list().then(l => { if (live) setStudies(l) }).catch(() => {})
+    import('./lib/study').then(m => { studyLib.current = m; load(); addEventListener(m.STUDY_EVENT, load) }).catch(() => {})
+    return () => { live = false; if (studyLib.current) removeEventListener(studyLib.current.STUDY_EVENT, load) }
+  }, [])
+  const counts: Record<Tab, number> = { highlights: runs.length, notes: notes.length + studies.length, bookmarks: bookmarks.length }
 
   const [tab, setTabState] = useState<Tab>(() => {
     let last: string | null = null
@@ -286,7 +297,7 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
     setUndo(undefined)
   }
 
-  if (!keys.length) {
+  if (!keys.length && !studies.length) {
     return (
       <div class="saved">
         {!onImport && <h1>{t('Saved')}</h1>}
@@ -381,9 +392,27 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
     const q = fold(f.trim())
     const list = notes.filter(x => !q || fold(x.n).includes(q) || fold(refOf(x.book, x.chapter, x.verses)).includes(q))
     if (recent) list.sort((a, b) => b.t - a.t)
+    const pages = studies.filter(p => !q || fold(p.title + '\n' + p.text).includes(q))
+    const lib = studyLib.current
     body = <>
-      {notes.length > 3 && tools(t('Find in your notes'), active)}
-      {!list.length && <p class="muted">{t('No note has “{words}” in it.', { words: f.trim() })}</p>}
+      {notes.length + studies.length > 3 && tools(t('Find in your notes'), active)}
+      {!list.length && !pages.length && f.trim() && <p class="muted">{t('No note has “{words}” in it.', { words: f.trim() })}</p>}
+      {pages.length > 0 && lib && <>
+        <h2 class="saved-sub"><StudyIcon size={22} /> {t('Study pages')}</h2>
+        <ol class="saved-list">
+          {pages.slice(0, lim).map(p => (
+            <li class="go study-card" onClick={() => openStudy(p.id)}>
+              <div class="saved-head">
+                <strong class="study-name">{lib.pageName(p, studies, locale())}</strong>
+                <span class="spacer" />
+                <button class="saved-act" onClick={e => { e.stopPropagation(); openStudy(p.id) }}><EditIcon size={20} />{t('Edit')}</button>
+              </div>
+              {p.title.trim() && <p class="muted study-when">{lib.pageDay(p.c, locale())} · {lib.pageTime(p.c, locale())}</p>}
+              {p.text.trim() && <p class="saved-note study-first">{p.text.trim().split('\n').slice(0, 3).join('\n').slice(0, 280)}</p>}
+            </li>
+          ))}
+        </ol>
+      </>}
       <ol class="saved-list">
         {list.slice(0, lim).map(x => {
           const open = () => setEditing({ key: x.key, verses: x.verses, start: { key: x.key, id: x.id } })
