@@ -259,16 +259,6 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
     scrollTo.current = undefined
   }, [moved, place.book, place.chapter, !!verses])
 
-  const step = (by: 1 | -1) => {
-    if (!bible) return
-    const n = bible.books[place.book]?.length ?? 0
-    if (place.chapter + by >= 1 && place.chapter + by <= n) return setPlace({ book: place.book, chapter: place.chapter + by })
-    const i = books.indexOf(place.book) + by
-    if (i < 0 || i >= books.length) return
-    setPlace({ book: books[i], chapter: by > 0 ? 1 : bible.books[books[i]].length })
-  }
-  const hasPrev = !!bible && (place.chapter > 1 || books.indexOf(place.book) > 0)
-  const hasNext = !!bible && (place.chapter < (bible.books[place.book]?.length ?? 0) || books.indexOf(place.book) < books.length - 1)
 
   const [going, setGoing] = useState(false)
   /** The books and chapters, under the search box. */
@@ -585,9 +575,6 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
         : !going && <Switch version={version} place={place} />}
     </div>
   )
-  const arrows = (which: 'back' | 'on') => which === 'back'
-    ? <button class="st-round" disabled={!hasPrev || !!found} onClick={() => step(-1)} aria-label={t('Previous')}><Chevron back /></button>
-    : <button class="st-round" disabled={!hasNext || !!found} onClick={() => step(1)} aria-label={t('Next')}><Chevron /></button>
   const undoBtn = (
     <button class="st-round soft" disabled={!canUndo || listing} onMouseDown={e => e.preventDefault()} onClick={undo} aria-label={t('Undo')} title={t('Undo')}><UndoIcon /></button>
   )
@@ -596,9 +583,7 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
   const biblePane = (
     <section class="st-bible" style={wide ? { flexBasis: `${split * 100}%` } : undefined} dir={wide ? undefined : uiDir} aria-label={t('Bible')} aria-hidden={!wide && mode !== 'bible'} inert={!wide && mode !== 'bible'}>
       {wide && !found && <div class="st-nav">
-        {arrows('back')}
         <button class="st-chap" onClick={() => browse ? setBrowse(false) : openBrowse()} aria-expanded={browse}>{formatRef(place)}</button>
-        {arrows('on')}
       </div>}
       {showBooks && bible && <BookPicker bible={bible} place={place} onPick={p => { setPlace(p); setBrowse(false); setGoing(false); setGoText('') }} />}
       {found && !showBooks && <div class="st-verses st-found" dir={dir} lang={info?.lang}>
@@ -689,12 +674,12 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
         <button class="close-btn" onClick={close} aria-label={t('Close')}><CloseIcon size={24} /></button>
       </div>
       {!wide && <div class="st-sub">
-        {mode === 'bible' ? arrows('back') : undoBtn}
+        {mode === 'bible' ? <span class="st-gap" /> : undoBtn}
         <div class="st-seg" role="tablist">
           {([['bible', t('Bible')], ['notes', t('Notes')]] as [Mode, string][]).map(([m, label]) =>
             <button role="tab" aria-selected={mode === m} class={mode === m ? 'on' : ''} onClick={() => m === 'notes' ? toNotes() : setMode(m)}>{label}</button>)}
         </div>
-        {mode === 'bible' ? arrows('on') : <span class="st-gap" />}
+        <span class="st-gap" />
       </div>}
       {wide
         ? <div class="st-body wide" ref={body}>{biblePane}{handle}{pagePane}</div>
@@ -877,7 +862,9 @@ function BookPicker({ bible, place, onPick }: { bible: Bible; place: Place; onPi
 function PageList({ current, onOpen, onNew }: { current?: string; onOpen: (p: StudyPage) => void; onNew: () => void }) {
   const [pages, setPages] = useState<StudyPage[]>()
   const [find, setFind] = useState('')
+  // Deleting asks twice: "Delete this page?", then "Are you sure?".
   const [asking, setAsking] = useState<string>()
+  const [sure, setSure] = useState(false)
   const load = () => { studyPages.list().then(setPages).catch(() => setPages([])) }
   useEffect(() => { load(); addEventListener(STUDY_EVENT, load); return () => removeEventListener(STUDY_EVENT, load) }, [])
   const shown = (pages ?? []).filter(p => !find.trim() || matches(p, find))
@@ -891,11 +878,13 @@ function PageList({ current, onOpen, onNew }: { current?: string; onOpen: (p: St
       {pages && !shown.length && <p class="muted center">{find ? t('Nothing found.') : t('No pages yet.')}</p>}
       {shown.map(p => asking === p.id
         ? <div class="confirm-card danger" role="alertdialog">
-            <p class="confirm-title"><strong>{t('Delete this page?')}</strong></p>
-            <p>{t('It can’t be brought back.')}</p>
+            <p class="confirm-title"><strong>{sure ? t('Are you sure?') : t('Delete this page?')}</strong></p>
+            <p>{sure ? t('It can’t be brought back.') : <strong>{p.title || day(p.c)}</strong>}</p>
             <div class="st-two">
-              <button class="st-del" onClick={() => { setAsking(undefined); studyPages.remove(p.id).then(() => { syncStudy(); if (p.id === current) onNew() }) }}>{t('Delete')}</button>
-              <button class="primary" onClick={() => setAsking(undefined)}>{t('Keep')}</button>
+              {sure
+                ? <button class="st-del" onClick={() => { setAsking(undefined); setSure(false); studyPages.remove(p.id).then(() => { syncStudy(); if (p.id === current) onNew() }) }}>{t('Delete for good')}</button>
+                : <button class="st-del" onClick={() => setSure(true)}>{t('Delete')}</button>}
+              <button class="primary" onClick={() => { setAsking(undefined); setSure(false) }}>{t('Keep')}</button>
             </div>
           </div>
         : <div class={'st-card' + (p.id === current ? ' here' : '')}>
@@ -904,16 +893,12 @@ function PageList({ current, onOpen, onNew }: { current?: string; onOpen: (p: St
               <span class="st-when">{p.title ? day(p.c) : new Date(p.t).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}</span>
               {p.text.trim() && <span class="st-first" dir="auto">{p.text.trim().split('\n')[0].slice(0, 140)}</span>}
             </button>
-            <button class="st-round" onClick={() => setAsking(p.id)} aria-label={t('Delete this page?')}><TrashIcon size={22} /></button>
+            <button class="st-round" onClick={() => { setAsking(p.id); setSure(false) }} aria-label={t('Delete this page?')}><TrashIcon size={22} /></button>
           </div>)}
     </div>
   )
 }
 
-const Chevron = ({ back }: { back?: boolean }) => (
-  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="st-chev">
-    <path d={back ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-)
 /** A curved arrow going back. */
 const UndoIcon = () => (
   <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">

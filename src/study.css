@@ -150,7 +150,6 @@ button.st-quiet-del { color: #b3261e; }
 .st-when { font: 500 14px var(--sans); color: var(--muted); }
 .st-first { font: 16px/1.4 var(--reading); color: var(--text); opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .st-list .confirm-card { margin: 0 0 10px; }
-.st-chev { display: block; }
 
 /* Hover only with a real pointer: on a phone a finger sliding past would
    leave verses and cards lit while it scrolls. */
