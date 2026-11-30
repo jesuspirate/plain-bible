@@ -88,9 +88,39 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
   }
   const soonSync = () => { clearTimeout(syncTimer.current); syncTimer.current = window.setTimeout(() => { flush().then(syncStudy) }, 4000) }
 
-  const change = (patch: Partial<StudyPage>) => {
+  // Undo: the page's earlier words, one step per pause in typing, per verse
+  // brought in, per list made. Kept while the page is open.
+  const hist = useRef<{ id: string; past: string[]; at: number }>({ id: '', past: [], at: 0 })
+  const [canUndo, setCanUndo] = useState(false)
+  const remember = (p: StudyPage, step: boolean) => {
+    const h = hist.current, now = Date.now()
+    if (h.id !== p.id) { h.id = p.id; h.past = []; h.at = 0 }
+    if (step || now - h.at > 1000) { h.past.push(p.text); if (h.past.length > 300) h.past.shift() }
+    h.at = step ? 0 : now
+    setCanUndo(true)
+  }
+  const undo = () => {
+    const p = cur.current, h = hist.current
+    if (!p || h.id !== p.id || !h.past.length) return
+    const was = p.text, back = h.past.pop()!
+    h.at = 0
+    setCanUndo(h.past.length > 0)
+    change({ text: back }, 'none')
+    // The cursor goes where the words changed.
+    let end = 0
+    while (end < back.length && end < was.length && back[back.length - 1 - end] === was[was.length - 1 - end]) end++
+    const at = back.length - end
+    caret.current = at
+    const a = area.current
+    if (a && document.activeElement === a) requestAnimationFrame(() => { a.setSelectionRange(at, at); showCaret(a, at) })
+  }
+
+  /** `how`: 'type' groups letters typed together into one undo step, 'step'
+   *  makes this change a step of its own, 'none' isn't remembered (undo). */
+  const change = (patch: Partial<StudyPage>, how: 'type' | 'step' | 'none' = 'type') => {
     const p = cur.current
     if (!p) return
+    if (how !== 'none' && patch.text !== undefined && patch.text !== p.text) remember(p, how === 'step')
     const next = { ...p, ...patch, t: Math.max(Date.now(), p.t + 1) }
     cur.current = next
     setPage(next)
@@ -107,6 +137,7 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
     await leaveIfEmpty()
     cur.current = p
     setPage(p)
+    setCanUndo(false)
     setListing(false)
     const at = parsePlace(p.at)
     if (at) setPlace(at)
@@ -281,7 +312,7 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
     const text = cur.current.text
     const at = caret.current ?? text.length
     const out = insertAt(text, at, quote(plain(words), formatRef({ book: place.book, chapter: place.chapter, verse: v })))
-    change({ text: out.text, at: placeKey(place) })
+    change({ text: out.text, at: placeKey(place) }, 'step')
     caret.current = out.caret
     setLit([v])
     setFlash(v)
@@ -380,7 +411,9 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
     const { start, end } = lastSel.current
     const { from, to } = linesOf(a.value, start, end)
     const block = toggleList(a.value.slice(from, to), kind)
+    hist.current.at = 0
     replaceRange(a, from, to, block)
+    hist.current.at = 0
     a.setSelectionRange(from, from + block.length)
     lastSel.current = { start: from, end: from + block.length }
   }
@@ -590,6 +623,8 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
             <button role="tab" aria-selected={mode === m} class={mode === m ? 'on' : ''} onClick={() => m === 'notes' ? toNotes() : setMode(m)}>{label}</button>)}
         </div>}
         <span class="st-sp" />
+        {(wide || mode === 'notes') && !listing && page &&
+          <button class="st-round soft" disabled={!canUndo} onMouseDown={e => e.preventDefault()} onClick={undo} aria-label={t('Undo')} title={t('Undo')}><UndoIcon /></button>}
         {wide && <span class="st-saved" aria-live="polite">{saved ? <><CheckIcon size={18} /> {t('Saved')}</> : ' '}</span>}
         {canFull && wide && <button class="st-round soft" onClick={toggleFull} aria-label={full ? t('Leave full screen') : t('Full screen')} title={full ? t('Leave full screen') : t('Full screen')}>
           <FullIcon out={full} /></button>}
@@ -722,6 +757,12 @@ const Chevron = ({ back }: { back?: boolean }) => (
   <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="st-chev">
     <path d={back ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
 )
+/** A curved arrow going back. */
+const UndoIcon = () => (
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+    <path d="M9 5L4.5 9.5 9 14M5 9.5h9.5a5 5 0 0 1 0 10H11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+)
+
 /** Lines with dots, or with numbers, in front. */
 const ListIcon = ({ numbers }: { numbers?: boolean }) => (
   <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
