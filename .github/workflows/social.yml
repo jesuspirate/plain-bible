@@ -117,7 +117,7 @@ jobs:
           lookup-only: true
       - name: Stop if both are done
         id: done
-        run: echo "both=${{ steps.x.outputs.cache-hit == 'true' && steps.fb.outputs.cache-hit == 'true' }}" >> "$GITHUB_OUTPUT"
+        run: echo "both=${{ steps.x.outputs.cache-hit == 'true' && (steps.fb.outputs.cache-hit == 'true' || vars.SOCIAL_FACEBOOK != 'on') }}" >> "$GITHUB_OUTPUT"
       - run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
         if: steps.done.outputs.both != 'true'
       - name: Post today's verse
@@ -127,8 +127,12 @@ jobs:
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
-          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          # Facebook is off unless the repository variable SOCIAL_FACEBOOK is
+          # "on": the Meta app can't go Live without business papers, and posts
+          # from an app that isn't Live are hidden from the public. Until then
+          # Facebook posts are scheduled by hand in Meta Business Suite.
+          FB_PAGE_ID: ${{ vars.SOCIAL_FACEBOOK == 'on' && secrets.FB_PAGE_ID || '' }}
+          FB_PAGE_TOKEN: ${{ vars.SOCIAL_FACEBOOK == 'on' && secrets.FB_PAGE_TOKEN || '' }}
           # Where the Facebook card's verse picture is kept (the sync service).
           SYNC_URL: ${{ vars.SYNC_URL || 'https://plain-bible-sync.wqk45tyy.workers.dev' }}
           DAY: ${{ steps.day.outputs.day }}
@@ -176,8 +180,8 @@ jobs:
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
-          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ vars.SOCIAL_FACEBOOK == 'on' && secrets.FB_PAGE_ID || '' }}
+          FB_PAGE_TOKEN: ${{ vars.SOCIAL_FACEBOOK == 'on' && secrets.FB_PAGE_TOKEN || '' }}
           SYNC_URL: ${{ vars.SYNC_URL || 'https://plain-bible-sync.wqk45tyy.workers.dev' }}
           # The typed day reaches the script as data, as in the jobs above.
           DATE: ${{ inputs.date }}
