@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { forwardRef } from 'preact/compat'
 import { useApp } from './state'
-import { t, locale } from './i18n'
+import { t, tn, locale } from './i18n'
 import { Bible } from './lib/data'
 import { BOOKS } from './lib/books'
 import { formatRef, parseRef } from './lib/refs'
@@ -15,7 +15,10 @@ import {
   dropDraft, insertAt, isEmpty, keepDraft, matches, newPage, quote, recoverDraft, STUDY_EVENT, StudyPage, studyPages,
 } from './lib/study'
 import { syncStudy } from './lib/studySync'
-import { CheckIcon, CloseIcon, NoteIcon, TrashIcon } from './icons'
+import { CheckIcon, CloseIcon, NoteIcon, SearchIcon, TrashIcon } from './icons'
+import { VerseText } from './ui'
+import { call, searchText } from './searchClient'
+import type { PageResponse, PageVerse, SearchResponse } from './search.worker'
 import './study.css'
 
 type Place = { book: string; chapter: number }
@@ -191,9 +194,11 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
   const [lit, setLit] = useState<number[]>([])
   const versesBox = useRef<HTMLDivElement>(null)
   const scrollTo = useRef<number>()
+  const [moved, setMoved] = useState(0)
   useEffect(() => { data.bible(version).then(setBible).catch(() => {}) }, [version])
   const setPlace = (p: Place, verse?: number, upTo?: number) => {
     scrollTo.current = verse
+    setMoved(m => m + 1)
     setLit(verse ? Array.from({ length: Math.max(1, (upTo ?? verse) - verse + 1) }, (_, i) => verse + i) : [])
     setPlaceState(p)
     if (cur.current && cur.current.at !== placeKey(p) && !isEmpty(cur.current)) change({ at: placeKey(p) })
@@ -210,7 +215,7 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
     if (el) box.scrollTop = Math.max(0, el.offsetTop - box.offsetTop - 16)
     else box.scrollTop = 0
     scrollTo.current = undefined
-  }, [place.book, place.chapter, !!verses])
+  }, [moved, place.book, place.chapter, !!verses])
 
   const step = (by: 1 | -1) => {
     if (!bible) return
@@ -226,12 +231,47 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
   const [going, setGoing] = useState(false)
   const [goText, setGoText] = useState('')
   const [goBad, setGoBad] = useState(false)
+  /** The box at the top: a passage goes there, words are searched for. */
   const go = () => {
-    const r = parseRef(goText)
-    if (!r || !bible?.books[r.book]?.[r.chapter - 1]) { setGoBad(true); return }
-    setPlace({ book: r.book, chapter: r.chapter }, r.verse, r.verseEnd)
-    setGoing(false); setGoText(''); setGoBad(false)
+    const q = goText.trim()
+    if (!q) return
+    const r = /\d/.test(q) ? parseRef(q) : undefined
+    if (r && bible?.books[r.book]?.[r.chapter - 1]) {
+      setPlace({ book: r.book, chapter: r.chapter }, r.verse, r.verseEnd)
+      setGoing(false); setGoText(''); setGoBad(false); setFound(undefined)
+      return
+    }
+    search(q)
   }
+
+  // ---- searching this Bible ----------------------------------------------------
+  const [found, setFound] = useState<{ q: string; hits?: number[]; shown: PageVerse[]; busy?: string; error?: string }>()
+  const searchSeq = useRef(0)
+  const PAGE = 40
+  const search = (q: string) => {
+    const n = ++searchSeq.current
+    setGoing(false); setGoBad(false)
+    setFound({ q, shown: [], busy: t('Searching…') })
+    const base = data.url(''), opts = settings.searchOptions, langs = [info?.lang ?? '']
+    call<SearchResponse>({ type: 'search', base, query: q, versions: [version], langs, options: opts }, m => { if (n === searchSeq.current) setFound(f => f && { ...f, busy: searchText(m) }) })
+      .then(res => {
+        if (n !== searchSeq.current) return
+        setFound({ q, hits: res.hits, shown: [], ...(res.hits.length ? {} : { error: t('Nothing found.') }) })
+        more(q, res.hits, 0, n)
+      })
+      .catch(e => { if (n === searchSeq.current) setFound({ q, shown: [], error: searchText(e.message) }) })
+  }
+  /** The next verses of what was found, with their words. */
+  const more = (q: string, hits: number[], from: number, n = searchSeq.current) => {
+    const total = hits.length / 4, to = Math.min(total, from + PAGE)
+    if (from >= to) return
+    const refs: [string, number, number, number][] = []
+    for (let i = from; i < to; i++) refs.push([BOOKS[hits[i * 4]].id, hits[i * 4 + 1], hits[i * 4 + 2], hits[i * 4 + 3]])
+    call<PageResponse>({ type: 'page', base: data.url(''), query: q, versions: [version], langs: [info?.lang ?? ''], options: settings.searchOptions, refs })
+      .then(res => { if (n === searchSeq.current) setFound(f => f && { ...f, shown: [...f.shown, ...res.verses] }) })
+      .catch(() => {})
+  }
+  const leaveSearch = () => { searchSeq.current++; setFound(undefined); setGoText('') }
 
   /** A verse tapped: into the page, where the cursor was. */
   const bring = (v: number) => {
@@ -251,12 +291,32 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
       if (document.activeElement !== a) (document.activeElement as HTMLElement | null)?.blur?.()
       a.setSelectionRange(out.caret, out.caret)
       // Keep the new lines in view without taking the keyboard out on a phone.
-      const lines = out.text.slice(0, out.caret).split('\n').length
-      const lh = parseFloat(getComputedStyle(a).lineHeight) || 30
-      const paper = a.closest('.st-paper') as HTMLElement | null
-      if (paper) paper.scrollTop = Math.max(0, a.offsetTop + lines * lh - paper.clientHeight / 2)
+      showCaret(a, out.caret)
     })
   }
+  /** Scroll the page so the line at `at` is in view. */
+  const showCaret = (a: HTMLTextAreaElement, at: number) => {
+    const lines = a.value.slice(0, at).split('\n').length
+    const lh = parseFloat(getComputedStyle(a).lineHeight) || 30
+    const paper = a.closest('.st-paper') as HTMLElement | null
+    if (paper) paper.scrollTop = Math.max(0, a.offsetTop + lines * lh - paper.clientHeight / 2)
+  }
+  /** Ready to write: the cursor after the last thing written. Called inside
+   *  the tap or swipe itself, so a phone brings its keyboard up. */
+  const side = useRef<HTMLElement>(null)
+  const writeAtEnd = () => {
+    const a = area.current
+    if (!a) return
+    if (side.current) side.current.inert = false
+    a.focus({ preventScroll: true })
+    const n = a.value.length
+    a.setSelectionRange(n, n)
+    caret.current = n
+    requestAnimationFrame(() => showCaret(a, n))
+  }
+  const toNotes = () => { setMode('notes'); writeAtEnd() }
+  // On a computer, the page is ready to write in as soon as it opens.
+  useEffect(() => { if (wide && page && !listing) requestAnimationFrame(writeAtEnd) }, [page?.id, listing])
   const [flash, setFlash] = useState<number>()
   useEffect(() => { if (flash) { const x = setTimeout(() => setFlash(undefined), 900); return () => clearTimeout(x) } }, [flash])
 
@@ -347,7 +407,7 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
       tr.style.transition = ''
       tr.style.transform = ''
       const w = el.clientWidth, fast = Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.4
-      if (dx < 0 && (dx < -w * 0.25 || fast) && modeNow.current === 'bible') setMode('notes')
+      if (dx < 0 && (dx < -w * 0.25 || fast) && modeNow.current === 'bible') toNotes()
       else if (dx > 0 && (dx > w * 0.25 || fast) && modeNow.current === 'notes') setMode('bible')
     }
     el.addEventListener('touchstart', start, { passive: true })
@@ -381,6 +441,7 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
     const esc = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
       if (going) { setGoing(false); setGoBad(false) }
+      else if (found) leaveSearch()
       else if (listing) setListing(false)
     }
     addEventListener('keydown', esc)
@@ -406,17 +467,40 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
   const biblePane = (
     <section class="st-bible" style={wide ? { flexBasis: `${split * 100}%` } : undefined} dir={wide ? undefined : uiDir} aria-label={t('Bible')} aria-hidden={!wide && mode !== 'bible'} inert={!wide && mode !== 'bible'}>
       <div class="st-nav">
-        <button class="st-round" disabled={!hasPrev} onClick={() => step(-1)} aria-label={t('Previous')}><Chevron back /></button>
+        {!found && <button class="st-round" disabled={!hasPrev} onClick={() => step(-1)} aria-label={t('Previous')}><Chevron back /></button>}
         {going
-          ? <form class="st-go" onSubmit={e => { e.preventDefault(); go() }}>
-              <input autoFocus enterKeyHint="go" class={goBad ? 'bad' : ''} value={goText} placeholder={formatRef({ book: 'John', chapter: 3, verse: 16 })}
-                aria-label={t('Go to a passage')} onInput={e => { setGoText((e.target as HTMLInputElement).value); setGoBad(false) }}
+          ? <form class="st-go" role="search" onSubmit={e => { e.preventDefault(); go() }}>
+              <SearchIcon size={20} />
+              <input autoFocus type="search" enterKeyHint="search" class={goBad ? 'bad' : ''} value={goText} placeholder={t('Search')}
+                aria-label={t('Search')} onInput={e => { setGoText((e.target as HTMLInputElement).value); setGoBad(false) }}
                 onBlur={() => { if (!goText.trim()) setGoing(false) }} />
             </form>
-          : <button class="st-place" onClick={() => setGoing(true)} title={t('Go to a passage')}>{formatRef(place)}<span class="st-ver">{version}</span></button>}
-        <button class="st-round" disabled={!hasNext} onClick={() => step(1)} aria-label={t('Next')}><Chevron /></button>
+          : <button class="st-place" onClick={() => { if (!found) setGoText(''); setGoing(true) }} aria-label={t('Search')}>
+              <SearchIcon size={20} />
+              <span class="st-place-t">{found ? found.q : formatRef(place)}</span>
+              {!found && <span class="st-ver">{version}</span>}
+            </button>}
+        {found
+          ? <button class="st-round soft" onClick={leaveSearch} aria-label={t('Close')}><CloseIcon size={22} /></button>
+          : <button class="st-round" disabled={!hasNext} onClick={() => step(1)} aria-label={t('Next')}><Chevron /></button>}
       </div>
-      <div class="st-verses" ref={versesBox} dir={dir} lang={info?.lang}>
+      {found && <div class="st-verses st-found" dir={dir} lang={info?.lang}>
+        {found.busy && <p class="muted center">{found.busy}</p>}
+        {found.error && <p class="muted center">{found.error}</p>}
+        {found.hits && found.hits.length > 0 && <p class="st-count"><strong>{(found.hits.length / 4).toLocaleString(locale())}</strong> {tn(found.hits.length / 4, 'verse', 'verses')}</p>}
+        {found.shown.map(v => {
+          const x = v.texts[0]
+          return (
+            <button class="st-hit" onClick={() => { setPlace({ book: v.book, chapter: v.chapter }, v.verse); leaveSearch() }}>
+              <strong>{formatRef(v)}</strong>
+              <span><VerseText raw={x?.text ?? ''} ranges={x?.ranges} /></span>
+            </button>
+          )
+        })}
+        {found.hits && found.shown.length > 0 && found.shown.length < found.hits.length / 4 &&
+          <button class="more" onClick={() => more(found.q, found.hits!, found.shown.length)}>{t('Show more ({n} left)', { n: found.hits.length / 4 - found.shown.length })}</button>}
+      </div>}
+      <div class="st-verses" ref={versesBox} dir={dir} lang={info?.lang} hidden={!!found}>
         {!verses ? <p class="muted center">{t('Loading…')}</p> : verses.map((v, i) => v && (
           <p key={i} data-v={i + 1} class={'st-v' + (lit.includes(i + 1) ? ' lit' : '') + (flash === i + 1 ? ' flash' : '')}>
             <button class="st-vbtn" onMouseDown={e => { if (typing.current) e.preventDefault() }} onClick={() => bring(i + 1)}>
@@ -434,7 +518,7 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
   )
 
   const pagePane = (
-    <section class="st-side" dir={wide ? undefined : uiDir} aria-label={t('Notes')} aria-hidden={!wide && mode !== 'notes'} inert={!wide && mode !== 'notes'}>
+    <section class="st-side" ref={side} dir={wide ? undefined : uiDir} aria-label={t('Notes')} aria-hidden={!wide && mode !== 'notes'} inert={!wide && mode !== 'notes'}>
       {listing ? <PageList current={page?.id} onOpen={openPage} onNew={startNew} onClose={() => setListing(false)} />
         : page && <div class="st-paper">
           {page.earlier && <Earlier page={page} onSwap={() => {
@@ -464,7 +548,7 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
           aria-label={t('Your pages')} title={t('Your pages')}><NoteIcon size={24} /></button>
         {!wide && <div class="st-seg" role="tablist">
           {([['bible', t('Bible')], ['notes', t('Notes')]] as [Mode, string][]).map(([m, label]) =>
-            <button role="tab" aria-selected={mode === m} class={mode === m ? 'on' : ''} onClick={() => setMode(m)}>{label}</button>)}
+            <button role="tab" aria-selected={mode === m} class={mode === m ? 'on' : ''} onClick={() => m === 'notes' ? toNotes() : setMode(m)}>{label}</button>)}
         </div>}
         <span class="st-sp" />
         {wide && <span class="st-saved" aria-live="polite">{saved ? <><CheckIcon size={18} /> {t('Saved')}</> : ' '}</span>}
