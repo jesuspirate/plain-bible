@@ -431,7 +431,7 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
     const pages = studies.filter(p => !q || fold(p.title + '\n' + p.text).includes(q))
     const lib = studyLib.current
     body = <>
-      {studies.length > 3 && tools(t('Find in your pages'), active, false)}
+      {studies.length > 1 && tools(t('Find in your pages'), active, false)}
       {!pages.length && f.trim() && <p class="muted">{t('No note has “{words}” in it.', { words: f.trim() })}</p>}
       {lib && <ol class="saved-list">
           {pages.slice(0, lim).map(p => (
