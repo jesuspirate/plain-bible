@@ -206,10 +206,10 @@ async function runCheck() {
         if (d.data_access_expires_at) note(`  (Facebook asks for a fresh sign-in to the app by ${new Date(d.data_access_expires_at * 1000).toISOString().slice(0, 10)})`)
       }
     } catch (e) { no(`Facebook: ${e}`) }
-  } else no('Facebook keys are not both set')
+  } else note('Facebook is off (the job posts there only when SOCIAL_FACEBOOK is "on"): skipped')
 
   // The Facebook card: the wide picture kept by the sync service, shown by the share page.
-  if (wide && v) {
+  if (wide && v && process.env.FB_PAGE_ID && process.env.FB_PAGE_TOKEN) {
     const id = await cardPicture(wide)
     if (!id) no('the sync service did not keep the card picture')
     else {
@@ -260,7 +260,7 @@ for (const p of today) {
   const hasX = ['X_API_KEY', 'X_API_SECRET', 'X_ACCESS_TOKEN', 'X_ACCESS_SECRET'].every(k => process.env[k])
   const hasFb = ['FB_PAGE_ID', 'FB_PAGE_TOKEN'].every(k => process.env[k])
   if (!hasX) warn('X keys are not set: skipped X')
-  if (!hasFb) warn('Facebook keys are not set: skipped Facebook')
+  if (!hasFb) note('Facebook is off (SOCIAL_FACEBOOK is not "on"): skipped Facebook')
   // One failing never stops the other.
   // A platform already posted today (an earlier run: the workflow sets
   // SKIP_X / SKIP_FACEBOOK) is never posted twice. Each success leaves a
