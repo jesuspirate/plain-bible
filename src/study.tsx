@@ -522,7 +522,9 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
     const fit = () => {
       // No keyboard wanted: the whole screen at once, without waiting for the
       // phone to finish putting the keyboard away (the Bible showed cut short).
-      if (!typingIn()) { el.style.height = ''; el.style.top = ''; return }
+      if (!typingIn()) { el.style.height = ''; el.style.top = ''; delete el.dataset.under; return }
+      // Below the screen, under the see-through keyboard: the colour of what you're typing on.
+      if (document.activeElement?.closest('.st-paper')) el.dataset.under = 'paper'; else delete el.dataset.under
       el.style.height = `${Math.round(vv.height)}px`; el.style.top = `${Math.round(vv.offsetTop)}px`
       // The keyboard came up or moved: the line you're on stays above it.
       const a = document.activeElement
