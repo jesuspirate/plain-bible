@@ -518,15 +518,24 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
     const vv = window.visualViewport, el = root.current
     if (!vv || !el) return
     // `top`, not a transform: a moved layer can draw its words soft while they scroll.
+    const typingIn = () => { const a = document.activeElement; return !!a && el.contains(a) && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT') }
     const fit = () => {
+      // No keyboard wanted: the whole screen at once, without waiting for the
+      // phone to finish putting the keyboard away (the Bible showed cut short).
+      if (!typingIn()) { el.style.height = ''; el.style.top = ''; return }
       el.style.height = `${Math.round(vv.height)}px`; el.style.top = `${Math.round(vv.offsetTop)}px`
       // The keyboard came up or moved: the line you're on stays above it.
       const a = document.activeElement
-      if (a instanceof HTMLTextAreaElement && el.contains(a)) keepCaretInView(a)
+      if (a instanceof HTMLTextAreaElement) keepCaretInView(a)
     }
+    const later = () => setTimeout(fit, 0)
     fit()
     vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit)
-    return () => { vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit) }
+    el.addEventListener('focusin', fit); el.addEventListener('focusout', later)
+    return () => {
+      vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit)
+      el.removeEventListener('focusin', fit); el.removeEventListener('focusout', later)
+    }
   }, [])
 
   // Escape leaves the list of pages, or the box for a passage.
