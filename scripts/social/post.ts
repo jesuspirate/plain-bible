@@ -232,7 +232,11 @@ const today = all ? posts.filter(p => p.date >= day) : posts.filter(p => p.date 
 const left = postsLeft(posts, day)
 if (!today.length) {
   if (all) { note('No posts still to come.'); process.exit(0) }
-  fail(`No post for ${day} in social/posts.json. Add more posts (a pull request) to keep the daily posts going.`)
+  // Before the first post, or on a day left out on purpose: nothing to do.
+  // Only an empty list (nothing still to come) is a failure, so it emails.
+  const next = posts.filter(p => p.date > day).sort((a, b) => a.date.localeCompare(b.date))[0]
+  if (next) { note(`No post for ${day}. The next one goes out on ${next.date}.`); process.exit(0) }
+  fail(`No post for ${day}, and none still to come in social/posts.json. Add more posts (a pull request) to keep the daily posts going.`)
 }
 if (!all && left <= 7) warn(`Only ${left} post${left === 1 ? '' : 's'} left, counting today. Time to add the next month.`)
 
@@ -258,10 +262,16 @@ for (const p of today) {
   if (!hasX) warn('X keys are not set: skipped X')
   if (!hasFb) warn('Facebook keys are not set: skipped Facebook')
   // One failing never stops the other.
-  if (hasX) await postX(p.text, tall).then(u => note(`Posted on X: ${u}`), e => { broke = true; console.log(`::error::${e.message}`) })
-  if (hasFb) {
+  // A platform already posted today (an earlier run: the workflow sets
+  // SKIP_X / SKIP_FACEBOOK) is never posted twice. Each success leaves a
+  // mark file the workflow keeps for the day.
+  const mark = (name: string) => writeFileSync(join(OUT, `posted-${name}`), `${p.date}\n`)
+  if (hasX && process.env.SKIP_X) note('Already posted on X today: skipped')
+  else if (hasX) await postX(p.text, tall).then(u => { mark('x'); note(`Posted on X: ${u}`) }, e => { broke = true; console.log(`::error::${e.message}`) })
+  if (hasFb && process.env.SKIP_FACEBOOK) note('Already posted on Facebook today: skipped')
+  else if (hasFb) {
     const id = await cardPicture(wide)
-    await postFacebook(p.text, id ? `${link}&p=${id}` : link).then(u => note(`Posted on Facebook: ${u}`), e => { broke = true; console.log(`::error::${e.message}`) })
+    await postFacebook(p.text, id ? `${link}&p=${id}` : link).then(u => { mark('facebook'); note(`Posted on Facebook: ${u}`) }, e => { broke = true; console.log(`::error::${e.message}`) })
   }
 }
 note(`\nPictures are in ${OUT}`)
