@@ -35,13 +35,17 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pyjwt==2.10.1 cryptography==44.0.2
+      - run: pip install pyjwt==2.15.1 cryptography==50.0.2
       - name: ${{ inputs.mode == 'upload' && 'Replace the pictures' || 'Look at the pictures there now' }}
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-        run: python3 ios/store-pictures/upload.py "${{ inputs.mode }}"
+          # The chosen mode reaches the shell as data, never as shell code.
+          MODE: ${{ inputs.mode }}
+        run: python3 ios/store-pictures/upload.py "$MODE"
