@@ -19,7 +19,7 @@ import { BackIcon, CircleIcon, CloseIcon, PauseIcon } from './icons'
 import { allSpots, keepSpot, playParts, spotOf, tapPlayer, type PartsPlayer } from './lib/parts'
 import { SeekBar } from './seekbar'
 import type { Journal } from './lib/prayerJournal'
-import { byMonth, finds, longDuration, TOPICS, topicsOf, topicsOfPrayer } from './lib/prayerJournal'
+import { byMonth, finds, longDuration, setAsideAfter, TOPICS, topicsOf, topicsOfPrayer } from './lib/prayerJournal'
 import { MAX_TIED, PrayerVerse, verseLabel, versesOf, withVerse } from './lib/prayerVerses'
 import type { Bible } from './lib/data'
 import { deletedHere, prayerKeyCode, prayerSyncOn, syncPrayers, turnOffPrayerSync, turnOnPrayerSync } from './lib/prayerSync'
@@ -702,7 +702,9 @@ function PrayerList({ list, onChange, onClose, onRead, onPick }: {
   const all = list ?? [], favs = all.filter(isFav)
   const ANSWERED = '\u2713'
   const inTopic = (name: string) => all.filter(p => name === ANSWERED ? p.answered : topicsOfPrayer(p).includes(name))
-  const shelves = [ANSWERED, ...topicsOf(all)].filter(name => inTopic(name).length)
+  const { settings: { topicsSetAside }, update } = useApp()
+  const setAside = Array.isArray(topicsSetAside) ? topicsSetAside : []
+  const shelves = [ANSWERED, ...topicsOf(all, setAside)].filter(name => inTopic(name).length)
   const topicName = (name: string) => name === ANSWERED ? `✓ ${t('Answered')}` : TOPICS.includes(name) ? t(name) : name
   const topicLabel = (names: string[]) => {
     const topic = names.map(topicName).join(', ')
@@ -737,6 +739,9 @@ function PrayerList({ list, onChange, onClose, onRead, onPick }: {
       const topics = [...new Set(topicsOfPrayer(p).map(x => x === from ? to : x))]
       await prayers.note(p.id, { topics }).catch(() => {})
     }
+    // An offered topic renamed isn't offered again (on every device).
+    const aside = setAsideAfter(setAside, from, to)
+    if (aside.join() !== setAside.join()) update({ topicsSetAside: aside })
     setFresh(to)
     setTopic(to)
     onChange()
@@ -804,7 +809,7 @@ function PrayerList({ list, onChange, onClose, onRead, onPick }: {
         note(p, { topics }, true)
       }}>
         <div class="pray-topics">
-          {[...new Set([...topicsOf(all), ...(edit.topics ?? [])])].map(name => {
+          {[...new Set([...topicsOf(all, setAside), ...(edit.topics ?? [])])].map(name => {
             const mine = edit.topics ?? topicsOfPrayer(p), on = mine.includes(name)
             return <button type="button" class={'pray-topic' + (on ? ' on' : '')} aria-pressed={on} onClick={() => {
               const topics = on ? mine.filter(x => x !== name) : [...mine, name]

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { byMonth, cleanJournal, finds, longDuration, sameJournal, topicsOf, topicsOfPrayer } from './prayerJournal'
+import { byMonth, cleanJournal, finds, longDuration, sameJournal, setAsideAfter, topicsOf, topicsOfPrayer } from './prayerJournal'
 
 const at = (y: number, m: number, d: number, h = 12) => new Date(y, m - 1, d, h).getTime()
 
@@ -47,5 +47,18 @@ describe('prayer journal', () => {
     expect(topicsOf([])).toEqual(['Thanks', 'Family', 'Healing', 'Guidance', 'Church'])
     expect(topicsOf([{ topic: 'Work' }, {}, { topic: 'Family' }, { topic: 'Neighbors' }, { topic: 'Work' }]).slice(5)).toEqual(['Work', 'Neighbors'])
     expect(topicsOf([{ topics: ['Family', 'Work', 'Lent'] }, { topic: 'Work' }]).slice(5)).toEqual(['Work', 'Lent'])
+  })
+  it('stops offering an offered topic once you rename it', () => {
+    // Thanks renamed to Thanksgiving: Thanks is set aside and doesn't come back.
+    const aside = setAsideAfter([], 'Thanks', 'Thanksgiving')
+    expect(aside).toEqual(['Thanks'])
+    expect(topicsOf([{ topics: ['Thanksgiving', 'Family'] }], aside)).toEqual(['Family', 'Healing', 'Guidance', 'Church', 'Thanksgiving'])
+    // A prayer that still has it (from another device) keeps it showing.
+    expect(topicsOf([{ topics: ['Thanks'] }], aside)).toContain('Thanks')
+    // Renaming one of yours to an offered name brings that one back.
+    expect(setAsideAfter(aside, 'Thanksgiving', 'Thanks')).toEqual([])
+    // Your own topics are never set aside; nothing is listed twice.
+    expect(setAsideAfter([], 'Work', 'Jobs')).toEqual([])
+    expect(setAsideAfter(aside, 'Thanks', 'Gratitude')).toEqual(['Thanks'])
   })
 })

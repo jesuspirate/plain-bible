@@ -70,8 +70,18 @@ export function longDuration(ms: number) {
 export const TOPICS = [N_('Thanks'), N_('Family'), N_('Healing'), N_('Guidance'), N_('Church')]
 
 /** The topics to choose from: the ones offered, then your own, in the order
- *  they were first used (`list` is newest first). */
-export function topicsOf(list: { topic?: string; topics?: string[] }[]) {
-  const own = [...list].reverse().flatMap(topicsOfPrayer).filter(x => !TOPICS.includes(x))
-  return [...TOPICS, ...new Set(own)]
+ *  they were first used (`list` is newest first). An offered topic you
+ *  renamed (`setAside`) is no longer offered, unless a prayer still has it. */
+export function topicsOf(list: { topic?: string; topics?: string[] }[], setAside: string[] = []) {
+  const offered = TOPICS.filter(x => !setAside.includes(x))
+  const own = [...list].reverse().flatMap(topicsOfPrayer).filter(x => !offered.includes(x))
+  return [...offered, ...new Set(own)]
+}
+
+/** The offered topics set aside after renaming `from` to `to`: renaming an
+ *  offered topic sets it aside for good, and renaming a topic to an offered
+ *  one brings that one back. */
+export function setAsideAfter(setAside: string[], from: string, to: string) {
+  const out = setAside.filter(x => x !== to && TOPICS.includes(x))
+  return TOPICS.includes(from) && !out.includes(from) ? [...out, from] : out
 }
