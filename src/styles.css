@@ -1364,6 +1364,8 @@ body.selecting .spread-turn { display: none; }
 .leaf .leaf-pane { left: 0; width: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 /* The shadows on the turning page are layers of their own, and each one has to be told it has a hidden side too. */
 .leaf .leaf-pane > .leaf-shade, .leaf .leaf-pane > .leaf-deep { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+/* So are the page's words: moved along the chapter, they are a layer too (and lib/spread fades each side out as it turns away, for Safari). */
+.leaf .leaf-pane > article.chapter.spread, .leaf .leaf-pane .spread-flow { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .leaf .leaf-pane.back { transform: rotateY(180deg); border-radius: 8px 0 0 8px; }
 /* The fold down the middle, where the two pages meet: one strip lying over
    the book and over a page as it turns, which is never redrawn. (Drawn on
