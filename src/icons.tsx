@@ -15,6 +15,13 @@ export const NoteIcon = ({ size, class: c }: P) => (
     <path d="M8 12h8M8 16h5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
 )
 
+/** Two pages side by side, the right one with a pen on it: study mode. */
+export const StudyIcon = ({ size, class: c }: P) => (
+  <svg {...svg(size, c)}><rect x="2.5" y="4" width="19" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2" />
+    <path d="M12 4v16M5.8 9h3M5.8 13h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M14.8 16.2l.5-2.2 3.6-3.6a1.1 1.1 0 0 1 1.6 1.6l-3.6 3.6z" fill="currentColor" /></svg>
+)
+
 /** A clock with an arrow turning back: reading history. */
 export const HistoryIcon = ({ size, class: c }: P) => (
   <svg {...svg(size, c)}><path d="M4.6 13.5a7.6 7.6 0 1 0 1.6-6.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />

@@ -5,12 +5,12 @@
 // opens them as a page, for old links.
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { AWAY_ATTR, useLeave } from './motion'
-import { defaultSettings, DEFAULT_FONT_SIZE, FONTS, go, readPath, Settings, useApp, useRoute, openTour, showVerseBar, showSearchWays, takeSettingsPage } from './state'
+import { defaultSettings, DEFAULT_FONT_SIZE, FONTS, go, readPath, Settings, useApp, useRoute, openTour, showVerseBar, showSearchWays, takeSettingsPage, openStudy } from './state'
 import { canHear } from './listen'
 import { fine, Glyph } from './gesture'
 import { DataTools } from './import'
 import { VersionPicker } from './ui'
-import { AddHomeIcon, BackIcon, BookIcon, BookmarkIcon, BooksIcon, CompareIcon, CompassIcon, DataIcon, GlobeIcon, InfoIcon, LayoutIcon, RefreshIcon, ReturnIcon, SpinnerIcon, SearchIcon, SpeakerIcon, ReadIcon, SuggestIcon, TextSizeIcon, ThemeIcon, VideoIcon, HideBarsIcon } from './icons'
+import { AddHomeIcon, BackIcon, BookIcon, BookmarkIcon, BooksIcon, CompareIcon, CompassIcon, DataIcon, GlobeIcon, InfoIcon, LayoutIcon, RefreshIcon, ReturnIcon, SpinnerIcon, SearchIcon, SpeakerIcon, ReadIcon, SuggestIcon, TextSizeIcon, ThemeIcon, VideoIcon, HideBarsIcon, StudyIcon } from './icons'
 import type { ComponentChildren } from 'preact'
 import { copyText } from './lib/native'
 import { fromPlayStore, inStoreApp, homeScreenHelps, isAndroid, isIPhone, openHomeScreen } from './lib/install'
@@ -607,6 +607,7 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
         <div class="set-list">
           {settings.streaks && <StreakRow />}
           <Row icon={<BookmarkIcon size={24} />} label={t('Saved')} sub={t('Highlights, notes, bookmarks')} value={saved ? String(saved) : undefined} onClick={() => setPage('saved')} />
+          <Row icon={<StudyIcon size={24} />} label={t('Study mode')} sub={t('The Bible beside your own notes')} onClick={openStudy} />
         </div>
       </section>
       {sync.enabled && <section class="set-group">

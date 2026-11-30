@@ -193,6 +193,18 @@ export const openSettings = (page?: string) => { settingsAt = page; window.dispa
 /** Asked once by Settings as they open. */
 export const takeSettingsPage = () => { const p = settingsAt; settingsAt = undefined; return p }
 
+/** Study mode: the Bible beside a page of your own. On a computer it fills
+ *  the screen at once, so nothing else is in view; that has to be asked for
+ *  inside the tap itself, so it's done here, before study mode loads. Not in
+ *  the store apps, which already fill the screen. */
+export const STUDY_EVENT = 'plain-bible:study'
+export function openStudy() {
+  const el = document.documentElement
+  const computer = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 860px)').matches
+  if (computer && !/QuietBibleApp\//.test(navigator.userAgent) && document.fullscreenEnabled && !document.fullscreenElement) el.requestFullscreen?.().catch(() => {})
+  window.dispatchEvent(new Event(STUDY_EVENT))
+}
+
 /** Open search (the bar at the bottom, or the round button in its place)
  *  with the keyboard up, as a tap on it does: from a tap on the chapter's
  *  title, or a pull down from the top of the chapter. Call it inside the

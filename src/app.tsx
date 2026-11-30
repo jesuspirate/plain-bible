@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import { Catalog, DataSource, refreshSaved } from './lib/data'
 import { Reader } from './reader'
 import { Search } from './search'
-import { AppContext, defaultSettings, FONTS, go, loadSettings, prayNow, PRAY_EVENT, readPath, resumePath, Route, saveSettings, Settings, SETTINGS_EVENT, PrayAt, SHARE_EVENT, ShareRequest, inCircles, useApp, useRoute, welcomeTheme, TOUR_EVENT, SHOW_VERSE_BAR, VERSE_BAR_EVENT, SHOW_SEARCH_WAYS, tourDue, parseHash } from './state'
+import { AppContext, defaultSettings, FONTS, go, loadSettings, prayNow, PRAY_EVENT, readPath, resumePath, Route, saveSettings, Settings, SETTINGS_EVENT, PrayAt, SHARE_EVENT, ShareRequest, inCircles, useApp, useRoute, welcomeTheme, TOUR_EVENT, SHOW_VERSE_BAR, VERSE_BAR_EVENT, SHOW_SEARCH_WAYS, tourDue, parseHash, STUDY_EVENT, openStudy } from './state'
 import { Versions } from './versions'
 import { SearchBar } from './searchbar'
 import { followSettings, ListenPlayer } from './listen'
@@ -243,6 +243,33 @@ export function App() {
     return () => removeEventListener(SETTINGS_EVENT, on)
   }, [])
   useEffect(() => { setSettingsOpen(false) }, [route.path.join('/')])
+
+  // Study mode loads only when opened (Settings, or n on a keyboard), over
+  // the chapter you were reading.
+  const [Study, setStudy] = useState<typeof import('./study').Study>()
+  const [studyAt, setStudyAt] = useState<{ book: string; chapter: number }>()
+  useEffect(() => {
+    const on = () => {
+      setSettingsOpen(false)
+      const r = parseHash().path
+      const here = r[0] === 'read' && r.length >= 4 ? { book: r[2], chapter: +r[3] || 1 } : loadPlace()
+      setStudyAt(here ? { book: here.book, chapter: here.chapter } : undefined)
+      import('./study').then(m => setStudy(() => m.Study)).catch(() => {})
+    }
+    addEventListener(STUDY_EVENT, on)
+    return () => removeEventListener(STUDY_EVENT, on)
+  }, [])
+  // "n" on a keyboard opens study mode from the Bible, the way "/" opens search.
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      if (e.key !== 'n' || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
+      if ((e.target as HTMLElement).closest?.('input, textarea, select, dialog, [contenteditable]')) return
+      if (document.querySelector('.study, dialog[open]') || (parseHash().path[0] || 'read') !== 'read') return
+      e.preventDefault(); openStudy()
+    }
+    addEventListener('keydown', on)
+    return () => removeEventListener('keydown', on)
+  }, [])
 
   // Report a problem → Show what happens: Settings steps aside and the
   // person uses the app as usual until they tap Stop, then Settings opens
@@ -490,6 +517,7 @@ export function App() {
       {praying && Prayer && <Prayer at={prayAt} onClose={() => { setPraying(false); setPrayAt(undefined) }} />}
       {sharing && circles && <circles.ShareSheet request={sharing} onClose={() => setSharing(undefined)} />}
       {FediWelcome && <FediWelcome onClose={() => setFediWelcome(undefined)} />}
+      {Study && <Study start={studyAt} onClose={() => setStudy(undefined)} />}
       {Tour && <Tour onClose={() => setTour(undefined)} />}
       {HomeScreen && <HomeScreen onClose={() => setHomeScreen(undefined)} />}
       <MoveWelcome />

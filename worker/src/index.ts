@@ -518,6 +518,7 @@ async function prayerRoute(req: Request, env: Env, parts: string[]): Promise<Res
       db.prepare('DELETE FROM prayer_wraps WHERE user_id = ?').bind(userId),
       db.prepare('DELETE FROM prayer_chunks WHERE user_id = ?').bind(userId),
       db.prepare('DELETE FROM prayer_parts WHERE user_id = ?').bind(userId),
+      db.prepare('DELETE FROM study_pages WHERE user_id = ?').bind(userId),
     ])
     return json({ ok: true })
   }
@@ -582,6 +583,53 @@ async function prayerRoute(req: Request, env: Env, parts: string[]): Promise<Res
         .bind(userId, a, part, of, have.size, Date.now()).run()
     }
     return json({ ok: true, complete: have?.c === of })
+  }
+  throw new HttpError(404, 'Not found')
+}
+
+// Study pages (study mode). Each page is sealed on the device with the
+// account's prayer key; here it is opaque bytes, its id and when it changed.
+// The newest change wins: a page sent with an older time than the one kept
+// is refused (409) with the time kept, and the device fetches that instead.
+const STUDY_ID = /^[a-z0-9]{6,40}$/
+const STUDY_MAX = 1_000_000
+const STUDY_QUOTA = 50_000_000
+
+async function studyRoute(req: Request, env: Env, parts: string[]): Promise<Response> {
+  const userId = await session(req, env)
+  const db = env.DB
+  const [id, more] = parts
+  if (req.method === 'GET' && !id) {
+    const list = await db.prepare('SELECT id, t, size FROM study_pages WHERE user_id = ?').bind(userId).all<{ id: string; t: number; size: number }>()
+    return json({ pages: list.results.map(r => ({ id: r.id, t: r.t, gone: !r.size })) })
+  }
+  if (!id || more || !STUDY_ID.test(id)) throw new HttpError(404, 'Not found')
+  if (req.method === 'GET') {
+    const row = await db.prepare('SELECT t, data FROM study_pages WHERE user_id = ? AND id = ?').bind(userId, id).first<{ t: number; data: unknown }>()
+    if (!row?.data) throw new HttpError(404, 'Not found')
+    return new Response(bytes(row.data), { headers: { 'Content-Type': 'application/octet-stream', 'Cache-Control': 'no-store', 'X-Study-Time': String(row.t) } })
+  }
+  const t = Number(new URL(req.url).searchParams.get('t'))
+  if (!Number.isSafeInteger(t) || t <= 0 || t > Date.now() + DAY) throw new HttpError(400, 'Bad request')
+  const kept = await db.prepare('SELECT t FROM study_pages WHERE user_id = ? AND id = ?').bind(userId, id).first<{ t: number }>()
+  if (kept && kept.t > t) throw new HttpError(409, 'Changed on another device', { t: kept.t })
+  if (req.method === 'PUT') {
+    const data = await req.arrayBuffer()
+    if (!data.byteLength || data.byteLength > STUDY_MAX) throw new HttpError(413, 'Chunk too large')
+    // The check and the write are one statement, so pages sent side by side
+    // can't all slip under the limit.
+    const stored = await db.prepare(`INSERT INTO study_pages (user_id, id, t, data, size) SELECT ?1, ?2, ?3, ?4, ?5
+      WHERE (SELECT COALESCE(SUM(size), 0) FROM study_pages WHERE user_id = ?1 AND id <> ?2) + ?5 <= ?6
+      ON CONFLICT DO UPDATE SET t = excluded.t, data = excluded.data, size = excluded.size`)
+      .bind(userId, id, t, data, data.byteLength, STUDY_QUOTA).run()
+    if (!stored.meta.changes) throw new HttpError(413, 'Your study pages have reached the storage limit')
+    return json({ ok: true })
+  }
+  // Deleting keeps the row, empty, so other devices delete it too.
+  if (req.method === 'DELETE') {
+    await db.prepare(`INSERT INTO study_pages (user_id, id, t, data, size) VALUES (?, ?, ?, NULL, 0)
+      ON CONFLICT DO UPDATE SET t = excluded.t, data = NULL, size = 0`).bind(userId, id, t).run()
+    return json({ ok: true })
   }
   throw new HttpError(404, 'Not found')
 }
@@ -1978,6 +2026,9 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
   if (pathname === '/prayers' || pathname.startsWith('/prayers/')) {
     return prayerRoute(req, env, pathname.split('/').slice(2).filter(Boolean).map(decodeURIComponent))
   }
+  if (pathname === '/study' || pathname.startsWith('/study/')) {
+    return studyRoute(req, env, pathname.split('/').slice(2).filter(Boolean))
+  }
   if (pathname === '/devicecode' || pathname.startsWith('/devicecode/')) {
     return deviceCodeRoute(req, env, pathname.split('/').slice(2).filter(Boolean))
   }
@@ -2176,7 +2227,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
       const circles = await env.DB.prepare('SELECT circle_id FROM circle_members WHERE user_id = ?').bind(userId).all<{ circle_id: string }>()
       for (const c of circles.results) await env.DB.batch(leaveCircle(env.DB, c.circle_id, userId))
       await env.DB.prepare('DELETE FROM push_circles WHERE endpoint IN (SELECT endpoint FROM push_subs WHERE user_id = ?)').bind(userId).run()
-      await env.DB.batch(['circle_replies', 'circle_amens', 'circle_reacts', 'circle_invites', 'circle_blocks', 'circle_requests', 'door_leaders', 'prayer_chunks', 'prayer_parts', 'prayer_gone', 'prayer_wraps', 'prayer_keys', 'data', 'emails', 'email_codes', 'nostr_keys', 'approvals', 'push_subs', 'sessions', 'credentials', 'challenges'].map(t =>
+      await env.DB.batch(['circle_replies', 'circle_amens', 'circle_reacts', 'circle_invites', 'circle_blocks', 'circle_requests', 'door_leaders', 'prayer_chunks', 'prayer_parts', 'prayer_gone', 'study_pages', 'prayer_wraps', 'prayer_keys', 'data', 'emails', 'email_codes', 'nostr_keys', 'approvals', 'push_subs', 'sessions', 'credentials', 'challenges'].map(t =>
         env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(userId)).concat(
         env.DB.prepare('DELETE FROM users WHERE id = ?').bind(userId)))
       return json({ ok: true })
