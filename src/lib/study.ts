@@ -128,13 +128,53 @@ async function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBReq
 export const STUDY_EVENT = 'plain-bible:study-pages'
 const changed = () => { try { dispatchEvent(new Event(STUDY_EVENT)) } catch { /* no window in tests */ } }
 
+// Where the database can't be used (a private browser such as Firefox Focus,
+// a Safari that lost its connection), pages are kept in localStorage
+// instead, and moved into the database once it works again. Nothing written
+// is ever only in the box on the screen.
+const SPARE = 'plain-bible:study-spare'
+type Spare = Record<string, StudyPage>
+const readSpare = (): Spare => { try { const o = JSON.parse(localStorage.getItem(SPARE) || '{}'); return o && typeof o === 'object' ? o : {} } catch { return {} } }
+const writeSpare = (o: Spare) => { try { if (Object.keys(o).length) localStorage.setItem(SPARE, JSON.stringify(o)); else localStorage.removeItem(SPARE) } catch { /* full or blocked */ } }
+const newer = (a: StudyPage | undefined, b: StudyPage | undefined) => !a ? b : !b ? a : b.t > a.t ? b : a
+let moving: Promise<void> | undefined
+/** The spare pages go into the database, now that it answers. */
+function moveSpare(): Promise<void> {
+  return moving ??= (async () => {
+    const spare = readSpare()
+    for (const id of Object.keys(spare)) {
+      const kept = await tx<StudyPage | undefined>('readonly', s => s.get(id))
+      const best = newer(kept, spare[id])!
+      if (best !== kept) await tx('readwrite', s => s.put(best))
+      const now = readSpare(); if (now[id]?.t === spare[id].t) { delete now[id]; writeSpare(now) }
+    }
+  })().catch(() => {}).finally(() => { moving = undefined })
+}
+
 export const studyPages = {
   /** Every page, deleted ones too. */
-  all: () => tx<StudyPage[]>('readonly', s => s.getAll()),
+  all: async (): Promise<StudyPage[]> => {
+    let list: StudyPage[] = []
+    try { list = await tx<StudyPage[]>('readonly', s => s.getAll()); moveSpare() } catch { /* the spare copies below */ }
+    const spare = readSpare()
+    const out = new Map(list.map(p => [p.id, p]))
+    for (const id of Object.keys(spare)) out.set(id, newer(out.get(id), spare[id])!)
+    return [...out.values()]
+  },
   /** The pages you have, newest change first. */
   list: async () => (await studyPages.all()).filter(p => !p.gone).sort((a, b) => b.t - a.t),
-  get: (id: string) => tx<StudyPage | undefined>('readonly', s => s.get(id)),
-  put: async (p: StudyPage, quiet = false) => { await tx('readwrite', s => s.put(p)); if (!quiet) changed() },
+  get: async (id: string) => {
+    let kept: StudyPage | undefined
+    try { kept = await tx<StudyPage | undefined>('readonly', s => s.get(id)) } catch { /* the spare copy */ }
+    return newer(kept, readSpare()[id])
+  },
+  put: async (p: StudyPage, quiet = false) => {
+    try {
+      await tx('readwrite', s => s.put(p))
+      const spare = readSpare(); if (spare[p.id] && spare[p.id].t <= p.t) { delete spare[p.id]; writeSpare(spare) }
+    } catch { const spare = readSpare(); spare[p.id] = p; writeSpare(spare) }
+    if (!quiet) changed()
+  },
   /** Deleted here: kept as a mark, so the deletion reaches your other devices. */
   remove: async (id: string, now = Date.now()) => {
     const p = await studyPages.get(id)
@@ -142,7 +182,10 @@ export const studyPages = {
     await studyPages.put({ id, title: '', text: '', c: p.c, t: Math.max(now, p.t + 1), gone: true, ...(p.st ? { st: p.st } : {}) })
   },
   /** Gone for good, once the account knows. */
-  forget: (id: string) => tx('readwrite', s => s.delete(id)).then(() => {}),
+  forget: async (id: string) => {
+    const spare = readSpare(); if (spare[id]) { delete spare[id]; writeSpare(spare) }
+    await tx('readwrite', s => s.delete(id)).catch(() => {})
+  },
 }
 
 // ---- the copy that can't be lost ------------------------------------------------
