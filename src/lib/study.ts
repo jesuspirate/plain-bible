@@ -76,7 +76,21 @@ export function matches(p: Pick<StudyPage, 'title' | 'text'>, query: string): bo
 }
 
 /** A verse brought into a page: its words, then where it's from. */
-export const quote = (words: string, ref: string) => `${words.trim()} (${ref})`
+export const quote = (words: string, ref: string, lang = 'en') => {
+  const [open, close] = quoteMarks(lang)
+  return `${open}${words.trim()}${close} (${ref})`
+}
+/** Quotation marks as the Bible's own language writes them, so words
+ *  brought in read apart from your own. */
+export function quoteMarks(lang: string): [string, string] {
+  const l = lang.toLowerCase().split('-')[0]
+  if (l === 'fr') return ['«\u00a0', '\u00a0»']
+  if (['de', 'cs', 'sk', 'sl', 'hr', 'sr', 'bg', 'lt', 'et', 'is'].includes(l)) return ['„', '“']
+  if (['ja', 'zh'].includes(l)) return ['「', '」']
+  if (['ru', 'uk', 'be', 'es', 'pt', 'it', 'ca', 'el', 'no', 'nb', 'nn', 'pl', 'hu', 'ro', 'fa', 'ar', 'ug', 'ckb', 'hy'].includes(l)) return ['«', '»']
+  if (['sv', 'fi'].includes(l)) return ['”', '”']
+  return ['“', '”']
+}
 
 /** Put `piece` into `text` where the cursor is, on lines of its own. Gives
  *  the new text and where the cursor goes, just after the piece. */
@@ -97,26 +111,84 @@ function openDb(): Promise<IDBDatabase> {
   return db ??= new Promise((resolve, reject) => {
     const r = indexedDB.open(DB, 1)
     r.onupgradeneeded = () => r.result.createObjectStore(STORE, { keyPath: 'id' })
-    r.onsuccess = () => resolve(r.result)
+    r.onsuccess = () => {
+      const d = r.result
+      // Safari can drop the connection while the app is in the background:
+      // the next call opens a fresh one instead of waiting on a dead one.
+      d.onclose = () => { db = undefined }
+      d.onversionchange = () => { d.close(); db = undefined }
+      resolve(d)
+    }
     r.onerror = () => { db = undefined; reject(r.error) }
+    r.onblocked = () => { db = undefined; reject(new Error('blocked')) }
   })
 }
-async function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
-  const s = (await openDb()).transaction(STORE, mode).objectStore(STORE)
-  return new Promise((resolve, reject) => { const r = fn(s); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error) })
+/** One request. A connection that has gone bad is opened again once; a
+ *  request that never answers gives up after a few seconds, so nothing
+ *  waiting on it (closing study mode, the list of pages) is ever stuck. */
+async function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T>, again = true): Promise<T> {
+  let s: IDBObjectStore
+  try { s = (await openDb()).transaction(STORE, mode).objectStore(STORE) }
+  catch (e) { db = undefined; if (again) return tx(mode, fn, false); throw e }
+  return new Promise((resolve, reject) => {
+    const late = setTimeout(() => { db = undefined; reject(new Error('timeout')) }, 4000)
+    const r = fn(s)
+    r.onsuccess = () => { clearTimeout(late); resolve(r.result) }
+    r.onerror = () => { clearTimeout(late); reject(r.error) }
+  })
 }
 
 /** Told when pages change (here, or by sync), so open lists redraw. */
 export const STUDY_EVENT = 'plain-bible:study-pages'
 const changed = () => { try { dispatchEvent(new Event(STUDY_EVENT)) } catch { /* no window in tests */ } }
 
+// Where the database can't be used (a private browser such as Firefox Focus,
+// a Safari that lost its connection), pages are kept in localStorage
+// instead, and moved into the database once it works again. Nothing written
+// is ever only in the box on the screen.
+const SPARE = 'plain-bible:study-spare'
+type Spare = Record<string, StudyPage>
+const readSpare = (): Spare => { try { const o = JSON.parse(localStorage.getItem(SPARE) || '{}'); return o && typeof o === 'object' ? o : {} } catch { return {} } }
+const writeSpare = (o: Spare) => { try { if (Object.keys(o).length) localStorage.setItem(SPARE, JSON.stringify(o)); else localStorage.removeItem(SPARE) } catch { /* full or blocked */ } }
+const newer = (a: StudyPage | undefined, b: StudyPage | undefined) => !a ? b : !b ? a : b.t > a.t ? b : a
+let moving: Promise<void> | undefined
+/** The spare pages go into the database, now that it answers. */
+function moveSpare(): Promise<void> {
+  return moving ??= (async () => {
+    const spare = readSpare()
+    for (const id of Object.keys(spare)) {
+      const kept = await tx<StudyPage | undefined>('readonly', s => s.get(id))
+      const best = newer(kept, spare[id])!
+      if (best !== kept) await tx('readwrite', s => s.put(best))
+      const now = readSpare(); if (now[id]?.t === spare[id].t) { delete now[id]; writeSpare(now) }
+    }
+  })().catch(() => {}).finally(() => { moving = undefined })
+}
+
 export const studyPages = {
   /** Every page, deleted ones too. */
-  all: () => tx<StudyPage[]>('readonly', s => s.getAll()),
+  all: async (): Promise<StudyPage[]> => {
+    let list: StudyPage[] = []
+    try { list = await tx<StudyPage[]>('readonly', s => s.getAll()); moveSpare() } catch { /* the spare copies below */ }
+    const spare = readSpare()
+    const out = new Map(list.map(p => [p.id, p]))
+    for (const id of Object.keys(spare)) out.set(id, newer(out.get(id), spare[id])!)
+    return [...out.values()]
+  },
   /** The pages you have, newest change first. */
   list: async () => (await studyPages.all()).filter(p => !p.gone).sort((a, b) => b.t - a.t),
-  get: (id: string) => tx<StudyPage | undefined>('readonly', s => s.get(id)),
-  put: async (p: StudyPage, quiet = false) => { await tx('readwrite', s => s.put(p)); if (!quiet) changed() },
+  get: async (id: string) => {
+    let kept: StudyPage | undefined
+    try { kept = await tx<StudyPage | undefined>('readonly', s => s.get(id)) } catch { /* the spare copy */ }
+    return newer(kept, readSpare()[id])
+  },
+  put: async (p: StudyPage, quiet = false) => {
+    try {
+      await tx('readwrite', s => s.put(p))
+      const spare = readSpare(); if (spare[p.id] && spare[p.id].t <= p.t) { delete spare[p.id]; writeSpare(spare) }
+    } catch { const spare = readSpare(); spare[p.id] = p; writeSpare(spare) }
+    if (!quiet) changed()
+  },
   /** Deleted here: kept as a mark, so the deletion reaches your other devices. */
   remove: async (id: string, now = Date.now()) => {
     const p = await studyPages.get(id)
@@ -124,7 +196,10 @@ export const studyPages = {
     await studyPages.put({ id, title: '', text: '', c: p.c, t: Math.max(now, p.t + 1), gone: true, ...(p.st ? { st: p.st } : {}) })
   },
   /** Gone for good, once the account knows. */
-  forget: (id: string) => tx('readwrite', s => s.delete(id)).then(() => {}),
+  forget: async (id: string) => {
+    const spare = readSpare(); if (spare[id]) { delete spare[id]; writeSpare(spare) }
+    await tx('readwrite', s => s.delete(id)).catch(() => {})
+  },
 }
 
 // ---- the copy that can't be lost ------------------------------------------------
@@ -189,4 +264,18 @@ export function nextMark(line: string): { mark: string } | { end: true } | undef
   if (!m) return
   if (!m[5].trim()) return { end: true }
   return { mark: m[1] + (m[3] ? `${+m[3] + 1}${m[4]} ` : `${m[2]} `) }
+}
+
+// ---- names ----------------------------------------------------------------------
+
+export const pageDay = (ms: number, loc?: string) => new Date(ms).toLocaleDateString(loc, { weekday: 'long', month: 'long', day: 'numeric' })
+export const pageTime = (ms: number, loc?: string) => new Date(ms).toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' })
+const sameDate = (a: number, b: number) => new Date(a).toDateString() === new Date(b).toDateString()
+
+/** What a page is called: its title, or the day it was started, with the
+ *  time too when another page was started that same day. */
+export function pageName(p: Pick<StudyPage, 'id' | 'title' | 'c'>, all: Pick<StudyPage, 'id' | 'c' | 'gone'>[], loc?: string): string {
+  if (p.title.trim()) return p.title.trim()
+  const twin = all.some(o => o.id !== p.id && !o.gone && sameDate(o.c, p.c))
+  return twin ? `${pageDay(p.c, loc)} · ${pageTime(p.c, loc)}` : pageDay(p.c, loc)
 }

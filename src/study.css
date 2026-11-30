@@ -5,6 +5,10 @@ html.studying, html.studying body { overflow: hidden; }
   display: flex; flex-direction: column; background: var(--bg); color: var(--text);
   padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); box-sizing: border-box;
 }
+/* With the keyboard up, study mode keeps above it; this covers the rest of
+   the screen, so the reader never shows through the see-through keyboard. */
+.study::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 100vh; background: var(--bg); pointer-events: none; }
+.study[data-under='paper']::after { background: var(--surface); }
 .st-top { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); min-height: 62px; box-sizing: border-box; }
 .st-sp { flex: 1; }
 .st-saved { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font: 500 15px var(--sans); white-space: nowrap; }
@@ -24,7 +28,7 @@ html.studying, html.studying body { overflow: hidden; }
 .st-body { flex: 1; min-height: 0; display: flex; }
 .st-body.one { overflow: hidden; position: relative; }
 /* Phone: the Bible and the page side by side off screen, one shown at a time. */
-.st-track { position: absolute; inset: 0; width: 200%; display: flex; direction: ltr; transition: transform .28s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+.st-track { position: absolute; inset: 0; width: 200%; display: flex; direction: ltr; transition: transform .28s cubic-bezier(.2,.8,.2,1); }
 .st-track.at-notes { transform: translateX(-50%); }
 .st-track > section { flex: 0 0 50%; width: 50%; }
 @media (prefers-reduced-motion: reduce) { .st-track { transition: none; } }
@@ -35,20 +39,50 @@ html.studying, html.studying body { overflow: hidden; }
 .st-side { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 
 .st-nav { flex: none; display: flex; align-items: center; gap: 6px; padding: 8px 10px 4px; }
-.st-place {
-  all: unset; cursor: pointer; flex: 1; min-width: 0; height: 46px; box-sizing: border-box; padding: 0 16px; border-radius: 23px;
-  display: flex; align-items: center; gap: 10px; background: var(--chip); color: var(--text);
-}
+.st-search { flex: 1; min-width: 0; max-width: 640px; margin: 0 auto; height: 46px; display: flex; align-items: center; border-radius: 23px; background: var(--chip); position: relative; }
+.st-place { all: unset; cursor: pointer; flex: 1; min-width: 0; height: 46px; box-sizing: border-box; padding: 0 8px 0 16px; padding-inline: 16px 8px; display: flex; align-items: center; gap: 10px; color: var(--text); border-radius: 23px; }
 .st-place svg, .st-go svg { flex: none; color: var(--muted); }
 .st-place-t { flex: 1; min-width: 0; text-align: start; font: 600 18px var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.st-place:hover { background: color-mix(in srgb, var(--chip) 80%, var(--text) 8%); }
-.st-ver { flex: none; font: 600 14px var(--sans); color: var(--muted); letter-spacing: .04em; }
+.st-place:focus-visible, .st-ver:focus-visible, .st-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.st-switch { flex: none; position: relative; margin-inline-end: 3px; }
+.st-ver {
+  all: unset; cursor: pointer; box-sizing: border-box; height: 40px; min-width: 52px; padding: 0 12px; border-radius: 20px; display: grid; place-items: center;
+  background: var(--surface); color: var(--text); font: 650 15px var(--sans); letter-spacing: .03em; box-shadow: 0 1px 3px rgba(0,0,0,.12); -webkit-tap-highlight-color: transparent;
+}
+.st-ver, .st-place, .st-round, .st-clear, .st-seg button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.st-ver.on { background: var(--text); color: var(--bg); }
+.st-clear { all: unset; cursor: pointer; flex: none; width: 40px; height: 40px; margin-inline-end: 3px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--text); }
+.st-peek {
+  position: absolute; top: 48px; inset-inline-end: 0; z-index: 6; width: min(320px, calc(100vw - 24px)); padding: 6px; box-sizing: border-box;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 28px rgba(0,0,0,.18); display: flex; flex-direction: column; gap: 2px;
+}
+.st-peek button { all: unset; cursor: pointer; min-height: 48px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font: 16px var(--sans); color: var(--text); }
+.st-peek button strong { min-width: 48px; font-weight: 700; }
+.st-peek button span { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-peek button.on { background: var(--chip); }
+.st-peek .st-all { color: var(--accent); font-weight: 600; border-top: 1px solid var(--line); border-radius: 0 0 10px 10px; }
+.st-sub { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; border-bottom: 1px solid var(--line); }
+.st-gap { width: 46px; flex: none; }
+.st-chap { flex: 1; min-width: 0; min-height: 46px; border: none; border-radius: 23px; background: none; color: inherit; text-align: center; font: 600 19px var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .st-go { flex: 1; min-width: 0; position: relative; display: flex; align-items: center; }
 .st-go svg { position: absolute; inset-inline-start: 16px; pointer-events: none; }
-.st-go input { width: 100%; box-sizing: border-box; height: 46px; border-radius: 23px; border: 2px solid var(--accent); background: var(--surface); color: var(--text); padding: 0 16px 0 44px; padding-inline: 44px 16px; font: 500 18px var(--sans); }
+.st-go input { width: 100%; box-sizing: border-box; height: 46px; border-radius: 23px; border: 2px solid var(--accent); background: var(--surface); color: var(--text); padding: 0; padding-inline: 44px 16px; font: 500 18px var(--sans); }
 .st-go input.bad { border-color: #b3261e; }
 .st-verses { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 22px 40px; overscroll-behavior: contain; }
 .st-verses[hidden] { display: none; }
+/* A phone: the chapter flows as one text, the way the reader shows it. */
+.st-para { margin: 0; font: 400 var(--font-size)/1.85 var(--reading); overflow-wrap: anywhere; }
+.st-para .st-v { cursor: pointer; border-radius: 6px; padding: 3px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-tap-highlight-color: transparent; }
+.st-para .st-v sup { font: 600 .6em var(--sans); color: var(--muted); margin-inline-end: 3px; }
+.st-para .st-v.lit { background: color-mix(in srgb, var(--mark) 70%, transparent); }
+.st-para .st-v.flash { animation: st-flash .9s ease-out; }
+.st-v.picked .st-vbtn, .st-para .st-v.picked { background: color-mix(in srgb, var(--accent) 18%, transparent); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.st-para .st-v:focus-visible { outline: 2px solid var(--accent); }
+.st-pickbar { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--bg); }
+.st-body.wide .st-pickbar { background: transparent; border-radius: 0 0 8px 8px; }
+.st-bring { flex: 1; min-width: 0; min-height: 54px; border-radius: 27px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px 16px; }
+.st-bring span { font: 700 17px var(--sans); }
+.st-bring small { font: 500 14px var(--sans); opacity: .85; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .st-v { margin: 0 0 2px; }
 .st-count { margin: 6px 0 10px; color: var(--muted); font: 500 15px var(--sans); }
 .st-count strong { color: var(--text); }
@@ -57,14 +91,12 @@ html.studying, html.studying body { overflow: hidden; }
   background: var(--surface); border: 1px solid var(--line); font: 400 calc(var(--font-size) * .9)/1.6 var(--reading); overflow-wrap: anywhere;
 }
 .st-hit strong { display: block; font: 650 15px var(--sans); color: var(--accent); margin-bottom: 2px; }
-.st-hit:hover { border-color: var(--accent); }
 .st-hit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .st-found .more { display: block; width: 100%; min-height: 46px; border-radius: 23px; margin-top: 6px; }
 .st-vbtn {
   all: unset; cursor: pointer; display: block; font: 400 calc(var(--font-size) * .95)/1.8 var(--reading); padding: 4px 8px; margin: 0 -8px;
   border-radius: 8px; -webkit-tap-highlight-color: transparent; overflow-wrap: anywhere;
 }
-.st-vbtn:hover { background: color-mix(in srgb, var(--chip) 70%, transparent); }
 .st-vbtn sup { font: 600 .6em var(--sans); color: var(--muted); margin-inline-end: 4px; }
 .st-v.lit .st-vbtn { background: color-mix(in srgb, var(--mark) 70%, transparent); }
 .st-v.flash .st-vbtn { animation: st-flash .9s ease-out; }
@@ -72,7 +104,6 @@ html.studying, html.studying body { overflow: hidden; }
 
 .st-handle { flex: none; width: 16px; display: grid; place-items: center; cursor: col-resize; touch-action: none; }
 .st-handle i { width: 5px; height: 56px; border-radius: 3px; background: var(--line); }
-.st-handle:hover i { background: var(--muted); }
 
 .st-paper { flex: 1; min-height: 0; overflow-y: auto; background: var(--surface); padding: 22px clamp(18px, 4vw, 40px) 60px; overscroll-behavior: contain; }
 .st-body.wide .st-paper { border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
@@ -84,10 +115,6 @@ html.studying, html.studying body { overflow: hidden; }
 .st-text {
   all: unset; display: block; width: 100%; box-sizing: border-box; min-height: 40vh; white-space: pre-wrap; overflow-wrap: anywhere;
   font: 400 calc(var(--font-size) * .9)/1.75 var(--reading); color: var(--text); resize: none; overflow: hidden;
-}
-.st-tools {
-  position: sticky; bottom: 12px; z-index: 2; width: max-content; margin: 10px auto 0; display: flex; gap: 6px; padding: 5px;
-  border-radius: 28px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 4px 18px rgba(0,0,0,.14);
 }
 .st-text::placeholder { color: var(--muted); }
 .st-links { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -112,7 +139,7 @@ button.st-quiet-del { color: #b3261e; }
 .st-list { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 14px 60px; background: var(--bg); }
 .st-body.wide .st-list { border-radius: 8px; }
 .st-list-top { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
-.st-new { flex: 1; min-height: 52px; border-radius: 26px; font: 650 18px var(--sans); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.st-new { flex: 1; width: 100%; min-height: 52px; border-radius: 26px; font: 650 18px var(--sans); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .st-find { width: 100%; box-sizing: border-box; height: 46px; border-radius: 23px; border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 0 16px; font: 17px var(--sans); margin-bottom: 10px; }
 .st-card { display: flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin: 0 0 10px; padding-inline-end: 6px; }
 .st-card.here { border-color: var(--accent); }
@@ -121,4 +148,24 @@ button.st-quiet-del { color: #b3261e; }
 .st-when { font: 500 14px var(--sans); color: var(--muted); }
 .st-first { font: 16px/1.4 var(--reading); color: var(--text); opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .st-list .confirm-card { margin: 0 0 10px; }
-.st-chev { display: block; }
+
+/* Hover only with a real pointer: on a phone a finger sliding past would
+   leave verses and cards lit while it scrolls. */
+@media (hover: hover) {
+  .st-peek button:hover { background: var(--chip); }
+  .st-hit:hover { border-color: var(--accent); }
+  .st-vbtn:hover { background: color-mix(in srgb, var(--chip) 70%, transparent); }
+  .st-handle:hover i { background: var(--muted); }
+}
+/* The books and chapters, under the search box. */
+.st-books { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 4px 40px; }
+.st-books .sb-tabs { margin: 0 8px 8px; }
+@media (hover: hover) { .st-chap:hover { background: var(--chip); } }
+/* A search closed by mistake: back in one tap. */
+.st-backres { display: flex; align-items: center; gap: 10px; width: calc(100% - 16px); margin: 8px 8px 0; min-height: 52px; padding: 6px 16px; box-sizing: border-box;
+  border: 2px solid var(--accent); border-radius: 26px; background: var(--surface); color: var(--text); font: 600 16px var(--sans); text-align: start; flex: none; }
+.st-backres small { flex: 1; min-width: 0; color: var(--muted); font: 500 15px var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: end; }
+/* Undo, lists and search: a row of their own above the page on a phone,
+   beside the search box on a computer. */
+.st-edit { display: flex; align-items: center; gap: 8px; }
+.st-edit.row { flex: none; padding: 6px 12px; border-bottom: 1px solid var(--line); }

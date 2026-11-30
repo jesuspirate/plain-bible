@@ -248,8 +248,10 @@ export function App() {
   // the chapter you were reading.
   const [Study, setStudy] = useState<typeof import('./study').Study>()
   const [studyAt, setStudyAt] = useState<{ book: string; chapter: number }>()
+  const [studyPage, setStudyPage] = useState<string>()
   useEffect(() => {
-    const on = () => {
+    const on = (e: Event) => {
+      setStudyPage((e as CustomEvent).detail || undefined)
       setSettingsOpen(false)
       const r = parseHash().path
       const here = r[0] === 'read' && r.length >= 4 ? { book: r[2], chapter: +r[3] || 1 } : loadPlace()
@@ -517,7 +519,7 @@ export function App() {
       {praying && Prayer && <Prayer at={prayAt} onClose={() => { setPraying(false); setPrayAt(undefined) }} />}
       {sharing && circles && <circles.ShareSheet request={sharing} onClose={() => setSharing(undefined)} />}
       {FediWelcome && <FediWelcome onClose={() => setFediWelcome(undefined)} />}
-      {Study && <Study start={studyAt} onClose={() => setStudy(undefined)} />}
+      {Study && <Study start={studyAt} pageId={studyPage} onClose={() => setStudy(undefined)} />}
       {Tour && <Tour onClose={() => setTour(undefined)} />}
       {HomeScreen && <HomeScreen onClose={() => setHomeScreen(undefined)} />}
       <MoveWelcome />

@@ -381,6 +381,8 @@ main.with-bar { padding-bottom: 120px; }
 .sb-version.on { color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
 .sb-version:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
 .sb-version { color: color-mix(in srgb, var(--text) 78%, transparent); }
+/* Held for the list of Bibles: never picked up as text by iPhone or Mac. */
+.sb-version, .sb-version * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 /* Read along wears the same quiet pill as the Bible's name, so the two sit
    together at the field's end like a pair, and the bar stays muted: 🙏 and
    Circles are what catch the eye. */
@@ -624,7 +626,7 @@ mark.hl-part { color: inherit; background: color-mix(in srgb, var(--hl) var(--hl
 .saved-text .vn { cursor: inherit; }
 .saved-note { margin: 8px 0 0; padding: 8px 10px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 8px 8px 0; white-space: pre-wrap; font-size: 15px; }
 .saved-head button.small { padding: 3px 8px; font-size: 13px; }
-.saved-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 14px; padding: 4px; border-radius: 16px; background: var(--chip); }
+.saved-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 4px 0 14px; padding: 4px; border-radius: 16px; background: var(--chip); }
 .saved-tabs button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 4px 8px; border-radius: 12px; color: var(--accent); text-align: center; }
 .saved-tabs svg { height: 24px; }
 .saved-tabs button.on { background: var(--surface); box-shadow: 0 0 0 2px var(--accent) inset, 0 1px 4px rgba(0,0,0,.14); }
@@ -1000,9 +1002,9 @@ html, body { touch-action: manipulation; }
 html { -webkit-tap-highlight-color: transparent; }
 button, a.brand, header.top nav a, .sb-chip, .vm-row { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 @media (hover: none) {
-  /* Not the verse numbers and Strong's words: they sit under your finger as you scroll.
+  /* Not the verse numbers, Strong's words or study mode's verses: they sit under your finger as you scroll.
      Not 🙏 either: it's held while you pick a skin tone, and it shrinks instead. */
-  :where(button, a, [role='button']):active:not(:disabled, .vn, .w, .sb-pray, .sb-circles) { opacity: .6; }
+  :where(button, a, [role='button']):active:not(:disabled, .vn, .w, .sb-pray, .sb-circles, .st-v, .st-vbtn) { opacity: .6; }
 }
 
 /* ---- new version ---- */
@@ -1717,3 +1719,7 @@ dialog.sheet[open]::backdrop { animation: sb-fade .22s ease-out; }
 .miss-verse h2 { padding: 0 48px; }
 .miss-close { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; }
 :root[dir='rtl'] .miss-close { right: auto; left: 10px; }
+/* Study pages in Saved → Notes */
+.study-name { font: 600 18px var(--serif); }
+.study-when { margin: 2px 0 0; font-size: 14px; }
+.study-first { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

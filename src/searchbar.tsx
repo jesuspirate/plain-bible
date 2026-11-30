@@ -326,6 +326,7 @@ export function SearchBar({ here, mini, above }: {
     const on = (e: KeyboardEvent) => {
       const typing = (e.target as HTMLElement).closest('input, textarea, select, dialog')
       if ((e.key === '/' && !typing) || (e.key === 'k' && (e.metaKey || e.ctrlKey))) {
+        if (document.querySelector('.study')) return // study mode has its own search box
         e.preventDefault(); input.current?.focus()
       }
     }

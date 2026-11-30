@@ -5,19 +5,20 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import { Bible } from './lib/data'
 import { afterUsing, colorsByUse, compareKeys, hasContent, Mark, Marks, notesOf, PALETTE, parseKey, tidy } from './lib/marks'
 import { CheckMark, NotesSheet, NotesTarget, verseRanges } from './reader'
-import { BookmarkIcon, EditIcon, HighlightIcon, NoteIcon, TrashIcon } from './icons'
+import { BookmarkIcon, EditIcon, HighlightIcon, NoteIcon, StudyIcon, TrashIcon } from './icons'
 import { bookName } from './lib/books'
 import { plain } from './lib/text'
 import { inMacApp } from './lib/install'
-import { readPath, useApp } from './state'
-import { N_, t } from './i18n'
+import { openStudy, readPath, useApp } from './state'
+import type { StudyPage } from './lib/study'
+import { locale, N_, t } from './i18n'
 
 const PAGE = 60
 /** How many cards the lists beside yours show, ready to slide in. */
 const PEEK = 12
 const TAB = 'plain-bible:saved-tab'
-type Tab = 'highlights' | 'notes' | 'bookmarks'
-const TABS: readonly Tab[] = ['highlights', 'notes', 'bookmarks']
+type Tab = 'highlights' | 'notes' | 'study' | 'bookmarks'
+const ALL: readonly Tab[] = ['highlights', 'notes', 'study', 'bookmarks']
 
 /** Verses next to each other in one color read as one highlight. */
 interface Run { keys: string[]; book: string; chapter: number; verses: number[]; color: string }
@@ -80,16 +81,37 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
     return notesOf(marks[key]).map(x => ({ ...x, key, book: r.book, chapter: r.chapter, verses: x.v ?? [r.verse] }))
   }), [keys])
   const bookmarks = useMemo(() => bookmarkRuns(keys, marks), [keys])
-  const counts: Record<Tab, number> = { highlights: runs.length, notes: notes.length, bookmarks: bookmarks.length }
+  // Study pages are notes too: listed first under Notes, each opening in
+  // study mode. Their code loads only once Saved is open.
+  const [studies, setStudies] = useState<StudyPage[]>([])
+  const studyLib = useRef<typeof import('./lib/study')>()
+  useEffect(() => {
+    let live = true
+    const load = () => studyLib.current?.studyPages.list().then(l => { if (live) setStudies(l) }).catch(() => {})
+    import('./lib/study').then(m => { studyLib.current = m; load(); addEventListener(m.STUDY_EVENT, load) }).catch(() => {})
+    return () => { live = false; if (studyLib.current) removeEventListener(studyLib.current.STUDY_EVENT, load) }
+  }, [])
+  const counts: Record<Tab, number> = { highlights: runs.length, notes: notes.length, study: studies.length, bookmarks: bookmarks.length }
+  // Study pages get their own tab once there is one; until then, the usual three.
+  const tabList = useRef<readonly Tab[]>(ALL)
+  tabList.current = studies.length ? ALL : ALL.filter(x => x !== 'study')
+  const TABS = tabList.current
 
   const [tab, setTabState] = useState<Tab>(() => {
     let last: string | null = null
     try { last = localStorage.getItem(TAB) } catch { /* private mode */ }
     // Open on the tab you used last, if it still has something in it.
-    if ((last === 'highlights' || last === 'notes' || last === 'bookmarks') && counts[last]) return last
-    return (['highlights', 'notes', 'bookmarks'] as Tab[]).find(x => counts[x]) ?? 'highlights'
+    if (ALL.includes(last as Tab) && counts[last as Tab]) return last as Tab
+    return ALL.find(x => counts[x]) ?? 'highlights'
   })
-  const shownTab = tab
+  // Study pages load a moment after Saved opens: come back to their tab if you left Saved on it.
+  const studyBack = useRef(false)
+  useEffect(() => {
+    if (studyBack.current || !studies.length) return
+    studyBack.current = true
+    try { if (localStorage.getItem(TAB) === 'study') setTabState('study') } catch { /* private mode */ }
+  }, [studies.length])
+  const shownTab = tab === 'study' && !studies.length ? 'notes' : tab
   const setTab = (to: Tab) => {
     setTabState(to); setLimit(PAGE); setRecolor(undefined); setUndo(undefined); setFind('')
     try { localStorage.setItem(TAB, to) } catch { /* private mode */ }
@@ -158,13 +180,13 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
     // The list that slid in was drawn level with the top of the view: keep it
     // just where it is now that it's the list on the page.
     if (y) scroller().scrollTop -= y
-  }, [tab, !keys.length])
+  }, [tab, !keys.length, !studies.length])
   useEffect(() => {
     const r = row.current
     if (!r || still) return
     let touching = 0, timer = 0
     const step = () => { const a = r.children[0] as HTMLElement, b = r.children[1] as HTMLElement | undefined; return b ? b.offsetLeft - a.offsetLeft : r.clientWidth }
-    const index = () => Math.max(0, Math.min(TABS.length - 1, Math.round(r.scrollLeft / step())))
+    const index = () => Math.max(0, Math.min(tabList.current.length - 1, Math.round(r.scrollLeft / step())))
     const light = (i: number) => tabBar.current?.querySelectorAll('[role="tab"]').forEach((b, j) => b.classList.toggle('on', j === i))
     /** The row has come to rest on a list: it becomes yours. */
     const settle = () => {
@@ -173,7 +195,7 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
       const i = index()
       // Still gliding to its place.
       if (Math.abs(r.scrollLeft - i * step()) > 2) { timer = window.setTimeout(settle, 120); return }
-      const to = TABS[i]
+      const to = tabList.current[i]
       if (to === nowTab.current) { rest(); light(i); return }
       landed.current = parseFloat(r.style.getPropertyValue('--peek-y')) || 0
       setTab(to)
@@ -202,7 +224,7 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
       r.removeEventListener('touchstart', down); r.removeEventListener('touchend', up); r.removeEventListener('touchcancel', up)
       r.removeEventListener('wheel', wheel)
     }
-  }, [!keys.length])
+  }, [!keys.length, !studies.length])
   useEffect(() => setLimit(PAGE), [color, find, recent])
   // A card dims when you press it, not when your finger lands on it to
   // scroll: iPhone kept :active on every card the finger dragged over, so the
@@ -286,7 +308,7 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
     setUndo(undefined)
   }
 
-  if (!keys.length) {
+  if (!keys.length && !studies.length) {
     return (
       <div class="saved">
         {!onImport && <h1>{t('Saved')}</h1>}
@@ -299,12 +321,14 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
   const tabs: [Tab, string, ComponentChildren][] = [
     ['highlights', t('Highlights'), <HighlightIcon size={24} />],
     ['notes', t('Notes'), <NoteIcon size={24} />],
+    ...(studies.length ? [['study', t('Study'), <StudyIcon size={24} />] as [Tab, string, ComponentChildren]] : []),
     ['bookmarks', t('Bookmarks'), <BookmarkIcon size={24} filled={false} />],
   ]
   const more = (n: number, lim: number) => n > lim && <button class="more" onClick={() => setLimit(l => l + PAGE)}>{t('Show more ({n} left)', { n: n - lim })}</button>
   const emptyOf = (which: Tab) => t({
     highlights: N_('No highlights yet. Tap a verse while reading and pick a color, or tap a verse twice quickly.'),
     notes: N_('No notes yet. Tap a verse while reading, then the note button, to write one.'),
+    study: '',
     bookmarks: N_('No bookmarks yet. Tap a verse while reading, then Bookmark.'),
   }[which])
 
@@ -383,7 +407,7 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
     if (recent) list.sort((a, b) => b.t - a.t)
     body = <>
       {notes.length > 3 && tools(t('Find in your notes'), active)}
-      {!list.length && <p class="muted">{t('No note has “{words}” in it.', { words: f.trim() })}</p>}
+      {!list.length && f.trim() && <p class="muted">{t('No note has “{words}” in it.', { words: f.trim() })}</p>}
       <ol class="saved-list">
         {list.slice(0, lim).map(x => {
           const open = () => setEditing({ key: x.key, verses: x.verses, start: { key: x.key, id: x.id } })
@@ -401,6 +425,28 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
         })}
       </ol>
       {more(list.length, lim)}
+    </>
+  } else if (which === 'study') {
+    const q = fold(f.trim())
+    const pages = studies.filter(p => !q || fold(p.title + '\n' + p.text).includes(q))
+    const lib = studyLib.current
+    body = <>
+      {studies.length > 1 && tools(t('Find in your pages'), active, false)}
+      {!pages.length && f.trim() && <p class="muted">{t('No note has “{words}” in it.', { words: f.trim() })}</p>}
+      {lib && <ol class="saved-list">
+          {pages.slice(0, lim).map(p => (
+            <li class="go study-card" onClick={() => openStudy(p.id)}>
+              <div class="saved-head">
+                <strong class="study-name">{lib.pageName(p, studies, locale())}</strong>
+                <span class="spacer" />
+                <button class="saved-act" onClick={e => { e.stopPropagation(); openStudy(p.id) }}><EditIcon size={20} />{t('Edit')}</button>
+              </div>
+              {p.title.trim() && <p class="muted study-when">{lib.pageDay(p.c, locale())} · {lib.pageTime(p.c, locale())}</p>}
+              {p.text.trim() && <p class="saved-note study-first">{p.text.trim().split('\n').slice(0, 3).join('\n').slice(0, 280)}</p>}
+            </li>
+          ))}
+        </ol>}
+      {more(pages.length, lim)}
     </>
   } else {
     const q = fold(f.trim())
