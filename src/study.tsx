@@ -7,7 +7,7 @@ import { forwardRef } from 'preact/compat'
 import { go as goTo, readPath, useApp, useRoute } from './state'
 import { t, tn, locale } from './i18n'
 import { Bible } from './lib/data'
-import { BOOKS } from './lib/books'
+import { BOOKS, bookAbbr, bookName } from './lib/books'
 import { formatRef, parseRef } from './lib/refs'
 import { plain } from './lib/text'
 import { findMentions, Mention } from './lib/notelinks'
@@ -174,9 +174,9 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
         if (at) setPlace(at)
         if (!wide) setMode('notes')
       } else {
-        // Your pages first; with none yet, straight to a new one.
+        // The Bible first; a swipe over shows your pages (with none yet, a new one).
         if (list.length) setListing(true)
-        if (!wide) setMode('notes')
+        if (!wide) setMode('bible')
       }
       if (!(await syncStudy()) || !live) return
       loadAll()
@@ -271,12 +271,16 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
   const hasNext = !!bible && (place.chapter < (bible.books[place.book]?.length ?? 0) || books.indexOf(place.book) < books.length - 1)
 
   const [going, setGoing] = useState(false)
+  /** The books and chapters, under the search box. */
+  const [browse, setBrowse] = useState(false)
+  const openBrowse = () => { setBrowse(true); if (!wide) setMode('bible') }
   const [goText, setGoText] = useState('')
   const [goBad, setGoBad] = useState(false)
   /** The box at the top: a passage goes there, words are searched for. */
   const go = (text = goText) => {
     const q = text.trim()
     if (!q) return
+    setBrowse(false)
     const r = /\d/.test(q) ? parseRef(q) : undefined
     if (!wide) setMode('bible')
     if (r && bible?.books[r.book]?.[r.chapter - 1]) {
@@ -531,8 +535,13 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
   // Escape leaves the list of pages, or the box for a passage.
   useEffect(() => {
     const esc = (e: KeyboardEvent) => {
+      // "/" (or Cmd/Ctrl+K) opens this search box, as it does the reader's.
+      const typingNow = (e.target as HTMLElement).closest?.('input, textarea, select, [contenteditable]')
+      if ((e.key === '/' && !typingNow) || (e.key === 'k' && (e.metaKey || e.ctrlKey))) {
+        e.preventDefault(); if (!found) { setGoText(''); openBrowse() } setGoing(true); return
+      }
       if (e.key !== 'Escape') return
-      if (going) { setGoing(false); setGoBad(false) }
+      if (going || browse) { setGoing(false); setGoBad(false); setBrowse(false) }
       else if (found) leaveSearch()
       else if (picked.length) setPicked([])
       else if (listing) setListing(false)
@@ -567,12 +576,12 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
               aria-label={t('Search')} onInput={e => { setGoText((e.target as HTMLInputElement).value); setGoBad(false) }}
               onBlur={() => { if (!goText.trim()) setGoing(false) }} />
           </form>
-        : <button class="st-place" onClick={() => { if (!found) setGoText(''); setGoing(true) }} aria-label={t('Search')}>
+        : <button class="st-place" onClick={() => { if (!found) { setGoText(''); openBrowse() } setGoing(true) }} aria-label={t('Search')}>
             <SearchIcon size={20} />
             <span class="st-place-t">{found ? found.q : formatRef(place)}</span>
           </button>}
-      {found && !going
-        ? <button class="st-clear" onClick={leaveSearch} aria-label={t('Close')}><CloseIcon size={20} /></button>
+      {(found || browse) && !going
+        ? <button class="st-clear" onClick={() => browse ? setBrowse(false) : leaveSearch()} aria-label={t('Close')}><CloseIcon size={20} /></button>
         : !going && <Switch version={version} place={place} />}
     </div>
   )
@@ -583,14 +592,16 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
     <button class="st-round soft" disabled={!canUndo || listing} onMouseDown={e => e.preventDefault()} onClick={undo} aria-label={t('Undo')} title={t('Undo')}><UndoIcon /></button>
   )
 
+  const showBooks = browse && !goText.trim()
   const biblePane = (
     <section class="st-bible" style={wide ? { flexBasis: `${split * 100}%` } : undefined} dir={wide ? undefined : uiDir} aria-label={t('Bible')} aria-hidden={!wide && mode !== 'bible'} inert={!wide && mode !== 'bible'}>
       {wide && !found && <div class="st-nav">
         {arrows('back')}
-        <span class="st-chap">{formatRef(place)}</span>
+        <button class="st-chap" onClick={() => browse ? setBrowse(false) : openBrowse()} aria-expanded={browse}>{formatRef(place)}</button>
         {arrows('on')}
       </div>}
-      {found && <div class="st-verses st-found" dir={dir} lang={info?.lang}>
+      {showBooks && bible && <BookPicker bible={bible} place={place} onPick={p => { setPlace(p); setBrowse(false); setGoing(false); setGoText('') }} />}
+      {found && !showBooks && <div class="st-verses st-found" dir={dir} lang={info?.lang}>
         {found.busy && <p class="muted center">{found.busy}</p>}
         {found.error && <p class="muted center">{found.error}</p>}
         {found.hits && found.hits.length > 0 && <p class="st-count"><strong>{(found.hits.length / 4).toLocaleString(locale())}</strong> {tn(found.hits.length / 4, 'verse', 'verses')}</p>}
@@ -606,7 +617,7 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
         {found.hits && found.shown.length > 0 && found.shown.length < found.hits.length / 4 &&
           <button class="more" onClick={() => more(found.q, found.hits!, found.shown.length)}>{t('Show more ({n} left)', { n: found.hits.length / 4 - found.shown.length })}</button>}
       </div>}
-      <div class={'st-verses' + (wide ? '' : ' flow')} ref={versesBox} dir={dir} lang={info?.lang} hidden={!!found}>
+      <div class={'st-verses' + (wide ? '' : ' flow')} ref={versesBox} dir={dir} lang={info?.lang} hidden={!!found || showBooks}>
         {!verses ? <p class="muted center">{t('Loading…')}</p> : wide
           // A big screen: one verse a line.
           ? verses.map((v, i) => v && (
@@ -622,7 +633,7 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
                 <sup>{i + 1}</sup>{plain(v)}{' '}
               </span>))}</p>}
       </div>
-      {picked.length > 0 && !found && <div class="st-pickbar">
+      {picked.length > 0 && !found && !showBooks && <div class="st-pickbar">
         <button class="primary st-bring" onMouseDown={e => e.preventDefault()} onClick={bring}>
           <span>{t('Add to notes')}</span><small>{pickedRef}</small></button>
         <button class="st-round soft" onClick={() => setPicked([])} aria-label={t('Clear selection')} title={t('Clear selection')}><CloseIcon size={22} /></button>
@@ -823,6 +834,46 @@ function Earlier({ page, onSwap, onDrop }: { page: StudyPage; onSwap: () => void
 }
 
 /** Your study pages: a new one, a find box, and the list, newest first. */
+/** Books, then a book's chapters: the reader's own picker, kept in study mode. */
+function BookPicker({ bible, place, onPick }: { bible: Bible; place: Place; onPick: (p: Place) => void }) {
+  const [book, setBook] = useState(place.book)
+  const groups = ([[t('Old Testament'), 0, 39], [t('New Testament'), 39, 66], [t('Deuterocanon'), 66, Infinity]] as const)
+    .map(([label, from, to]) => ({ label, list: BOOKS.filter((b, i) => i >= from && i < to && bible.books[b.id]?.length) }))
+    .filter(g => g.list.length > 0)
+  const [tab, setTab] = useState(() => Math.max(0, groups.findIndex(g => g.list.some(b => b.id === place.book))))
+  const shown = groups[Math.min(tab, groups.length - 1)]
+  const here = useRef<HTMLDivElement>(null)
+  useEffect(() => { here.current?.scrollIntoView({ block: 'nearest' }) }, [book])
+  if (!shown) return null
+  const count = (id: string) => bible.books[id]?.length ?? 0
+  return (
+    <div class="st-books">
+      {groups.length > 1 && <div class="sb-tabs" role="tablist">
+        {groups.map((g, i) => <button type="button" role="tab" aria-selected={g === shown} class={'sb-tab' + (g === shown ? ' on' : '')} onClick={() => setTab(i)}>{g.label}</button>)}
+      </div>}
+      <div class="sb-bookgrid" role={groups.length > 1 ? 'tabpanel' : undefined} aria-label={shown.label}>
+        {shown.list.map(b => (
+          <>
+            <button class={'sb-book' + (b.id === book ? ' on' : '')} title={bookName(b.id)} aria-expanded={count(b.id) > 1 ? b.id === book : undefined}
+              onClick={() => count(b.id) === 1 ? onPick({ book: b.id, chapter: 1 }) : setBook(b.id === book ? '' : b.id)}>{bookAbbr(b.id)}</button>
+            {b.id === book && count(b.id) > 1 && (
+              <div class="sb-chs" role="group" aria-label={bookName(b.id)} ref={here}>
+                <div class="sb-kicker">{bookName(b.id)}</div>
+                <div class="sb-chgrid">
+                  {Array.from({ length: count(b.id) }, (_, i) => (
+                    <button class={'sb-ch' + (place.book === b.id && i + 1 === place.chapter ? ' on' : '')}
+                      onClick={() => onPick({ book: b.id, chapter: i + 1 })}>{i + 1}</button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function PageList({ current, onOpen, onNew }: { current?: string; onOpen: (p: StudyPage) => void; onNew: () => void }) {
   const [pages, setPages] = useState<StudyPage[]>()
   const [find, setFind] = useState('')
