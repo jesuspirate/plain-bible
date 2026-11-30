@@ -97,13 +97,31 @@ function openDb(): Promise<IDBDatabase> {
   return db ??= new Promise((resolve, reject) => {
     const r = indexedDB.open(DB, 1)
     r.onupgradeneeded = () => r.result.createObjectStore(STORE, { keyPath: 'id' })
-    r.onsuccess = () => resolve(r.result)
+    r.onsuccess = () => {
+      const d = r.result
+      // Safari can drop the connection while the app is in the background:
+      // the next call opens a fresh one instead of waiting on a dead one.
+      d.onclose = () => { db = undefined }
+      d.onversionchange = () => { d.close(); db = undefined }
+      resolve(d)
+    }
     r.onerror = () => { db = undefined; reject(r.error) }
+    r.onblocked = () => { db = undefined; reject(new Error('blocked')) }
   })
 }
-async function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
-  const s = (await openDb()).transaction(STORE, mode).objectStore(STORE)
-  return new Promise((resolve, reject) => { const r = fn(s); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error) })
+/** One request. A connection that has gone bad is opened again once; a
+ *  request that never answers gives up after a few seconds, so nothing
+ *  waiting on it (closing study mode, the list of pages) is ever stuck. */
+async function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T>, again = true): Promise<T> {
+  let s: IDBObjectStore
+  try { s = (await openDb()).transaction(STORE, mode).objectStore(STORE) }
+  catch (e) { db = undefined; if (again) return tx(mode, fn, false); throw e }
+  return new Promise((resolve, reject) => {
+    const late = setTimeout(() => { db = undefined; reject(new Error('timeout')) }, 4000)
+    const r = fn(s)
+    r.onsuccess = () => { clearTimeout(late); resolve(r.result) }
+    r.onerror = () => { clearTimeout(late); reject(r.error) }
+  })
 }
 
 /** Told when pages change (here, or by sync), so open lists redraw. */

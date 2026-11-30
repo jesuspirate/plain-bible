@@ -133,8 +133,8 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
   }
 
   const openPage = async (p: StudyPage) => {
-    await flush()
-    await leaveIfEmpty()
+    await within(flush()).catch(() => {})
+    await within(leaveIfEmpty()).catch(() => {})
     cur.current = p
     setPage(p)
     setCanUndo(false)
@@ -219,8 +219,9 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
   }, [])
 
   const close = async () => {
-    await flush()
-    await leaveIfEmpty()
+    // Every letter is already in the safety copy: a slow save never holds you here.
+    await within(flush()).catch(() => {})
+    await within(leaveIfEmpty()).catch(() => {})
     clearTimeout(syncTimer.current)
     syncStudy()
     if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {})
@@ -349,12 +350,7 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
     })
   }
   /** Scroll the page so the line at `at` is in view. */
-  const showCaret = (a: HTMLTextAreaElement, at: number) => {
-    const lines = a.value.slice(0, at).split('\n').length
-    const lh = parseFloat(getComputedStyle(a).lineHeight) || 30
-    const paper = a.closest('.st-paper') as HTMLElement | null
-    if (paper) paper.scrollTop = Math.max(0, a.offsetTop + lines * lh - paper.clientHeight / 2)
-  }
+  const showCaret = (a: HTMLTextAreaElement, at: number) => keepCaretInView(a, at, true)
   /** Ready to write: the cursor after the last thing written. Called inside
    *  the tap or swipe itself, so a phone brings its keyboard up. */
   const side = useRef<HTMLElement>(null)
@@ -366,7 +362,9 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
     const n = a.value.length
     a.setSelectionRange(n, n)
     caret.current = n
-    requestAnimationFrame(() => showCaret(a, n))
+    // The end of what you wrote, in sight: now, and again once the keyboard is up.
+    const show = () => { if (document.activeElement === a || !typing.current) keepCaretInView(a, a.selectionEnd) }
+    requestAnimationFrame(show); setTimeout(show, 350); setTimeout(show, 700)
   }
   const toNotes = () => { setMode('notes'); writeAtEnd() }
   // On a computer, the page is ready to write in as soon as it opens.
@@ -520,7 +518,12 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
     const vv = window.visualViewport, el = root.current
     if (!vv || !el) return
     // `top`, not a transform: a moved layer can draw its words soft while they scroll.
-    const fit = () => { el.style.height = `${Math.round(vv.height)}px`; el.style.top = `${Math.round(vv.offsetTop)}px` }
+    const fit = () => {
+      el.style.height = `${Math.round(vv.height)}px`; el.style.top = `${Math.round(vv.offsetTop)}px`
+      // The keyboard came up or moved: the line you're on stays above it.
+      const a = document.activeElement
+      if (a instanceof HTMLTextAreaElement && el.contains(a)) keepCaretInView(a)
+    }
     fit()
     vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit)
     return () => { vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit) }
@@ -675,7 +678,7 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
   return (
     <div class="study" ref={root} role="dialog" aria-modal="true" aria-label={t('Study mode')}>
       <div class="st-top">
-        <button class={'st-round soft' + (listing ? ' on' : '')} onClick={() => listing ? setListing(false) : flush().then(() => { loadAll(); setListing(true); if (!wide) setMode('notes') })}
+        <button class={'st-round soft' + (listing ? ' on' : '')} onClick={() => { if (listing) return setListing(false); setListing(true); if (!wide) setMode('notes'); within(flush()).catch(() => {}).then(loadAll) }}
           aria-label={t('Your pages')} title={t('Your pages')}><PagesIcon /></button>
         {wide && <div class="st-edit" role="toolbar" aria-label={t('Notes')}>{undoBtn}{editTools}</div>}
         {searchBox}
@@ -766,13 +769,54 @@ function replaceRange(a: HTMLTextAreaElement, from: number, to: number, text: st
 
 /** A box that grows with what's written in it, and reports where the cursor
  *  is and what's selected. Enter at the end of a list line starts the next one. */
+/** How far down the textarea the cursor's line starts, wrapped lines
+ *  counted: a hidden copy of the text, cut at the cursor, is measured. */
+function caretTop(a: HTMLTextAreaElement, at: number): { top: number; line: number } {
+  const cs = getComputedStyle(a)
+  const m = document.createElement('div')
+  for (const k of ['font', 'letterSpacing', 'wordSpacing', 'textIndent', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'borderTopWidth', 'borderLeftWidth', 'borderRightWidth', 'boxSizing', 'direction', 'tabSize'] as const)
+    (m.style as unknown as Record<string, string>)[k] = (cs as unknown as Record<string, string>)[k]
+  Object.assign(m.style, { position: 'absolute', visibility: 'hidden', top: '0', left: '-9999px', width: `${a.clientWidth}px`, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', wordBreak: cs.wordBreak, lineHeight: cs.lineHeight })
+  m.textContent = a.value.slice(0, at)
+  const mark = document.createElement('span')
+  mark.textContent = '\u200b'
+  m.appendChild(mark)
+  document.body.appendChild(m)
+  const top = mark.offsetTop, line = mark.offsetHeight || parseFloat(cs.lineHeight) || 30
+  m.remove()
+  return { top, line }
+}
+
+/** Keep the line being written in sight above the keyboard: scrolls only
+ *  when the cursor has gone out of view (or to the middle, when `center`). */
+function keepCaretInView(a: HTMLTextAreaElement, at = a.selectionEnd, center = false) {
+  const paper = a.closest('.st-paper') as HTMLElement | null
+  if (!paper) return
+  const { top, line } = caretTop(a, at)
+  const y = a.getBoundingClientRect().top - paper.getBoundingClientRect().top + paper.scrollTop + top
+  const room = paper.clientHeight, pad = line * 1.5
+  if (center) { paper.scrollTop = Math.max(0, y - room / 2); return }
+  if (y + line + pad > paper.scrollTop + room) paper.scrollTop = y + line + pad - room
+  else if (y - pad < paper.scrollTop) paper.scrollTop = Math.max(0, y - pad)
+}
+
+/** A save that takes longer than a moment is left to finish on its own. */
+const within = <T,>(p: Promise<T>, ms = 1200) => Promise.race([p, new Promise<T>((_, no) => setTimeout(() => no(new Error('slow')), ms))])
+
 const AutoArea = forwardRef<HTMLTextAreaElement, {
   value: string; placeholder: string; onInput: (v: string) => void; onCaret: (c: number) => void; onFocus: (on: boolean) => void
   onSel: (start: number, end: number, focused: boolean) => void
 }>(
   ({ value, placeholder, onInput, onCaret, onFocus, onSel }, ref) => {
     const own = useRef<HTMLTextAreaElement | null>(null)
-    const grow = () => { const a = own.current; if (a) { a.style.height = 'auto'; a.style.height = `${a.scrollHeight + 4}px` } }
+    // Measuring shrinks the box for a moment; the page keeps its place meanwhile.
+    const grow = () => {
+      const a = own.current
+      if (!a) return
+      const paper = a.closest('.st-paper') as HTMLElement | null, y = paper?.scrollTop ?? 0
+      a.style.height = 'auto'; a.style.height = `${a.scrollHeight + 4}px`
+      if (paper) paper.scrollTop = y
+    }
     useEffect(grow, [value])
     useEffect(() => { addEventListener('resize', grow); return () => removeEventListener('resize', grow) }, [])
     const where = () => { const a = own.current; if (a) { onCaret(a.selectionEnd); onSel(a.selectionStart, a.selectionEnd, document.activeElement === a) } }
@@ -799,7 +843,7 @@ const AutoArea = forwardRef<HTMLTextAreaElement, {
     }, [])
     return <textarea class="st-text" dir="auto" value={value} placeholder={placeholder} spellcheck
       ref={el => { own.current = el; if (typeof ref === 'function') ref(el); else if (ref) ref.current = el }}
-      onInput={e => { onInput((e.target as HTMLTextAreaElement).value); where() }} onKeyUp={where} onClick={where} onSelect={where}
+      onInput={e => { const a = e.target as HTMLTextAreaElement; onInput(a.value); where(); requestAnimationFrame(() => { grow(); keepCaretInView(a) }) }} onKeyUp={where} onClick={where} onSelect={where}
       onFocus={() => { onFocus(true); where() }} onBlur={() => { where(); onFocus(false) }} />
   })
 
