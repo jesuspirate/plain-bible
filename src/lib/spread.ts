@@ -194,6 +194,17 @@ export function leaf(box: HTMLElement, from: HTMLElement, k: number, dir: 1 | -1
       // lying level are drawn either one on top, frame by frame, in
       // Safari's engine, which flickered through the turn's last moments.
       runs.push(still.animate([{ opacity: 1 }, { opacity: 1, offset: .9 }, { opacity: 0, offset: .92 }, { opacity: 0 }], opts))
+      // Each side of the turning page is there only while it faces you. The
+      // switch happens halfway, when the page stands on its edge and neither
+      // side can be seen. Telling a side it has a back (backface-visibility)
+      // is not enough in Safari, and so in the iPhone, iPad and Mac apps: a
+      // page moved along its chapter is a layer of its own, and that layer
+      // was drawn through the page, back to front, over the page it landed
+      // on (its words, mirrored and pale, over the top of the left page).
+      runs.push(
+        shown.animate([{ opacity: 1 }, { opacity: 1, offset: .5 }, { opacity: 0, offset: .5 }, { opacity: 0 }], opts),
+        hidden.animate([{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1, offset: .5 }, { opacity: 1 }], opts),
+      )
       return new Promise<void>(done => {
         // iPhone and iPad can leave an animation frozen (Low Power Mode, the
         // app put away); it lands anyway a little after it should have.
