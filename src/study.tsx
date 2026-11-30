@@ -16,7 +16,7 @@ import {
   toggleList, pageName, pageTime,
 } from './lib/study'
 import { syncStudy } from './lib/studySync'
-import { CheckIcon, CloseIcon, NoteIcon, SearchIcon, TrashIcon } from './icons'
+import { CheckIcon, CloseIcon, SearchIcon, TrashIcon } from './icons'
 import { recentVersions, rememberVersion, VerseText, VersionPicker } from './ui'
 import { call, searchText } from './searchClient'
 import type { PageResponse, PageVerse, SearchResponse } from './search.worker'
@@ -308,7 +308,11 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
       .then(res => { if (n === searchSeq.current) setFound(f => f && { ...f, shown: [...f.shown, ...res.verses] }) })
       .catch(() => {})
   }
-  const leaveSearch = () => { searchSeq.current++; setFound(undefined); setGoText('') }
+  // A search closed by mistake is one tap away: "Back to the results" over the books.
+  const lastFound = useRef<typeof found>()
+  const leaveSearch = () => { searchSeq.current++; if (found?.hits?.length) lastFound.current = found; setFound(undefined); setGoText('') }
+  /** Out of the search box: nothing typed is kept, the Bible shows again. */
+  const cancelGo = () => { setGoing(false); setGoBad(false); setBrowse(false); setGoText('') }
 
   /** A verse tapped: picked, or not any more. */
   const pick = (v: number) => setPicked(p => p.includes(v) ? p.filter(x => x !== v) : [...p, v].sort((a, b) => a - b))
@@ -560,24 +564,34 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
   const searchBox = (
     <div class="st-search">
       {going
-        ? <form class="st-go" role="search" onSubmit={e => { e.preventDefault(); go() }}>
+        ? <form key="go" class="st-go" role="search" onSubmit={e => { e.preventDefault(); go() }}>
             <SearchIcon size={20} />
             <input autoFocus type="search" enterKeyHint="search" class={goBad ? 'bad' : ''} value={goText} placeholder={t('Search')}
               aria-label={t('Search')} onInput={e => { setGoText((e.target as HTMLInputElement).value); setGoBad(false) }}
               onBlur={() => { if (!goText.trim()) setGoing(false) }} />
           </form>
-        : <button class="st-place" onClick={() => { if (!found) { setGoText(''); openBrowse() } setGoing(true) }} aria-label={t('Search')}>
+        : <button key="place" class="st-place" onClick={() => { if (!found) { setGoText(''); openBrowse() } setGoing(true) }} aria-label={t('Search')}>
             <SearchIcon size={20} />
             <span class="st-place-t">{found ? found.q : formatRef(place)}</span>
           </button>}
-      {(found || browse) && !going
-        ? <button class="st-clear" onClick={() => browse ? setBrowse(false) : leaveSearch()} aria-label={t('Close')}><CloseIcon size={20} /></button>
-        : !going && <Switch version={version} place={place} />}
+      {going
+        ? <button key="cancel" class="st-clear" onMouseDown={e => e.preventDefault()} onClick={cancelGo} aria-label={t('Cancel')}><CloseIcon size={20} /></button>
+        : found || browse
+        ? <button key="close" class="st-clear" onClick={() => browse ? setBrowse(false) : leaveSearch()} aria-label={t('Close')}><CloseIcon size={20} /></button>
+        : <Switch key="switch" version={version} place={place} />}
     </div>
   )
   const undoBtn = (
     <button class="st-round soft" disabled={!canUndo || listing} onMouseDown={e => e.preventDefault()} onClick={undo} aria-label={t('Undo')} title={t('Undo')}><UndoIcon /></button>
   )
+
+  /** Lists and search for the words picked: up top beside Undo, where the
+   *  phone's own Cut/Copy/Paste menu can't cover them. */
+  const editTools = <>
+    <button class="st-round soft" disabled={listing} onMouseDown={e => e.preventDefault()} onClick={() => list('bullet')} aria-label={t('Bulleted list')} title={t('Bulleted list')}><ListIcon /></button>
+    <button class="st-round soft" disabled={listing} onMouseDown={e => e.preventDefault()} onClick={() => list('number')} aria-label={t('Numbered list')} title={t('Numbered list')}><ListIcon numbers /></button>
+    <button class="st-round soft" disabled={listing || !sel} onMouseDown={e => e.preventDefault()} onClick={searchSelected} aria-label={t('Search the Bible for these words')} title={t('Search the Bible for these words')}><SearchIcon size={22} /></button>
+  </>
 
   const showBooks = browse && !goText.trim()
   const biblePane = (
@@ -585,6 +599,8 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
       {wide && !found && <div class="st-nav">
         <button class="st-chap" onClick={() => browse ? setBrowse(false) : openBrowse()} aria-expanded={browse}>{formatRef(place)}</button>
       </div>}
+      {showBooks && lastFound.current && !found && <button class="st-backres" onClick={() => { setFound(lastFound.current); lastFound.current = undefined; setBrowse(false); setGoing(false) }}>
+        <SearchIcon size={20} /><span>{t('Back to the results')}</span><small>“{lastFound.current.q}”</small></button>}
       {showBooks && bible && <BookPicker bible={bible} place={place} onPick={p => { setPlace(p); setBrowse(false); setGoing(false); setGoText('') }} />}
       {found && !showBooks && <div class="st-verses st-found" dir={dir} lang={info?.lang}>
         {found.busy && <p class="muted center">{found.busy}</p>}
@@ -646,11 +662,6 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
           <p class="st-meta">{page.title ? `${day(page.c)} · ${pageTime(page.c, locale())}` : ' '}</p>
           <AutoArea ref={area} value={page.text} placeholder={t('Write here. Tap a verse to bring it in.')}
             onInput={v => change({ text: v })} onCaret={c => { caret.current = c }} onFocus={on => { typing.current = on }} onSel={onSel} />
-          {sel && <div class="st-tools" role="toolbar" aria-label={t('Notes')} onMouseDown={e => e.preventDefault()}>
-            <button class="st-round" onClick={() => list('bullet')} aria-label={t('Bulleted list')} title={t('Bulleted list')}><ListIcon /></button>
-            <button class="st-round" onClick={() => list('number')} aria-label={t('Numbered list')} title={t('Numbered list')}><ListIcon numbers /></button>
-            <button class="st-round" onClick={searchSelected} aria-label={t('Search the Bible for these words')} title={t('Search the Bible for these words')}><SearchIcon size={22} /></button>
-          </div>}
           {mentions.length > 0 && <div class="st-links">
             <p class="st-kicker">{t('Passages in this page')}</p>
             <div class="st-chips">
@@ -665,8 +676,8 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
     <div class="study" ref={root} role="dialog" aria-modal="true" aria-label={t('Study mode')}>
       <div class="st-top">
         <button class={'st-round soft' + (listing ? ' on' : '')} onClick={() => listing ? setListing(false) : flush().then(() => { loadAll(); setListing(true); if (!wide) setMode('notes') })}
-          aria-label={t('Your pages')} title={t('Your pages')}><NoteIcon size={24} /></button>
-        {wide && undoBtn}
+          aria-label={t('Your pages')} title={t('Your pages')}><PagesIcon /></button>
+        {wide && <div class="st-edit" role="toolbar" aria-label={t('Notes')}>{undoBtn}{editTools}</div>}
         {searchBox}
         {wide && <span class="st-saved" aria-live="polite">{saved ? <><CheckIcon size={18} /> {t('Saved')}</> : ' '}</span>}
         {canFull && wide && <button class="st-round soft" onClick={toggleFull} aria-label={full ? t('Leave full screen') : t('Full screen')} title={full ? t('Leave full screen') : t('Full screen')}>
@@ -674,13 +685,14 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
         <button class="close-btn" onClick={close} aria-label={t('Close')}><CloseIcon size={24} /></button>
       </div>
       {!wide && <div class="st-sub">
-        {mode === 'bible' ? <span class="st-gap" /> : undoBtn}
+        <span class="st-gap" />
         <div class="st-seg" role="tablist">
           {([['bible', t('Bible')], ['notes', t('Notes')]] as [Mode, string][]).map(([m, label]) =>
             <button role="tab" aria-selected={mode === m} class={mode === m ? 'on' : ''} onClick={() => m === 'notes' ? toNotes() : setMode(m)}>{label}</button>)}
         </div>
         <span class="st-gap" />
       </div>}
+      {!wide && mode === 'notes' && !listing && <div class="st-edit row" role="toolbar" aria-label={t('Notes')}>{undoBtn}{editTools}</div>}
       {wide
         ? <div class="st-body wide" ref={body}>{biblePane}{handle}{pagePane}</div>
         : <div class="st-body one" ref={body}>
@@ -912,6 +924,14 @@ const ListIcon = ({ numbers }: { numbers?: boolean }) => (
     {numbers
       ? <path d="M4 4.5l1.5-.8V8M3.6 11.2c.4-.6 1-.9 1.6-.7.7.2.9 1 .4 1.6L3.6 14.4h2.6M3.7 16.6h2.1l-1.1 1.3c.8 0 1.4.4 1.4 1.1s-.6 1.2-1.4 1.2c-.5 0-.9-.2-1.2-.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       : <><circle cx="5" cy="6" r="1.7" fill="currentColor" /><circle cx="5" cy="12" r="1.7" fill="currentColor" /><circle cx="5" cy="18" r="1.7" fill="currentColor" /></>}
+  </svg>
+)
+
+/** Your pages: a stack of little pages, each with its line of words. */
+const PagesIcon = () => (
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="4" width="5" height="5" rx="1.2" /><path d="M11.5 6.5H21" />
+    <rect x="3" y="15" width="5" height="5" rx="1.2" /><path d="M11.5 17.5H21" />
   </svg>
 )
 
