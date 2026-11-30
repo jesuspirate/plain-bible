@@ -48,6 +48,7 @@ html.studying, html.studying body { overflow: hidden; }
   all: unset; cursor: pointer; box-sizing: border-box; height: 40px; min-width: 52px; padding: 0 12px; border-radius: 20px; display: grid; place-items: center;
   background: var(--surface); color: var(--text); font: 650 15px var(--sans); letter-spacing: .03em; box-shadow: 0 1px 3px rgba(0,0,0,.12); -webkit-tap-highlight-color: transparent;
 }
+.st-ver, .st-place, .st-round, .st-clear, .st-seg button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .st-ver.on { background: var(--text); color: var(--bg); }
 .st-clear { all: unset; cursor: pointer; flex: none; width: 40px; height: 40px; margin-inline-end: 3px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--text); }
 .st-peek {

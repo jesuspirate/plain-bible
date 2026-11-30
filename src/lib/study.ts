@@ -76,7 +76,21 @@ export function matches(p: Pick<StudyPage, 'title' | 'text'>, query: string): bo
 }
 
 /** A verse brought into a page: its words, then where it's from. */
-export const quote = (words: string, ref: string) => `${words.trim()} (${ref})`
+export const quote = (words: string, ref: string, lang = 'en') => {
+  const [open, close] = quoteMarks(lang)
+  return `${open}${words.trim()}${close} (${ref})`
+}
+/** Quotation marks as the Bible's own language writes them, so words
+ *  brought in read apart from your own. */
+export function quoteMarks(lang: string): [string, string] {
+  const l = lang.toLowerCase().split('-')[0]
+  if (l === 'fr') return ['«\u00a0', '\u00a0»']
+  if (['de', 'cs', 'sk', 'sl', 'hr', 'sr', 'bg', 'lt', 'et', 'is'].includes(l)) return ['„', '“']
+  if (['ja', 'zh'].includes(l)) return ['「', '」']
+  if (['ru', 'uk', 'be', 'es', 'pt', 'it', 'ca', 'el', 'no', 'nb', 'nn', 'pl', 'hu', 'ro', 'fa', 'ar', 'ug', 'ckb', 'hy'].includes(l)) return ['«', '»']
+  if (['sv', 'fi'].includes(l)) return ['”', '”']
+  return ['“', '”']
+}
 
 /** Put `piece` into `text` where the cursor is, on lines of its own. Gives
  *  the new text and where the cursor goes, just after the piece. */

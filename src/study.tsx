@@ -329,7 +329,7 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
   const bring = () => {
     if (!verses || !cur.current || !runs.length) return
     const piece = runs.map(r => quote(r.map(v => plain(verses[v - 1] ?? '')).join(' '),
-      formatRef({ book: place.book, chapter: place.chapter, verse: r[0], ...(r.length > 1 ? { verseEnd: r[r.length - 1] } : {}) }))).join('\n')
+      formatRef({ book: place.book, chapter: place.chapter, verse: r[0], ...(r.length > 1 ? { verseEnd: r[r.length - 1] } : {}) }), info?.lang)).join('\n')
     const text = cur.current.text
     const at = caret.current ?? text.length
     const out = insertAt(text, at, piece)

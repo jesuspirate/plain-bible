@@ -13,7 +13,8 @@ describe('study pages', () => {
   })
 
   it('quotes a verse with where it is from', () => {
-    expect(quote(' For God so loved the world. ', 'John 3:16')).toBe('For God so loved the world. (John 3:16)')
+    expect(quote(' For God so loved the world. ', 'John 3:16')).toBe('“For God so loved the world.” (John 3:16)')
+    expect(quote('Car Dieu a tant aimé le monde', 'Jean 3:16', 'fr')).toBe('«\u00a0Car Dieu a tant aimé le monde\u00a0» (Jean 3:16)')
   })
 
   it('finds pages by every word typed, without minding accents or case', () => {
