@@ -151,3 +151,42 @@ export async function recoverDraft() {
   if (kept?.gone) return dropDraft(id)
   if (!kept || kept.t < page.t) await studyPages.put({ ...kept, ...page, ...(kept?.st ? { st: kept.st } : {}) })
 }
+
+// ---- simple editing -------------------------------------------------------------
+// Plain text stays plain text: lists are just their marks at the start of
+// lines, the same everywhere the page is read, copied or synced.
+
+export type ListKind = 'bullet' | 'number'
+const MARK = /^(\s*)(?:•\s|-\s|\*\s|\d{1,3}[.)]\s)/
+
+/** The whole lines a selection touches: where they start and end. */
+export function linesOf(text: string, start: number, end: number): { from: number; to: number } {
+  const from = text.lastIndexOf('\n', Math.max(0, start - 1)) + 1
+  const back = end > start && text[end - 1] === '\n' ? end - 1 : end
+  const nl = text.indexOf('\n', back)
+  return { from: start === 0 ? 0 : from, to: nl < 0 ? text.length : nl }
+}
+
+/** Make the chosen lines a list, or plain lines again if they already are
+ *  that kind of list. Empty lines are left as they are. */
+export function toggleList(block: string, kind: ListKind): string {
+  const lines = block.split('\n')
+  const filled = lines.filter(l => l.trim())
+  const isKind = (l: string) => kind === 'bullet' ? /^\s*(?:•|-|\*)\s/.test(l) : /^\s*\d{1,3}[.)]\s/.test(l)
+  if (filled.length && filled.every(isKind)) return lines.map(l => l.replace(MARK, '$1')).join('\n')
+  let n = 0
+  return lines.map(l => {
+    if (!l.trim()) return l
+    const [, pad, rest] = l.replace(MARK, '$1').match(/^(\s*)([\s\S]*)$/)!
+    return pad + (kind === 'bullet' ? '• ' : `${++n}. `) + rest
+  }).join('\n')
+}
+
+/** Enter at the end of a list line: what goes on the next line. A list line
+ *  with nothing after its mark ends the list instead (`end`). */
+export function nextMark(line: string): { mark: string } | { end: true } | undefined {
+  const m = line.match(/^(\s*)(•|-|\*|(\d{1,3})([.)]))\s(.*)$/)
+  if (!m) return
+  if (!m[5].trim()) return { end: true }
+  return { mark: m[1] + (m[3] ? `${+m[3] + 1}${m[4]} ` : `${m[2]} `) }
+}

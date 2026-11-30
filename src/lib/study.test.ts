@@ -57,3 +57,28 @@ describe('study pages', () => {
     expect(fromSealed('x', { t: 3, title: 7, text: ['a'], at: '../x' })).toEqual({ id: 'x', title: '', text: '', c: 3, t: 3 })
   })
 })
+
+import { linesOf, nextMark, toggleList } from './study'
+describe('simple editing', () => {
+  it('finds the whole lines a selection touches', () => {
+    const s = 'one\ntwo\nthree'
+    expect(linesOf(s, 5, 6)).toEqual({ from: 4, to: 7 })
+    expect(linesOf(s, 1, 9)).toEqual({ from: 0, to: 13 })
+    expect(linesOf(s, 0, 8)).toEqual({ from: 0, to: 7 })
+  })
+  it('makes lines a list and back', () => {
+    expect(toggleList('a\n\nb', 'bullet')).toBe('• a\n\n• b')
+    expect(toggleList('• a\n• b', 'bullet')).toBe('a\nb')
+    expect(toggleList('a\nb\nc', 'number')).toBe('1. a\n2. b\n3. c')
+    expect(toggleList('• a\n• b', 'number')).toBe('1. a\n2. b')
+    expect(toggleList('1. a\n2. b', 'number')).toBe('a\nb')
+    expect(toggleList('  - a', 'bullet')).toBe('  a')
+  })
+  it('carries a list on to the next line', () => {
+    expect(nextMark('• grace')).toEqual({ mark: '• ' })
+    expect(nextMark('3. faith')).toEqual({ mark: '4. ' })
+    expect(nextMark('  - x')).toEqual({ mark: '  - ' })
+    expect(nextMark('• ')).toEqual({ end: true })
+    expect(nextMark('plain')).toBeUndefined()
+  })
+})

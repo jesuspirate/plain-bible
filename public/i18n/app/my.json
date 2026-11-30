@@ -1395,5 +1395,8 @@
 "No pages yet.": "စာမျက်နှာ မရှိသေးပါ။",
 "Delete this page?": "ဤစာမျက်နှာကို ဖျက်မလား။",
 "Changed on another device": "အခြားစက်တွင် ပြောင်းခဲ့သည်",
-"Your study pages have reached the storage limit": "သင့်လေ့လာစာမျက်နှာများ သိုလှောင်ကန့်သတ်ချက်သို့ ရောက်ပါပြီ"
+"Your study pages have reached the storage limit": "သင့်လေ့လာစာမျက်နှာများ သိုလှောင်ကန့်သတ်ချက်သို့ ရောက်ပါပြီ",
+"Bulleted list": "အမှတ်အသားစာရင်း",
+"Numbered list": "နံပါတ်တပ်စာရင်း",
+"Search the Bible for these words": "ဤစကားလုံးများကို သမ္မာကျမ်းစာတွင် ရှာပါ"
 }

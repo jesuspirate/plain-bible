@@ -85,6 +85,10 @@ html.studying, html.studying body { overflow: hidden; }
   all: unset; display: block; width: 100%; box-sizing: border-box; min-height: 40vh; white-space: pre-wrap; overflow-wrap: anywhere;
   font: 400 calc(var(--font-size) * .9)/1.75 var(--reading); color: var(--text); resize: none; overflow: hidden;
 }
+.st-tools {
+  position: sticky; bottom: 12px; z-index: 2; width: max-content; margin: 10px auto 0; display: flex; gap: 6px; padding: 5px;
+  border-radius: 28px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 4px 18px rgba(0,0,0,.14);
+}
 .st-text::placeholder { color: var(--muted); }
 .st-links { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); }
 .st-kicker { margin: 0 0 8px; font: 600 13px var(--sans); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }

@@ -12,7 +12,8 @@ import { formatRef, parseRef } from './lib/refs'
 import { plain } from './lib/text'
 import { findMentions, Mention } from './lib/notelinks'
 import {
-  dropDraft, insertAt, isEmpty, keepDraft, matches, newPage, quote, recoverDraft, STUDY_EVENT, StudyPage, studyPages,
+  dropDraft, insertAt, isEmpty, keepDraft, linesOf, ListKind, matches, newPage, nextMark, quote, recoverDraft, STUDY_EVENT, StudyPage, studyPages,
+  toggleList,
 } from './lib/study'
 import { syncStudy } from './lib/studySync'
 import { CheckIcon, CloseIcon, NoteIcon, SearchIcon, TrashIcon } from './icons'
@@ -232,8 +233,8 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
   const [goText, setGoText] = useState('')
   const [goBad, setGoBad] = useState(false)
   /** The box at the top: a passage goes there, words are searched for. */
-  const go = () => {
-    const q = goText.trim()
+  const go = (text = goText) => {
+    const q = text.trim()
     if (!q) return
     const r = /\d/.test(q) ? parseRef(q) : undefined
     if (r && bible?.books[r.book]?.[r.chapter - 1]) {
@@ -361,6 +362,39 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
     if (!by) return
     e.preventDefault()
     setSplit(s => { const n = Math.min(0.72, Math.max(0.28, s + (document.documentElement.dir === 'rtl' ? -by : by))); keep(SPLIT, n); return n })
+  }
+
+  // ---- simple editing: a few tools while words are selected ----------------------
+  const [sel, setSel] = useState(false)
+  const lastSel = useRef({ start: 0, end: 0 })
+  const hideSel = useRef<number>()
+  const onSel = (start: number, end: number, focused: boolean) => {
+    clearTimeout(hideSel.current)
+    if (focused) { lastSel.current = { start, end }; setSel(end > start) }
+    // Tapping a tool can take the cursor out for a moment: wait a little.
+    else hideSel.current = window.setTimeout(() => setSel(false), 400)
+  }
+  const list = (kind: ListKind) => {
+    const a = area.current
+    if (!a) return
+    const { start, end } = lastSel.current
+    const { from, to } = linesOf(a.value, start, end)
+    const block = toggleList(a.value.slice(from, to), kind)
+    replaceRange(a, from, to, block)
+    a.setSelectionRange(from, from + block.length)
+    lastSel.current = { start: from, end: from + block.length }
+  }
+  const searchSelected = () => {
+    const a = area.current
+    if (!a) return
+    const { start, end } = lastSel.current
+    const q = a.value.slice(start, end).replace(/\s+/g, ' ').trim().slice(0, 120)
+    if (!q) return
+    a.blur()
+    setSel(false)
+    setGoText(q)
+    go(q)
+    if (!wide) setMode('bible')
   }
 
   // ---- on a phone: swiping between the Bible and your page ----------------------
@@ -530,7 +564,12 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); area.current?.focus() } }} />
           <p class="st-meta">{page.title ? day(page.c) : ' '}</p>
           <AutoArea ref={area} value={page.text} placeholder={t('Write here. Tap a verse to bring it in.')}
-            onInput={v => change({ text: v })} onCaret={c => { caret.current = c }} onFocus={on => { typing.current = on }} />
+            onInput={v => change({ text: v })} onCaret={c => { caret.current = c }} onFocus={on => { typing.current = on }} onSel={onSel} />
+          {sel && <div class="st-tools" role="toolbar" aria-label={t('Notes')} onMouseDown={e => e.preventDefault()}>
+            <button class="st-round" onClick={() => list('bullet')} aria-label={t('Bulleted list')} title={t('Bulleted list')}><ListIcon /></button>
+            <button class="st-round" onClick={() => list('number')} aria-label={t('Numbered list')} title={t('Numbered list')}><ListIcon numbers /></button>
+            <button class="st-round" onClick={searchSelected} aria-label={t('Search the Bible for these words')} title={t('Search the Bible for these words')}><SearchIcon size={22} /></button>
+          </div>}
           {mentions.length > 0 && <div class="st-links">
             <p class="st-kicker">{t('Passages in this page')}</p>
             <div class="st-chips">
@@ -566,17 +605,52 @@ export function Study({ start, onClose }: { start?: Place; onClose: () => void }
 }
 
 /** A box that grows with what's written in it, and reports where the cursor is. */
-const AutoArea = forwardRef<HTMLTextAreaElement, { value: string; placeholder: string; onInput: (v: string) => void; onCaret: (c: number) => void; onFocus: (on: boolean) => void }>(
-  ({ value, placeholder, onInput, onCaret, onFocus }, ref) => {
+/** Put `text` in place of from..to the way typing would, so Undo still works. */
+function replaceRange(a: HTMLTextAreaElement, from: number, to: number, text: string) {
+  a.focus({ preventScroll: true })
+  a.setSelectionRange(from, to)
+  let done = false
+  try { done = document.execCommand('insertText', false, text) } catch { /* not there */ }
+  if (!done) { a.setRangeText(text, from, to, 'end'); a.dispatchEvent(new Event('input', { bubbles: true })) }
+}
+
+/** A box that grows with what's written in it, and reports where the cursor
+ *  is and what's selected. Enter at the end of a list line starts the next one. */
+const AutoArea = forwardRef<HTMLTextAreaElement, {
+  value: string; placeholder: string; onInput: (v: string) => void; onCaret: (c: number) => void; onFocus: (on: boolean) => void
+  onSel: (start: number, end: number, focused: boolean) => void
+}>(
+  ({ value, placeholder, onInput, onCaret, onFocus, onSel }, ref) => {
     const own = useRef<HTMLTextAreaElement | null>(null)
     const grow = () => { const a = own.current; if (a) { a.style.height = 'auto'; a.style.height = `${a.scrollHeight + 4}px` } }
     useEffect(grow, [value])
     useEffect(() => { addEventListener('resize', grow); return () => removeEventListener('resize', grow) }, [])
-    const where = () => { const a = own.current; if (a) onCaret(a.selectionEnd) }
+    const where = () => { const a = own.current; if (a) { onCaret(a.selectionEnd); onSel(a.selectionStart, a.selectionEnd, document.activeElement === a) } }
+    useEffect(() => {
+      const a = own.current
+      if (!a) return
+      // Phones move the selection with handles, which only this hears.
+      const moved = () => { if (document.activeElement === a) where() }
+      const enter = (e: InputEvent) => {
+        if (e.inputType !== 'insertLineBreak' && e.inputType !== 'insertParagraph') return
+        if (a.selectionStart !== a.selectionEnd) return
+        const at = a.selectionStart, from = a.value.lastIndexOf('\n', at - 1) + 1
+        const end = a.value.indexOf('\n', at)
+        if (at !== (end < 0 ? a.value.length : end)) return
+        const next = nextMark(a.value.slice(from, at))
+        if (!next) return
+        e.preventDefault()
+        if ('end' in next) replaceRange(a, from, at, '')
+        else replaceRange(a, at, at, '\n' + next.mark)
+      }
+      document.addEventListener('selectionchange', moved)
+      a.addEventListener('beforeinput', enter as EventListener)
+      return () => { document.removeEventListener('selectionchange', moved); a.removeEventListener('beforeinput', enter as EventListener) }
+    }, [])
     return <textarea class="st-text" dir="auto" value={value} placeholder={placeholder} spellcheck
       ref={el => { own.current = el; if (typeof ref === 'function') ref(el); else if (ref) ref.current = el }}
       onInput={e => { onInput((e.target as HTMLTextAreaElement).value); where() }} onKeyUp={where} onClick={where} onSelect={where}
-      onFocus={() => onFocus(true)} onBlur={() => { where(); onFocus(false) }} />
+      onFocus={() => { onFocus(true); where() }} onBlur={() => { where(); onFocus(false) }} />
   })
 
 /** The other version of a page changed on two devices at once. */
@@ -648,6 +722,16 @@ const Chevron = ({ back }: { back?: boolean }) => (
   <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="st-chev">
     <path d={back ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
 )
+/** Lines with dots, or with numbers, in front. */
+const ListIcon = ({ numbers }: { numbers?: boolean }) => (
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+    <path d="M10 6h10M10 12h10M10 18h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+    {numbers
+      ? <path d="M4 4.5l1.5-.8V8M3.6 11.2c.4-.6 1-.9 1.6-.7.7.2.9 1 .4 1.6L3.6 14.4h2.6M3.7 16.6h2.1l-1.1 1.3c.8 0 1.4.4 1.4 1.1s-.6 1.2-1.4 1.2c-.5 0-.9-.2-1.2-.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      : <><circle cx="5" cy="6" r="1.7" fill="currentColor" /><circle cx="5" cy="12" r="1.7" fill="currentColor" /><circle cx="5" cy="18" r="1.7" fill="currentColor" /></>}
+  </svg>
+)
+
 const PlusIcon = () => (
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" /></svg>
 )
