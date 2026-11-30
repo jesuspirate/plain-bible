@@ -689,7 +689,8 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
   return (
     <div class="study" ref={root} role="dialog" aria-modal="true" aria-label={t('Study mode')}>
       <div class="st-top">
-        <button class={'st-round soft' + (listing ? ' on' : '')} onClick={() => { if (listing) return setListing(false); setListing(true); if (!wide) setMode('notes'); within(flush()).catch(() => {}).then(loadAll) }}
+        {/* One job: your pages. Leave the list by opening a page, New page, or the Bible. */}
+        <button class="st-round soft" onClick={() => { setListing(true); if (!wide) setMode('notes'); within(flush()).catch(() => {}).then(loadAll) }}
           aria-label={t('Your pages')} title={t('Your pages')}><PagesIcon /></button>
         {wide && <div class="st-edit" role="toolbar" aria-label={t('Notes')}>{undoBtn}{editTools}</div>}
         {searchBox}
