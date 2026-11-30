@@ -5,6 +5,9 @@ html.studying, html.studying body { overflow: hidden; }
   display: flex; flex-direction: column; background: var(--bg); color: var(--text);
   padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); box-sizing: border-box;
 }
+/* With the keyboard up, study mode keeps above it; this covers the rest of
+   the screen, so the reader never shows through the see-through keyboard. */
+.study::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 100vh; background: var(--bg); pointer-events: none; }
 .st-top { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); min-height: 62px; box-sizing: border-box; }
 .st-sp { flex: 1; }
 .st-saved { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font: 500 15px var(--sans); white-space: nowrap; }
