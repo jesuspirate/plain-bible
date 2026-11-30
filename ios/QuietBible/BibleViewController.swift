@@ -59,6 +59,15 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
 
     override var preferredStatusBarUpdateAnimation: UIStatusBarAnimation { .fade }
 
+    // iPhone Duo opened: iOS 27.1 can stand the clock and signal up in a strip
+    // down the side, which takes a column off the open book. This page has no
+    // bars of its own to stand there, so the strip is turned off; the clock
+    // goes back along the top (or away, held sideways, as above). Other
+    // iPhones, iPads and the Mac never show that strip, so nothing changes
+    // there. Apple: UIViewController.preferredVerticalBarBehavior.
+    @available(iOS 27.1, *)
+    override var preferredVerticalBarBehavior: UIVerticalBarBehavior { .disabled }
+
     override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
         super.viewWillTransition(to: size, with: coordinator)
         coordinator.animate(alongsideTransition: { [weak self] _ in

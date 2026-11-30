@@ -22,9 +22,31 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15
+    # Same Mac and Xcode as the App Store release, so what passes here builds there.
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
+      - name: Use the newest Xcode
+        run: |
+          # The newest finished Xcode (no betas: Apple refuses apps built
+          # with one). It must be 27.1 or later: older ones build the app
+          # without the iPhone Duo's full inside screen (it then sits inside
+          # a strip down the side, under the clock and camera).
+          best=""; bestv=0
+          for x in /Applications/Xcode*.app; do
+            case "$x" in *[Bb]eta*) continue;; esac
+            v=$(defaults read "$x/Contents/Info" CFBundleShortVersionString 2>/dev/null) || continue
+            b=$(defaults read "$x/Contents/version" ProductBuildVersion 2>/dev/null) || continue
+            case "$b" in *[a-z]) continue;; esac   # a beta build number ends in a small letter
+            echo "$x: $v ($b)"
+            n=$(printf '%s' "$v" | awk -F. '{printf "%d%03d%03d", $1, $2, $3}')
+            if [ "$n" -gt "$bestv" ]; then best="$x"; bestv="$n"; fi
+          done
+          if [ "$bestv" -lt 27001000 ]; then
+            echo "::error::No finished Xcode 27.1 or later on this Mac."; exit 1
+          fi
+          sudo xcode-select -s "$best"
+          xcodebuild -version
       - name: Test build (simulator, unsigned)
         # No -sdk here: it would build the watch app for the iPhone too. The
         # destination picks the iPhone simulator, and the watch app inside
@@ -33,5 +55,11 @@ jobs:
           xcodebuild -project ios/QuietBible.xcodeproj -scheme QuietBible -configuration Debug \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO -quiet build
+
+  watch:
+    # The watch check stays on the Mac that has watch simulators ready.
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
       - name: Start a prayer in the watch app (watch simulator)
         run: bash ios/watch-smoke.sh
