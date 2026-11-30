@@ -326,8 +326,16 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
   const pickedRef = runs.map(r => formatRef({ book: place.book, chapter: place.chapter, verse: r[0], ...(r.length > 1 ? { verseEnd: r[r.length - 1] } : {}) })).join(', ')
   /** The picked verses into the page, where the cursor was: each run of
    *  neighbours as one quote with where it's from. */
-  const bring = () => {
+  const bring = async () => {
     if (!verses || !cur.current || !runs.length) return
+    // From the list of pages (no page open): the verses start a new page.
+    if (listing) {
+      await within(flush()).catch(() => {})
+      await within(leaveIfEmpty()).catch(() => {})
+      const fresh = newPage(placeKey(place))
+      cur.current = fresh; setPage(fresh); setCanUndo(false); caret.current = 0
+    }
+    if (!cur.current) return
     const piece = runs.map(r => quote(r.map(v => plain(verses[v - 1] ?? '')).join(' '),
       formatRef({ book: place.book, chapter: place.chapter, verse: r[0], ...(r.length > 1 ? { verseEnd: r[r.length - 1] } : {}) }), info?.lang)).join('\n')
     const text = cur.current.text
@@ -638,19 +646,20 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
           ? verses.map((v, i) => v && (
               <p key={i} data-v={i + 1} class={verseClass(i + 1)}>
                 <button class="st-vbtn" aria-pressed={picked.includes(i + 1)} onMouseDown={e => { if (typing.current) e.preventDefault() }} onClick={() => pick(i + 1)}>
-                  <sup>{i + 1}</sup>{plain(v)}
+                  <span class="vn">{i + 1}</span>{plain(v)}
                 </button>
               </p>))
           // A phone: the chapter flows as in the reader.
           : <p class="st-para">{verses.map((v, i) => v && (
               <span key={i} data-v={i + 1} class={verseClass(i + 1)} role="button" tabIndex={0} aria-pressed={picked.includes(i + 1)}
                 onClick={() => pick(i + 1)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i + 1) } }}>
-                <sup>{i + 1}</sup>{plain(v)}{' '}
+                <span class="vn">{i + 1}</span>{plain(v)}{' '}
               </span>))}</p>}
       </div>
       {picked.length > 0 && !found && !showBooks && <div class="st-pickbar">
         <button class="primary st-bring" onMouseDown={e => e.preventDefault()} onClick={bring}>
-          <span>{t('Add to notes')}</span><small>{pickedRef}</small></button>
+          <span>{listing ? t('Add to a new page') : t('Add to notes')}</span>
+          <small>{listing || !page ? pickedRef : `${pickedRef} · ${page.title.trim() || pageName(page, all.some(p => p.id === page.id) ? all : [...all, page], locale())}`}</small></button>
         <button class="st-round soft" onClick={() => setPicked([])} aria-label={t('Clear selection')} title={t('Clear selection')}><CloseIcon size={22} /></button>
       </div>}
     </section>

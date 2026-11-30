@@ -73,7 +73,6 @@ html.studying, html.studying body { overflow: hidden; }
 /* A phone: the chapter flows as one text, the way the reader shows it. */
 .st-para { margin: 0; font: 400 var(--font-size)/1.85 var(--reading); overflow-wrap: anywhere; }
 .st-para .st-v { cursor: pointer; border-radius: 6px; padding: 3px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-tap-highlight-color: transparent; }
-.st-para .st-v sup { font: 600 .6em var(--sans); color: var(--muted); margin-inline-end: 3px; }
 .st-para .st-v.lit { background: color-mix(in srgb, var(--mark) 70%, transparent); }
 .st-para .st-v.flash { animation: st-flash .9s ease-out; }
 .st-v.picked .st-vbtn, .st-para .st-v.picked { background: color-mix(in srgb, var(--accent) 18%, transparent); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -97,7 +96,6 @@ html.studying, html.studying body { overflow: hidden; }
   all: unset; cursor: pointer; display: block; font: 400 calc(var(--font-size) * .95)/1.8 var(--reading); padding: 4px 8px; margin: 0 -8px;
   border-radius: 8px; -webkit-tap-highlight-color: transparent; overflow-wrap: anywhere;
 }
-.st-vbtn sup { font: 600 .6em var(--sans); color: var(--muted); margin-inline-end: 4px; }
 .st-v.lit .st-vbtn { background: color-mix(in srgb, var(--mark) 70%, transparent); }
 .st-v.flash .st-vbtn { animation: st-flash .9s ease-out; }
 @keyframes st-flash { from { background: var(--mark); } }
@@ -169,3 +167,4 @@ button.st-quiet-del { color: #b3261e; }
    beside the search box on a computer. */
 .st-edit { display: flex; align-items: center; gap: 8px; }
 .st-edit.row { flex: none; padding: 6px 12px; border-bottom: 1px solid var(--line); }
+.st-v .vn { display: inline-block; } /* the picked verse's underline stays under its words */
