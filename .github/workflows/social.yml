@@ -12,8 +12,13 @@ name: Daily posts (X and Facebook)
 on:
   schedule:
     # 6:30 AM in New York in winter (7:30 AM in summer: GitHub's clock has
-    # no daylight saving). GitHub may start it a few minutes late.
+    # no daylight saving). GitHub often starts scheduled runs late (hours, at
+    # busy times), so a few more tries follow; whichever runs first posts,
+    # and the others find the day's marks and post nothing.
     - cron: '30 11 * * *'
+    - cron: '7 12 * * *'
+    - cron: '41 12 * * *'
+    - cron: '13 14 * * *'
     # Saturday 6 PM in New York: a check that posts nothing (below), so a
     # broken key shows up (as a failed run, with GitHub's email) before it
     # costs a day.
@@ -73,7 +78,7 @@ jobs:
   post:
     if: >-
       github.ref == 'refs/heads/main' && vars.SOCIAL_POSTING == 'on' &&
-      ((github.event_name == 'schedule' && github.event.schedule == '30 11 * * *') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'post'))
+      ((github.event_name == 'schedule' && github.event.schedule != '0 23 * * 6') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'post'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -84,8 +89,39 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The day's marks: one small cache entry per platform once it has
+      # posted, so no later run posts the same day twice.
+      - name: Which day
+        id: day
+        env:
+          DATE: ${{ inputs.date }}
+        run: |
+          if [ -n "$DATE" ] && ! [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::The day must look like YYYY-MM-DD."; exit 1
+          fi
+          echo "day=${DATE:-$(TZ=America/New_York date +%F)}" >> "$GITHUB_OUTPUT"
+          mkdir -p social-out
+      - name: Posted on X already?
+        id: x
+        uses: actions/cache/restore@v6
+        with:
+          path: social-out/posted-x
+          key: social-posted-x-${{ steps.day.outputs.day }}
+          lookup-only: true
+      - name: Posted on Facebook already?
+        id: fb
+        uses: actions/cache/restore@v6
+        with:
+          path: social-out/posted-facebook
+          key: social-posted-facebook-${{ steps.day.outputs.day }}
+          lookup-only: true
+      - name: Stop if both are done
+        id: done
+        run: echo "both=${{ steps.x.outputs.cache-hit == 'true' && steps.fb.outputs.cache-hit == 'true' }}" >> "$GITHUB_OUTPUT"
       - run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+        if: steps.done.outputs.both != 'true'
       - name: Post today's verse
+        if: steps.done.outputs.both != 'true'
         env:
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
@@ -95,16 +131,27 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           # Where the Facebook card's verse picture is kept (the sync service).
           SYNC_URL: ${{ vars.SYNC_URL || 'https://plain-bible-sync.wqk45tyy.workers.dev' }}
-          DATE: ${{ inputs.date }}
-        run: |
-          if [ -n "$DATE" ] && ! [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
-            echo "::error::The day must look like YYYY-MM-DD."; exit 1
-          fi
-          bash scripts/social/run.sh ${DATE:+--date "$DATE"}
-      - uses: actions/upload-artifact@v7
-        if: always()
+          DAY: ${{ steps.day.outputs.day }}
+          SKIP_X: ${{ steps.x.outputs.cache-hit == 'true' && '1' || '' }}
+          SKIP_FACEBOOK: ${{ steps.fb.outputs.cache-hit == 'true' && '1' || '' }}
+        run: bash scripts/social/run.sh --date "$DAY"
+      - name: Keep the X mark
+        if: always() && steps.x.outputs.cache-hit != 'true' && hashFiles('social-out/posted-x') != ''
+        uses: actions/cache/save@v6
         with:
-          name: posted-pictures
+          path: social-out/posted-x
+          key: social-posted-x-${{ steps.day.outputs.day }}
+      - name: Keep the Facebook mark
+        if: always() && steps.fb.outputs.cache-hit != 'true' && hashFiles('social-out/posted-facebook') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: social-out/posted-facebook
+          key: social-posted-facebook-${{ steps.day.outputs.day }}
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.done.outputs.both != 'true'
+        with:
+          name: posted-pictures-${{ github.run_attempt }}
+          if-no-files-found: ignore
           path: social-out/*.png
 
   check:
