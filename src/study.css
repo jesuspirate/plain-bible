@@ -167,4 +167,5 @@ button.st-quiet-del { color: #b3261e; }
    beside the search box on a computer. */
 .st-edit { display: flex; align-items: center; gap: 8px; }
 .st-edit.row { flex: none; padding: 6px 12px; border-bottom: 1px solid var(--line); }
+:root[data-hl='block'] .st-para .st-v.hl, :root[data-hl='block'] .st-v.hl .st-vbtn { background: color-mix(in srgb, var(--hl) var(--hl-mix), transparent); }
 .st-v .vn { display: inline-block; } /* the picked verse's underline stays under its words */

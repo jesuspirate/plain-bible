@@ -16,6 +16,7 @@ import {
   toggleList, pageName, pageTime,
 } from './lib/study'
 import { syncStudy } from './lib/studySync'
+import { hlVars, markKey } from './lib/marks'
 import { CheckIcon, CloseIcon, SearchIcon, TrashIcon } from './icons'
 import { recentVersions, rememberVersion, VerseText, VersionPicker } from './ui'
 import { call, searchText } from './searchClient'
@@ -53,7 +54,7 @@ function useWide() {
 }
 
 export function Study({ start, pageId, onClose }: { start?: Place; pageId?: string; onClose: () => void }) {
-  const { settings, data, byId } = useApp()
+  const { settings, data, byId, marks } = useApp()
   const version = settings.version
   const info = byId.get(version)
   const wide = useWide()
@@ -644,16 +645,16 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
         {!verses ? <p class="muted center">{t('Loading…')}</p> : wide
           // A big screen: one verse a line.
           ? verses.map((v, i) => v && (
-              <p key={i} data-v={i + 1} class={verseClass(i + 1)}>
+              <p key={i} data-v={i + 1} class={verseClass(i + 1)} style={hlOf(i + 1)}>
                 <button class="st-vbtn" aria-pressed={picked.includes(i + 1)} onMouseDown={e => { if (typing.current) e.preventDefault() }} onClick={() => pick(i + 1)}>
-                  <span class="vn">{i + 1}</span>{plain(v)}
+                  <span class="vn">{i + 1}</span>{words(i + 1, v)}
                 </button>
               </p>))
           // A phone: the chapter flows as in the reader.
           : <p class="st-para">{verses.map((v, i) => v && (
-              <span key={i} data-v={i + 1} class={verseClass(i + 1)} role="button" tabIndex={0} aria-pressed={picked.includes(i + 1)}
+              <span key={i} data-v={i + 1} class={verseClass(i + 1)} style={hlOf(i + 1)} role="button" tabIndex={0} aria-pressed={picked.includes(i + 1)}
                 onClick={() => pick(i + 1)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i + 1) } }}>
-                <span class="vn">{i + 1}</span>{plain(v)}{' '}
+                <span class="vn">{i + 1}</span>{words(i + 1, v)}{' '}
               </span>))}</p>}
       </div>
       {picked.length > 0 && !found && !showBooks && <div class="st-pickbar">
@@ -726,7 +727,16 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
   )
 
   function verseClass(v: number) {
+    const m = mark(v)
     return 'st-v' + (picked.includes(v) ? ' picked' : lit.includes(v) ? ' lit' : '') + (flash === v ? ' flash' : '')
+      + (m?.c ? (m.r?.length && m.v === version ? ' hlp' : ' hl') : '')
+  }
+  /** The reader's highlight on this verse, in the same colour and style. */
+  function mark(v: number) { return marks[markKey(place.book, place.chapter, v)] }
+  function hlOf(v: number) { const c = mark(v)?.c; return c ? hlVars(c) : undefined }
+  function words(v: number, raw: string) {
+    const m = mark(v)
+    return <span class="vt"><VerseText raw={raw} ranges={m?.c && m.r?.length && m.v === version ? m.r : undefined} markClass="hl-part" /></span>
   }
 }
 
