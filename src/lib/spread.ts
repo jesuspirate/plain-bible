@@ -298,7 +298,9 @@ export function leaf(box: HTMLElement, from: HTMLElement, k: number, dir: 1 | -1
       const sheetRun = runs[0]
       if (gone || !sheetRun) return
       const left = ms - Number(sheetRun.currentTime ?? 0)
-      const rate = Math.max(1, left / 130)
+      // Quicker, never a snap: at most three times its pace, so a page caught
+      // early still turns over where you can see it.
+      const rate = Math.min(3, Math.max(1, left / 130))
       for (const r of runs) { try { r.updatePlaybackRate(rate) } catch { r.playbackRate = rate } }
     },
     drop,

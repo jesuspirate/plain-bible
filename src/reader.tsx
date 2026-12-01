@@ -518,13 +518,15 @@ export function Reader({ route }: { route: Route }) {
   // A turn asked for while a page is still in the air: that page lands
   // quickly and this one follows, so flipping through never skips a swipe.
   const waiting = useRef<0 | 1 | -1>(0)
+  /** When a page turn was last asked for (flip). */
+  const asked = useRef(-1e9)
   const flipRef = useRef<(dir: 1 | -1, byReading?: boolean, swiped?: boolean) => void>(() => {})
   const leafDown = (l: Leaf) => {
     if (flipping.current !== l) return
     flipping.current = undefined
     const next = waiting.current
     waiting.current = 0
-    if (next) flipRef.current(next, false, true)
+    if (next) flipRef.current(next)
   }
   // Arriving from the chapter after (-1, open at its end) or before (1).
   const arriving = useRef<0 | 1 | -1>(0)
@@ -568,6 +570,14 @@ export function Reader({ route }: { route: Route }) {
   const flip = (dir: 1 | -1, byReading = false, swiped = false) => {
     const f = flowEl.current, a = article.current, box = leafBox.current
     if (!f || !a || !box) return
+    // Two paces, and nothing between: a page turned while reading takes
+    // its time; pages flipped one after another (the last one asked for
+    // less than a second ago) all turn at the same quicker pace, whether
+    // each waited for the one before or not. (They used to alternate: a
+    // turn that had waited ran quicker than one that had not.)
+    const now = performance.now()
+    const run = !byReading && now - asked.current < 1000
+    if (!byReading) asked.current = now
     if (flipping.current) {
       if (!byReading && animate) { waiting.current = dir; flipping.current.hurry() }
       return
@@ -587,7 +597,7 @@ export function Reader({ route }: { route: Route }) {
       arriving.current = dir
       return step(dir)
     }
-    const l = leaf(box, copyOf(a), k, dir, pw, swiped ? 460 : 700)
+    const l = leaf(box, copyOf(a), k, dir, pw, swiped || run ? 460 : 640)
     flipping.current = l
     if (inside) {
       toSheet(k + dir)
