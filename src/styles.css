@@ -1360,7 +1360,7 @@ body.selecting .spread-turn { display: none; }
 
 /* The page turning over the spine: a copy of the pages, lying over the book
    only while it turns (lib/spread leaf). Only transform and opacity move. */
-.leaf-box { position: absolute; left: 0; top: 0; width: 100%; height: var(--book-h); pointer-events: none; perspective: 2600px; z-index: 3; }
+.leaf-box { position: absolute; left: 0; top: 0; width: 100%; height: var(--book-h); pointer-events: none; z-index: 3; }
 .leaf-layer { position: absolute; inset: 0; }
 .leaf-pane { position: absolute; top: 0; width: 50%; height: 100%; overflow: hidden; background: var(--surface); }
 .leaf-pane.left { left: 0; border-radius: 8px 0 0 8px; }
@@ -1369,7 +1369,7 @@ body.selecting .spread-turn { display: none; }
 .leaf { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
 .leaf .leaf-pane { left: 0; width: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 /* The shadows on the turning page are layers of their own, and each one has to be told it has a hidden side too. */
-.leaf .leaf-pane > .leaf-shade, .leaf .leaf-pane > .leaf-deep { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.leaf .leaf-pane > .leaf-shade, .leaf .leaf-pane > .leaf-shine, .leaf .leaf-pane > .leaf-deep { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 /* So are the page's words: moved along the chapter, they are a layer too (and lib/spread fades each side out as it turns away, for Safari). */
 .leaf .leaf-pane > article.chapter.spread, .leaf .leaf-pane .spread-flow { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 /* The faint 🙏 on a copy of the page is already there, as on the page itself: it doesn't fade in again as a turn begins. */
@@ -1383,20 +1383,36 @@ body.selecting .spread-turn { display: none; }
   position: absolute; z-index: 4; top: 0; left: calc(50% - 44px); width: 88px; height: var(--book-h); pointer-events: none;
   background: linear-gradient(to right, transparent, var(--fold-soft) 40px, var(--fold) 44px, var(--fold-soft) 48px, transparent);
 }
-/* The shadows of the turn. All start unseen and only their opacity moves
-   (lib/spread leaf): the fold deepening, the shade of the page in the air,
-   and the shadow it throws on the page under it. */
-.leaf-shade, .leaf-deep, .leaf-under { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+/* The light and shadows of the turn. All start unseen, and only opacity and
+   transform move (lib/spread leaf, which works each one out from where the
+   page is). The lamp is to the upper left. On the page in the air: its own
+   shade, deepest by the spine (leaf-shade), the light it catches where it
+   bends (leaf-shine), and the fold deepening (leaf-deep). On the book,
+   cut off at its edges (leaf-ground): dusk in the valley by the spine
+   (leaf-under), the shadow the page throws to the right (leaf-cast), and
+   the dark line of its edge close to the page below (leaf-near). */
+.leaf-shade, .leaf-shine, .leaf-deep, .leaf-under, .leaf-cast, .leaf-near { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .leaf-deep { background: linear-gradient(to right, var(--fold-deep), transparent 64px); }
 .leaf-pane.left > .leaf-deep, .leaf .leaf-pane.back > .leaf-deep { background: linear-gradient(to left, var(--fold-deep), transparent 64px); }
-.leaf-shade { background: linear-gradient(to right, var(--fold-deep), var(--fold-soft) 70%); }
-.leaf-pane.left > .leaf-shade, .leaf .leaf-pane.back > .leaf-shade { background: linear-gradient(to left, var(--fold-deep), var(--fold-soft) 70%); }
-.leaf-under { width: 50%; inset: 0 auto 0 50%; border-radius: 0 8px 8px 0; background: linear-gradient(to right, var(--fold-deep), var(--fold-soft) 80%); }
-.leaf-under.left { left: 0; border-radius: 8px 0 0 8px; background: linear-gradient(to left, var(--fold-deep), var(--fold-soft) 80%); }
+.leaf-pane { --away: to right; }
+.leaf-pane.left, .leaf .leaf-pane.back { --away: to left; }
+.leaf-shade { background: linear-gradient(var(--away), rgba(var(--ink), calc(.36 * var(--ink-k))), rgba(var(--ink), calc(.2 * var(--ink-k))) 28%, rgba(var(--ink), calc(.11 * var(--ink-k))) 62%, rgba(var(--ink), calc(.08 * var(--ink-k)))); }
+/* The shine ends in a thin bright line: the paper's edge, catching the light. */
+.leaf-shine { background: linear-gradient(var(--away), transparent 12%, rgba(255,255,255, var(--shine)) 58%, transparent 96%, transparent calc(100% - 2px), rgba(255,255,255, calc(var(--shine) * 1.8)) calc(100% - 1px)); }
+/* The page that lies still is only darkened by the spine, where the valley closes over it. */
+.leaf-layer > .leaf-pane > .leaf-shade { background: linear-gradient(var(--away), rgba(var(--ink), calc(.26 * var(--ink-k))), rgba(var(--ink), calc(.1 * var(--ink-k))) 22%, transparent 55%); }
+.leaf-ground { position: absolute; inset: 0; overflow: hidden; border-radius: 8px; pointer-events: none; }
+.leaf-under { width: 50%; inset: 0 auto 0 50%; background: linear-gradient(to right, rgba(var(--ink), calc(.3 * var(--ink-k))), rgba(var(--ink), calc(.12 * var(--ink-k))) 20%, transparent 55%); }
+.leaf-under.left { left: 0; background: linear-gradient(to left, rgba(var(--ink), calc(.3 * var(--ink-k))), rgba(var(--ink), calc(.12 * var(--ink-k))) 20%, transparent 55%); }
+/* A shadow's edge is never a line: it thins out along a curve. Both start at the spine, as wide as a page, and lib/spread moves and stretches them. */
+.leaf-cast, .leaf-near {
+  inset: 0 auto 0 50%; width: 50%; transform-origin: 0 50%; will-change: transform, opacity;
+  background: linear-gradient(to right, rgba(var(--ink), calc(.34 * var(--ink-k))), rgba(var(--ink), calc(.25 * var(--ink-k))) 14%, rgba(var(--ink), calc(.15 * var(--ink-k))) 34%, rgba(var(--ink), calc(.07 * var(--ink-k))) 58%, rgba(var(--ink), calc(.02 * var(--ink-k))) 82%, transparent);
+}
 /* The fold, where the two pages meet. In Dark it is a deeper shadow, or it would not show. */
-:root { --fold: rgba(40,25,5,.14); --fold-soft: rgba(40,25,5,.05); --fold-deep: rgba(40,25,5,.24); }
-:root[data-theme='dark'] { --fold: rgba(0,0,0,.45); --fold-soft: rgba(0,0,0,.18); --fold-deep: rgba(0,0,0,.5); }
-@media (prefers-color-scheme: dark) { :root[data-theme='system'] { --fold: rgba(0,0,0,.45); --fold-soft: rgba(0,0,0,.18); --fold-deep: rgba(0,0,0,.5); } }
+:root { --fold: rgba(40,25,5,.14); --fold-soft: rgba(40,25,5,.05); --fold-deep: rgba(40,25,5,.24); --ink: 40,25,5; --ink-k: 1; --shine: .3; }
+:root[data-theme='dark'] { --fold: rgba(0,0,0,.45); --fold-soft: rgba(0,0,0,.18); --fold-deep: rgba(0,0,0,.5); --ink: 0,0,0; --ink-k: 1.9; --shine: .05; }
+@media (prefers-color-scheme: dark) { :root[data-theme='system'] { --fold: rgba(0,0,0,.45); --fold-soft: rgba(0,0,0,.18); --fold-deep: rgba(0,0,0,.5); --ink: 0,0,0; --ink-k: 1.9; --shine: .05; } }
 
 /* A phone that unfolds, lying open (lib/spread UNFOLDED): the book fills the
    screen from edge to edge, so each page is as wide as it can be and the

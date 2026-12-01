@@ -89,10 +89,11 @@ function pane(copy: HTMLElement, page: number, pw: number, side: 'left' | 'right
   // jumping with it), and such a layer was drawn through the page's back.
   if (page) { flow.style.transform = ''; flow.style.left = `${-page * pw}px` }
   p.append(c)
-  // Two shadows over the page, both still until the page turns: the one
-  // the turning page throws (leaf-shade), and the fold deepening as the
-  // book bends at the spine (leaf-deep).
-  for (const name of ['leaf-shade', 'leaf-deep']) {
+  // Light and shadow over the page, all unseen until the page turns: its
+  // own shade as it tilts away from the light (leaf-shade), the light it
+  // catches as it bends (leaf-shine), and the fold deepening as the book
+  // bends at the spine (leaf-deep).
+  for (const name of ['leaf-shade', 'leaf-shine', 'leaf-deep']) {
     const d = document.createElement('div')
     d.className = name
     p.append(d)
@@ -122,13 +123,29 @@ export function leaf(box: HTMLElement, from: HTMLElement, k: number, dir: 1 | -1
   const layer = document.createElement('div')
   layer.className = 'leaf-layer'
   layer.setAttribute('aria-hidden', 'true')
+  // You look down on the book from about seven pages' width away: the page
+  // in the air comes toward you, so its free edge grows a little and its top
+  // and bottom slant, as paper's do. (Set here, on the turning page's own
+  // parent: one level further up it does nothing.)
+  const PERSPECTIVE = Math.max(2400, pw * 7)
+  layer.style.perspective = `${PERSPECTIVE}px`
   // The page that stays still: the left one going on, the right one going back.
   const still = pane(from, dir === 1 ? 2 * k : 2 * k + 1, pw, dir === 1 ? 'left' : 'right')
   layer.append(still)
-  // The shadow the page throws on the one it uncovers, lying on the book itself.
+  // The shadows lying on the book itself, cut off at its edges: the dusk in
+  // the valley between the lifted page and the one it uncovers (under), the
+  // shadow the page throws away from the light (cast), and the dark line
+  // where its edge is close to the page below (near).
+  const ground = document.createElement('div')
+  ground.className = 'leaf-ground'
   const under = document.createElement('div')
   under.className = `leaf-under ${dir === 1 ? 'right' : 'left'}`
-  layer.append(under)
+  const cast = document.createElement('div')
+  cast.className = 'leaf-cast'
+  const near = document.createElement('div')
+  near.className = 'leaf-near'
+  ground.append(under, cast, near)
+  layer.append(ground)
   const sheet = document.createElement('div')
   sheet.className = 'leaf'
   // Going on, the side you see first is today's right page; going back,
@@ -181,23 +198,65 @@ export function leaf(box: HTMLElement, from: HTMLElement, k: number, dir: 1 | -1
       // after, as it does lying still.
       const part = (pane: Element, name: string) => pane.querySelector<HTMLElement>('.' + name)
       const fade = (el: HTMLElement | null, frames: Keyframe[]) => el ? [el.animate(frames, opts)] : []
+      // The light comes from the upper left, as a lamp beside the book
+      // would, and every shadow is worked out from where the page is: t is
+      // how far the turn has come (0 lying where it was, .5 standing on its
+      // edge, 1 landed), in steps close enough to follow the curve.
+      const STEPS = 24
+      const steps = (at: (t: number) => Keyframe) => Array.from({ length: STEPS + 1 }, (_, i) => ({ ...at(i / STEPS), offset: i / STEPS }))
+      const smooth = (lo: number, hi: number, x: number) => { const v = Math.min(1, Math.max(0, (x - lo) / (hi - lo))); return v * v * (3 - 2 * v) }
+      // Every shadow is at nothing while the page in the air is level, or
+      // nearly, with the pages lying flat (the first and last of the way).
+      // Lying level, a browser may draw either one on top, frame by frame,
+      // so whatever differs between them flickers.
+      const air = (t: number) => smooth(.04, .14, t) * (1 - smooth(.86, .96, t))
+      /** How far the page leans from lying flat: 0 flat, 1 on its edge. */
+      const up = (t: number) => Math.sin(Math.PI * t)
+      const lean = (t: number) => 1 - Math.abs(Math.cos(Math.PI * t))
+      // The page's two sides. Its front leans toward the lamp as it stands
+      // up, so it stays light and catches a soft shine where it bends; its
+      // back leans away, so it is in its own shade, deepest on its edge.
+      const side = (pane: Element, first: boolean) => {
+        const lit = !pane.classList.contains('back')
+        const mine = (t: number) => first ? t <= .5 : t >= .5
+        return [
+          ...fade(part(pane, 'leaf-shade'), steps(t => ({ opacity: !mine(t) ? 0 : air(t) * (lit ? .42 * lean(t) : Math.min(1, 1.05 * lean(t) + .3 * up(t))) }))),
+          ...fade(part(pane, 'leaf-shine'), steps(t => ({ opacity: !mine(t) || !lit ? 0 : air(t) * Math.sin(Math.PI * Math.min(1, 2.2 * lean(t))) }))),
+        ]
+      }
+      // Where the page's free edge is seen from above the spine, in pixels
+      // (left of it below zero), and how high it stands off the book. The
+      // edge comes toward you as it lifts, so it looks a little bigger and
+      // reaches a little further out than a flat drawing would have it.
+      const high = (t: number) => pw * up(t)
+      const edge = (t: number) => dir * pw * Math.cos(Math.PI * t) * PERSPECTIVE / (PERSPECTIVE - high(t))
+      const band = (from: number, wide: number) => `translateX(${from.toFixed(1)}px) scaleX(${(wide / pw).toFixed(4)})`
       runs = [
         sheet.animate([{ transform: a }, { transform: b }], opts),
         // A shadow on a side of the page that is turned away is at nothing.
         // Safari, and so the iPhone, iPad and Mac apps, can draw a layer on
         // the hidden side straight through the page: the shade left on the
         // side that went down showed over the page as it landed, in flashes.
-        ...fade(part(shown, 'leaf-shade'), [{ opacity: 0 }, { opacity: 0, offset: .05 }, { opacity: 1, offset: .47 }, { opacity: 0, offset: .5 }, { opacity: 0 }]),
-        ...fade(part(hidden, 'leaf-shade'), [{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1, offset: .53 }, { opacity: 0, offset: .9 }, { opacity: 0 }]),
+        ...side(shown, true),
+        ...side(hidden, false),
         ...fade(part(shown, 'leaf-deep'), [{ opacity: 0 }, { opacity: 0, offset: .05 }, { opacity: 1, offset: .3 }, { opacity: 1, offset: .47 }, { opacity: 0, offset: .5 }, { opacity: 0 }]),
         ...fade(part(hidden, 'leaf-deep'), [{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1, offset: .53 }, { opacity: 1, offset: .7 }, { opacity: 0, offset: .92 }, { opacity: 0 }]),
-        // Every shadow is also at nothing while the page in the air is
-        // level, or nearly, with the pages lying flat (the first and last
-        // tenth of the way). Lying level, a browser may draw either one on
-        // top, frame by frame, so whatever differs between them flickers.
-        ...fade(part(still, 'leaf-shade'), [{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: .9, offset: .72 }, { opacity: 0, offset: .9 }, { opacity: 0 }]),
+        // The page being landed on: the valley closing over it darkens by the spine.
+        ...fade(part(still, 'leaf-shade'), steps(t => ({ opacity: air(t) * smooth(.5, .72, t) * .9 }))),
         ...fade(part(still, 'leaf-deep'), [{ opacity: 0 }, { opacity: 0, offset: .05 }, { opacity: 1, offset: .3 }, { opacity: 1, offset: .7 }, { opacity: 0, offset: .92 }, { opacity: 0 }]),
-        ...fade(under, [{ opacity: 0 }, { opacity: 0, offset: .05 }, { opacity: .9, offset: .2 }, { opacity: 0, offset: .7 }, { opacity: 0 }]),
+        // The page being uncovered: dusk by the spine while the page stands
+        // over it, clearing as the page goes over to the other side.
+        ...fade(under, steps(t => ({ opacity: air(t) * (t <= .5 ? up(t) : 1 - smooth(.5, .8, t)) }))),
+        // The shadow the page throws: it starts under the free edge and
+        // falls to the right, away from the lamp, longer and softer the
+        // higher the edge stands, short and dark as it nears the book. Going
+        // on it trails the lifting page; going back it runs ahead of the
+        // landing one.
+        ...fade(cast, steps(t => ({ transform: band(edge(t) - 3, high(t) * .4 + 10), opacity: air(t) * smooth(0, .22, up(t)) * (1 - .5 * up(t)) }))),
+        // And on the lamp's side of the edge, only the dusk under a page
+        // that keeps the room's light off the one below: close and dark
+        // when the edge is low, wide and faint when it stands high.
+        ...fade(near, steps(t => ({ transform: band(edge(t) + 3, -(high(t) * .2 + 10)), opacity: air(t) * smooth(0, .18, up(t)) * (1 - .72 * up(t)) }))),
       ]
       // The copy of the page being landed on goes away just before the
       // turning page lies on it (by then all but its outer margin is
