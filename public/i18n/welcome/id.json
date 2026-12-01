@@ -38,7 +38,7 @@
 "readingH": "Dibuat untuk membaca",
 "readingP": "Enam font, salah satunya dibuat untuk penglihatan lemah. Teks sebesar yang Anda perlukan, dan tombol yang mudah terlihat. Geser untuk berganti pasal. Terang, Sepia, atau Gelap, seperti halaman ini.",
 "notH": "Dan yang tidak ada",
-"nots": "<li>Tanpa rencana bacaan. Tanpa renungan. Tanpa konten pilihan apa pun.</li>\n          <li>Tanpa iklan. Tanpa pelacakan. Tanpa cookie.</li>\n          <li>Tanpa biaya berlangganan. Tidak ada yang dikunci.</li>\n          <li>Tidak perlu akun. Masuk hanya jika Anda ingin sinkronisasi.</li>",
+"nots": "<li>Tanpa rencana bacaan. Tanpa renungan. Tanpa konten pilihan apa pun.</li><li>Tidak perlu merasa bersalah jika terlewat sehari. Buka saja.</li><li>Tanpa iklan. Tanpa pelacakan. Tanpa cookie.</li><li>Tanpa biaya berlangganan. Tidak ada yang dikunci.</li><li>Tidak perlu akun. Masuk hanya jika Anda ingin sinkronisasi.</li>",
 "free": "My Quiet Bible gratis, dan akan selalu gratis. Jika aplikasi ini menolong Anda, Anda dapat <a href=\"../support/\">membantu menjaga pelita tetap menyala</a>. Tidak ada yang akan pernah bergantung pada hal itu.",
 "installSub": "Setelah itu aplikasi terbuka layar penuh seperti aplikasi lain, mengingat tempat Anda membaca, dan berfungsi tanpa koneksi.",
 "installSubComputer": "Setelah itu aplikasi terbuka di jendelanya sendiri seperti aplikasi lain, mengingat tempat Anda membaca, dan berfungsi tanpa koneksi.",
@@ -71,7 +71,7 @@
 "shareW": "Berbagi",
 "shareP": "doa Anda, jika Anda mau, dengan beberapa orang terdekat.",
 "repeatW": "Mengulang",
-"repeatP": "besok. Tempat Anda membaca dan hari berturut-turut Anda tetap diingat.",
+"repeatP": "besok. Terbuka di tempat Anda berhenti.",
 "mtip": "Ketuk untuk berdoa",
 "spotsLabel": "Berdoa dan berbagi",
 "prayH": "Berdoa dengan satu tombol",
@@ -92,5 +92,7 @@
 "macStore": "Di Mac:",
 "msStore": "{svg}<span><small>Dapatkan di</small> Microsoft Store</span>",
 "orZap": "Atau dari Zapstore, toko aplikasi tanpa Google:",
-"zapStore": "{svg}<span><small>Dapatkan di</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Dapatkan di</small> Zapstore</span>",
+"continue": "Lanjutkan membaca",
+"floatContinue": "{svg}Lanjutkan membaca"
 }

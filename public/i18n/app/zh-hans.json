@@ -1403,5 +1403,16 @@
 "Study": "学习",
 "Are you sure?": "确定吗?",
 "Delete for good": "永久删除",
-"Add to a new page": "加入新页面"
+"Add to a new page": "加入新页面",
+"Chapters read": "已读章数",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "在一章的末尾，显示这卷书你已读了几章。没有徽章，也不会提醒你。",
+"{n} of {total} chapters of {book} read": "{book}：已读 {total} 章中的 {n} 章",
+"Where to start": "从哪里开始",
+"If you’re new to the Bible": "如果你刚接触圣经",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "你不需要计划。如果你刚接触圣经，或正回到圣经，这四卷书是很好的入门。按自己的步调读一章。",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "读完一章后，轻点 🙏，为所读的内容祷告。错过了一天？不必自责。再打开就好。",
+"The shortest Gospel: Jesus at work, day by day.": "最短的福音书：耶稣日复一日地做工。",
+"Who Jesus is, written so that you may believe.": "耶稣是谁，记下这些是要叫你们信。",
+"The first believers, and the Holy Spirit at work.": "最初的信徒，以及圣灵的工作。",
+"The good news, explained step by step.": "福音，一步一步地讲明。"
 }

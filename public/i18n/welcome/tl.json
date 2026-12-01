@@ -38,7 +38,7 @@
 "readingH": "Ginawa para sa pagbasa",
 "readingP": "Anim na font, isa rito ay ginawa para sa malabong paningin. Teksto na kasinlaki ng kailangan mo, at mga button na hindi mo mamimintis. Mag-swipe para lumipat ng kabanata. Maliwanag, Sepia o Madilim, gaya ng pahinang ito.",
 "notH": "At ang wala rito",
-"nots": "<li>Walang reading plan. Walang debosyonal. Walang anumang piniling nilalaman.</li>\n          <li>Walang ads. Walang pagsubaybay. Walang cookies.</li>\n          <li>Walang bayad para makapasok. Walang naka-lock.</li>\n          <li>Hindi kailangan ng account. Mag-sign in lang kung gusto mo ng sync.</li>",
+"nots": "<li>Walang reading plan. Walang debosyonal. Walang anumang piniling nilalaman.</li><li>Walang pagkakonsensiya kung makaligtaan mo ang isang araw. Buksan mo lang.</li><li>Walang ads. Walang pagsubaybay. Walang cookies.</li><li>Walang bayad para makapasok. Walang naka-lock.</li><li>Hindi kailangan ng account. Mag-sign in lang kung gusto mo ng sync.</li>",
 "free": "Libre ang My Quiet Bible, at palaging magiging libre. Kung nakatutulong ito sa iyo, maaari kang <a href=\"../support/\">tumulong na panatilihing nakasindi ang ilawan</a>. Walang anumang aasa rito.",
 "installSub": "Pagkatapos ay bubukas ito nang full screen gaya ng ibang app, tatandaan kung saan ka na, at gagana kahit walang koneksiyon.",
 "installSubComputer": "Pagkatapos ay bubukas ito sa sarili nitong window gaya ng ibang app, tatandaan kung saan ka na, at gagana kahit walang koneksiyon.",
@@ -71,7 +71,7 @@
 "shareW": "Magbahagi",
 "shareP": "ng mga panalangin mo, kung kailan mo gusto, sa ilang taong malapit sa iyo.",
 "repeatW": "Ulitin",
-"repeatP": "bukas. Tinatandaan nito kung saan ka na, at ang sunod-sunod mong mga araw.",
+"repeatP": "bukas. Nagbubukas ito kung saan ka huminto.",
 "mtip": "I-tap para manalangin",
 "spotsLabel": "Manalangin at magbahagi",
 "prayH": "Manalangin sa isang button",
@@ -92,5 +92,7 @@
 "macStore": "Sa Mac:",
 "msStore": "{svg}<span><small>Kunin sa</small> Microsoft Store</span>",
 "orZap": "O mula sa Zapstore, isang app store na walang Google:",
-"zapStore": "{svg}<span><small>Kunin sa</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Kunin sa</small> Zapstore</span>",
+"continue": "Ituloy ang pagbasa",
+"floatContinue": "{svg}Ituloy ang pagbasa"
 }

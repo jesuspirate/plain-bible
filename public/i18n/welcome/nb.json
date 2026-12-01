@@ -38,7 +38,7 @@
 "readingH": "Laget for lesing",
 "readingP": "Seks skrifttyper, én av dem laget for svaksynte. Tekst så stor du trenger, og knapper du ikke kan bomme på. Sveip for å bla til neste kapittel. Lys, Sepia eller Mørk, som denne siden.",
 "notH": "Og det som ikke er her",
-"nots": "<li>Ingen leseplaner. Ingen andakter. Ingenting kuratert.</li><li>Ingen reklame. Ingen sporing. Ingen informasjonskapsler.</li><li>Ingen betalingsmur. Ingenting er låst.</li><li>Ingen konto nødvendig. Logg bare på hvis du vil synkronisere.</li>",
+"nots": "<li>Ingen leseplaner. Ingen andakter. Ingenting kuratert.</li><li>Ingen skyld om du hopper over en dag. Bare åpne den.</li><li>Ingen reklame. Ingen sporing. Ingen informasjonskapsler.</li><li>Ingen betalingsmur. Ingenting er låst.</li><li>Ingen konto nødvendig. Logg bare på hvis du vil synkronisere.</li>",
 "free": "My Quiet Bible er gratis, og vil alltid være det. Hvis den hjelper deg, kan du <a href=\"../support/\">hjelpe til med å holde lampen tent</a>. Ingenting vil noen gang avhenge av det.",
 "installSub": "Da åpnes den i fullskjerm som en hvilken som helst annen app, husker hvor du er, og virker uten tilkobling.",
 "installSubComputer": "Da åpnes den i sitt eget vindu som en hvilken som helst annen app, husker hvor du er, og virker uten tilkobling.",
@@ -71,7 +71,7 @@
 "shareW": "Del",
 "shareP": "bønnene dine, når du vil, med noen få som står deg nær.",
 "repeatW": "Gjenta",
-"repeatP": "i morgen. Den husker hvor du er, og hvor mange dager på rad.",
+"repeatP": "i morgen. Den åpner der du slapp.",
 "mtip": "Trykk for å be",
 "spotsLabel": "Be og del",
 "prayH": "Be med én knapp",
@@ -92,5 +92,7 @@
 "macStore": "På en Mac:",
 "msStore": "{svg}<span><small>Last ned fra</small> Microsoft Store</span>",
 "orZap": "Eller fra Zapstore, en appbutikk uten Google:",
-"zapStore": "{svg}<span><small>Last ned fra</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Last ned fra</small> Zapstore</span>",
+"continue": "Les videre",
+"floatContinue": "{svg}Les videre"
 }

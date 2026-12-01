@@ -1406,5 +1406,16 @@
 "Study": "Studim",
 "Are you sure?": "Je i sigurt?",
 "Delete for good": "Fshije përgjithmonë",
-"Add to a new page": "Shto në një faqe të re"
+"Add to a new page": "Shto në një faqe të re",
+"Chapters read": "Kapitujt e lexuar",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Në fund të një kapitulli, trego sa kapituj të atij libri keni lexuar. Pa distinktivë, dhe asgjë nuk ju kujton.",
+"{n} of {total} chapters of {book} read": "{n} nga {total} kapituj të {book} të lexuar",
+"Where to start": "Ku të filloni",
+"If you’re new to the Bible": "Nëse Bibla është e re për ju",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Nuk ju duhet plan. Nëse Bibla është e re për ju, ose po ktheheni tek ajo, këta katër libra janë një hyrje e mirë. Lexoni një kapitull, me ritmin tuaj.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Pas një kapitulli, prekni 🙏 dhe lutuni për atë që lexuat. Humbët një ditë? Pa faj. Thjesht hapeni përsëri.",
+"The shortest Gospel: Jesus at work, day by day.": "Ungjilli më i shkurtër: Jezusi në punë, ditë pas dite.",
+"Who Jesus is, written so that you may believe.": "Kush është Jezusi, shkruar që të besoni.",
+"The first believers, and the Holy Spirit at work.": "Besimtarët e parë, dhe Fryma e Shenjtë në punë.",
+"The good news, explained step by step.": "Lajmi i mirë, i shpjeguar hap pas hapi."
 }

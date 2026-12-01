@@ -1403,5 +1403,16 @@
 "Study": "Studio",
 "Are you sure?": "Sei sicuro?",
 "Delete for good": "Elimina per sempre",
-"Add to a new page": "Aggiungi a una nuova pagina"
+"Add to a new page": "Aggiungi a una nuova pagina",
+"Chapters read": "Capitoli letti",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Alla fine di un capitolo, mostra quanti capitoli di quel libro hai letto. Niente medaglie, e niente te lo ricorda.",
+"{n} of {total} chapters of {book} read": "{n} capitoli di {book} letti su {total}",
+"Where to start": "Da dove cominciare",
+"If you’re new to the Bible": "Se la Bibbia è nuova per te",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Non serve un piano. Se la Bibbia è nuova per te, o se ci torni, questi quattro libri sono un buon ingresso. Leggi un capitolo, al tuo ritmo.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Dopo un capitolo, tocca 🙏 e prega su ciò che hai letto. Hai saltato un giorno? Nessun senso di colpa. Riaprila e basta.",
+"The shortest Gospel: Jesus at work, day by day.": "Il Vangelo più breve: Gesù all’opera, giorno dopo giorno.",
+"Who Jesus is, written so that you may believe.": "Chi è Gesù, scritto perché tu creda.",
+"The first believers, and the Holy Spirit at work.": "I primi credenti, e lo Spirito Santo all’opera.",
+"The good news, explained step by step.": "La buona notizia, spiegata passo dopo passo."
 }

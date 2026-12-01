@@ -38,7 +38,7 @@
 "readingH": "Dubbisuuf kan hojjetame",
 "readingP": "Bocni qubee jaha, tokko warra ijaan dadhaboof kan hojjetame. Barreeffama hanga barbaaddu guddaa, qabduuwwan si jalaa hin darbine. Boqonnaa jijjiiruuf harkisi. Ifaa, Sepia ykn Dukkana, akkuma fuula kanaa.",
 "notH": "Kan hin jirre immoo",
-"nots": "<li>Karoorri dubbisaa hin jiru. Barumsi guyyaa hin jiru. Wanti siif filatame tokkollee hin jiru.</li>\n          <li>Beeksisni hin jiru. Hordoffiin hin jiru. Cookies hin jiran.</li>\n          <li>Kaffaltiin hin jiru. Wanti cufame hin jiru.</li>\n          <li>Herregni hin barbaachisu. Yoo walsimsiisuu barbaadde qofa seeni.</li>",
+"nots": "<li>Karoorri dubbisaa hin jiru. Barumsi guyyaa hin jiru. Wanti siif filatame tokkollee hin jiru.</li><li>Guyyaan tokko yoo si jalaa darbe yakki hin jiru. Bani qofa.</li><li>Beeksisni hin jiru. Hordoffiin hin jiru. Cookies hin jiran.</li><li>Kaffaltiin hin jiru. Wanti cufame hin jiru.</li><li>Herregni hin barbaachisu. Yoo walsimsiisuu barbaadde qofa seeni.</li>",
 "free": "My Quiet Bible bilisa, bara baraanis bilisa ta'ee hafa. Yoo si gargaare, <a href=\"../support/\">ibsaan akka ibsuu itti fufu gargaaruu</a> dandeessa. Wanti tokkollee kanarratti hin hundaa'u.",
 "installSub": "Achiis akkuma appii kamiyyuu iskiriinii guutuun banama, iddoo kee yaadata, interneetii malees hojjeta.",
 "installSubComputer": "Achiis akkuma appii kamiyyuu foddaa mataa isaa keessatti banama, iddoo kee yaadata, interneetii malees hojjeta.",
@@ -71,7 +71,7 @@
 "shareW": "Qoodi",
 "shareP": "kadhannaawwan kee, yeroo barbaaddu, namoota muraasa sitti dhiyoo jiran wajjin.",
 "repeatW": "Irra deebi'i",
-"repeatP": "boru. Iddoo kee fi guyyoota walitti aanan si yaadata.",
+"repeatP": "boru. Bakka itti dhaabbatte irraa banama.",
 "mtip": "Kadhachuuf tuqi",
 "spotsLabel": "Kadhadhu fi qoodi",
 "prayH": "Qabduu tokkoon kadhadhu",
@@ -92,5 +92,7 @@
 "macStore": "Mac irratti:",
 "msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
 "orZap": "Ykn Zapstore irraa, suuqii appii Google hin qabne:",
-"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>",
+"continue": "Dubbisuu itti fufi",
+"floatContinue": "{svg}Dubbisuu itti fufi"
 }

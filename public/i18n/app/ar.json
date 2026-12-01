@@ -1550,5 +1550,16 @@
 "Study": "الدراسة",
 "Are you sure?": "هل أنت متأكد؟",
 "Delete for good": "احذف نهائيًا",
-"Add to a new page": "أضف إلى صفحة جديدة"
+"Add to a new page": "أضف إلى صفحة جديدة",
+"Chapters read": "الأصحاحات المقروءة",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "في نهاية الأصحاح، اعرض عدد الأصحاحات التي قرأتها من هذا السفر. بلا شارات، ولا شيء يذكّرك.",
+"{n} of {total} chapters of {book} read": "قرأت {n} من {total} أصحاحات {book}",
+"Where to start": "من أين تبدأ",
+"If you’re new to the Bible": "إن كان الكتاب المقدس جديدًا عليك",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "لا تحتاج إلى خطة. إن كان الكتاب المقدس جديدًا عليك، أو كنت تعود إليه، فهذه الأسفار الأربعة مدخل جيد. اقرأ أصحاحًا، على مهلك.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "بعد أصحاح، اضغط 🙏 وصلِّ عمّا قرأت. فاتك يوم؟ لا ذنب. افتحه من جديد فقط.",
+"The shortest Gospel: Jesus at work, day by day.": "أقصر الأناجيل: يسوع يعمل، يومًا بعد يوم.",
+"Who Jesus is, written so that you may believe.": "من هو يسوع، كُتب لكي تؤمنوا.",
+"The first believers, and the Holy Spirit at work.": "المؤمنون الأوائل، والروح القدس يعمل.",
+"The good news, explained step by step.": "البشارة السارة، مشروحة خطوة بخطوة."
 }

@@ -1403,5 +1403,16 @@
 "Study": "Qo'annoo",
 "Are you sure?": "Mirkaneeffattaa?",
 "Delete for good": "Bararaaf haqi",
-"Add to a new page": "Fuula haaraatti dabali"
+"Add to a new page": "Fuula haaraatti dabali",
+"Chapters read": "Boqonnaawwan dubbifaman",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Dhuma boqonnaa tokkoo irratti, kitaaba sana keessaa boqonnaawwan meeqa akka dubbifte agarsiisi. Mallattoon hin jiru, wanti si yaadachiisus hin jiru.",
+"{n} of {total} chapters of {book} read": "{book}: boqonnaawwan {total} keessaa {n} dubbifamaniiru",
+"Where to start": "Eessaa jalqabuu",
+"If you’re new to the Bible": "Yoo Macaafni Qulqulluun siif haaraa ta'e",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Karoora hin barbaaddu. Yoo Macaafni Qulqulluun siif haaraa ta'e, ykn itti deebi'aa jirta taanaan, kitaabileen afran kun karra gaarii dha. Saffisa keetiin boqonnaa tokko dubbisi.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Boqonnaa tokkoon booda 🙏 tuqiitii waan dubbifte irratti kadhadhu. Guyyaa tokko si jalaa darbee? Yakki hin jiru. Deebisii bani qofa.",
+"The shortest Gospel: Jesus at work, day by day.": "Wangeela isa gabaabaa: Yesus hojii irratti, guyyaa guyyaan.",
+"Who Jesus is, written so that you may believe.": "Yesus eenyu akka ta'e, akka amantaniif barreeffame.",
+"The first believers, and the Holy Spirit at work.": "Amantoota jalqabaa, fi Hafuura Qulqulluu hojii irratti.",
+"The good news, explained step by step.": "Oduu gammachiisaa, tarkaanfii tarkaanfiin ibsame."
 }

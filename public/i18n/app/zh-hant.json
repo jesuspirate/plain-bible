@@ -1403,5 +1403,16 @@
 "Study": "學習",
 "Are you sure?": "確定嗎?",
 "Delete for good": "永久刪除",
-"Add to a new page": "加入新頁面"
+"Add to a new page": "加入新頁面",
+"Chapters read": "已讀章數",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "在一章的末尾，顯示這卷書你已讀了幾章。沒有徽章，也不會提醒你。",
+"{n} of {total} chapters of {book} read": "{book}：已讀 {total} 章中的 {n} 章",
+"Where to start": "從哪裡開始",
+"If you’re new to the Bible": "如果你剛接觸聖經",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "你不需要計劃。如果你剛接觸聖經，或正回到聖經，這四卷書是很好的入門。按自己的步調讀一章。",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "讀完一章後，輕點 🙏，為所讀的內容禱告。錯過了一天？不必自責。再打開就好。",
+"The shortest Gospel: Jesus at work, day by day.": "最短的福音書：耶穌日復一日地做工。",
+"Who Jesus is, written so that you may believe.": "耶穌是誰，記下這些是要叫你們信。",
+"The first believers, and the Holy Spirit at work.": "最初的信徒，以及聖靈的工作。",
+"The good news, explained step by step.": "福音，一步一步地講明。"
 }

@@ -1403,5 +1403,16 @@
 "Study": "Pag-aaral",
 "Are you sure?": "Sigurado ka ba?",
 "Delete for good": "Burahin nang tuluyan",
-"Add to a new page": "Idagdag sa bagong pahina"
+"Add to a new page": "Idagdag sa bagong pahina",
+"Chapters read": "Mga kabanatang nabasa",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Sa dulo ng kabanata, ipakita kung ilang kabanata ng aklat na iyon ang nabasa mo na. Walang badge, at walang nagpapaalala.",
+"{n} of {total} chapters of {book} read": "{n} sa {total} kabanata ng {book} ang nabasa",
+"Where to start": "Saan magsisimula",
+"If you’re new to the Bible": "Kung bago sa iyo ang Biblia",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Hindi mo kailangan ng plano. Kung bago sa iyo ang Biblia, o bumabalik ka rito, magandang simula ang apat na aklat na ito. Magbasa ng isang kabanata, sa sarili mong bilis.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Pagkatapos ng isang kabanata, i-tap ang 🙏 at manalangin tungkol sa nabasa mo. Nakaligtaan ang isang araw? Walang pagkakonsensiya. Buksan mo lang ulit.",
+"The shortest Gospel: Jesus at work, day by day.": "Ang pinakamaikling Ebanghelyo: si Jesus na kumikilos, araw-araw.",
+"Who Jesus is, written so that you may believe.": "Kung sino si Jesus, isinulat upang ikaw ay sumampalataya.",
+"The first believers, and the Holy Spirit at work.": "Ang mga unang mananampalataya, at ang Espiritu Santo na kumikilos.",
+"The good news, explained step by step.": "Ang mabuting balita, ipinaliwanag nang hakbang-hakbang."
 }

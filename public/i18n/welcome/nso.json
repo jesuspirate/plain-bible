@@ -38,7 +38,7 @@
 "readingH": "E diretšwe go bala",
 "readingP": "Difonte tše tshela, e nngwe ya tšona e diretšwe bao ba sa bonego gabotse. Mongwalo o mogolo ka mo o o nyakago ka gona, le dikonopo tšeo o ka se di fošego. Phula go fetola kgaolo. Seetša, Sepia goba Leswiswi, bjalo ka letlakala le.",
 "notH": "Le seo e sego sona",
-"nots": "<li>Ga go mananeo a go bala. Ga go dithuto tša letšatši le letšatši. Ga go se se kgethilwego ke motho.</li>\n          <li>Ga go dipapatšo. Ga go go latelwa. Ga go cookies.</li>\n          <li>Ga go tefo. Ga go se se notletšwego.</li>\n          <li>Ga go nyakege akhaonte. Tsena fela ge o nyaka go nyalantšha.</li>",
+"nots": "<li>Ga go mananeo a go bala. Ga go dithuto tša letšatši le letšatši. Ga go se se kgethilwego ke motho.</li><li>Ga go molato ge o fošitše letšatši. Bula fela.</li><li>Ga go dipapatšo. Ga go go latelwa. Ga go cookies.</li><li>Ga go tefo. Ga go se se notletšwego.</li><li>Ga go nyakege akhaonte. Tsena fela ge o nyaka go nyalantšha.</li>",
 "free": "My Quiet Bible ke ya mahala, gomme e tla dula e le bjalo. Ge e go thuša, o ka <a href=\"../support/\">thuša go boloka lebone le tuka</a>. Ga go se se tla ithekgago ka seo.",
 "installSub": "Ke moka e bulega sekirini ka moka bjalo ka app ye nngwe le ye nngwe, e gopola moo o lego gona, gomme e šoma ntle le kgokagano.",
 "installSubComputer": "Ke moka e bulega lefasetereng la yona bjalo ka app ye nngwe le ye nngwe, e gopola moo o lego gona, gomme e šoma ntle le kgokagano.",
@@ -71,7 +71,7 @@
 "shareW": "Abelana",
 "shareP": "dithapelo tša gago, ge o nyaka, le batho ba mmalwa bao ba lego kgauswi le wena.",
 "repeatW": "Boeletša",
-"repeatP": "gosasa. E gopola moo o lego gona, le matšatši a gago a latelanago.",
+"repeatP": "gosasa. E bulega moo o emego gona.",
 "mtip": "Kgotla go rapela",
 "spotsLabel": "Rapela gomme o abelane",
 "prayH": "Rapela ka konopo e tee",
@@ -92,5 +92,7 @@
 "macStore": "Go Mac:",
 "msStore": "{svg}<span><small>Laiša go</small> Microsoft Store</span>",
 "orZap": "Goba go tšwa go Zapstore, lebenkele la di-app le se nago Google:",
-"zapStore": "{svg}<span><small>Laiša go</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Laiša go</small> Zapstore</span>",
+"continue": "Tšwela pele o bala",
+"floatContinue": "{svg}Tšwela pele o bala"
 }

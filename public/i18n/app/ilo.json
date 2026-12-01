@@ -1403,5 +1403,16 @@
 "Study": "Panagadal",
 "Are you sure?": "Sigurado ka kadi?",
 "Delete for good": "Ikkaten a naan-anay",
-"Add to a new page": "Inayon iti baro a panid"
+"Add to a new page": "Inayon iti baro a panid",
+"Chapters read": "Dagiti kapitulo a nabasa",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Iti panungpalan ti kapitulo, ipakita no mano a kapitulo iti dayta a libro ti nabasam. Awan badge, ken awan ti mangipalagip.",
+"{n} of {total} chapters of {book} read": "{n} iti {total} a kapitulo ti {book} ti nabasa",
+"Where to start": "Sadino ti pangrugian",
+"If you’re new to the Bible": "No baro kenka ti Biblia",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Saanmo a kasapulan ti plano. No baro kenka ti Biblia, wenno agsublika iti dayta, nasayaat a pangrugian dagitoy uppat a libro. Basaem ti maysa a kapitulo, iti bukodmo a kapardas.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Kalpasan ti maysa a kapitulo, i-tap ti 🙏 ken agkararagka maipapan iti nabasam. Nalaktawam ti maysa nga aldaw? Awan ti panangbabalaw iti bagi. Lukatam laeng manen.",
+"The shortest Gospel: Jesus at work, day by day.": "Ti kaababaan nga Ebanghelio: ni Jesus nga agtartrabaho, inaldaw.",
+"Who Jesus is, written so that you may believe.": "No siasino ni Jesus, naisurat tapno mamatika.",
+"The first believers, and the Holy Spirit at work.": "Dagiti immuna a mamati, ken ti Espiritu Santo nga agtartrabaho.",
+"The good news, explained step by step.": "Ti naimbag a damag, nailawlawag a sagsagpaw."
 }

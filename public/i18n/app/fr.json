@@ -1238,5 +1238,16 @@
 "Study": "Étude",
 "Are you sure?": "Vous êtes sûr ?",
 "Delete for good": "Supprimer définitivement",
-"Add to a new page": "Ajouter à une nouvelle page"
+"Add to a new page": "Ajouter à une nouvelle page",
+"Chapters read": "Chapitres lus",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "À la fin d’un chapitre, afficher combien de chapitres de ce livre vous avez lus. Pas de badges, et rien ne vous le rappelle.",
+"{n} of {total} chapters of {book} read": "{n} chapitres de {book} lus sur {total}",
+"Where to start": "Par où commencer",
+"If you’re new to the Bible": "Si vous découvrez la Bible",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Pas besoin de plan. Si vous découvrez la Bible, ou si vous y revenez, ces quatre livres sont une bonne porte d’entrée. Lisez un chapitre, à votre rythme.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Après un chapitre, touchez 🙏 et priez sur ce que vous avez lu. Un jour manqué ? Aucune culpabilité. Rouvrez-la, tout simplement.",
+"The shortest Gospel: Jesus at work, day by day.": "L’Évangile le plus court : Jésus à l’œuvre, jour après jour.",
+"Who Jesus is, written so that you may believe.": "Qui est Jésus, écrit afin que vous croyiez.",
+"The first believers, and the Holy Spirit at work.": "Les premiers croyants, et le Saint-Esprit à l’œuvre.",
+"The good news, explained step by step.": "La bonne nouvelle, expliquée pas à pas."
 }

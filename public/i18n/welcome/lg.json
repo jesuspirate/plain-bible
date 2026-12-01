@@ -38,7 +38,7 @@
 "readingH": "Ekoleddwa okusoma",
 "readingP": "Ennukuta mukaaga, emu ekoleddwa abatalaba bulungi. Ebigambo binene nga bw’oyagala, n’amappeesa g’otoyinza kusubwa. Senvula okukyusa essuula. Kitangaala, Sepia oba Kizikiza, nga olupapula luno.",
 "notH": "N’ebitaliimu",
-"nots": "<li>Tewali nteekateeka za kusoma. Tewali bya kufumiitiriza bya buli lunaku. Tewali kikulondeddwa.</li>\n          <li>Tewali bulango. Tewali kukulondoola. Tewali cookies.</li>\n          <li>Tewali kusasula. Tewali kisibiddwa.</li>\n          <li>Teweetaaga akawunti. Yingira bw’oba oyagala okukwataganya kyokka.</li>",
+"nots": "<li>Tewali nteekateeka za kusoma. Tewali bya kufumiitiriza bya buli lunaku. Tewali kikulondeddwa.</li><li>Tewali kwenenya bw'osubwa olunaku. Kiggulawo bugguzi.</li><li>Tewali bulango. Tewali kukulondoola. Tewali cookies.</li><li>Tewali kusasula. Tewali kisibiddwa.</li><li>Teweetaaga akawunti. Yingira bw’oba oyagala okukwataganya kyokka.</li>",
 "free": "My Quiet Bible ya bwereere, era ejja kusigala bw’etyo. Bw’ekuyamba, osobola <a href=\"../support/\">okuyamba ettaala okusigala ng’eyaka</a>. Tewali kijja kukyesigamako.",
 "installSub": "Olwo eggukira ku ssirini yonna nga app endala yonna, ejjukira w’obadde, era ekola awatali mutimbagano.",
 "installSubComputer": "Olwo eggukira mu ddirisa lyayo nga app endala yonna, ejjukira w’obadde, era ekola awatali mutimbagano.",
@@ -71,7 +71,7 @@
 "shareW": "Gabana",
 "shareP": "essaala zo, bw’oyagala, n’abantu batono ab’okumpi naawe.",
 "repeatW": "Ddamu",
-"repeatP": "enkya. Ejjukira w’obadde, n’ennaku z’oddiriŋŋanya.",
+"repeatP": "enkya. Eggukira w'okomye.",
 "mtip": "Nyiga osabe",
 "spotsLabel": "Saba era ogabane",
 "prayH": "Saba n’eppeesa limu",
@@ -92,5 +92,7 @@
 "macStore": "Ku Mac:",
 "msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
 "orZap": "Oba okuva ku Zapstore, edduuka lya apps eritaliiko Google:",
-"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>",
+"continue": "Weeyongere okusoma",
+"floatContinue": "{svg}Weeyongere okusoma"
 }

@@ -38,7 +38,7 @@
 "readingH": "Emere ya maka ọgụgụ",
 "readingP": "Mkpụrụedemede isii, otu n’ime ha emere maka ndị anya ha adịghị ike. Ederede buru ibu dị ka ịchọrọ, na bọtịnụ ị na-agaghị agbaghara. Swaịpụ ka ịtụgharịa isi. Ìhè, Sepia ma ọ bụ Ọchịchịrị, dị ka ibe a.",
 "notH": "Na ihe na-adịghị ya",
-"nots": "<li>Enweghị atụmatụ ọgụgụ. Enweghị ofufe ụbọchị ọ bụla. Enweghị ihe a họọrọ maka gị.</li><li>Enweghị mgbasa ozi. Enweghị nsochi. Enweghị kuki.</li><li>Enweghị ịkwụ ụgwọ. Ọ dịghị ihe a kpọchiri.</li><li>Ọ dịghị mkpa akaụntụ. Banye naanị ma ọ bụrụ na ịchọrọ ndakọ.</li>",
+"nots": "<li>Enweghị atụmatụ ọgụgụ. Enweghị ofufe ụbọchị ọ bụla. Enweghị ihe a họọrọ maka gị.</li><li>Enweghị ikpe ọmụma ma ụbọchị gafere gị. Naanị meghee ya.</li><li>Enweghị mgbasa ozi. Enweghị nsochi. Enweghị kuki.</li><li>Enweghị ịkwụ ụgwọ. Ọ dịghị ihe a kpọchiri.</li><li>Ọ dịghị mkpa akaụntụ. Banye naanị ma ọ bụrụ na ịchọrọ ndakọ.</li>",
 "free": "My Quiet Bible bụ n’efu, ọ ga-adịkwa otú ahụ mgbe niile. Ọ bụrụ na ọ na-enyere gị aka, ị nwere ike <a href=\"../support/\">nyere aka ka oriọna ahụ nọgide na-enwu</a>. Ọ dịghị ihe ga-adabere na ya.",
 "installSub": "Mgbe ahụ ọ na-emeghe n’ihuenyo zuru ezu dị ka ngwa ọ bụla ọzọ, na-echeta ebe i ruru, ma na-arụ ọrụ n’enweghị njikọ.",
 "installSubComputer": "Mgbe ahụ ọ na-emeghe na windo nke ya dị ka ngwa ọ bụla ọzọ, na-echeta ebe i ruru, ma na-arụ ọrụ n’enweghị njikọ.",
@@ -71,7 +71,7 @@
 "shareW": "Kesaa",
 "shareP": "ekpere gị, mgbe ịchọrọ, ya na mmadụ ole na ole dị gị nso.",
 "repeatW": "Mekwaa ọzọ",
-"repeatP": "echi. Ọ na-echeta ebe i ruru, na ọnụ ọgụgụ gị.",
+"repeatP": "echi. Ọ na-emeghe ebe ị kwụsịrị.",
 "mtip": "Pịa ka ị kpee ekpere",
 "spotsLabel": "Kpee ekpere ma kesaa",
 "prayH": "Kpee ekpere site n’otu bọtịnụ",
@@ -92,5 +92,7 @@
 "macStore": "Na Mac:",
 "msStore": "{svg}<span><small>Budata na</small> Microsoft Store</span>",
 "orZap": "Ma ọ bụ site na Zapstore, ụlọ ahịa ngwa na-enweghị Google:",
-"zapStore": "{svg}<span><small>Budata na</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Budata na</small> Zapstore</span>",
+"continue": "Gaa n'ihu na-agụ",
+"floatContinue": "{svg}Gaa n'ihu na-agụ"
 }

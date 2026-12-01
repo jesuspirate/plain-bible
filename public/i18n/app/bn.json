@@ -1403,5 +1403,16 @@
 "Study": "অধ্যয়ন",
 "Are you sure?": "আপনি কি নিশ্চিত?",
 "Delete for good": "চিরতরে মুছুন",
-"Add to a new page": "নতুন পৃষ্ঠায় যোগ করুন"
+"Add to a new page": "নতুন পৃষ্ঠায় যোগ করুন",
+"Chapters read": "পড়া অধ্যায়",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "অধ্যায়ের শেষে দেখান, সেই বইয়ের কতগুলো অধ্যায় আপনি পড়েছেন। কোনো ব্যাজ নেই, আর কিছুই মনে করিয়ে দেয় না।",
+"{n} of {total} chapters of {book} read": "{book}: {total}টির মধ্যে {n}টি অধ্যায় পড়া হয়েছে",
+"Where to start": "কোথা থেকে শুরু করবেন",
+"If you’re new to the Bible": "বাইবেল যদি আপনার কাছে নতুন হয়",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "কোনো পরিকল্পনার দরকার নেই। বাইবেল যদি আপনার কাছে নতুন হয়, বা আপনি আবার ফিরে আসছেন, এই চারটি বই ভালো শুরু। নিজের গতিতে একটি অধ্যায় পড়ুন।",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "একটি অধ্যায়ের পরে 🙏 চাপুন এবং যা পড়লেন তা নিয়ে প্রার্থনা করুন। একদিন বাদ পড়েছে? কোনো অপরাধবোধ নয়। শুধু আবার খুলুন।",
+"The shortest Gospel: Jesus at work, day by day.": "সবচেয়ে ছোট সুসমাচার: যীশু কাজ করছেন, দিনের পর দিন।",
+"Who Jesus is, written so that you may believe.": "যীশু কে, লেখা হয়েছে যেন আপনি বিশ্বাস করেন।",
+"The first believers, and the Holy Spirit at work.": "প্রথম বিশ্বাসীরা, আর পবিত্র আত্মার কাজ।",
+"The good news, explained step by step.": "সুসমাচার, ধাপে ধাপে বোঝানো।"
 }

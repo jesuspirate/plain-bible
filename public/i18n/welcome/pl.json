@@ -38,7 +38,7 @@
 "readingH": "Stworzona do czytania",
 "readingP": "Sześć czcionek, w tym jedna dla osób słabowidzących. Tekst tak duży, jak potrzebujesz, i przyciski, których nie da się przeoczyć. Przesuń palcem, aby zmienić rozdział. Jasny, sepia lub ciemny, jak ta strona.",
 "notH": "I czego tu nie ma",
-"nots": "<li>Żadnych planów czytania. Żadnych rozważań na każdy dzień. Niczego „wybranego dla ciebie”.</li><li>Żadnych reklam. Żadnego śledzenia. Żadnych plików cookie.</li><li>Żadnych opłat za dostęp. Nic nie jest zablokowane.</li><li>Konto nie jest potrzebne. Zaloguj się tylko, jeśli chcesz synchronizacji.</li>",
+"nots": "<li>Żadnych planów czytania. Żadnych rozważań na każdy dzień. Niczego „wybranego dla ciebie”.</li><li>Bez poczucia winy, gdy opuścisz dzień. Po prostu ją otwórz.</li><li>Żadnych reklam. Żadnego śledzenia. Żadnych plików cookie.</li><li>Żadnych opłat za dostęp. Nic nie jest zablokowane.</li><li>Konto nie jest potrzebne. Zaloguj się tylko, jeśli chcesz synchronizacji.</li>",
 "free": "My Quiet Bible jest bezpłatna i zawsze taka będzie. Jeśli ci pomaga, możesz <a href=\"../support/\">pomóc, by lampa nadal świeciła</a>. Nic nigdy nie będzie od tego zależeć.",
 "installSub": "Wtedy otwiera się na pełnym ekranie jak każda inna aplikacja, pamięta, gdzie skończono czytać, i działa bez połączenia.",
 "installSubComputer": "Wtedy otwiera się we własnym oknie jak każda inna aplikacja, pamięta, gdzie skończono czytać, i działa bez połączenia.",
@@ -71,7 +71,7 @@
 "shareW": "Dziel się",
 "shareP": "modlitwami, kiedy zechcesz, z kilkoma bliskimi osobami.",
 "repeatW": "I od nowa",
-"repeatP": "jutro. Aplikacja pamięta miejsce, w którym skończono, i liczbę dni z rzędu.",
+"repeatP": "jutro. Otwiera się tam, gdzie skończono.",
 "mtip": "Stuknij, aby się modlić",
 "spotsLabel": "Módl się i dziel się",
 "prayH": "Modlitwa jednym przyciskiem",
@@ -92,5 +92,7 @@
 "macStore": "Na Macu:",
 "msStore": "{svg}<span><small>Pobierz ze sklepu</small> Microsoft Store</span>",
 "orZap": "Albo z Zapstore, sklepu z aplikacjami bez Google:",
-"zapStore": "{svg}<span><small>Pobierz ze sklepu</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Pobierz ze sklepu</small> Zapstore</span>",
+"continue": "Czytaj dalej",
+"floatContinue": "{svg}Czytaj dalej"
 }

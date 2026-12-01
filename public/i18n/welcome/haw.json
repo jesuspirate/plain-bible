@@ -38,7 +38,7 @@
 "readingH": "Hana ʻia no ka heluhelu",
 "readingP": "ʻEono ʻano hua kikokiko, hoʻokahi o lākou no ka ʻike maka nāwaliwali. Nā hua nui e like me kou makemake, a me nā pihi maʻalahi ke ʻike. E pākuʻi e huli i ka mokuna. Māmā, Sepia a Pōuli paha, e like me kēia ʻaoʻao.",
 "notH": "A me nā mea ʻaʻole",
-"nots": "<li>ʻAʻohe papa heluhelu. ʻAʻohe haʻawina hoʻomana i kākau ʻia. ʻAʻohe mea a mākou i koho ai nou.</li>\n          <li>ʻAʻohe hoʻolaha. ʻAʻohe hahai. ʻAʻohe kuki.</li>\n          <li>ʻAʻohe uku komo. ʻAʻohe mea i laka ʻia.</li>\n          <li>ʻAʻole pono ka moʻokāki. E komo inā makemake ʻoe e hoʻolike wale nō.</li>",
+"nots": "<li>ʻAʻohe papa heluhelu. ʻAʻohe haʻawina hoʻomana i kākau ʻia. ʻAʻohe mea a mākou i koho ai nou.</li><li>ʻAʻohe hewa inā hala kekahi lā. E wehe wale nō.</li><li>ʻAʻohe hoʻolaha. ʻAʻohe hahai. ʻAʻohe kuki.</li><li>ʻAʻohe uku komo. ʻAʻohe mea i laka ʻia.</li><li>ʻAʻole pono ka moʻokāki. E komo inā makemake ʻoe e hoʻolike wale nō.</li>",
 "free": "He manuahi ʻo My Quiet Bible, a pēlā mau nō. Inā he kōkua ia iā ʻoe, hiki iā ʻoe ke <a href=\"../support/\">kōkua i ka hoʻāʻā mau ʻana i ke kukui</a>. ʻAʻohe mea e kaukaʻi ana ma luna o ia.",
 "installSub": "A laila wehe ʻia ma ka pākū piha e like me nā polokalamu ʻē aʻe, mālama i kou wahi, a hana me ka pili ʻole i ka pūnaewele.",
 "installSubComputer": "A laila wehe ʻia i loko o kona puka aniani ponoʻī e like me nā polokalamu ʻē aʻe, mālama i kou wahi, a hana me ka pili ʻole i ka pūnaewele.",
@@ -71,7 +71,7 @@
 "shareW": "Kaʻana",
 "shareP": "i kāu mau pule, ke makemake ʻoe, me kekahi poʻe pili loa iā ʻoe.",
 "repeatW": "Hana hou",
-"repeatP": "i ka lā ʻapōpō. Mālama ia i kou wahi, a me kou helu o nā lā i ka lālani.",
+"repeatP": "i ka lā ʻapōpō. Wehe ʻia ma kahi āu i kū ai.",
 "mtip": "E kaomi e pule",
 "spotsLabel": "Pule a kaʻana",
 "prayH": "E pule me hoʻokahi pihi",
@@ -92,5 +92,7 @@
 "macStore": "Ma ka Mac:",
 "msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
 "orZap": "A i ʻole mai Zapstore, he hale kūʻai polokalamu me ka ʻole o Google:",
-"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>",
+"continue": "E heluhelu hou aku",
+"floatContinue": "{svg}E heluhelu hou aku"
 }

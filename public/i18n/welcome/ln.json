@@ -38,7 +38,7 @@
 "readingH": "Esalemi mpo na kotánga",
 "readingP": "Mikomele ya ndenge motoba, moko na yango esalemi mpo na baoyo bamonaka malamu te. Mikomele minene ndenge osɛngi, mpe butɔ oyo okoki kozanga te. Benda mpo na kobalola mokapo. Pole, Sépia to Molili, lokola lokasa oyo.",
 "notH": "Mpe oyo ezali te",
-"nots": "<li>Mibongiseli ya botángi te. Mateya ya mokɔlɔ na mokɔlɔ te. Eloko moko te oyo baponeli yo.</li>\n          <li>Toli ya mombongo te. Kolanda bato te. Cookies te.</li>\n          <li>Kofuta te. Eloko moko te ekangami.</li>\n          <li>Kɔnti esɛngami te. Kɔtá kaka soki olingi bokokanisi.</li>",
+"nots": "<li>Mibongiseli ya botángi te. Mateya ya mokɔlɔ na mokɔlɔ te. Eloko moko te oyo baponeli yo.</li><li>Komipesa foti te soki mokolo moko eleki yo. Fungolá yango kaka.</li><li>Toli ya mombongo te. Kolanda bato te. Cookies te.</li><li>Kofuta te. Eloko moko te ekangami.</li><li>Kɔnti esɛngami te. Kɔtá kaka soki olingi bokokanisi.</li>",
 "free": "My Quiet Bible ezali ofele, mpe ekozala ofele libela. Soki ezali kosalisa yo, okoki <a href=\"../support/\">kosalisa mpo mwinda etikala kongɛnga</a>. Eloko moko te ekotalela yango.",
 "installSub": "Sima efungwamaka na ekrani mobimba lokola application nyonso, ebombaka esika na yo, mpe esalaka kozanga Internet.",
 "installSubComputer": "Sima efungwamaka na lininisa na yango moko lokola application nyonso, ebombaka esika na yo, mpe esalaka kozanga Internet.",
@@ -71,7 +71,7 @@
 "shareW": "Kabolá",
 "shareP": "mabondeli na yo, ntango olingi, na bato moke ya pene na yo.",
 "repeatW": "Banda lisusu",
-"repeatP": "lobi. Ebombaka esika na yo, mpe mikɔlɔ na yo elandana.",
+"repeatP": "lobi. Efungwamaka esika otelemaki.",
 "mtip": "Finá mpo na kobondela",
 "spotsLabel": "Bondelá mpe kabolá",
 "prayH": "Bondelá na butɔ moko",
@@ -92,5 +92,7 @@
 "macStore": "Na Mac:",
 "msStore": "{svg}<span><small>Kitisa na</small> Microsoft Store</span>",
 "orZap": "To na Zapstore, magazini ya ba application oyo ezali na Google te:",
-"zapStore": "{svg}<span><small>Kitisa na</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Kitisa na</small> Zapstore</span>",
+"continue": "Kobá kotánga",
+"floatContinue": "{svg}Kobá kotánga"
 }

@@ -38,7 +38,7 @@
 "readingH": "Stvořeno ke čtení",
 "readingP": "Šest písem, jedno z nich pro slabozraké. Text tak velký, jak potřebujete, a tlačítka, která nepřehlédnete. Přejetím prstu změníte kapitolu. Světlý, sépiový nebo tmavý motiv, jako tato stránka.",
 "notH": "A co tu není",
-"nots": "<li>Žádné čtecí plány. Žádná zamyšlení na každý den. Nic „vybraného pro vás“.</li><li>Žádné reklamy. Žádné sledování. Žádné cookies.</li><li>Žádné placené části. Nic není zamčené.</li><li>Účet není potřeba. Přihlaste se, jen pokud chcete synchronizaci.</li>",
+"nots": "<li>Žádné čtecí plány. Žádná zamyšlení na každý den. Nic „vybraného pro vás“.</li><li>Žádná vina, když vynecháte den. Prostě ji otevřete.</li><li>Žádné reklamy. Žádné sledování. Žádné cookies.</li><li>Žádné placené části. Nic není zamčené.</li><li>Účet není potřeba. Přihlaste se, jen pokud chcete synchronizaci.</li>",
 "free": "My Quiet Bible je zdarma a vždy bude. Pokud vám pomáhá, můžete <a href=\"../support/\">pomoci, aby lampa dál svítila</a>. Nikdy na tom nebude nic záviset.",
 "installSub": "Pak se otevírá přes celou obrazovku jako každá jiná aplikace, pamatuje si, kde jste skončili, a funguje bez připojení.",
 "installSubComputer": "Pak se otevírá ve vlastním okně jako každá jiná aplikace, pamatuje si, kde jste skončili, a funguje bez připojení.",
@@ -71,7 +71,7 @@
 "shareW": "Sdílejte",
 "shareP": "své modlitby, když budete chtít, s několika blízkými lidmi.",
 "repeatW": "A znovu",
-"repeatP": "zítra. Pamatuje si, kde jste skončili, i kolik dní v řadě čtete.",
+"repeatP": "zítra. Otevře se tam, kde jste skončili.",
 "mtip": "Klepněte a modlete se",
 "spotsLabel": "Modlete se a sdílejte",
 "prayH": "Modlitba jedním tlačítkem",
@@ -92,5 +92,7 @@
 "macStore": "Na Macu:",
 "msStore": "{svg}<span><small>Získejte v</small> Microsoft Store</span>",
 "orZap": "Nebo ze Zapstore, obchodu s aplikacemi bez Googlu:",
-"zapStore": "{svg}<span><small>Získejte v</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Získejte v</small> Zapstore</span>",
+"continue": "Číst dál",
+"floatContinue": "{svg}Číst dál"
 }

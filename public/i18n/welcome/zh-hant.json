@@ -38,7 +38,7 @@
 "readingH": "為閱讀而設計",
 "readingP": "六種字體，其中一種專為視力不佳者設計。文字可以放到你需要的大小，按鈕大而醒目。滑動即可翻章。淺色、復古褐色或深色，就像這個頁面一樣。",
 "notH": "以及它沒有的",
-"nots": "<li>沒有讀經計畫。沒有靈修文章。沒有任何精選推薦。</li>\n          <li>沒有廣告。沒有追蹤。沒有 Cookie。</li>\n          <li>沒有付費牆。沒有任何功能被鎖住。</li>\n          <li>不需帳號。只有想同步時才需要登入。</li>",
+"nots": "<li>沒有讀經計畫。沒有靈修文章。沒有任何精選推薦。</li><li>錯過一天也不必自責。打開就好。</li><li>沒有廣告。沒有追蹤。沒有 Cookie。</li><li>沒有付費牆。沒有任何功能被鎖住。</li><li>不需帳號。只有想同步時才需要登入。</li>",
 "free": "My Quiet Bible 是免費的，而且永遠免費。如果它對你有幫助，你可以<a href=\"../support/\">幫忙讓這盞燈繼續亮著</a>。任何功能都不會因此受限。",
 "installSub": "之後它會像其他 App 一樣全螢幕打開，記住你讀到的位置，沒有網路也能使用。",
 "installSubComputer": "之後它會像其他 App 一樣在自己的視窗中打開，記住你讀到的位置，沒有網路也能使用。",
@@ -71,7 +71,7 @@
 "shareW": "分享",
 "shareP": "在你願意時，與幾位親近的人分享你的禱告。",
 "repeatW": "日日如此",
-"repeatP": "明天繼續。它會記住你讀到的位置，以及你連續的天數。",
+"repeatP": "明天繼續。它會在你停下的地方打開。",
 "mtip": "點一下即可禱告",
 "spotsLabel": "禱告與分享",
 "prayH": "一個按鈕就能禱告",
@@ -92,5 +92,7 @@
 "macStore": "在 Mac 上：",
 "msStore": "{svg}<span><small>取得自</small> Microsoft Store</span>",
 "orZap": "或從 Zapstore（不依賴 Google 的應用程式商店）取得：",
-"zapStore": "{svg}<span><small>取得自</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>取得自</small> Zapstore</span>",
+"continue": "繼續閱讀",
+"floatContinue": "{svg}繼續閱讀"
 }

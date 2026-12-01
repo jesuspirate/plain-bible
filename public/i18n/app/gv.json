@@ -1403,5 +1403,16 @@
 "Study": "Studeyrys",
 "Are you sure?": "Vel oo shickyr?",
 "Delete for good": "Scryss son dy bragh",
-"Add to a new page": "Cur er duillag noa"
+"Add to a new page": "Cur er duillag noa",
+"Chapters read": "Caibideilyn lhaiht",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Ec jerrey caibideil, soilshaghey cre whad caibideilyn jeh’n lioar shen t’ou er lhaih. Gyn baijyn, as cha nel red erbee dty chooinaghtyn.",
+"{n} of {total} chapters of {book} read": "{n} jeh {total} caibideilyn {book} lhaiht",
+"Where to start": "Cre’n raad dy ghoaill toshiaght",
+"If you’re new to the Bible": "My ta’n Vible noa dhyt",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Cha nel feme ayd er plan. My ta’n Vible noa dhyt, ny t’ou chyndaa huggey, ta ny kiare lioaryn shoh nyn doarlish vie. Lhaih caibideil, ec dty hraa hene.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Lurg caibideil, bean rish 🙏 as gow padjer mychione ny lhaih oo. Chaill oo laa? Gyn foill. Foshil eh reesht ny lhied.",
+"The shortest Gospel: Jesus at work, day by day.": "Yn Sushtal s’girrey: Yeesey ec obbyr, laa lurg laa.",
+"Who Jesus is, written so that you may believe.": "Quoi eh Yeesey, scruit dy vod shiu credjal.",
+"The first believers, and the Holy Spirit at work.": "Ny chied chredjuee, as y Spyrryd Noo ec obbyr.",
+"The good news, explained step by step.": "Yn sushtal, er ny ynsaghey kesmad er kesmad."
 }

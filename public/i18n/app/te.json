@@ -1403,5 +1403,16 @@
 "Study": "అధ్యయనం",
 "Are you sure?": "మీకు ఖచ్చితంగా తెలుసా?",
 "Delete for good": "శాశ్వతంగా తొలగించు",
-"Add to a new page": "కొత్త పేజీకి జోడించండి"
+"Add to a new page": "కొత్త పేజీకి జోడించండి",
+"Chapters read": "చదివిన అధ్యాయాలు",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "అధ్యాయం చివర, ఆ పుస్తకంలో మీరు ఎన్ని అధ్యాయాలు చదివారో చూపిస్తుంది. బ్యాడ్జీలు లేవు, ఏదీ గుర్తు చేయదు.",
+"{n} of {total} chapters of {book} read": "{book}: {total} అధ్యాయాలలో {n} చదివారు",
+"Where to start": "ఎక్కడ మొదలుపెట్టాలి",
+"If you’re new to the Bible": "బైబిల్ మీకు కొత్తదైతే",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "మీకు ప్రణాళిక అవసరం లేదు. బైబిల్ మీకు కొత్తదైతే, లేదా మీరు దానికి తిరిగి వస్తుంటే, ఈ నాలుగు పుస్తకాలు మంచి ప్రారంభం. మీ వేగంలో ఒక అధ్యాయం చదవండి.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "ఒక అధ్యాయం తర్వాత 🙏 నొక్కి, చదివిన దాని గురించి ప్రార్థించండి. ఒక రోజు తప్పిపోయిందా? అపరాధ భావం వద్దు. మళ్ళీ తెరిస్తే చాలు.",
+"The shortest Gospel: Jesus at work, day by day.": "అతి చిన్న సువార్త: రోజురోజుకూ పనిచేస్తున్న యేసు.",
+"Who Jesus is, written so that you may believe.": "యేసు ఎవరు, మీరు నమ్మాలని వ్రాయబడింది.",
+"The first believers, and the Holy Spirit at work.": "మొదటి విశ్వాసులు, పనిచేస్తున్న పరిశుద్ధాత్మ.",
+"The good news, explained step by step.": "సువార్త, అడుగడుగునా వివరించబడింది."
 }

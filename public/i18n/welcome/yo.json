@@ -38,7 +38,7 @@
 "readingH": "A ṣe é fún kíkà",
 "readingP": "Fọ́ǹtì mẹ́fà, ọ̀kan nínú wọn ni a ṣe fún àwọn tí ojú wọn kò ríran dáadáa. Ọ̀rọ̀ tí ó tóbi bí ẹ ṣe nílò, àti bọ́tìnnì tí ẹ kò lè ṣàì rí. Ẹ fà á láti yí orí padà. Ìmọ́lẹ̀, Sepia tàbí Òkùnkùn, bí ojú-ìwé yìí.",
 "notH": "Àti ohun tí kò sí nínú rẹ̀",
-"nots": "<li>Kò sí ètò kíkà. Kò sí ìfọkànsìn ojoojúmọ́. Kò sí ohun tí a ti yàn fún yín.</li><li>Kò sí ìpolówó. Kò sí títọpinpin. Kò sí kúkì.</li><li>Kò sí owó ìwọlé. Kò sí ohun tí a tì pa.</li><li>Kò pọn dandan láti ní àkáǹtì. Ẹ wọlé kìkì tí ẹ bá fẹ́ ìṣiṣẹ́pọ̀.</li>",
+"nots": "<li>Kò sí ètò kíkà. Kò sí ìfọkànsìn ojoojúmọ́. Kò sí ohun tí a ti yàn fún yín.</li><li>Kò sí ẹ̀bi bí ọjọ́ kan bá bọ́. Ẹ kàn ṣí i.</li><li>Kò sí ìpolówó. Kò sí títọpinpin. Kò sí kúkì.</li><li>Kò sí owó ìwọlé. Kò sí ohun tí a tì pa.</li><li>Kò pọn dandan láti ní àkáǹtì. Ẹ wọlé kìkì tí ẹ bá fẹ́ ìṣiṣẹ́pọ̀.</li>",
 "free": "My Quiet Bible jẹ́ ọ̀fẹ́, yóò sì máa jẹ́ bẹ́ẹ̀ títí láé. Tí ó bá ń ràn yín lọ́wọ́, ẹ lè <a href=\"../support/\">ràn wá lọ́wọ́ kí fìtílà máa tàn</a>. Kò sí ohun tí yóò gbára lé e láéláé.",
 "installSub": "Lẹ́yìn náà yóò máa ṣí ní ojú-ẹ̀rọ kíkún bí áàpù mìíràn, yóò rántí ibi tí ẹ dé, yóò sì ṣiṣẹ́ láìsí ìsopọ̀.",
 "installSubComputer": "Lẹ́yìn náà yóò máa ṣí nínú fèrèsé tirẹ̀ bí áàpù mìíràn, yóò rántí ibi tí ẹ dé, yóò sì ṣiṣẹ́ láìsí ìsopọ̀.",
@@ -71,7 +71,7 @@
 "shareW": "Pín in",
 "shareP": "àwọn àdúrà yín, nígbà tí ẹ bá fẹ́, pẹ̀lú àwọn díẹ̀ tí ó súnmọ́ yín.",
 "repeatW": "Tún un ṣe",
-"repeatP": "lọ́la. Ó ń rántí ibi tí ẹ dé, àti ìṣirò yín.",
+"repeatP": "lọ́la. Ó ń ṣí sí ibi tí ẹ dúró sí.",
 "mtip": "Ẹ tẹ̀ ẹ́ láti gbàdúrà",
 "spotsLabel": "Gbàdúrà kí ẹ sì pín in",
 "prayH": "Gbàdúrà pẹ̀lú bọ́tìnnì kan",
@@ -92,5 +92,7 @@
 "macStore": "Lórí Mac:",
 "msStore": "{svg}<span><small>Gbà á láti</small> Microsoft Store</span>",
 "orZap": "Tàbí láti Zapstore, ilé ìtajà áàpù tí kò ní Google:",
-"zapStore": "{svg}<span><small>Gbà á láti</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Gbà á láti</small> Zapstore</span>",
+"continue": "Ẹ máa kà á lọ",
+"floatContinue": "{svg}Ẹ máa kà á lọ"
 }

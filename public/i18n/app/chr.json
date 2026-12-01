@@ -1403,5 +1403,16 @@
 "Study": "ᏗᏕᎶᏆᏍᏗ",
 "Are you sure?": "ᏙᎯᏳᏍᎪ ᏣᏓᏅᏖᏍᎪ?",
 "Delete for good": "ᎤᎵᏍᏆᏗ ᎯᏓᏛᏍᎩ",
-"Add to a new page": "ᏫᏂᎦᎵᏍᏓ ᎢᏤ ᎪᏪᎵ"
+"Add to a new page": "ᏫᏂᎦᎵᏍᏓ ᎢᏤ ᎪᏪᎵ",
+"Chapters read": "ᏓᏦᎳᏅ ᎪᏪᎵ",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "ᎣᏍᏓ ᎪᏪᎵ ᎤᎵᏍᏆᏗᏍᎩ, ᎢᎳᎪ ᏓᏦᎳᏅ ᎾᏍᎩ ᎪᏪᎵ ᏣᎪᎵᏰᎥ ᎬᏂᎨᏒ ᏂᎬᏁᎸᎭ. ᎥᏝ ᏗᎪᏪᎶᏙᏗ, ᎥᏝ ᎪᎱᏍᏗ ᏓᏣᏅᏓᏗᏍᏗ.",
+"{n} of {total} chapters of {book} read": "{book}: {n} ᎾᏍᎩ {total} ᏓᏦᎳᏅ ᎪᎵᏰᎥ",
+"Where to start": "ᎭᏢ ᏗᏣᎴᏅᏗ",
+"If you’re new to the Bible": "ᎢᏳᏃ ᎪᏪᎵ ᎦᎸᏉᏗ ᎢᏤ ᏂᎯ",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "ᎥᏝ ᏱᏚᏳᎪᏛ ᏣᏚᎵᎭ. ᎢᏳᏃ ᎪᏪᎵ ᎦᎸᏉᏗ ᎢᏤ ᏂᎯ, ᎠᎴ ᏫᏣᎷᎦ, ᎯᎠ ᏅᎩ ᎪᏪᎵ ᎣᏍᏛ ᏗᏣᎴᏅᏗ. ᏌᏉ ᏓᏦᎳᏅ ᎯᎪᎵᏰᎢ, ᏂᎯ ᏣᏚᎵᏍᎬ.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "ᏌᏉ ᏓᏦᎳᏅ ᎣᏂ, 🙏 ᎯᏃᏟ ᎠᎴ ᎭᏓᏙᎵᎩ ᏣᎪᎵᏰᎥ ᎤᎬᏩᎵ. ᏌᏉ ᎢᎦ ᏣᏗᏍᎦᎳᏅ? ᎥᏝ ᎤᏲ ᏱᏣᏰᎸᏗ. ᏔᎵᏁ ᎯᏍᏚᎢᏒ ᎤᏩᏒ.",
+"The shortest Gospel: Jesus at work, day by day.": "ᎤᏍᏗ ᎣᏍᏛ ᎧᏃᎮᏛ: ᏥᏌ ᏚᎸᏫᏍᏓᏁᎲ, ᏂᏚᎩᏨᏂᏒ.",
+"Who Jesus is, written so that you may believe.": "ᎦᎪ ᏥᏌ, ᎪᏪᎸ ᎡᏦᎯᏳᏗᏱ.",
+"The first believers, and the Holy Spirit at work.": "ᎢᎬᏱ ᎠᏃᎯᏳᎲᏍᎩ, ᎠᎴ ᎦᎸᏉᏗ ᎠᏓᏅᏙ ᏚᎸᏫᏍᏓᏁᎲ.",
+"The good news, explained step by step.": "ᎣᏍᏛ ᎧᏃᎮᏛ, ᎤᎦᏙᏍᏛ ᎤᏬᏏᏛ."
 }

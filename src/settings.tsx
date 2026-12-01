@@ -24,6 +24,7 @@ import { Search } from './search'
 import { Versions } from './versions'
 import { saveRecording, useRecording } from './lib/recordMode'
 import { StreakRow } from './streaks'
+import { bookName } from './lib/books'
 import { UNFOLDED, useWide } from './lib/spread'
 import { clearSteps } from './lib/steps'
 import { currentLang, deviceLang, intlTag, LANGS, locale, N_, t, tj } from './i18n'
@@ -156,14 +157,21 @@ export function usePullDown(box: { current: HTMLElement | null }, scrollTop: () 
 // Font and layout is a short list too: each of its rows opens a page with
 // just that one thing, and ‹ back goes to the list.
 type LayoutPage = 'font' | 'layout' | 'verseNums' | 'highlights' | 'turning' | 'searchBar' | 'extras'
-type Page = 'home' | 'sync' | 'reading' | 'audio' | 'saved' | 'search' | 'versions' | 'data' | 'about' | 'language' | 'recording' | 'suggest' | LayoutPage
+type Page = 'home' | 'sync' | 'reading' | 'audio' | 'saved' | 'search' | 'versions' | 'data' | 'about' | 'language' | 'recording' | 'suggest' | 'start' | LayoutPage
 const PAGE_TITLE: Record<Page, string> = {
   home: N_('Settings'), sync: N_('Account'), reading: N_('Font and layout'), audio: N_('Audio'), saved: N_('Saved'), search: N_('Advanced search'),
   versions: N_('Versions'), data: N_('Your data'), about: N_('About'), language: N_('Language'), recording: N_('Teaching mode'),
-  suggest: N_('Report a problem'),
+  suggest: N_('Report a problem'), start: N_('Where to start'),
   font: N_('Font'), layout: N_('Layout'), verseNums: N_('Verse numbers'), highlights: N_('Highlights'), turning: N_('Turning pages'),
   searchBar: N_('Search bar'), extras: N_('Extras'),
 }
+/** Where to start (advice, not a plan): Mark, John, Acts, Romans, and why. */
+const START: [string, string][] = [
+  ['Mark', N_('The shortest Gospel: Jesus at work, day by day.')],
+  ['John', N_('Who Jesus is, written so that you may believe.')],
+  ['Acts', N_('The first believers, and the Holy Spirit at work.')],
+  ['Rom', N_('The good news, explained step by step.')],
+]
 const LAYOUT_PAGES: Page[] = ['font', 'layout', 'verseNums', 'highlights', 'turning', 'searchBar', 'extras']
 
 /** Where you are in Settings: the first page, one page in, or (under Font and layout) two. */
@@ -458,14 +466,14 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
 
   // Grouped like the Settings page itself: a small heading over each kind of
   // choice. A tick box has a short bold name, and what it does in quiet words under it.
-  const check = (k: 'penSlow' | 'noteReminders' | 'streaks' | 'worldMap' | 'strongs' | 'strongsNumbers' | 'searchBar', label: string, note?: string) => (
+  const check = (k: 'penSlow' | 'noteReminders' | 'streaks' | 'chaptersRead' | 'worldMap' | 'strongs' | 'strongsNumbers' | 'searchBar', label: string, note?: string) => (
     <label class="check"><input type="checkbox" checked={settings[k]} onChange={e => update({ [k]: (e.target as HTMLInputElement).checked } as Partial<Settings>)} />
       <span class="check-text"><span class={note ? "check-name" : undefined}>{label}</span>{note && <span class="muted small">{note}</span>}</span></label>
   )
   // Font and layout: a short list, one row for each kind of choice with what
   // it's set to now. Each row opens a page with only that choice on it.
   const turnName = bookOn ? t('Two pages') : t(settings.turn === 'slide' ? 'Side by side' : settings.turn === 'off' ? 'None' : 'Stack')
-  const extras = [settings.noteReminders && t('Notes'), settings.streaks && t('Streaks'), settings.strongs && t("Strong's numbers")].filter(Boolean).join(', ')
+  const extras = [settings.noteReminders && t('Notes'), settings.chaptersRead && t('Chapters read'), settings.streaks && t('Streaks'), settings.strongs && t("Strong's numbers")].filter(Boolean).join(', ')
   if (page === 'reading') return <div class="layout-page">
     <section class="set-group"><div class="set-list">
       <Row label={t('Font')} value={fontName && t(fontName)} onClick={() => setPage('font')} />
@@ -543,6 +551,7 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
     <div class="field"><label class="check"><input type="checkbox" checked={settings.alongPill} onChange={e => update({ alongPill: (e.target as HTMLInputElement).checked })} />
       <span class="check-text"><span class="check-name">{t('Read along')}</span><span class="muted small">{t('Show the Read along icon in the search bar')}</span></span></label></div>
     <div class="field">{check('noteReminders', t('Notes'), t('Under each chapter title, show how many notes you have on it, including notes elsewhere that mention it (like “see John 3:16”) or share a #tag with one here.'))}</div>
+    <div class="field">{check('chaptersRead', t('Chapters read'), t('At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.'))}</div>
     <div class="field">{check('streaks', t('Streaks'), t('At the top of Settings, show how many days in a row you’ve read the word and prayed. Nothing ever reminds you.'))}</div>
     <div class="field">{check('worldMap', t('Count my prayers on the map'), t('After Amen, a map shows the countries where people prayed this week. Your prayers count by country only: never a city, a name or a word.'))}</div>
     <div class="field"><div class="col">
@@ -578,6 +587,18 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
       // The language stays: a reset shouldn't leave you in one you can't read.
       update({ ...defaultSettings(catalog), language: settings.language })
     }} />
+  </>
+
+  // Advice, not a plan: four books to begin with, each a tap away. Nothing is
+  // tracked or scheduled; the end of each chapter only says how far you are.
+  if (page === 'start') return <>
+    <p>{t('You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.')}</p>
+    <section class="set-group">
+      <div class="set-list start-list">
+        {START.map(([id, why]) => <Row icon={<BookIcon size={24} />} label={bookName(id)} sub={t(why)} href={'#/' + readPath(settings.version, id, 1)} />)}
+      </div>
+    </section>
+    <p>{t('After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.')}</p>
   </>
 
   if (page === 'about') return <>
@@ -651,6 +672,7 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
           {/* Gone once it's on the Home Screen. */}
           {homeScreenHelps() && <Row icon={<AddHomeIcon size={24} />} label={isIPhone() || isAndroid() ? t('Put it on your Home Screen') : t('Install it as an app')}
             sub={t('Opens like an app, works offline')} onClick={openHomeScreen} />}
+          <Row icon={<BookIcon size={24} />} label={t('Where to start')} sub={t('If you’re new to the Bible')} onClick={() => setPage('start')} />
           <Row icon={<CompassIcon size={24} />} label={t('Take the tour')} sub={t('A one-minute look around the app')} onClick={openTour} />
           {canSuggest() && <Row icon={<SuggestIcon size={24} />} label={t('Report a problem')} sub={t('Or send a suggestion')} onClick={() => setPage('suggest')} />}
           <Row icon={<InfoIcon size={24} />} label={t('About')} onClick={() => setPage('about')} />

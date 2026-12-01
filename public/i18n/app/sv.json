@@ -1403,5 +1403,16 @@
 "Study": "Studier",
 "Are you sure?": "Är du säker?",
 "Delete for good": "Radera för gott",
-"Add to a new page": "Lägg till på en ny sida"
+"Add to a new page": "Lägg till på en ny sida",
+"Chapters read": "Lästa kapitel",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "I slutet av ett kapitel visas hur många kapitel av boken du har läst. Inga märken, och inget påminner dig.",
+"{n} of {total} chapters of {book} read": "{n} av {total} kapitel av {book} lästa",
+"Where to start": "Var du kan börja",
+"If you’re new to the Bible": "Om Bibeln är ny för dig",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Du behöver ingen plan. Om Bibeln är ny för dig, eller om du återvänder till den, är dessa fyra böcker en bra ingång. Läs ett kapitel i din egen takt.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Efter ett kapitel kan du trycka på 🙏 och be över det du läste. Missade en dag? Ingen skuld. Öppna den bara igen.",
+"The shortest Gospel: Jesus at work, day by day.": "Det kortaste evangeliet: Jesus i arbete, dag för dag.",
+"Who Jesus is, written so that you may believe.": "Vem Jesus är, skrivet för att du ska tro.",
+"The first believers, and the Holy Spirit at work.": "De första troende, och den helige Ande i arbete.",
+"The good news, explained step by step.": "De goda nyheterna, förklarade steg för steg."
 }

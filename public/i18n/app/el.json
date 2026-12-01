@@ -1406,5 +1406,16 @@
 "Study": "Μελέτη",
 "Are you sure?": "Είσαι σίγουρος;",
 "Delete for good": "Οριστική διαγραφή",
-"Add to a new page": "Προσθήκη σε νέα σελίδα"
+"Add to a new page": "Προσθήκη σε νέα σελίδα",
+"Chapters read": "Κεφάλαια που διάβασες",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Στο τέλος ενός κεφαλαίου, δείχνει πόσα κεφάλαια αυτού του βιβλίου έχεις διαβάσει. Χωρίς σήματα, και τίποτα δεν σου το θυμίζει.",
+"{n} of {total} chapters of {book} read": "{n} από {total} κεφάλαια του {book} διαβασμένα",
+"Where to start": "Από πού να ξεκινήσεις",
+"If you’re new to the Bible": "Αν η Βίβλος είναι καινούργια για σένα",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Δεν χρειάζεσαι πρόγραμμα. Αν η Βίβλος είναι καινούργια για σένα ή επιστρέφεις σε αυτήν, αυτά τα τέσσερα βιβλία είναι μια καλή αρχή. Διάβασε ένα κεφάλαιο, με τον δικό σου ρυθμό.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Μετά από ένα κεφάλαιο, πάτησε 🙏 και προσευχήσου για όσα διάβασες. Έχασες μια μέρα; Καμία ενοχή. Απλώς άνοιξέ την ξανά.",
+"The shortest Gospel: Jesus at work, day by day.": "Το συντομότερο Ευαγγέλιο: ο Ιησούς εν δράσει, μέρα με τη μέρα.",
+"Who Jesus is, written so that you may believe.": "Ποιος είναι ο Ιησούς, γραμμένο για να πιστέψεις.",
+"The first believers, and the Holy Spirit at work.": "Οι πρώτοι πιστοί, και το Άγιο Πνεύμα εν δράσει.",
+"The good news, explained step by step.": "Τα καλά νέα, εξηγημένα βήμα βήμα."
 }

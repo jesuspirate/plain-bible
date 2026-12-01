@@ -1403,5 +1403,16 @@
 "Study": "ئۆگىنىش",
 "Are you sure?": "جەزملەشتۈرەمسىز؟",
 "Delete for good": "مەڭگۈلۈك ئۆچۈرۈش",
-"Add to a new page": "يېڭى بەتكە قوشۇش"
+"Add to a new page": "يېڭى بەتكە قوشۇش",
+"Chapters read": "ئوقۇلغان بابلار",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "باب ئاخىرىدا، بۇ كىتابنىڭ قانچە بابىنى ئوقۇغانلىقىڭىزنى كۆرسىتىدۇ. بەلگە يوق، ھېچنېمە ئەسكەرتمەيدۇ.",
+"{n} of {total} chapters of {book} read": "{book}: {total} بابتىن {n} باب ئوقۇلدى",
+"Where to start": "نەدىن باشلاش",
+"If you’re new to the Bible": "ئەگەر مۇقەددەس كىتاب سىزگە يېڭى بولسا",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "پىلان كېرەك ئەمەس. ئەگەر مۇقەددەس كىتاب سىزگە يېڭى بولسا ياكى ئۇنىڭغا قايتىۋاتقان بولسىڭىز، بۇ تۆت كىتاب ياخشى باشلىنىش. ئۆز سۈرئىتىڭىزدە بىر باب ئوقۇڭ.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "بىر بابتىن كېيىن 🙏 نى بېسىپ، ئوقۇغانلىرىڭىز ھەققىدە دۇئا قىلىڭ. بىر كۈن قالدۇرۇپ قويدىڭىزمۇ؟ گۇناھ تۇيغۇسى يوق. پەقەت قايتا ئېچىڭ.",
+"The shortest Gospel: Jesus at work, day by day.": "ئەڭ قىسقا خۇش خەۋەر: ئەيسا ئىش ئۈستىدە، كۈندىن كۈنگە.",
+"Who Jesus is, written so that you may believe.": "ئەيسا كىم، ئىشىنىشىڭلار ئۈچۈن يېزىلغان.",
+"The first believers, and the Holy Spirit at work.": "تۇنجى ئېتىقادچىلار ۋە مۇقەددەس روھ ئىش ئۈستىدە.",
+"The good news, explained step by step.": "خۇش خەۋەر، قەدەممۇقەدەم چۈشەندۈرۈلگەن."
 }

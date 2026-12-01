@@ -1403,5 +1403,16 @@
 "Study": "Studo",
 "Are you sure?": "Ĉu vi certas?",
 "Delete for good": "Forigi por ĉiam",
-"Add to a new page": "Aldoni al nova paĝo"
+"Add to a new page": "Aldoni al nova paĝo",
+"Chapters read": "Legitaj ĉapitroj",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Fine de ĉapitro, montri kiom da ĉapitroj de tiu libro vi legis. Neniuj insignoj, kaj nenio memorigas vin.",
+"{n} of {total} chapters of {book} read": "{n} el {total} ĉapitroj de {book} legitaj",
+"Where to start": "Kie komenci",
+"If you’re new to the Bible": "Se la Biblio estas nova por vi",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Vi ne bezonas planon. Se la Biblio estas nova por vi, aŭ vi revenas al ĝi, ĉi tiuj kvar libroj estas bona enirejo. Legu ĉapitron, laŭ via propra ritmo.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Post ĉapitro, tuŝu 🙏 kaj preĝu pri tio, kion vi legis. Ĉu vi maltrafis tagon? Neniu kulpo. Simple malfermu ĝin denove.",
+"The shortest Gospel: Jesus at work, day by day.": "La plej mallonga Evangelio: Jesuo agante, tagon post tago.",
+"Who Jesus is, written so that you may believe.": "Kiu estas Jesuo, skribita por ke vi kredu.",
+"The first believers, and the Holy Spirit at work.": "La unuaj kredantoj, kaj la Sankta Spirito aganta.",
+"The good news, explained step by step.": "La bona novaĵo, klarigita paŝon post paŝo."
 }

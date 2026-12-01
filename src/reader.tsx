@@ -31,6 +31,7 @@ import { copyOf, firstVerseOn, Leaf, leaf, pageWidth, sheetOf, sheetsOf, useWide
 import { tally } from './lib/tally'
 import { useLeave } from './motion'
 import { MissingChapter, MissingVerse } from './missing'
+import { ChaptersRead, useCountChapter } from './chaptersread'
 
 // After Try it now (Audio in Settings), the next verse bar shows which two
 // buttons are the audio ones: the fingertip taps each, with what it does.
@@ -1177,6 +1178,8 @@ export function Reader({ route }: { route: Route }) {
   // The verse you went to, past the end of this chapter in your Bible.
   const lastVerse = primary?.books[book]?.[chapter - 1]?.length ?? 0
   const [missClosed, setMissClosed] = useState('')
+  // A chapter read to its end counts toward "9 of 21 chapters of John read".
+  useCountChapter(book, chapter, loaded ? lastVerse : 0)
   const rows = loaded ? Math.max(...versions.map(v => bibles[v].books[book]?.[chapter - 1]?.length ?? 0)) : 0
   const showStrongs = settings.strongs
   // Hold a word (or double click it) and "Define" offers its meaning.
@@ -1357,6 +1360,7 @@ export function Reader({ route }: { route: Route }) {
           <button onClick={() => turn(-1)}><span aria-hidden="true">‹</span> {t('Previous')}</button>
           <button onClick={() => turn(1)}>{t('Next')} <span aria-hidden="true">›</span></button>
         </nav>
+        {loaded && rows > 0 && settings.chaptersRead && <ChaptersRead book={book} total={primary?.books[book]?.length ?? 0} />}
         {info && <p class="credit muted small">{info.name}. {info.license}.</p>}
       </>}
 

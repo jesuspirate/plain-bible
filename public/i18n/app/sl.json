@@ -1513,5 +1513,16 @@
 "Study": "Študij",
 "Are you sure?": "Ste prepričani?",
 "Delete for good": "Izbriši za vedno",
-"Add to a new page": "Dodaj na novo stran"
+"Add to a new page": "Dodaj na novo stran",
+"Chapters read": "Prebrana poglavja",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Na koncu poglavja pokaži, koliko poglavij te knjige ste prebrali. Brez značk, in nič vas ne opominja.",
+"{n} of {total} chapters of {book} read": "Prebrana poglavja knjige {book}: {n} od {total}",
+"Where to start": "Kje začeti",
+"If you’re new to the Bible": "Če je Sveto pismo za vas novo",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Načrta ne potrebujete. Če je Sveto pismo za vas novo ali se k njemu vračate, so te štiri knjige dober vstop. Berite poglavje, v svojem ritmu.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Po poglavju tapnite 🙏 in molite o prebranem. Ste izpustili dan? Brez krivde. Preprosto ga spet odprite.",
+"The shortest Gospel: Jesus at work, day by day.": "Najkrajši evangelij: Jezus pri delu, dan za dnem.",
+"Who Jesus is, written so that you may believe.": "Kdo je Jezus, zapisano, da bi verovali.",
+"The first believers, and the Holy Spirit at work.": "Prvi verniki in Sveti Duh pri delu.",
+"The good news, explained step by step.": "Veselo oznanilo, razloženo korak za korakom."
 }

@@ -1403,5 +1403,16 @@
 "Study": "Kuphunzira",
 "Are you sure?": "Mukutsimikiza?",
 "Delete for good": "Fufutani kotheratu",
-"Add to a new page": "Onjezani pa tsamba latsopano"
+"Add to a new page": "Onjezani pa tsamba latsopano",
+"Chapters read": "Machaputala owerengedwa",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Kumapeto kwa chaputala, onetsani machaputala angati a buku limenelo omwe mwawerenga. Palibe mabaji, ndipo palibe chimene chimakukumbutsani.",
+"{n} of {total} chapters of {book} read": "Machaputala {n} mwa {total} a {book} awerengedwa",
+"Where to start": "Poyambira",
+"If you’re new to the Bible": "Ngati Baibulo ndi latsopano kwa inu",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Simufuna dongosolo. Ngati Baibulo ndi latsopano kwa inu, kapena mukubwerera kwa ilo, mabuku anayi awa ndi khomo labwino. Werengani chaputala chimodzi, pa liwiro lanu.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Mukamaliza chaputala, dinani 🙏 ndipo pempherani za zimene mwawerenga. Mwaphonya tsiku? Palibe kudziimba mlandu. Ingotsegulani kachiwiri.",
+"The shortest Gospel: Jesus at work, day by day.": "Uthenga Wabwino wachidule kwambiri: Yesu akugwira ntchito, tsiku ndi tsiku.",
+"Who Jesus is, written so that you may believe.": "Yesu ndi ndani, zinalembedwa kuti mukhulupirire.",
+"The first believers, and the Holy Spirit at work.": "Okhulupirira oyamba, ndi Mzimu Woyera akugwira ntchito.",
+"The good news, explained step by step.": "Uthenga wabwino, wofotokozedwa pang'onopang'ono."
 }

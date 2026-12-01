@@ -1403,5 +1403,16 @@
 "Study": "خوێندنەوە",
 "Are you sure?": "دڵنیایت؟",
 "Delete for good": "بۆ هەمیشە بیسڕەوە",
-"Add to a new page": "زیادکردن بۆ پەڕەیەکی نوێ"
+"Add to a new page": "زیادکردن بۆ پەڕەیەکی نوێ",
+"Chapters read": "بەشە خوێندراوەکان",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "لە کۆتایی بەشێکدا، پیشان بدە چەند بەشی ئەو کتێبەت خوێندووە. بێ نیشانە، و هیچ شتێک بیرت ناخاتەوە.",
+"{n} of {total} chapters of {book} read": "{n} لە {total} بەشی {book} خوێندراوە",
+"Where to start": "لە کوێوە دەست پێ بکەم",
+"If you’re new to the Bible": "ئەگەر کتێبی پیرۆز بۆت نوێیە",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "پێویستت بە پلان نییە. ئەگەر کتێبی پیرۆز بۆت نوێیە، یان دەگەڕێیتەوە بۆی، ئەم چوار کتێبە دەروازەیەکی باشن. بەشێک بخوێنەوە، بە خێرایی خۆت.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "دوای بەشێک، 🙏 دابگرە و دوعا بکە لەسەر ئەوەی خوێندتەوە. ڕۆژێکت لەدەست چوو؟ هیچ تاوانێک نییە. تەنها دووبارە بیکەرەوە.",
+"The shortest Gospel: Jesus at work, day by day.": "کورتترین ئینجیل: عیسا لە کاردا، ڕۆژ بە ڕۆژ.",
+"Who Jesus is, written so that you may believe.": "عیسا کێیە، نووسراوە تا باوەڕ بهێنن.",
+"The first believers, and the Holy Spirit at work.": "یەکەم باوەڕداران، و ڕۆحی پیرۆز لە کاردا.",
+"The good news, explained step by step.": "مژدەی خۆش، هەنگاو بە هەنگاو ڕوونکراوەتەوە."
 }

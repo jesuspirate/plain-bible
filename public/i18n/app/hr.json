@@ -1491,5 +1491,16 @@
 "Study": "Proučavanje",
 "Are you sure?": "Jeste li sigurni?",
 "Delete for good": "Trajno izbriši",
-"Add to a new page": "Dodaj na novu stranicu"
+"Add to a new page": "Dodaj na novu stranicu",
+"Chapters read": "Pročitana poglavlja",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Na kraju poglavlja prikaži koliko ste poglavlja te knjige pročitali. Bez znački, i ništa vas ne podsjeća.",
+"{n} of {total} chapters of {book} read": "Pročitana poglavlja knjige {book}: {n} od {total}",
+"Where to start": "Gdje početi",
+"If you’re new to the Bible": "Ako vam je Biblija nova",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Ne treba vam plan. Ako vam je Biblija nova ili joj se vraćate, ove četiri knjige dobar su ulaz. Čitajte poglavlje, svojim tempom.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Nakon poglavlja dodirnite 🙏 i molite o onome što ste pročitali. Propustili ste dan? Bez krivnje. Samo je ponovno otvorite.",
+"The shortest Gospel: Jesus at work, day by day.": "Najkraće evanđelje: Isus na djelu, dan za danom.",
+"Who Jesus is, written so that you may believe.": "Tko je Isus, napisano da vjerujete.",
+"The first believers, and the Holy Spirit at work.": "Prvi vjernici i Duh Sveti na djelu.",
+"The good news, explained step by step.": "Radosna vijest, objašnjena korak po korak."
 }

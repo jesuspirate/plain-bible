@@ -38,7 +38,7 @@
 "readingH": "Fèt pou li",
 "readingP": "Sis polis, youn ladan yo fèt pou moun ki pa wè byen. Tèks osi gwo ke ou bezwen, ak bouton ou pa ka rate. Glise pou chanje chapit. Klè, Sepya oswa Fonse, tankou paj sa a.",
 "notH": "Ak sa li pa ye",
-"nots": "<li>Pa gen plan lekti. Pa gen devosyon. Pa gen anyen yo chwazi pou ou.</li>\n          <li>Pa gen piblisite. Pa gen swivi. Pa gen cookies.</li>\n          <li>Pa gen anyen pou peye. Anyen pa fèmen.</li>\n          <li>Pa bezwen kont. Konekte sèlman si ou vle senkronize.</li>",
+"nots": "<li>Pa gen plan lekti. Pa gen devosyon. Pa gen anyen yo chwazi pou ou.</li><li>Pa gen kilpabilite si ou rate yon jou. Jis ouvri l.</li><li>Pa gen piblisite. Pa gen swivi. Pa gen cookies.</li><li>Pa gen anyen pou peye. Anyen pa fèmen.</li><li>Pa bezwen kont. Konekte sèlman si ou vle senkronize.</li>",
 "free": "My Quiet Bible gratis, epi l ap toujou gratis. Si li ede ou, ou ka <a href=\"../support/\">ede kenbe lanp lan limen</a>. Anyen p ap janm depann de sa.",
 "installSub": "Apre sa li louvri sou tout ekran an tankou nenpòt lòt aplikasyon, li sonje kote ou te ye, epi li mache san koneksyon.",
 "installSubComputer": "Apre sa li louvri nan pwòp fenèt li tankou nenpòt lòt aplikasyon, li sonje kote ou te ye, epi li mache san koneksyon.",
@@ -71,7 +71,7 @@
 "shareW": "Pataje",
 "shareP": "lapriyè ou yo, lè ou vle, ak kèk moun ki pre ou.",
 "repeatW": "Rekòmanse",
-"repeatP": "demen. Li sonje kote ou te ye, ak jou youn dèyè lòt ou yo.",
+"repeatP": "demen. Li louvri kote ou te kanpe a.",
 "mtip": "Peze pou priye",
 "spotsLabel": "Priye epi pataje",
 "prayH": "Priye ak yon sèl bouton",
@@ -92,5 +92,7 @@
 "macStore": "Sou yon Mac:",
 "msStore": "{svg}<span><small>Telechaje sou</small> Microsoft Store</span>",
 "orZap": "Oswa nan Zapstore, yon magazen aplikasyon san Google:",
-"zapStore": "{svg}<span><small>Telechaje sou</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Telechaje sou</small> Zapstore</span>",
+"continue": "Kontinye li",
+"floatContinue": "{svg}Kontinye li"
 }

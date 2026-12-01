@@ -1403,5 +1403,16 @@
 "Study": "Koyekola",
 "Are you sure?": "Ozali sikisiki?",
 "Delete for good": "Longola libela",
-"Add to a new page": "Bakisa na lokasa ya sika"
+"Add to a new page": "Bakisa na lokasa ya sika",
+"Chapters read": "Mikapo oyo otángaki",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Na nsuka ya mokapo, lakisa mikapo boni ya buku yango otángi. Elembo te, mpe eloko moko te ekokundolisa yo.",
+"{n} of {total} chapters of {book} read": "Mikapo {n} na kati ya {total} ya {book} etángami",
+"Where to start": "Wapi kobanda",
+"If you’re new to the Bible": "Soki Biblia ezali sika mpo na yo",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Osengeli na mwango te. Soki Biblia ezali sika mpo na yo, to ozali kozonga na yango, mikanda minei oyo ezali ekuke malamu. Tánga mokapo moko, na lombangu na yo.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Nsima ya mokapo, finá 🙏 mpe sambelá na ntina ya oyo otángi. Mokolo moko eleki yo? Komipesa foti te. Fungolá yango lisusu kaka.",
+"The shortest Gospel: Jesus at work, day by day.": "Nsango Malamu ya mokuse koleka: Yesu na mosala, mokolo na mokolo.",
+"Who Jesus is, written so that you may believe.": "Yesu azali nani, ekomamaki mpo ete bondima.",
+"The first believers, and the Holy Spirit at work.": "Bandimi ya liboso, mpe Molimo Mosantu na mosala.",
+"The good news, explained step by step.": "Nsango malamu, elimbolami etape na etape."
 }

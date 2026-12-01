@@ -1403,5 +1403,16 @@
 "Study": "学習",
 "Are you sure?": "本当によろしいですか?",
 "Delete for good": "完全に削除",
-"Add to a new page": "新しいページに追加"
+"Add to a new page": "新しいページに追加",
+"Chapters read": "読んだ章",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "章の終わりに、その書の何章を読んだかを表示します。バッジはなく、何も通知しません。",
+"{n} of {total} chapters of {book} read": "{book}：{total}章中{n}章を読みました",
+"Where to start": "どこから読むか",
+"If you’re new to the Bible": "聖書がはじめての方へ",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "計画は要りません。聖書がはじめての方、また戻ってきた方には、この四つの書がよい入り口です。自分のペースで一章ずつ読みましょう。",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "一章読んだら🙏をタップして、読んだことについて祈りましょう。一日抜けても大丈夫。気にせず、また開くだけです。",
+"The shortest Gospel: Jesus at work, day by day.": "いちばん短い福音書：日々働かれるイエス。",
+"Who Jesus is, written so that you may believe.": "イエスとはだれか。あなたが信じるために書かれました。",
+"The first believers, and the Holy Spirit at work.": "最初の信者たちと、働かれる聖霊。",
+"The good news, explained step by step.": "福音を一歩ずつ説き明かします。"
 }

@@ -38,7 +38,7 @@
 "readingH": "Narejeno za branje",
 "readingP": "Šest pisav, ena od njih za slabovidne. Besedilo tako veliko, kot ga potrebujete, in gumbi, ki jih ne morete zgrešiti. Podrsajte, da obrnete poglavje. Svetla, sepija ali temna tema, kot ta stran.",
 "notH": "In česa ni",
-"nots": "<li>Brez bralnih načrtov. Brez dnevnih razmišljanj. Nič „izbranega za vas“.</li><li>Brez oglasov. Brez sledenja. Brez piškotkov.</li><li>Brez plačljivih vsebin. Nič ni zaklenjeno.</li><li>Račun ni potreben. Prijavite se samo, če želite sinhronizacijo.</li>",
+"nots": "<li>Brez bralnih načrtov. Brez dnevnih razmišljanj. Nič „izbranega za vas“.</li><li>Brez krivde, če izpustite dan. Preprosto ga odprite.</li><li>Brez oglasov. Brez sledenja. Brez piškotkov.</li><li>Brez plačljivih vsebin. Nič ni zaklenjeno.</li><li>Račun ni potreben. Prijavite se samo, če želite sinhronizacijo.</li>",
 "free": "My Quiet Bible je brezplačna in bo vedno ostala. Če vam pomaga, lahko <a href=\"../support/\">pomagate, da svetilka še naprej gori</a>. Od tega ne bo nikoli nič odvisno.",
 "installSub": "Potem se odpre čez cel zaslon kot vsaka druga aplikacija, si zapomni, kje ste ostali, in deluje brez povezave.",
 "installSubComputer": "Potem se odpre v svojem oknu kot vsaka druga aplikacija, si zapomni, kje ste ostali, in deluje brez povezave.",
@@ -71,7 +71,7 @@
 "shareW": "Delite",
 "shareP": "svoje molitve, ko želite, z nekaj ljudmi, ki so vam blizu.",
 "repeatW": "In znova",
-"repeatP": "jutri. Zapomni si, kje ste ostali, in koliko dni zapored berete.",
+"repeatP": "jutri. Odpre se tam, kjer ste ostali.",
 "mtip": "Tapnite za molitev",
 "spotsLabel": "Molite in delite",
 "prayH": "Molite z enim gumbom",
@@ -92,5 +92,7 @@
 "macStore": "Na Macu:",
 "msStore": "{svg}<span><small>Prenesite iz</small> Microsoft Store</span>",
 "orZap": "Ali iz trgovine Zapstore, trgovine z aplikacijami brez Googla:",
-"zapStore": "{svg}<span><small>Prenesite iz</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Prenesite iz</small> Zapstore</span>",
+"continue": "Beri naprej",
+"floatContinue": "{svg}Beri naprej"
 }

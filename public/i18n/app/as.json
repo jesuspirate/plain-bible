@@ -1403,5 +1403,16 @@
 "Study": "অধ্যয়ন",
 "Are you sure?": "আপুনি নিশ্চিত নে?",
 "Delete for good": "চিৰদিনৰ বাবে মচক",
-"Add to a new page": "নতুন পৃষ্ঠাত যোগ কৰক"
+"Add to a new page": "নতুন পৃষ্ঠাত যোগ কৰক",
+"Chapters read": "পঢ়া অধ্যায়",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "অধ্যায়ৰ শেষত দেখুৱাওক, সেই পুথিৰ কিমানটা অধ্যায় আপুনি পঢ়িছে। কোনো বেজ নাই, আৰু একোৱেই সোঁৱৰাই নিদিয়ে।",
+"{n} of {total} chapters of {book} read": "{book}: {total}টাৰ ভিতৰত {n}টা অধ্যায় পঢ়া হ’ল",
+"Where to start": "ক’ৰ পৰা আৰম্ভ কৰিব",
+"If you’re new to the Bible": "যদি বাইবেল আপোনাৰ বাবে নতুন",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "কোনো পৰিকল্পনাৰ প্ৰয়োজন নাই। যদি বাইবেল আপোনাৰ বাবে নতুন, বা আপুনি পুনৰ ঘূৰি আহিছে, এই চাৰিখন পুথি ভাল আৰম্ভণি। নিজৰ গতিত এটা অধ্যায় পঢ়ক।",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "এটা অধ্যায়ৰ পিছত 🙏 টিপক আৰু যি পঢ়িলে সেই বিষয়ে প্ৰাৰ্থনা কৰক। এদিন বাদ পৰিল? কোনো অপৰাধবোধ নাই। কেৱল পুনৰ খোলক।",
+"The shortest Gospel: Jesus at work, day by day.": "আটাইতকৈ চুটি শুভবাৰ্তা: যীচু কামত, দিনে দিনে।",
+"Who Jesus is, written so that you may believe.": "যীচু কোন, আপুনি বিশ্বাস কৰিবলৈ লিখা হৈছে।",
+"The first believers, and the Holy Spirit at work.": "প্ৰথম বিশ্বাসীসকল, আৰু কামত পবিত্ৰ আত্মা।",
+"The good news, explained step by step.": "শুভবাৰ্তা, খোজে খোজে বুজোৱা।"
 }

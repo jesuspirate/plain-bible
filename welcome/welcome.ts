@@ -127,6 +127,13 @@ const EN: Words = {
   closing: closing.textContent!,
   language: 'Language',
 } as Words
+// Someone who has read here before (the app keeps the place on this device)
+// finds the way back as one tap: Continue reading, right where they stopped.
+if (get('plain-bible:last')) {
+  for (const a of $$<HTMLAnchorElement>('.hero .btn.primary[data-open], .closing .btn.primary[data-open]')) { a.dataset.t = 'continue'; a.textContent = 'Continue reading' }
+  const f = $<HTMLAnchorElement>('.float a')
+  if (f) { f.dataset.t = 'floatContinue'; f.innerHTML = f.innerHTML.replace('Open the Bible', 'Continue reading') }
+}
 const html = new Map($$('[data-t]').map(el => [el, el.innerHTML]))
 const labels = new Map($$('[data-t-label]').map(el => [el, el.getAttribute('aria-label')!]))
 let words: Partial<Words> = {}

@@ -1403,5 +1403,16 @@
 "Study": "Gũthoma",
 "Are you sure?": "Nĩ ũrĩ na ma?",
 "Delete for good": "Ehereria biũ",
-"Add to a new page": "Ongerera karatathi-inĩ kerũ"
+"Add to a new page": "Ongerera karatathi-inĩ kerũ",
+"Chapters read": "Icunjĩ iria wathoma",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Mũthia-inĩ wa gĩcunjĩ, onania icunjĩ cigana cia ibuku rĩu ũthomete. Gũtirĩ ngathĩ, na gũtirĩ kĩndũ gĩgũkũririkania.",
+"{n} of {total} chapters of {book} read": "Icunjĩ {n} harĩ {total} cia {book} nĩ ciathomwo",
+"Where to start": "Kũrĩa ũngĩambĩrĩria",
+"If you’re new to the Bible": "Angĩkorwo Bibilia nĩ njerũ harĩwe",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Ndũrabatara mũbango. Angĩkorwo Bibilia nĩ njerũ harĩwe, kana ũrĩa ũracooka harĩ yo, mabuku macio mana nĩ mũrango mwega. Thoma gĩcunjĩ kĩmwe, na ihenya rĩaku.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Thuutha wa gĩcunjĩ, hũthia 🙏 na ũhooe ũhoro wa kĩrĩa wathoma. Mũthenya ũmwe wakũhĩtũka? Gũtirĩ gwĩtuĩra mahĩtia. Hingũra rĩngĩ tu.",
+"The shortest Gospel: Jesus at work, day by day.": "Ivanjeli ĩrĩa nguhĩ makĩria: Jesũ akĩruta wĩra, mũthenya o mũthenya.",
+"Who Jesus is, written so that you may believe.": "Jesũ nĩ ũ, kwandĩkirwo nĩguo mwĩtĩkie.",
+"The first believers, and the Holy Spirit at work.": "Etĩkia a mbere, na Roho Mũtheru akĩruta wĩra.",
+"The good news, explained step by step.": "Ũhoro mwega, ũtaarĩirio kĩrĩndĩ o kĩrĩndĩ."
 }

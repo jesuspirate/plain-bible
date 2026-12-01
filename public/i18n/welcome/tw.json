@@ -38,7 +38,7 @@
 "readingH": "Wɔayɛ ama nkenkan",
 "readingP": "Nkyerɛwee ahodoɔ nsia, baako yɛ ma wɔn a wɔn ani nhu ade yie. Nkyerɛwee kɛseɛ biara a wohia, ne bɔtɔn a worentumi mmfom. Twe na dane ti no. Hann, Sepia anaa Sum, te sɛ saa krataafa yi.",
 "notH": "Ne deɛ ennyɛ",
-"nots": "<li>Nkenkan nhyehyɛe biara nni hɔ. Da biara nsɛm biara nni hɔ. Hwee nni hɔ a obi ayi ama wo.</li>\n          <li>Dawurubɔ biara nni hɔ. Obiara nni w’akyi. Cookies biara nni hɔ.</li>\n          <li>Wontua hwee. Biribiara nto mu.</li>\n          <li>Wonhia akawnt. Kɔ mu sɛ wopɛ sync nko ara.</li>",
+"nots": "<li>Nkenkan nhyehyɛe biara nni hɔ. Da biara nsɛm biara nni hɔ. Hwee nni hɔ a obi ayi ama wo.</li><li>Mfa wo ho nnyɛ fɔdifo sɛ da baako twam wo a. Bue kɛkɛ.</li><li>Dawurubɔ biara nni hɔ. Obiara nni w’akyi. Cookies biara nni hɔ.</li><li>Wontua hwee. Biribiara nto mu.</li><li>Wonhia akawnt. Kɔ mu sɛ wopɛ sync nko ara.</li>",
 "free": "My Quiet Bible yɛ kwa, na ɛbɛyɛ kwa daa. Sɛ ɛboa wo a, wobɛtumi <a href=\"../support/\">aboa ma kanea no nkɔ so nhyerɛn</a>. Biribiara rennyina so da.",
 "installSub": "Afei ɛbue screen no nyinaa so te sɛ app foforo biara, ɛkae faako a wowɔ, na ɛyɛ adwuma a intanɛt nni hɔ.",
 "installSubComputer": "Afei ɛbue wɔ ne window mu te sɛ app foforo biara, ɛkae faako a wowɔ, na ɛyɛ adwuma a intanɛt nni hɔ.",
@@ -71,7 +71,7 @@
 "shareW": "Kyɛ",
 "shareP": "wo mpaebɔ, bere a wopɛ, ne nnipa kakra a wɔbɛn wo.",
 "repeatW": "San yɛ bio",
-"repeatP": "ɔkyena. Ɛkae faako a wowɔ, ne nna a woatoatoa so.",
+"repeatP": "ɔkyena. Ɛbue wɔ baabi a wogyinae.",
 "mtip": "Mia na bɔ mpae",
 "spotsLabel": "Bɔ mpae na kyɛ",
 "prayH": "Bɔ mpae wɔ bɔtɔn baako so",
@@ -92,5 +92,7 @@
 "macStore": "Mac so:",
 "msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
 "orZap": "Anaa fi Zapstore, app sotɔɔ a Google nni mu:",
-"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>",
+"continue": "Kɔ so kenkan",
+"floatContinue": "{svg}Kɔ so kenkan"
 }

@@ -38,7 +38,7 @@
 "readingH": "Ĩthondekeirwo gũthoma",
 "readingP": "Marũa ma mĩthemba ĩtandatũ, ũmwe nĩ wa arĩa mationaga wega. Ciugo nene o ta ũrĩa ũbatarĩte, na ithũki itangĩkũhĩtũka. Regera nĩguo ũgarũre gĩcunjĩ. Ũtheri, Sepia kana Nduma, ta ithũngũ rĩĩrĩ.",
 "notH": "Na ũrĩa ĩtarĩ",
-"nots": "<li>Gũtirĩ mĩtaratara ya gũthoma. Gũtirĩ maũndũ ma o mũthenya. Gũtirĩ kĩndũ gĩgũthuurĩirwo.</li>\n          <li>Gũtirĩ ndangaza. Gũtirĩ gũgũtengerera. Gũtirĩ cookies.</li>\n          <li>Gũtirĩ marĩhi. Gũtirĩ kĩndũ kĩhingĩtwo.</li>\n          <li>Ndũbataraga akaunti. Toonya o tu ũngĩenda kũiganania.</li>",
+"nots": "<li>Gũtirĩ mĩtaratara ya gũthoma. Gũtirĩ maũndũ ma o mũthenya. Gũtirĩ kĩndũ gĩgũthuurĩirwo.</li><li>Gũtirĩ gwĩtuĩra mahĩtia mũthenya ũmwe ũngĩkũhĩtũka. Hingũra tu.</li><li>Gũtirĩ ndangaza. Gũtirĩ gũgũtengerera. Gũtirĩ cookies.</li><li>Gũtirĩ marĩhi. Gũtirĩ kĩndũ kĩhingĩtwo.</li><li>Ndũbataraga akaunti. Toonya o tu ũngĩenda kũiganania.</li>",
 "free": "My Quiet Bible nĩ ya tũhũ, na nĩ ĩgũtũũra ĩrĩ ya tũhũ. Ĩngĩgũteithia, no <a href=\"../support/\">ũteithie tawa ũthiĩ na mbere kwaka</a>. Gũtirĩ ũndũ ũgaacooka kwĩhoka ũguo.",
 "installSub": "Ĩcoke ĩhingũke skrini yothe ta app ĩngĩ o yothe, ĩririkane harĩa warĩ, na ĩrute wĩra hatarĩ intaneti.",
 "installSubComputer": "Ĩcoke ĩhingũke ndirica-inĩ yayo ta app ĩngĩ o yothe, ĩririkane harĩa warĩ, na ĩrute wĩra hatarĩ intaneti.",
@@ -71,7 +71,7 @@
 "shareW": "Gayana",
 "shareP": "mahoya maku, rĩrĩa wenda, na andũ anini a hakuhĩ nawe.",
 "repeatW": "Cooka rĩngĩ",
-"repeatP": "rũciũ. Ĩririkanaga harĩa warĩ, na mĩthenya ĩrĩa ĩrũmanĩrĩire.",
+"repeatP": "rũciũ. Ĩhingũkaga harĩa watigĩrĩire.",
 "mtip": "Hutia ũhoe",
 "spotsLabel": "Hoya na ũgayane",
 "prayH": "Hoya na gĩthũki kĩmwe",
@@ -92,5 +92,7 @@
 "macStore": "Thĩinĩ wa Mac:",
 "msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
 "orZap": "Kana kuuma Zapstore, thoko ya app itarĩ na Google:",
-"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>",
+"continue": "Thiĩ na mbere gũthoma",
+"floatContinue": "{svg}Thiĩ na mbere gũthoma"
 }

@@ -38,7 +38,7 @@
 "readingH": "Farita por legado",
 "readingP": "Ses tiparoj, unu el ili farita por malbonvidantoj. Teksto tiel granda, kiel vi bezonas, kaj butonoj, kiujn vi ne povas maltrafi. Ŝovu por turni la ĉapitron. Hela, Sepia aŭ Malhela, kiel ĉi tiu paĝo.",
 "notH": "Kaj kio ne estas",
-"nots": "<li>Neniuj legoplanoj. Neniuj meditaĵoj. Nenio “elektita por vi”.</li>\n          <li>Neniuj reklamoj. Neniu spurado. Neniuj kuketoj.</li>\n          <li>Neniu pagomuro. Nenio estas ŝlosita.</li>\n          <li>Neniu konto necesas. Ensalutu nur se vi volas sinkronigon.</li>",
+"nots": "<li>Neniuj legoplanoj. Neniuj meditaĵoj. Nenio “elektita por vi”.</li><li>Neniu kulpo, se vi maltrafas tagon. Simple malfermu ĝin.</li><li>Neniuj reklamoj. Neniu spurado. Neniuj kuketoj.</li><li>Neniu pagomuro. Nenio estas ŝlosita.</li><li>Neniu konto necesas. Ensalutu nur se vi volas sinkronigon.</li>",
 "free": "My Quiet Bible estas senpaga, kaj ĉiam restos tia. Se ĝi helpas vin, vi povas <a href=\"../support/\">helpi teni la lampon ardanta</a>. Nenio iam dependos de tio.",
 "installSub": "Poste ĝi malfermiĝas plenekrane kiel ajna alia aplikaĵo, memoras vian lokon, kaj funkcias sen konekto.",
 "installSubComputer": "Poste ĝi malfermiĝas en propra fenestro kiel ajna alia aplikaĵo, memoras vian lokon, kaj funkcias sen konekto.",
@@ -71,7 +71,7 @@
 "shareW": "Kunhavigi",
 "shareP": "viajn preĝojn, kiam vi volas, kun kelkaj homoj proksimaj al vi.",
 "repeatW": "Ripeti",
-"repeatP": "morgaŭ. Ĝi memoras vian lokon kaj viajn sinsekvajn tagojn.",
+"repeatP": "morgaŭ. Ĝi malfermiĝas tie, kie vi haltis.",
 "mtip": "Tuŝetu por preĝi",
 "spotsLabel": "Preĝi kaj kunhavigi",
 "prayH": "Preĝi per unu butono",
@@ -92,5 +92,7 @@
 "macStore": "Ĉe Mac:",
 "msStore": "{svg}<span><small>Elŝutu el la</small> Microsoft Store</span>",
 "orZap": "Aŭ el Zapstore, aplikaĵa vendejo sen Google:",
-"zapStore": "{svg}<span><small>Elŝutu el la</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Elŝutu el la</small> Zapstore</span>",
+"continue": "Daŭrigi legadon",
+"floatContinue": "{svg}Daŭrigi legadon"
 }
