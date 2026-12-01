@@ -27,7 +27,7 @@ import { overlayOpen } from './lib/overlay'
 import { grow, keepCaretInView } from './lib/caret'
 import { QUICK, draw, inkStrip, penAllowed, penDown, penHold, penOn, penUp, takeWaiting } from './lib/pen'
 import { addSpan, caretAt, coversAll, offsetIn, rangeOf, textNodes, toWords } from './lib/stroke'
-import { copyOf, firstVerseOn, Leaf, leaf, pageWidth, sheetOf, sheetsOf, useWide } from './lib/spread'
+import { copyOf, firstVerseOn, Leaf, leaf, pageWidth, pullHalf, sheetOf, sheetsOf, useWide } from './lib/spread'
 import { tally } from './lib/tally'
 import { useLeave } from './motion'
 import { MissingChapter, MissingVerse } from './missing'
@@ -565,6 +565,16 @@ export function Reader({ route }: { route: Route }) {
     const at = sheet.current
     document.fonts?.ready.then(() => { if (sheet.current === at && spreadOn.current && el.isConnected) { toSheet(sheetOf(f, el, pageWidth(a))); topVerse.current = v } })
   }
+  /** Before a page goes over by hand: what follows where you are comes along (to: the pages you turn to, in this chapter). */
+  const turnsBy = (f: HTMLElement, to: number, pw: number) => {
+    // Turned by hand while reading aloud: go on from the top of the new pages.
+    if (to >= 0 && readingAloud() && bibles[version]) {
+      const v = firstVerseOn(f, to, pw)
+      if (v) followPage({ version, lang: byId.get(version)?.lang ?? 'en', book, chapter, verse: v }, bibles[version])
+    }
+    // From here the address leads to where you are, not to a verse you jumped to.
+    if (/[?&](v|at)=/.test(location.hash)) history.replaceState(history.state, '', withoutVerse(location.hash))
+  }
   // Turn the page: the next two pages, or the next chapter after the last.
   // A swipe turns it quicker than a button, a key or reading aloud does.
   const flip = (dir: 1 | -1, byReading = false, swiped = false) => {
@@ -585,13 +595,7 @@ export function Reader({ route }: { route: Route }) {
     const pw = pageWidth(a), k = sheet.current
     const inside = dir === 1 ? k < sheetsOf(f, pw) - 1 : k > 0
     if (!inside && !dest(dir)) return
-    // Turned by hand while reading aloud: go on from the top of the new pages.
-    if (inside && !byReading && readingAloud() && bibles[version]) {
-      const v = firstVerseOn(f, k + dir, pw)
-      if (v) followPage({ version, lang: byId.get(version)?.lang ?? 'en', book, chapter, verse: v }, bibles[version])
-    }
-    // From here the address leads to where you are, not to a verse you jumped to.
-    if (/[?&](v|at)=/.test(location.hash)) history.replaceState(history.state, '', withoutVerse(location.hash))
+    turnsBy(f, inside && !byReading ? k + dir : -1, pw)
     if (!animate) {
       if (inside) return toSheet(k + dir)
       arriving.current = dir
@@ -613,6 +617,45 @@ export function Reader({ route }: { route: Route }) {
     step(dir)
   }
   flipRef.current = flip
+  // Under a finger, the page of the open book follows it, as paper would:
+  // it lifts as the finger pulls, stands where the finger stops, falls on
+  // over when let go (or once pulled far enough to stand on its edge), and
+  // lies back down if the finger takes it back. The pages beneath are
+  // already the next ones, since the lifting page uncovers them; where you
+  // are is only saved once the page goes over.
+  const pulled = useRef<{ l: Leaf; dir: 1 | -1; k: number; pw: number }>()
+  /** Lifts the page for a finger to pull. Nothing when this turn can't be held: a page still in the air, or the chapter's last page (the next chapter isn't drawn yet). */
+  const grab = (dir: 1 | -1) => {
+    const f = flowEl.current, a = article.current, box = leafBox.current
+    if (!f || !a || !box || !animate || flipping.current) return
+    const pw = pageWidth(a), k = sheet.current
+    if (dir === 1 ? k >= sheetsOf(f, pw) - 1 : k <= 0) return
+    const l = leaf(box, copyOf(a), k, dir, pw, 460)
+    flipping.current = l
+    f.style.transform = `translateX(${-(k + dir) * 2 * pw}px)`
+    l.fill(copyOf(a), dir === 1 ? 2 * (k + dir) : 2 * (k + dir) + 1)
+    l.hold(0)
+    return pulled.current = { l, dir, k, pw }
+  }
+  /** The pages beneath a pulled page that did not go over: the ones you were on again. */
+  const putBack = (p: { k: number; pw: number }) => { const f = flowEl.current; if (f && sheet.current === p.k) f.style.transform = `translateX(${-p.k * 2 * p.pw}px)` }
+  /** The finger lets the pulled page go: on over, which counts as a turn, or back down where it was. */
+  const letGo = (on: boolean) => {
+    const p = pulled.current, f = flowEl.current
+    if (!p) return
+    pulled.current = undefined
+    if (on && f && flipping.current === p.l) {
+      asked.current = performance.now()
+      turnsBy(f, p.k + p.dir, p.pw)
+      toSheet(p.k + p.dir)
+      p.l.letGo(true).then(() => leafDown(p.l))
+      return
+    }
+    p.l.letGo(false).then(() => {
+      putBack(p)
+      if (flipping.current === p.l) { flipping.current = undefined; waiting.current = 0 }
+    })
+  }
   // With a mouse wheel (or two fingers up and down on a trackpad) the book
   // turns a page each time you scroll; one long scroll turns just one.
   const wy = useRef({ acc: 0, done: false, timer: 0 })
@@ -914,7 +957,7 @@ export function Reader({ route }: { route: Route }) {
       el.removeEventListener('touchmove', touch)
     }
   }, [book, chapter, loaded, version, versions.join(), settings.highlight, !!picking])
-  const touch = useRef<{ x: number; y: number; t: number; axis?: 'x' | 'y'; dx: number; x0: number; tx: number; late: boolean; turned?: boolean }>()
+  const touch = useRef<{ x: number; y: number; t: number; axis?: 'x' | 'y'; dx: number; x0: number; tx: number; late: boolean; turned?: boolean; plain?: boolean; pull?: { l: Leaf; dir: 1 | -1; pw: number; from: number; far: number } }>()
   const mode = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : settings.turn
   const animate = mode !== 'off'
   const [peek, setPeek] = useState<{ dir: 1 | -1; from: string; b: string; c: number; top: number; left: number; width: number }>()
@@ -1054,12 +1097,15 @@ export function Reader({ route }: { route: Route }) {
   }
   // A second finger (a pinch) ends the swipe and puts the page back, rather
   // than leaving it stuck half way.
-  const abandon = () => { const s = touch.current; touch.current = undefined; if (s?.axis === 'x') release(0) }
+  const abandon = () => { const s = touch.current; touch.current = undefined; letGo(false); if (s?.axis === 'x') release(0) }
   // Put away mid-turn (or turned on its side): finish at once, or put a half
   // swiped page back, so nothing is left part way when you come back.
   const drop = () => {
     touch.current = undefined
+    const p = pulled.current
+    pulled.current = undefined
     flipping.current?.drop(); flipping.current = undefined; landing.current = undefined; waiting.current = 0
+    if (p) putBack(p)
     if (landNow.current) landNow.current()
     else if (peekDir.current && !busy.current) { close(); settle() }
   }
@@ -1108,9 +1154,24 @@ export function Reader({ route }: { route: Route }) {
     // instead of staying put over both.
     if (e.cancelable) e.preventDefault()
     s.tx = tx
-    // The open book turns as soon as the swipe is plain, without waiting
-    // for the finger to lift.
-    if (spread) { if (!s.turned && Math.abs(tx) > 36) { s.turned = true; release(tx < 0 ? 1 : -1) } return }
+    if (spread) {
+      if (s.turned) return
+      // The page lifts under the finger from the moment the swipe is plain.
+      if (!s.plain) { s.plain = true; const g = grab(tx < 0 ? 1 : -1); if (g) s.pull = { ...g, from: tx, far: 0 } }
+      const g = s.pull
+      // A page that can't be held (see grab) turns as soon as the swipe
+      // has gone a little way, without waiting for the finger to lift.
+      if (!g) { if (Math.abs(tx) > 36) { s.turned = true; release(tx < 0 ? 1 : -1) } return }
+      // The page's edge keeps ahead of the finger, as it does when you
+      // pull a page over by its middle: `half` is how far the finger
+      // goes for the page to stand on its edge, and from there it falls
+      // on over by itself.
+      const d = (g.from - tx) * g.dir, half = pullHalf(g.pw)
+      g.far = Math.max(g.far, d)
+      if (d >= half) { s.turned = true; letGo(true) }
+      else g.l.hold(Math.acos(1 - Math.max(0, d) / half) / Math.PI)
+      return
+    }
     // Started while the page before was landing: the new page follows from
     // where the finger is once it's there, without a jump.
     if (busy.current) { s.late = true; return }
@@ -1122,6 +1183,9 @@ export function Reader({ route }: { route: Route }) {
     const s = touch.current
     touch.current = undefined
     if (!s || s.axis !== 'x' || s.turned) return
+    // A pulled page goes over if the finger took it a little way (as far
+    // as a swipe that turns a page) and didn't bring it back.
+    if (s.pull) { const d = (s.pull.from - s.tx) * s.pull.dir; return letGo(d >= 26 && d >= s.pull.far - 14) }
     const fast = Date.now() - s.t < 300 && Math.abs(s.tx) > 40
     const d = Math.abs(s.dx) > innerWidth * .25 ? s.dx : fast || Math.abs(s.tx) > innerWidth * .25 ? s.tx : 0
     release(d ? d < 0 ? 1 : -1 : 0)
