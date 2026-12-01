@@ -82,7 +82,12 @@ function pane(copy: HTMLElement, page: number, pw: number, side: 'left' | 'right
   p.className = `leaf-pane ${side} ${face}`.trim()
   const c = mine ? copy : copy.cloneNode(true) as HTMLElement
   const flow = c.querySelector<HTMLElement>('.spread-flow') ?? c
-  if (page) flow.style.transform = `translateX(${-page * pw}px)`
+  // Moved along by its place, not by a transform: a transform makes the
+  // whole chapter, every page of it, a layer of its own that Safari has to
+  // draw before the page can turn. That took long enough for the first part
+  // of a turn to be lost (the page jumped in already half turned, words
+  // jumping with it), and such a layer was drawn through the page's back.
+  if (page) { flow.style.transform = ''; flow.style.left = `${-page * pw}px` }
   p.append(c)
   // Two shadows over the page, both still until the page turns: the one
   // the turning page throws (leaf-shade), and the fold deepening as the
