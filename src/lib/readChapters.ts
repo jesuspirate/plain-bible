@@ -4,8 +4,9 @@
 // device and, signed in, synced with your others (merged by keeping every
 // chapter read anywhere).
 //
-// A chapter counts once it has been open about half a minute and you've
-// reached its end (or heard it read to the end).
+// A chapter counts once you've reached its end (or heard it read to the
+// end), and it has been open a few seconds. Chapters read before this came
+// (December 2026) weren't recorded anywhere, so they can't be counted.
 
 export type ReadChapters = Record<string, number[]>
 
