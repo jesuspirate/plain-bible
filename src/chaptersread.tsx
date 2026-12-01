@@ -7,11 +7,14 @@ import { LISTEN_EVENT, readingAt } from './listen'
 import { bookName } from './lib/books'
 import { t } from './i18n'
 
-/** How long a chapter stays open before it can count: a glance isn't reading. */
-const OPEN_MS = 30_000
+/** A chapter that fits on one screen shows its end at once: it counts only
+ *  after a few seconds open, so flipping past it isn't reading it. */
+const OPEN_MS = 5_000
 
-/** Counts the chapter open as read once it has been open half a minute and
- *  its last verse came into view, or was read aloud. */
+/** Counts the chapter open as read once you reach its last verse (or hear it
+ *  read aloud), the moment you get there: reading to the bottom is what
+ *  people expect to count. (It once also asked for half a minute open, so
+ *  reaching the end sooner left the line behind.) */
 export function useCountChapter(book: string, chapter: number, lastVerse: number) {
   useEffect(() => {
     if (!lastVerse) return
