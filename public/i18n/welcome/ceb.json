@@ -38,7 +38,7 @@
 "readingH": "Gihimo para sa pagbasa",
 "readingP": "Unom ka font, ang usa niini gihimo para sa luya nga panan-aw. Teksto nga ingon ka dako sa imong gikinahanglan, ug mga button nga dili nimo masipyat. I-swipe aron mobalhin og kapitulo. Hayag, Sepia o Ngitngit, sama niining panid.",
 "notH": "Ug ang wala dinhi",
-"nots": "<li>Walay reading plan. Walay debosyonal. Walay bisan unsang gipili nga sulod.</li>\n          <li>Walay ads. Walay pagsubay. Walay cookies.</li>\n          <li>Walay bayad aron makasulod. Walay naka-lock.</li>\n          <li>Dili kinahanglan og account. Mag-sign in lang kon gusto nimo og sync.</li>",
+"nots": "<li>Walay reading plan. Walay debosyonal. Walay bisan unsang gipili nga sulod.</li><li>Walay pagbasol kon malaktawan nimo ang usa ka adlaw. Ablihi lang.</li><li>Walay ads. Walay pagsubay. Walay cookies.</li><li>Walay bayad aron makasulod. Walay naka-lock.</li><li>Dili kinahanglan og account. Mag-sign in lang kon gusto nimo og sync.</li>",
 "free": "Libre ang My Quiet Bible, ug libre kini kanunay. Kon makatabang kini kanimo, mahimo kang <a href=\"../support/\">motabang nga magpabilin nga siga ang lampara</a>. Walay bisan unsa nga magdepende niini.",
 "installSub": "Unya maabli kini nga full screen sama sa ubang app, mahinumdom kon asa ka na, ug molihok bisan walay koneksiyon.",
 "installSubComputer": "Unya maabli kini sa kaugalingong window sama sa ubang app, mahinumdom kon asa ka na, ug molihok bisan walay koneksiyon.",
@@ -71,7 +71,7 @@
 "shareW": "Ambit",
 "shareP": "sa imong mga pag-ampo, kon gusto nimo, uban sa pipila ka tawo nga duol kanimo.",
 "repeatW": "Balik",
-"repeatP": "ugma. Mahinumdom kini kon asa ka na, ug sa imong sunod-sunod nga mga adlaw.",
+"repeatP": "ugma. Moabli kini diin ka mihunong.",
 "mtip": "I-tap aron mag-ampo",
 "spotsLabel": "Ampo ug ambit",
 "prayH": "Mag-ampo sa usa ka button",
@@ -92,5 +92,7 @@
 "macStore": "Sa Mac:",
 "msStore": "{svg}<span><small>Kuhaa sa</small> Microsoft Store</span>",
 "orZap": "O gikan sa Zapstore, usa ka app store nga walay Google:",
-"zapStore": "{svg}<span><small>Kuhaa sa</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Kuhaa sa</small> Zapstore</span>",
+"continue": "Padayon sa pagbasa",
+"floatContinue": "{svg}Padayon sa pagbasa"
 }

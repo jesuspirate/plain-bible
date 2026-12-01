@@ -38,7 +38,7 @@
 "readingH": "为阅读而设计",
 "readingP": "六种字体，其中一种专为视力不佳者设计。文字可以放到你需要的大小，按钮大而醒目。轻扫即可翻章。浅色、棕褐色或深色，就像这个页面一样。",
 "notH": "以及它没有的",
-"nots": "<li>没有读经计划。没有灵修文章。没有任何精选推荐。</li>\n          <li>没有广告。没有追踪。没有 Cookie。</li>\n          <li>没有付费墙。没有任何功能被锁住。</li>\n          <li>无需账户。只有想同步时才需要登录。</li>",
+"nots": "<li>没有读经计划。没有灵修文章。没有任何精选推荐。</li><li>错过一天也不必自责。打开就好。</li><li>没有广告。没有追踪。没有 Cookie。</li><li>没有付费墙。没有任何功能被锁住。</li><li>无需账户。只有想同步时才需要登录。</li>",
 "free": "My Quiet Bible 是免费的，而且永远免费。如果它对你有帮助，你可以<a href=\"../support/\">帮助让这盏灯继续亮着</a>。任何功能都不会因此受限。",
 "installSub": "之后它会像其他应用一样全屏打开，记住你读到的位置，没有网络也能使用。",
 "installSubComputer": "之后它会像其他应用一样在自己的窗口中打开，记住你读到的位置，没有网络也能使用。",
@@ -71,7 +71,7 @@
 "shareW": "分享",
 "shareP": "在你愿意时，与几位亲近的人分享你的祷告。",
 "repeatW": "日日如此",
-"repeatP": "明天继续。它会记住你读到的位置，以及你连续的天数。",
+"repeatP": "明天继续。它会在你停下的地方打开。",
 "mtip": "轻点即可祷告",
 "spotsLabel": "祷告与分享",
 "prayH": "一个按钮就能祷告",
@@ -92,5 +92,7 @@
 "macStore": "在 Mac 上：",
 "msStore": "{svg}<span><small>获取自</small> Microsoft Store</span>",
 "orZap": "或从 Zapstore（不依赖 Google 的应用商店）获取：",
-"zapStore": "{svg}<span><small>获取自</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>获取自</small> Zapstore</span>",
+"continue": "继续阅读",
+"floatContinue": "{svg}继续阅读"
 }

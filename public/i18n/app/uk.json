@@ -1513,5 +1513,16 @@
 "Study": "Вивчення",
 "Are you sure?": "Ви впевнені?",
 "Delete for good": "Видалити назавжди",
-"Add to a new page": "Додати на нову сторінку"
+"Add to a new page": "Додати на нову сторінку",
+"Chapters read": "Прочитані розділи",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Наприкінці розділу показувати, скільки розділів цієї книги ви прочитали. Жодних значків, і ніщо не нагадує.",
+"{n} of {total} chapters of {book} read": "Прочитано розділів книги «{book}»: {n} з {total}",
+"Where to start": "З чого почати",
+"If you’re new to the Bible": "Якщо Біблія для вас нова",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "План не потрібен. Якщо Біблія для вас нова або ви повертаєтеся до неї, ці чотири книги — добрий початок. Читайте по розділу, у своєму темпі.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Після розділу натисніть 🙏 і помоліться про прочитане. Пропустили день? Жодної провини. Просто відкрийте знову.",
+"The shortest Gospel: Jesus at work, day by day.": "Найкоротше Євангеліє: Ісус у дії, день за днем.",
+"Who Jesus is, written so that you may believe.": "Хто такий Ісус, написано, щоб ви увірували.",
+"The first believers, and the Holy Spirit at work.": "Перші віруючі та Святий Дух у дії.",
+"The good news, explained step by step.": "Добра новина, пояснена крок за кроком."
 }

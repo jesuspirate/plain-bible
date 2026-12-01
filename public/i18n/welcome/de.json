@@ -38,7 +38,7 @@
 "readingH": "Zum Lesen gemacht",
 "readingP": "Sechs Schriften, eine davon für Menschen mit Sehschwäche. Text so groß, wie du ihn brauchst, und Tasten, die man nicht verfehlt. Wische, um das Kapitel zu wechseln. Hell, Sepia oder Dunkel, wie diese Seite.",
 "notH": "Und was es nicht gibt",
-"nots": "<li>Keine Lesepläne. Keine Andachten. Nichts kuratiert.</li><li>Keine Werbung. Kein Tracking. Keine Cookies.</li><li>Keine Bezahlschranke. Nichts ist gesperrt.</li><li>Kein Konto nötig. Melde dich nur an, wenn du synchronisieren möchtest.</li>",
+"nots": "<li>Keine Lesepläne. Keine Andachten. Nichts kuratiert.</li><li>Kein schlechtes Gewissen, wenn du einen Tag verpasst. Öffne sie einfach.</li><li>Keine Werbung. Kein Tracking. Keine Cookies.</li><li>Keine Bezahlschranke. Nichts ist gesperrt.</li><li>Kein Konto nötig. Melde dich nur an, wenn du synchronisieren möchtest.</li>",
 "free": "My Quiet Bible ist kostenlos und wird es immer bleiben. Wenn sie dir hilft, kannst du <a href=\"../support/\">helfen, die Lampe brennen zu lassen</a>. Nichts wird jemals davon abhängen.",
 "installSub": "Dann öffnet sie sich im Vollbild wie jede andere App, merkt sich deine Stelle und funktioniert ohne Verbindung.",
 "installSubComputer": "Dann öffnet sie sich in einem eigenen Fenster wie jede andere App, merkt sich deine Stelle und funktioniert ohne Verbindung.",
@@ -71,7 +71,7 @@
 "shareW": "Teilen",
 "shareP": "deine Gebete, wenn du möchtest, mit wenigen Menschen, die dir nahe sind.",
 "repeatW": "Wiederholen",
-"repeatP": "morgen. Sie merkt sich deine Stelle und deine Statistik.",
+"repeatP": "morgen. Sie öffnet sich dort, wo du aufgehört hast.",
 "mtip": "Tippen zum Beten",
 "spotsLabel": "Beten und teilen",
 "prayH": "Beten mit einer Taste",
@@ -92,5 +92,7 @@
 "macStore": "Auf dem Mac:",
 "msStore": "{svg}<span><small>Herunterladen im</small> Microsoft Store</span>",
 "orZap": "Oder aus dem Zapstore, einem App-Store ohne Google:",
-"zapStore": "{svg}<span><small>Herunterladen im</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Herunterladen im</small> Zapstore</span>",
+"continue": "Weiterlesen",
+"floatContinue": "{svg}Weiterlesen"
 }

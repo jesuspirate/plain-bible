@@ -1403,5 +1403,16 @@
 "Study": "Onop",
 "Are you sure?": "Ke kehlehda?",
 "Delete for good": "Kihsang kohkohlahte",
-"Add to a new page": "Kapatahiong nan pali wei kapw"
+"Add to a new page": "Kapatahiong nan pali wei kapw",
+"Chapters read": "Pwihn kan me wadawadhda",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Ni imwin pwihn ehu, kasansalehda ia uwen pwihn en pwuhk menet me komw wadawadhda. Sohte kasansal, oh sohte mehkot me pahn katamanohng komw.",
+"{n} of {total} chapters of {book} read": "Pwihn {n} nan {total} en {book} me wadawadhda",
+"Where to start": "Wasa me komw pahn tapiada",
+"If you’re new to the Bible": "Ma Paipel kapw ong komw",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Komw sohte anahne koasoandi. Ma Paipel kapw ong komw, de komw pahn pwurodo ong, pwuhk pahieu pwukat wia wenihmw mwahu ehu. Wadek pwihn ehu, ni amwail mwadang.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Mwurin pwihn ehu, tehk 🙏 oh kapakap duwen dahme komw wadek. Rahn ehu sipalla? Sohte dipen. Ahpw ritingada pahn.",
+"The shortest Gospel: Jesus at work, day by day.": "Rongamwahu me keieu mwotomwot: Sises me kin wiewia doadoahk, rahn koaros.",
+"Who Jesus is, written so that you may believe.": "Ihs Sises, ntingdi pwe kumwail en pwosonla.",
+"The first believers, and the Holy Spirit at work.": "Souleng keieu, oh Ngehn Sarawi me kin wiewia doadoahk.",
+"The good news, explained step by step.": "Rongamwahu, kawehwehda kahk ehu ehu."
 }

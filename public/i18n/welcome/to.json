@@ -38,7 +38,7 @@
 "readingH": "Ngaohi ki he lau",
 "readingP": "Mataʻitohi ʻe ono, ko e taha ki he mata vaivai. Mataʻitohi lahi ʻo hangē ko hoʻo fiemaʻu, mo e ngaahi meʻa lomiʻi ʻoku faingofua ke sio ki ai. Sulu ke liliu ʻa e vahe. Maama, Sepia pe Fakapoʻuli, hangē ko e peesi ko ʻení.",
 "notH": "Pea mo e meʻa ʻoku ʻikai",
-"nots": "<li>ʻIkai ha ngaahi palani lau. ʻIkai ha ngaahi lotu fakaʻaho kuo tohi. ʻIkai ha meʻa kuo mau fili maʻau.</li>\n          <li>ʻIkai ha ngaahi fakatau. ʻIkai ha muimuiʻi. ʻIkai ha ngaahi kuki.</li>\n          <li>ʻIkai ha totongi hū. ʻIkai ha meʻa ʻoku loka.</li>\n          <li>ʻIkai fiemaʻu ha ʻakauni. Hū ki loto pē kapau ʻokú ke fiemaʻu ʻa e fakatatau.</li>",
+"nots": "<li>ʻIkai ha ngaahi palani lau. ʻIkai ha ngaahi lotu fakaʻaho kuo tohi. ʻIkai ha meʻa kuo mau fili maʻau.</li><li>ʻIkai ha halaia kapau ʻe mole ha ʻaho. Fakaava pē.</li><li>ʻIkai ha ngaahi fakatau. ʻIkai ha muimuiʻi. ʻIkai ha ngaahi kuki.</li><li>ʻIkai ha totongi hū. ʻIkai ha meʻa ʻoku loka.</li><li>ʻIkai fiemaʻu ha ʻakauni. Hū ki loto pē kapau ʻokú ke fiemaʻu ʻa e fakatatau.</li>",
 "free": "ʻOku taʻetotongi ʻa My Quiet Bible, pea ʻe pehē maʻu ai pē. Kapau ʻoku tokoni ia kiate koe, ʻe lava ke ke <a href=\"../support/\">tokoni ke kei ulo ʻa e maama</a>. ʻE ʻikai ha meʻa ʻe fakafalala ki ai.",
 "installSub": "Hili ia ʻoku ava ʻi he sioʻata kakato ʻo hangē ha ʻapi kehe, manatu ki ho potu, pea ngāue taʻe fehokotaki.",
 "installSubComputer": "Hili ia ʻoku ava ʻi hono matapā sioʻata pē ʻoʻona ʻo hangē ha ʻapi kehe, manatu ki ho potu, pea ngāue taʻe fehokotaki.",
@@ -71,7 +71,7 @@
 "shareW": "Vahevahe",
 "shareP": "hoʻo ngaahi lotu, ʻi he taimi ʻokú ke loto ai, mo ha kakai tokosiʻi ʻoku ofi kiate koe.",
 "repeatW": "Toe fai",
-"repeatP": "ʻapongipongi. ʻOku ne manatu ki ho potu, mo hoʻo ngaahi ʻaho hokohoko.",
+"repeatP": "ʻapongipongi. ʻOku ava ʻi he feituʻu naʻá ke tuʻu ai.",
 "mtip": "Lomiʻi ke lotu",
 "spotsLabel": "Lotu mo vahevahe",
 "prayH": "Lotu ʻaki ha meʻa lomiʻi ʻe taha",
@@ -92,5 +92,7 @@
 "macStore": "ʻI he Mac:",
 "msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
 "orZap": "Pe mei he Zapstore, ko ha falekoloa ʻapi ʻoku ʻikai ha Google ai:",
-"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>",
+"continue": "Hokohoko atu e lau",
+"floatContinue": "{svg}Hokohoko atu e lau"
 }

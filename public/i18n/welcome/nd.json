@@ -38,7 +38,7 @@
 "readingH": "Kwenzelwe ukubala",
 "readingP": "Amafonti ayisithupha, elinye lawo lenzelwe abangaboni kuhle. Umbhalo omkhulu njengoba lidinga, lezinkinobho ezibonakalayo. Swayiphani ukuze liphenye isahluko. Kukhanyayo, Isepiya kumbe Kumnyama, njengaleli khasi.",
 "notH": "Lokho okungekho",
-"nots": "<li>Akulamahlelo okubala. Akulazifundo zansuku zonke. Akulalutho olukhethelwe lina.</li>\n          <li>Akulazikhangiso. Akulakulandelelwa. Akulama-cookie.</li>\n          <li>Akulakubhadala. Akulalutho oluvaliweyo.</li>\n          <li>Akudingeki i-akhawunti. Ngenani kuphela nxa lifuna ukuvumelanisa.</li>",
+"nots": "<li>Akulamahlelo okubala. Akulazifundo zansuku zonke. Akulalutho olukhethelwe lina.</li><li>Akulacala nxa uphuthe usuku. Vula nje.</li><li>Akulazikhangiso. Akulakulandelelwa. Akulama-cookie.</li><li>Akulakubhadala. Akulalutho oluvaliweyo.</li><li>Akudingeki i-akhawunti. Ngenani kuphela nxa lifuna ukuvumelanisa.</li>",
 "free": "I-My Quiet Bible ingeyamahala, njalo izahlala injalo. Nxa iyalisiza, lingakwenza <a href=\"../support/\">ukusiza ukuthi isibane sihlale sibasekile</a>. Akulalutho oluzakwencika kukho.",
 "installSub": "Lapho-ke ivuleka isikrini sigcwele njengayo yonke enye i-app, igcina indawo yenu, njalo isebenza kungelaxhumano.",
 "installSubComputer": "Lapho-ke ivuleka ewindini layo njengayo yonke enye i-app, igcina indawo yenu, njalo isebenza kungelaxhumano.",
@@ -71,7 +71,7 @@
 "shareW": "Yabelana",
 "shareP": "ngemikhuleko yenu, nxa lifuna, labantu abalutshwana abaseduze lenu.",
 "repeatW": "Phinda",
-"repeatP": "kusasa. Igcina indawo yenu, lensuku zenu ezilandelanayo.",
+"repeatP": "kusasa. Ivuleka lapho okhawuke khona.",
 "mtip": "Thinta ukuze ukhuleke",
 "spotsLabel": "Khuleka uyabelane",
 "prayH": "Khulekani ngenkinobho eyodwa",
@@ -92,5 +92,7 @@
 "macStore": "KuMac:",
 "msStore": "{svg}<span><small>Dawuniloda ku</small> Microsoft Store</span>",
 "orZap": "Kumbe kuZapstore, isitolo sama-app esingelaGoogle:",
-"zapStore": "{svg}<span><small>Dawuniloda ku</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Dawuniloda ku</small> Zapstore</span>",
+"continue": "Qhubeka ubala",
+"floatContinue": "{svg}Qhubeka ubala"
 }

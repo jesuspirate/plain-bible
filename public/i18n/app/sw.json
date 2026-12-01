@@ -1403,5 +1403,16 @@
 "Study": "Kujifunza",
 "Are you sure?": "Una uhakika?",
 "Delete for good": "Futa kabisa",
-"Add to a new page": "Ongeza kwenye ukurasa mpya"
+"Add to a new page": "Ongeza kwenye ukurasa mpya",
+"Chapters read": "Sura zilizosomwa",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Mwishoni mwa sura, onyesha umesoma sura ngapi za kitabu hicho. Hakuna beji, na hakuna kitu kinachokukumbusha.",
+"{n} of {total} chapters of {book} read": "Sura {n} kati ya {total} za {book} zimesomwa",
+"Where to start": "Pa kuanzia",
+"If you’re new to the Bible": "Ikiwa Biblia ni mpya kwako",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Huhitaji mpango. Ikiwa Biblia ni mpya kwako, au unairudia, vitabu hivi vinne ni mlango mzuri. Soma sura moja, kwa mwendo wako.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Baada ya sura, gusa 🙏 na uombe kuhusu ulichosoma. Umekosa siku moja? Hakuna hatia. Ifungue tena tu.",
+"The shortest Gospel: Jesus at work, day by day.": "Injili fupi kuliko zote: Yesu akitenda kazi, siku kwa siku.",
+"Who Jesus is, written so that you may believe.": "Yesu ni nani, imeandikwa ili mpate kuamini.",
+"The first believers, and the Holy Spirit at work.": "Waamini wa kwanza, na Roho Mtakatifu akitenda kazi.",
+"The good news, explained step by step.": "Habari njema, imefafanuliwa hatua kwa hatua."
 }

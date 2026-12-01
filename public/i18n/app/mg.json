@@ -1403,5 +1403,16 @@
 "Study": "Fianarana",
 "Are you sure?": "Azonao antoka ve?",
 "Delete for good": "Fafao tanteraka",
-"Add to a new page": "Ampio amin'ny pejy vaovao"
+"Add to a new page": "Ampio amin'ny pejy vaovao",
+"Chapters read": "Toko voavaky",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Amin'ny faran'ny toko iray, asehoy hoe toko firy amin'io boky io no efa novakianao. Tsy misy mari-boninahitra, ary tsy misy mampahatsiahy anao.",
+"{n} of {total} chapters of {book} read": "Toko {n} amin'ny {total} ao amin'ny {book} no voavaky",
+"Where to start": "Aiza no hanombohana",
+"If you’re new to the Bible": "Raha vaovao aminao ny Baiboly",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Tsy mila drafitra ianao. Raha vaovao aminao ny Baiboly, na miverina aminy ianao, ireo boky efatra ireo dia fidirana tsara. Vakio ny toko iray, araka ny gadonao.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Aorian'ny toko iray, tsindrio ny 🙏 ary mivavaha momba izay novakianao. Nisy andro tsy tafita? Tsy misy fanamelohan-tena. Sokafy indray fotsiny.",
+"The shortest Gospel: Jesus at work, day by day.": "Ny Filazantsara fohy indrindra: Jesosy miasa, isan'andro.",
+"Who Jesus is, written so that you may believe.": "Iza moa Jesosy, nosoratana mba hinoanareo.",
+"The first believers, and the Holy Spirit at work.": "Ireo mpino voalohany, sy ny Fanahy Masina miasa.",
+"The good news, explained step by step.": "Ny vaovao mahafaly, nohazavaina dingana tsirairay."
 }

@@ -9,6 +9,7 @@ import { meta, Prayer, prayers } from './prayers'
 import { b64url, open, seal } from './prayerCrypto'
 import { api, changedAt, claim, loadAccount, SettingsT, SYNC_URL, SyncError } from './sync'
 import { Days, mergeDays } from './streaks'
+import { mergeRead, type ReadChapters } from './readChapters'
 import { t } from '../i18n'
 
 /** The sync service is set up, so links between devices work. */
@@ -195,7 +196,7 @@ export function mergeMarkText(here: string | null, came: string): string {
   return JSON.stringify(out)
 }
 
-const SETTINGS = PREFIX + 'settings', SETTINGS_T = PREFIX + 'settings-t', DAYS = PREFIX + 'days'
+const SETTINGS = PREFIX + 'settings', SETTINGS_T = PREFIX + 'settings-t', DAYS = PREFIX + 'days', READ = PREFIX + 'read-chapters'
 /** Kept with the account they belong to: never taken from another account. */
 const ACCOUNT_BOUND = (k: string) => k === ACCOUNT || k === PRAYER_SYNC || k.startsWith(PREFIX + 'circle') || k.startsWith(PREFIX + 'share-circle')
 const parse = <T>(s: string | null | undefined, or: T): T => { try { return s ? JSON.parse(s) ?? or : or } catch { return or } }
@@ -218,7 +219,7 @@ export function mergeSettingsText(here: { s: string | null; t: string | null }, 
 
 /** What a move writes here, given what's here already. Nothing here is
  *  replaced by something older: highlights and notes join, settings keep
- *  their newest change, reading days add up, and anything else already here
+ *  their newest change, reading days and chapters read add up, and anything else already here
  *  stays. `ownAccount`: this device is signed in already, so its sign-in
  *  stays; `sameAccount`: the move comes from that same account (false or
  *  unknown keeps out everything tied to the other account). */
@@ -231,6 +232,7 @@ export function mergeLocal(here: (k: string) => string | null, came: Record<stri
     const h = here(k)
     if (k === MARKS) out[k] = mergeMarkText(h, v)
     else if (k === DAYS) out[k] = JSON.stringify(mergeDays(parse<Days>(h, {}), parse<Days>(v, {})))
+    else if (k === READ) out[k] = JSON.stringify(mergeRead(parse<ReadChapters>(h, {}), parse<ReadChapters>(v, {})))
     else if (h === null) out[k] = v
   }
   if (came[SETTINGS] !== undefined) {

@@ -1407,5 +1407,16 @@
 "Study": "לימוד",
 "Are you sure?": "בטוח?",
 "Delete for good": "מחיקה לצמיתות",
-"Add to a new page": "הוספה לדף חדש"
+"Add to a new page": "הוספה לדף חדש",
+"Chapters read": "פרקים שנקראו",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "בסוף פרק, להראות כמה פרקים מהספר הזה קראת. בלי תגים, ושום דבר לא מזכיר לך.",
+"{n} of {total} chapters of {book} read": "{n} מתוך {total} פרקים ב{book} נקראו",
+"Where to start": "מאיפה להתחיל",
+"If you’re new to the Bible": "אם המקרא חדש לך",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "לא צריך תוכנית. אם המקרא חדש לך, או שאתה חוזר אליו, ארבעת הספרים האלה הם פתח טוב. קרא פרק, בקצב שלך.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "אחרי פרק, הקש 🙏 והתפלל על מה שקראת. פספסת יום? בלי אשמה. פשוט פתח שוב.",
+"The shortest Gospel: Jesus at work, day by day.": "הבשורה הקצרה ביותר: ישוע בפעולה, יום אחר יום.",
+"Who Jesus is, written so that you may believe.": "מי הוא ישוע, נכתב כדי שתאמינו.",
+"The first believers, and the Holy Spirit at work.": "המאמינים הראשונים, ורוח הקודש בפעולה.",
+"The good news, explained step by step.": "הבשורה הטובה, מוסברת צעד אחר צעד."
 }

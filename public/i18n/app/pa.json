@@ -1403,5 +1403,16 @@
 "Study": "ਅਧਿਐਨ",
 "Are you sure?": "ਕੀ ਤੁਸੀਂ ਪੱਕੇ ਹੋ?",
 "Delete for good": "ਹਮੇਸ਼ਾ ਲਈ ਮਿਟਾਓ",
-"Add to a new page": "ਨਵੇਂ ਪੰਨੇ ਵਿੱਚ ਜੋੜੋ"
+"Add to a new page": "ਨਵੇਂ ਪੰਨੇ ਵਿੱਚ ਜੋੜੋ",
+"Chapters read": "ਪੜ੍ਹੇ ਅਧਿਆਇ",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "ਅਧਿਆਇ ਦੇ ਅੰਤ ਵਿੱਚ ਦਿਖਾਓ ਕਿ ਤੁਸੀਂ ਉਸ ਪੁਸਤਕ ਦੇ ਕਿੰਨੇ ਅਧਿਆਇ ਪੜ੍ਹੇ ਹਨ। ਕੋਈ ਬੈਜ ਨਹੀਂ, ਅਤੇ ਕੁਝ ਵੀ ਯਾਦ ਨਹੀਂ ਕਰਵਾਉਂਦਾ।",
+"{n} of {total} chapters of {book} read": "{book}: {total} ਵਿੱਚੋਂ {n} ਅਧਿਆਇ ਪੜ੍ਹੇ",
+"Where to start": "ਕਿੱਥੋਂ ਸ਼ੁਰੂ ਕਰੀਏ",
+"If you’re new to the Bible": "ਜੇ ਬਾਈਬਲ ਤੁਹਾਡੇ ਲਈ ਨਵੀਂ ਹੈ",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "ਤੁਹਾਨੂੰ ਕਿਸੇ ਯੋਜਨਾ ਦੀ ਲੋੜ ਨਹੀਂ। ਜੇ ਬਾਈਬਲ ਤੁਹਾਡੇ ਲਈ ਨਵੀਂ ਹੈ, ਜਾਂ ਤੁਸੀਂ ਇਸ ਵੱਲ ਮੁੜ ਰਹੇ ਹੋ, ਤਾਂ ਇਹ ਚਾਰ ਪੁਸਤਕਾਂ ਚੰਗੀ ਸ਼ੁਰੂਆਤ ਹਨ। ਆਪਣੀ ਰਫ਼ਤਾਰ ਨਾਲ ਇੱਕ ਅਧਿਆਇ ਪੜ੍ਹੋ।",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "ਇੱਕ ਅਧਿਆਇ ਤੋਂ ਬਾਅਦ 🙏 ਦਬਾਓ ਅਤੇ ਜੋ ਪੜ੍ਹਿਆ ਉਸ ਬਾਰੇ ਪ੍ਰਾਰਥਨਾ ਕਰੋ। ਇੱਕ ਦਿਨ ਛੁੱਟ ਗਿਆ? ਕੋਈ ਦੋਸ਼ ਨਹੀਂ। ਬੱਸ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।",
+"The shortest Gospel: Jesus at work, day by day.": "ਸਭ ਤੋਂ ਛੋਟੀ ਖੁਸ਼ਖਬਰੀ: ਯਿਸੂ ਕੰਮ ਕਰਦੇ ਹੋਏ, ਦਿਨੋ-ਦਿਨ।",
+"Who Jesus is, written so that you may believe.": "ਯਿਸੂ ਕੌਣ ਹੈ, ਇਸ ਲਈ ਲਿਖਿਆ ਗਿਆ ਕਿ ਤੁਸੀਂ ਵਿਸ਼ਵਾਸ ਕਰੋ।",
+"The first believers, and the Holy Spirit at work.": "ਪਹਿਲੇ ਵਿਸ਼ਵਾਸੀ, ਅਤੇ ਕੰਮ ਕਰਦਾ ਪਵਿੱਤਰ ਆਤਮਾ।",
+"The good news, explained step by step.": "ਖੁਸ਼ਖਬਰੀ, ਕਦਮ-ਦਰ-ਕਦਮ ਸਮਝਾਈ ਗਈ।"
 }

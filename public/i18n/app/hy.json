@@ -1406,5 +1406,16 @@
 "Study": "Ուսումնասիրություն",
 "Are you sure?": "Համոզվա՞ծ եք։",
 "Delete for good": "Ջնջել ընդմիշտ",
-"Add to a new page": "Ավելացնել նոր էջում"
+"Add to a new page": "Ավելացնել նոր էջում",
+"Chapters read": "Կարդացված գլուխներ",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Գլխի վերջում ցույց տալ, թե այդ գրքից քանի գլուխ եք կարդացել։ Առանց կրծքանշանների, և ոչինչ չի հիշեցնում։",
+"{n} of {total} chapters of {book} read": "{book}՝ կարդացված է {n} գլուխ {total}-ից",
+"Where to start": "Որտեղից սկսել",
+"If you’re new to the Bible": "Եթե Աստվածաշունչը նոր է ձեզ համար",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Ծրագիր պետք չէ։ Եթե Աստվածաշունչը նոր է ձեզ համար, կամ վերադառնում եք դրան, այս չորս գրքերը լավ մուտք են։ Կարդացեք մեկ գլուխ, ձեր տեմպով։",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Գլխից հետո հպեք 🙏-ին և աղոթեք կարդացածի մասին։ Բաց թողեցի՞ք մի օր։ Ոչ մի մեղքի զգացում։ Պարզապես նորից բացեք։",
+"The shortest Gospel: Jesus at work, day by day.": "Ամենակարճ Ավետարանը՝ Հիսուսը գործի մեջ, օր առ օր։",
+"Who Jesus is, written so that you may believe.": "Ով է Հիսուսը, գրված, որ հավատաք։",
+"The first believers, and the Holy Spirit at work.": "Առաջին հավատացյալները և Սուրբ Հոգին գործի մեջ։",
+"The good news, explained step by step.": "Բարի լուրը, բացատրված քայլ առ քայլ։"
 }

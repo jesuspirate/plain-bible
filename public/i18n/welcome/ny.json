@@ -38,7 +38,7 @@
 "readingH": "Zopangidwira kuwerenga",
 "readingP": "Makalembedwe asanu ndi limodzi, limodzi mwa iwo lopangidwira anthu osaona bwino. Mawu akuluakulu monga mukufunira, ndi mabatani osavuta kuwaona. Sunthani kuti mutembenuze mutu. Kowala, Sepia kapena Kodera, ngati tsamba ili.",
 "notH": "Ndi zimene palibe",
-"nots": "<li>Palibe mapulani owerenga. Palibe mapemphero a tsiku ndi tsiku okonzedweratu. Palibe chosankhidwiratu.</li>\n          <li>Palibe zotsatsa. Palibe kutsatira. Palibe ma cookie.</li>\n          <li>Palibe kulipira. Palibe chotsekedwa.</li>\n          <li>Simufunika akaunti. Lowani ngati mukufuna kugwirizanitsa kokha.</li>",
+"nots": "<li>Palibe mapulani owerenga. Palibe mapemphero a tsiku ndi tsiku okonzedweratu. Palibe chosankhidwiratu.</li><li>Palibe kudziimba mlandu mukaphonya tsiku. Ingotsegulani.</li><li>Palibe zotsatsa. Palibe kutsatira. Palibe ma cookie.</li><li>Palibe kulipira. Palibe chotsekedwa.</li><li>Simufunika akaunti. Lowani ngati mukufuna kugwirizanitsa kokha.</li>",
 "free": "My Quiet Bible ndi yaulere, ndipo idzakhala yaulere nthawi zonse. Ngati ikukuthandizani, mungathe <a href=\"../support/\">kuthandiza kuti nyali ipitirire kuyaka</a>. Palibe chimene chidzadalira zimenezo.",
 "installSub": "Kenako imatseguka sikirini yonse ngati pulogalamu ina iliyonse, imasunga malo anu, ndipo imagwira ntchito popanda intaneti.",
 "installSubComputer": "Kenako imatseguka pa windo lake ngati pulogalamu ina iliyonse, imasunga malo anu, ndipo imagwira ntchito popanda intaneti.",
@@ -71,7 +71,7 @@
 "shareW": "Gawanani",
 "shareP": "mapemphero anu, mukafuna, ndi anthu ochepa apafupi nanu.",
 "repeatW": "Bwerezani",
-"repeatP": "mawa. Imasunga malo anu, ndi masiku anu otsatizana.",
+"repeatP": "mawa. Imatseguka pamene munaimira.",
 "mtip": "Dinani kuti mupemphere",
 "spotsLabel": "Pempherani ndi kugawana",
 "prayH": "Pempherani ndi batani limodzi",
@@ -92,5 +92,7 @@
 "macStore": "Pa Mac:",
 "msStore": "{svg}<span><small>Tsitsani pa</small> Microsoft Store</span>",
 "orZap": "Kapena kuchokera ku Zapstore, sitolo ya mapulogalamu yopanda Google:",
-"zapStore": "{svg}<span><small>Tsitsani pa</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Tsitsani pa</small> Zapstore</span>",
+"continue": "Pitirizani kuwerenga",
+"floatContinue": "{svg}Pitirizani kuwerenga"
 }

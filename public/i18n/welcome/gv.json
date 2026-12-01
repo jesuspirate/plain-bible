@@ -38,7 +38,7 @@
 "readingH": "Jeant son lhaih",
 "readingP": "Shey clowanyn, fer jeu jeant son sleih nagh vel fakin dy mie. Screeu cha mooar as t’ou laccal, as crammanyn nagh vod oo gailleil. Skyrr dy chaghlaa yn caibil. Soilshagh, Sepia ny Dorraghey, myr y duillag shoh.",
 "notH": "As ny nagh vel ee",
-"nots": "<li>Gyn plannyn lhaih. Gyn smooinaghtyn laa er laa. Veg reiht er dty hon.</li>\n          <li>Gyn soilshaghey-creck. Gyn eiyrtys. Gyn cookies.</li>\n          <li>Gyn eeck. Cha nel veg glast.</li>\n          <li>Cha nel feme er coontey. Gow stiagh ynrican my t’ou laccal sync.</li>",
+"nots": "<li>Gyn plannyn lhaih. Gyn smooinaghtyn laa er laa. Veg reiht er dty hon.</li><li>Gyn foill my chaill oo laa. Foshil eh ny lhied.</li><li>Gyn soilshaghey-creck. Gyn eiyrtys. Gyn cookies.</li><li>Gyn eeck. Cha nel veg glast.</li><li>Cha nel feme er coontey. Gow stiagh ynrican my t’ou laccal sync.</li>",
 "free": "Ta My Quiet Bible nastee, as bee ee nastee dy bragh. My t’ee cooney lhiat, foddee oo <a href=\"../support/\">cooney lesh freayll y lampey soilshean</a>. Cha bee veg rieau croghey er shen.",
 "installSub": "Eisht t’ee fosley er y scaileen slane myr app erbee elley, t’ee freayll dty ynnyd, as t’ee gobbraghey gyn kiangley.",
 "installSubComputer": "Eisht t’ee fosley ayns e uinnag hene myr app erbee elley, t’ee freayll dty ynnyd, as t’ee gobbraghey gyn kiangley.",
@@ -71,7 +71,7 @@
 "shareW": "Rheynn",
 "shareP": "dty phadjeryn, tra sailt, lesh beggan sleih faggys dhyt.",
 "repeatW": "Reesht",
-"repeatP": "mairagh. T’ee freayll dty ynnyd, as dty laaghyn fer lurg fer.",
+"repeatP": "mairagh. T’ee fosley raad hass oo.",
 "mtip": "Bean rish dy ghuee",
 "spotsLabel": "Guee as rheynn",
 "prayH": "Guee lesh un chramman",
@@ -92,5 +92,7 @@
 "macStore": "Er Mac:",
 "msStore": "{svg}<span><small>Lhieggal neose veih’n</small> Microsoft Store</span>",
 "orZap": "Ny veih Zapstore, shapp app gyn Google:",
-"zapStore": "{svg}<span><small>Lhieggal neose veih’n</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Lhieggal neose veih’n</small> Zapstore</span>",
+"continue": "Tannaghtyn lhaih",
+"floatContinue": "{svg}Tannaghtyn lhaih"
 }

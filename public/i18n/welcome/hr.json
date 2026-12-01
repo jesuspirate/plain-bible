@@ -38,7 +38,7 @@
 "readingH": "Stvorena za čitanje",
 "readingP": "Šest fontova, jedan od njih stvoren za slabovidne. Tekst velik koliko vam treba i gumbi koje ne možete promašiti. Prijeđite prstom za promjenu poglavlja. Svijetla, sepija ili tamna tema, kao ova stranica.",
 "notH": "I ono čega nema",
-"nots": "<li>Nema planova čitanja. Nema pobožnih razmatranja. Nema ničeg odabranog za vas.</li><li>Nema oglasa. Nema praćenja. Nema kolačića.</li><li>Nema naplate. Ništa nije zaključano.</li><li>Račun nije potreban. Prijavite se samo ako želite sinkronizaciju.</li>",
+"nots": "<li>Nema planova čitanja. Nema pobožnih razmatranja. Nema ničeg odabranog za vas.</li><li>Bez krivnje ako propustite dan. Samo je otvorite.</li><li>Nema oglasa. Nema praćenja. Nema kolačića.</li><li>Nema naplate. Ništa nije zaključano.</li><li>Račun nije potreban. Prijavite se samo ako želite sinkronizaciju.</li>",
 "free": "My Quiet Bible je besplatna i uvijek će biti. Ako vam pomaže, možete <a href=\"../support/\">pomoći da svjetiljka i dalje gori</a>. Ništa nikad neće ovisiti o tome.",
 "installSub": "Tada se otvara preko cijelog zaslona kao svaka druga aplikacija, pamti gdje ste stali i radi bez veze.",
 "installSubComputer": "Tada se otvara u vlastitom prozoru kao svaka druga aplikacija, pamti gdje ste stali i radi bez veze.",
@@ -71,7 +71,7 @@
 "shareW": "Dijeli",
 "shareP": "svoje molitve, kad to želite, s nekoliko vama bliskih ljudi.",
 "repeatW": "Ponovi",
-"repeatP": "sutra. Pamti gdje ste stali i koliko dana zaredom.",
+"repeatP": "sutra. Otvara se ondje gdje ste stali.",
 "mtip": "Dodirnite za molitvu",
 "spotsLabel": "Moli i dijeli",
 "prayH": "Molite jednim gumbom",
@@ -92,5 +92,7 @@
 "macStore": "Na Macu:",
 "msStore": "{svg}<span><small>Preuzmite u</small> Microsoft Store</span>",
 "orZap": "Ili iz Zapstorea, trgovine aplikacija bez Googlea:",
-"zapStore": "{svg}<span><small>Preuzmite u</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Preuzmite u</small> Zapstore</span>",
+"continue": "Nastavi čitati",
+"floatContinue": "{svg}Nastavi čitati"
 }

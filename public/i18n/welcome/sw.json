@@ -38,7 +38,7 @@
 "readingH": "Imetengenezwa kwa kusoma",
 "readingP": "Fonti sita, moja ikiwa imeundwa kwa wenye uoni hafifu. Maandishi makubwa kadiri unavyohitaji, na vitufe visivyoweza kukosekana. Telezesha ili ugeuze sura. Angavu, Sepia au Giza, kama ukurasa huu.",
 "notH": "Na isichokuwa nacho",
-"nots": "<li>Hakuna mipango ya kusoma. Hakuna masomo ya kila siku. Hakuna kilichochaguliwa kwa ajili yako.</li><li>Hakuna matangazo. Hakuna ufuatiliaji. Hakuna vidakuzi.</li><li>Hakuna malipo. Hakuna kilichofungwa.</li><li>Hakuna haja ya akaunti. Ingia tu ukitaka kusawazisha.</li>",
+"nots": "<li>Hakuna mipango ya kusoma. Hakuna masomo ya kila siku. Hakuna kilichochaguliwa kwa ajili yako.</li><li>Hakuna hatia ukikosa siku moja. Ifungue tu.</li><li>Hakuna matangazo. Hakuna ufuatiliaji. Hakuna vidakuzi.</li><li>Hakuna malipo. Hakuna kilichofungwa.</li><li>Hakuna haja ya akaunti. Ingia tu ukitaka kusawazisha.</li>",
 "free": "My Quiet Bible ni bure, na itabaki hivyo daima. Ikikusaidia, unaweza <a href=\"../support/\">kusaidia taa iendelee kuwaka</a>. Hakuna kitakachotegemea hilo kamwe.",
 "installSub": "Kisha inafunguka skrini nzima kama programu nyingine yoyote, inakumbuka ulipofika, na inafanya kazi bila mtandao.",
 "installSubComputer": "Kisha inafunguka kwenye dirisha lake kama programu nyingine yoyote, inakumbuka ulipofika, na inafanya kazi bila mtandao.",
@@ -71,7 +71,7 @@
 "shareW": "Shiriki",
 "shareP": "maombi yako, unapotaka, na watu wachache walio karibu nawe.",
 "repeatW": "Rudia",
-"repeatP": "kesho. Inakumbuka ulipofika, na takwimu zako.",
+"repeatP": "kesho. Inafunguka pale ulipoishia.",
 "mtip": "Gusa ili kuomba",
 "spotsLabel": "Omba na shiriki",
 "prayH": "Omba kwa kitufe kimoja",
@@ -92,5 +92,7 @@
 "macStore": "Kwenye Mac:",
 "msStore": "{svg}<span><small>Pakua kwenye</small> Microsoft Store</span>",
 "orZap": "Au kutoka Zapstore, duka la programu lisilo na Google:",
-"zapStore": "{svg}<span><small>Pakua kwenye</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Pakua kwenye</small> Zapstore</span>",
+"continue": "Endelea kusoma",
+"floatContinue": "{svg}Endelea kusoma"
 }

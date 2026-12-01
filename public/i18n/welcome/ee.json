@@ -38,7 +38,7 @@
 "readingH": "Wowɔe na nuxexlẽ",
 "readingP": "Nuŋɔŋlɔ ƒe nɔnɔme ade, wo dometɔ ɖeka wowɔ na ame siwo ƒe ŋku mekpɔa nu nyuie o. Nuŋɔŋlɔ gã abe ale si nèhiãe ene, kple bɔtɔ siwo màte ŋu abu o. Ʋlii be nàtrɔ ta. Kekeli, Sepia alo Viviti, abe axa sia ene.",
 "notH": "Kple nu si mele eme o",
-"nots": "<li>Nuxexlẽ ƒe ɖoɖo aɖeke meli o. Ŋkekeɖeka ƒe nufiamewo meli o. Naneke meli si wotia na wò o.</li><li>Lãmeɖeɖefia meli o. Womedzia wò yome o. Cookie aɖeke meli o.</li><li>Fexexe meli o. Wometu naneke o.</li><li>Akɔnta mehiã o. Ge ɖe eme ne èdi ɖekawɔwɔ ko.</li>",
+"nots": "<li>Nuxexlẽ ƒe ɖoɖo aɖeke meli o. Ŋkekeɖeka ƒe nufiamewo meli o. Naneke meli si wotia na wò o.</li><li>Mègabu fɔ wò ɖokui ne ŋkeke ɖeka to ŋuwò o. Ʋui ko.</li><li>Lãmeɖeɖefia meli o. Womedzia wò yome o. Cookie aɖeke meli o.</li><li>Fexexe meli o. Wometu naneke o.</li><li>Akɔnta mehiã o. Ge ɖe eme ne èdi ɖekawɔwɔ ko.</li>",
 "free": "My Quiet Bible nye femaxee, eye anɔ nenema ɖaa. Ne ele kpekpem ɖe ŋuwò la, àte ŋu <a href=\"../support/\">akpe ɖe eŋu be akaɖi la nayi edzi abi</a>. Naneke mano te ɖe eŋu gbeɖe o.",
 "installSub": "Emegbe eʋuna le ŋkume blibo dzi abe dɔwɔnuƒomɔ bubu ɖe sia ɖe ene, eɖoa ŋku afi si nèɖo la dzi, eye wòwɔa dɔ kadodo manɔmee.",
 "installSubComputer": "Emegbe eʋuna le eya ŋutɔ ƒe fesre me abe dɔwɔnuƒomɔ bubu ɖe sia ɖe ene, eɖoa ŋku afi si nèɖo la dzi, eye wòwɔa dɔ kadodo manɔmee.",
@@ -71,7 +71,7 @@
 "shareW": "Ma",
 "shareP": "wò gbedodoɖawo, ne èdi, kple ame ʋɛ aɖewo siwo te ɖe ŋuwò.",
 "repeatW": "Gawɔe",
-"repeatP": "etsɔ. Eɖoa ŋku afi si nèɖo la dzi, kple wò akɔntabubu.",
+"repeatP": "etsɔ. Eʋuna le afi si nètɔ ɖo.",
 "mtip": "Zi edzi nàdo gbe ɖa",
 "spotsLabel": "Do gbe ɖa eye nàma",
 "prayH": "Do gbe ɖa kple bɔtɔ ɖeka",
@@ -92,5 +92,7 @@
 "macStore": "Le Mac dzi:",
 "msStore": "{svg}<span><small>Xɔe le</small> Microsoft Store</span>",
 "orZap": "Alo tso Zapstore, app store si me Google mele o:",
-"zapStore": "{svg}<span><small>Xɔe le</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Xɔe le</small> Zapstore</span>",
+"continue": "Yi edzi nàxlẽe",
+"floatContinue": "{svg}Yi edzi nàxlẽe"
 }

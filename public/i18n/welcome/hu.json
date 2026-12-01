@@ -38,7 +38,7 @@
 "readingH": "Olvasásra készült",
 "readingP": "Hat betűtípus, egyikük gyengénlátóknak készült. Akkora szöveg, amekkorára szüksége van, és gombok, amelyeket nem lehet eltéveszteni. Fejezetet húzással vált. Világos, Szépia vagy Sötét, mint ez az oldal.",
 "notH": "És ami nincs benne",
-"nots": "<li>Nincsenek olvasási tervek. Nincsenek áhítatok. Semmi „Önnek válogatva”.</li>\n          <li>Nincs reklám. Nincs követés. Nincsenek sütik.</li>\n          <li>Nincs fizetős tartalom. Semmi sincs lezárva.</li>\n          <li>Nem kell fiók. Csak akkor jelentkezzen be, ha szinkronizálni szeretne.</li>",
+"nots": "<li>Nincsenek olvasási tervek. Nincsenek áhítatok. Semmi „Önnek válogatva”.</li><li>Semmi bűntudat, ha kimarad egy nap. Csak nyissa meg.</li><li>Nincs reklám. Nincs követés. Nincsenek sütik.</li><li>Nincs fizetős tartalom. Semmi sincs lezárva.</li><li>Nem kell fiók. Csak akkor jelentkezzen be, ha szinkronizálni szeretne.</li>",
 "free": "A My Quiet Bible ingyenes, és az is marad. Ha segít Önnek, <a href=\"../support/\">segíthet, hogy a lámpás égve maradjon</a>. Soha semmi nem fog ettől függeni.",
 "installSub": "Ezután teljes képernyőn nyílik meg, mint bármely más alkalmazás, megjegyzi, hol tartott, és kapcsolat nélkül is működik.",
 "installSubComputer": "Ezután saját ablakban nyílik meg, mint bármely más alkalmazás, megjegyzi, hol tartott, és kapcsolat nélkül is működik.",
@@ -71,7 +71,7 @@
 "shareW": "Megosztani",
 "shareP": "imáit, amikor szeretné, néhány közeli emberrel.",
 "repeatW": "Újrakezdeni",
-"repeatP": "holnap. Megjegyzi, hol tartott, és hány napja egymás után.",
+"repeatP": "holnap. Ott nyílik meg, ahol abbahagyta.",
 "mtip": "Koppintson az imához",
 "spotsLabel": "Imádkozás és megosztás",
 "prayH": "Imádkozás egyetlen gombbal",
@@ -92,5 +92,7 @@
 "macStore": "Macen:",
 "msStore": "{svg}<span><small>Letöltés a</small> Microsoft Store-ból</span>",
 "orZap": "Vagy a Zapstore-ból, a Google nélküli alkalmazásboltból:",
-"zapStore": "{svg}<span><small>Letöltés a</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Letöltés a</small> Zapstore</span>",
+"continue": "Olvasás folytatása",
+"floatContinue": "{svg}Olvasás folytatása"
 }

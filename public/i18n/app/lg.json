@@ -1403,5 +1403,16 @@
 "Study": "Okusoma",
 "Are you sure?": "Okakasa?",
 "Delete for good": "Sangula ddala",
-"Add to a new page": "Gattako ku lupapula olupya"
+"Add to a new page": "Gattako ku lupapula olupya",
+"Chapters read": "Essuula ze wasoma",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Ku nkomerero y'essuula, laga essuula mmeka ez'ekitabo ekyo z'osomye. Tewali bubonero, era tewali kikujjukiza.",
+"{n} of {total} chapters of {book} read": "Essuula {n} ku {total} eza {book} zisomeddwa",
+"Where to start": "Gy'otandikira",
+"If you’re new to the Bible": "Bwe kiba nti Baibuli mpya gy'oli",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Teweetaaga nteekateeka. Bwe kiba nti Baibuli mpya gy'oli, oba ogiddira, ebitabo bino ebina mulyango mulungi. Soma essuula emu, mu mbiro zo.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Oluvannyuma lw'essuula, nyiga 🙏 osabe ku by'osomye. Osubiddwa olunaku? Tewali kwenenya. Kiggulawo nate bugguzi.",
+"The shortest Gospel: Jesus at work, day by day.": "Enjiri esinga obumpi: Yesu ng'akola, buli lunaku.",
+"Who Jesus is, written so that you may believe.": "Yesu y'ani, kyawandiikibwa mulyoke mukkirize.",
+"The first believers, and the Holy Spirit at work.": "Abakkiriza abaasooka, n'Omwoyo Omutukuvu ng'akola.",
+"The good news, explained step by step.": "Amawulire amalungi, ganyonnyoddwa mutendera ku mutendera."
 }

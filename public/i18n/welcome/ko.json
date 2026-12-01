@@ -38,7 +38,7 @@
 "readingH": "읽기를 위해 만들었습니다",
 "readingP": "여섯 가지 서체, 그중 하나는 시력이 약한 분을 위해 만들었습니다. 글자는 필요한 만큼 크게, 버튼은 놓치지 않게. 쓸어 넘기면 장이 넘어갑니다. 이 페이지처럼 밝게, 세피아, 어둡게 중에서 고르세요.",
 "notH": "그리고 없는 것",
-"nots": "<li>읽기 계획 없음. 묵상 글 없음. 추천 콘텐츠 없음.</li>\n          <li>광고 없음. 추적 없음. 쿠키 없음.</li>\n          <li>유료 장벽 없음. 잠긴 기능 없음.</li>\n          <li>계정 필요 없음. 동기화를 원할 때만 로그인하세요.</li>",
+"nots": "<li>읽기 계획 없음. 묵상 글 없음. 추천 콘텐츠 없음.</li><li>하루를 놓쳐도 죄책감은 없어요. 그냥 여세요.</li><li>광고 없음. 추적 없음. 쿠키 없음.</li><li>유료 장벽 없음. 잠긴 기능 없음.</li><li>계정 필요 없음. 동기화를 원할 때만 로그인하세요.</li>",
 "free": "My Quiet Bible은 무료이며, 앞으로도 언제나 무료입니다. 도움이 되었다면 <a href=\"../support/\">등불이 계속 켜져 있도록 도울</a> 수 있습니다. 그것 때문에 달라지는 것은 아무것도 없습니다.",
 "installSub": "그러면 다른 앱처럼 전체 화면으로 열리고, 읽던 곳을 기억하며, 연결 없이도 작동합니다.",
 "installSubComputer": "그러면 다른 앱처럼 별도의 창으로 열리고, 읽던 곳을 기억하며, 연결 없이도 작동합니다.",
@@ -71,7 +71,7 @@
 "shareW": "나눔",
 "shareP": "원할 때, 가까운 몇 사람과 기도를.",
 "repeatW": "반복",
-"repeatP": "내일 또. 읽던 곳과 연속 기록을 기억합니다.",
+"repeatP": "내일 또. 멈춘 곳에서 열립니다.",
 "mtip": "탭하여 기도하기",
 "spotsLabel": "기도와 나눔",
 "prayH": "버튼 하나로 기도하기",
@@ -92,5 +92,7 @@
 "macStore": "Mac에서는:",
 "msStore": "{svg}<span><small>다운로드:</small> Microsoft Store</span>",
 "orZap": "또는 Google 없는 앱 스토어 Zapstore에서:",
-"zapStore": "{svg}<span><small>다운로드:</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>다운로드:</small> Zapstore</span>",
+"continue": "이어 읽기",
+"floatContinue": "{svg}이어 읽기"
 }

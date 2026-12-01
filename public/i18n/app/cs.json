@@ -1513,5 +1513,16 @@
 "Study": "Studium",
 "Are you sure?": "Opravdu?",
 "Delete for good": "Smazat natrvalo",
-"Add to a new page": "Přidat na novou stránku"
+"Add to a new page": "Přidat na novou stránku",
+"Chapters read": "Přečtené kapitoly",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Na konci kapitoly ukázat, kolik kapitol této knihy jste přečetli. Žádné odznaky a nic vám nepřipomíná.",
+"{n} of {total} chapters of {book} read": "Přečteno kapitol z knihy {book}: {n} z {total}",
+"Where to start": "Kde začít",
+"If you’re new to the Bible": "Pokud je pro vás Bible nová",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Plán nepotřebujete. Pokud je pro vás Bible nová, nebo se k ní vracíte, tyto čtyři knihy jsou dobrým vstupem. Čtěte kapitolu, svým tempem.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Po kapitole klepněte na 🙏 a modlete se o tom, co jste četli. Vynechali jste den? Žádná vina. Prostě ji znovu otevřete.",
+"The shortest Gospel: Jesus at work, day by day.": "Nejkratší evangelium: Ježíš při díle, den za dnem.",
+"Who Jesus is, written so that you may believe.": "Kdo je Ježíš, napsáno, abyste uvěřili.",
+"The first believers, and the Holy Spirit at work.": "První věřící a Duch svatý při díle.",
+"The good news, explained step by step.": "Dobrá zpráva, vysvětlená krok za krokem."
 }

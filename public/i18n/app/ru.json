@@ -1513,5 +1513,16 @@
 "Study": "Изучение",
 "Are you sure?": "Вы уверены?",
 "Delete for good": "Удалить навсегда",
-"Add to a new page": "Добавить на новую страницу"
+"Add to a new page": "Добавить на новую страницу",
+"Chapters read": "Прочитанные главы",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "В конце главы показывать, сколько глав этой книги вы прочитали. Никаких значков, и ничто не напоминает.",
+"{n} of {total} chapters of {book} read": "Прочитано глав из книги «{book}»: {n} из {total}",
+"Where to start": "С чего начать",
+"If you’re new to the Bible": "Если Библия для вас нова",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "План не нужен. Если Библия для вас нова или вы возвращаетесь к ней, эти четыре книги — хорошее начало. Читайте по главе, в своём темпе.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "После главы нажмите 🙏 и помолитесь о прочитанном. Пропустили день? Никакой вины. Просто откройте снова.",
+"The shortest Gospel: Jesus at work, day by day.": "Самое короткое Евангелие: Иисус в деле, день за днём.",
+"Who Jesus is, written so that you may believe.": "Кто такой Иисус, написано, чтобы вы уверовали.",
+"The first believers, and the Holy Spirit at work.": "Первые верующие и Святой Дух в действии.",
+"The good news, explained step by step.": "Благая весть, объяснённая шаг за шагом."
 }

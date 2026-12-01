@@ -1403,5 +1403,16 @@
 "Study": "Adesua",
 "Are you sure?": "Wogye di anaa?",
 "Delete for good": "Popa koraa",
-"Add to a new page": "Fa ka kratafa foforo ho"
+"Add to a new page": "Fa ka kratafa foforo ho",
+"Chapters read": "Ti a woakenkan",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Ti bi awieeɛ no, kyerɛ ti dodoɔ a woakenkan wɔ nhoma no mu. Agyiraehyɛde biara nni hɔ, na biribiara nkae wo.",
+"{n} of {total} chapters of {book} read": "Woakenkan {book} ti {n} wɔ {total} mu",
+"Where to start": "Baabi a wobɛfi ase",
+"If you’re new to the Bible": "Sɛ Bible no yɛ foforo ma wo a",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Wonhia nhyehyɛe. Sɛ Bible no yɛ foforo ma wo, anaa woresan akɔ so a, nhoma anan yi yɛ ɔkwan pa. Kenkan ti baako, sɛnea w'ahoɔhare te.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Ti baako akyi, mia 🙏 na bɔ mpae wɔ nea wokenkanee ho. Da baako atwam wo? Mfa wo ho nnyɛ fɔdifo. Bue bio kɛkɛ.",
+"The shortest Gospel: Jesus at work, day by day.": "Asɛmpa a ɛyɛ tiawa sen biara: Yesu reyɛ adwuma, da biara da.",
+"Who Jesus is, written so that you may believe.": "Yesu yɛ hwan, wɔkyerɛwee sɛnea mobɛgye adi.",
+"The first believers, and the Holy Spirit at work.": "Agyidifo a wodii kan, ne Honhom Kronkron reyɛ adwuma.",
+"The good news, explained step by step.": "Asɛmpa no, wɔakyerɛkyerɛ mu anammɔn anammɔn."
 }

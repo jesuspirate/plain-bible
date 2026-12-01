@@ -1403,5 +1403,16 @@
 "Study": "Puonjruok",
 "Are you sure?": "Ingʼeyo maber?",
 "Delete for good": "Ruch nyaka chiengʼ",
-"Add to a new page": "Med e oboke manyien"
+"Add to a new page": "Med e oboke manyien",
+"Chapters read": "Sula ma isesomo",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Giko mar sula, nyis sula adi mag bugno ma isesomo. Onge alama, kendo onge gima paro ni.",
+"{n} of {total} chapters of {book} read": "Sula {n} kuom {total} mag {book} osesomi",
+"Where to start": "Kuma ichakoe",
+"If you’re new to the Bible": "Ka Muma en manyien ni in",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Ok idwar chenro. Ka Muma en manyien ni in, kata idok ire, buge ang'wen-gi en dhoot maber. Som sula achiel, kaluwore gi reloni.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Bang' sula, gud 🙏 mondo ilam kuom gima isesomo. Odiechieng' moro okalo? Onge kuyo. Mana yawe kendo.",
+"The shortest Gospel: Jesus at work, day by day.": "Injili machiek moloyo: Yesu e tich, odiechieng' ka odiechieng'.",
+"Who Jesus is, written so that you may believe.": "Yesu en ng'a, ondik mondo uyie.",
+"The first believers, and the Holy Spirit at work.": "Joyie mokwongo, gi Roho Maler e tich.",
+"The good news, explained step by step.": "Wach maber, olerore okang' ka okang'."
 }

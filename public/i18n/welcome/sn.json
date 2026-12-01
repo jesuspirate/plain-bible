@@ -38,7 +38,7 @@
 "readingH": "Yakagadzirirwa kuverenga",
 "readingP": "Mavara matanhatu, rimwe racho rakagadzirirwa vasingaoni zvakanaka. Mavara makuru sezvamunoda, nemabhatani asingapotswe. Svaipai kuti mushandure chitsauko. Chiedza, Sepia kana Rima, sepeji rino.",
 "notH": "Uye zvisipo",
-"nots": "<li>Hapana zvirongwa zvekuverenga. Hapana zvidzidzo zvezuva nezuva. Hapana chakasarudzirwa imi.</li>\n          <li>Hapana kushambadza. Hapana kuteverwa. Hapana macookie.</li>\n          <li>Hapana kubhadhara. Hapana chakakiyiwa.</li>\n          <li>Hapana akaundi inodiwa. Pindai chete kana muchida kuwiriranisa.</li>",
+"nots": "<li>Hapana zvirongwa zvekuverenga. Hapana zvidzidzo zvezuva nezuva. Hapana chakasarudzirwa imi.</li><li>Hapana mhosva kana wapotsa zuva. Ingorivhura.</li><li>Hapana kushambadza. Hapana kuteverwa. Hapana macookie.</li><li>Hapana kubhadhara. Hapana chakakiyiwa.</li><li>Hapana akaundi inodiwa. Pindai chete kana muchida kuwiriranisa.</li>",
 "free": "My Quiet Bible ndeyemahara, uye ichagara yakadaro. Kana ichikubatsirai, munogona <a href=\"../support/\">kubatsira kuti mwenje urambe uchibvira</a>. Hapana chichazovimba nazvo.",
 "installSub": "Ipapo inovhurika pachidzitiro chose seimwe app ipi neipi, inochengeta pamakasvika, uye inoshanda pasina kubatana.",
 "installSubComputer": "Ipapo inovhurika muhwindo rayo seimwe app ipi neipi, inochengeta pamakasvika, uye inoshanda pasina kubatana.",
@@ -71,7 +71,7 @@
 "shareW": "Govera",
 "shareP": "minamato yenyu, kana muchida, nevanhu vashoma vari pedyo nemi.",
 "repeatW": "Dzokorora",
-"repeatP": "mangwana. Inochengeta pamakasvika, nemazuva enyu akateedzana.",
+"repeatP": "mangwana. Inovhurika paye pawakamira.",
 "mtip": "Bayai kuti munamate",
 "spotsLabel": "Namata ugovere",
 "prayH": "Namatai nebhatani rimwe",
@@ -92,5 +92,7 @@
 "macStore": "PaMac:",
 "msStore": "{svg}<span><small>Dhawunirodha pa</small> Microsoft Store</span>",
 "orZap": "Kana kubva kuZapstore, chitoro chemaapp chisina Google:",
-"zapStore": "{svg}<span><small>Dhawunirodha pa</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Dhawunirodha pa</small> Zapstore</span>",
+"continue": "Ramba uchiverenga",
+"floatContinue": "{svg}Ramba uchiverenga"
 }

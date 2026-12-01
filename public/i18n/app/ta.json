@@ -1403,5 +1403,16 @@
 "Study": "படிப்பு",
 "Are you sure?": "உறுதியாகவா?",
 "Delete for good": "நிரந்தரமாக நீக்கு",
-"Add to a new page": "புதிய பக்கத்தில் சேர்"
+"Add to a new page": "புதிய பக்கத்தில் சேர்",
+"Chapters read": "படித்த அதிகாரங்கள்",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "ஒரு அதிகாரத்தின் முடிவில், அந்தப் புத்தகத்தில் எத்தனை அதிகாரங்களைப் படித்திருக்கிறீர்கள் என்று காட்டும். பதக்கங்கள் இல்லை, எதுவும் நினைவூட்டாது.",
+"{n} of {total} chapters of {book} read": "{book}: {total} அதிகாரங்களில் {n} படித்தவை",
+"Where to start": "எங்கிருந்து தொடங்குவது",
+"If you’re new to the Bible": "வேதாகமம் உங்களுக்குப் புதிதென்றால்",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "உங்களுக்குத் திட்டம் தேவையில்லை. வேதாகமம் உங்களுக்குப் புதிதென்றால், அல்லது அதனிடம் திரும்பி வருகிறீர்கள் என்றால், இந்த நான்கு புத்தகங்கள் நல்ல தொடக்கம். உங்கள் வேகத்தில் ஒரு அதிகாரம் படியுங்கள்.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "ஒரு அதிகாரத்திற்குப் பிறகு 🙏 ஐத் தட்டி, படித்ததைப் பற்றி ஜெபியுங்கள். ஒரு நாள் தவறியதா? குற்ற உணர்வு வேண்டாம். மீண்டும் திறந்தால் போதும்.",
+"The shortest Gospel: Jesus at work, day by day.": "மிகச் சுருக்கமான சுவிசேஷம்: நாள்தோறும் செயல்படும் இயேசு.",
+"Who Jesus is, written so that you may believe.": "இயேசு யார், நீங்கள் விசுவாசிக்கும்படி எழுதப்பட்டது.",
+"The first believers, and the Holy Spirit at work.": "முதல் விசுவாசிகள், செயல்படும் பரிசுத்த ஆவியானவர்.",
+"The good news, explained step by step.": "நற்செய்தி, படிப்படியாக விளக்கப்பட்டது."
 }

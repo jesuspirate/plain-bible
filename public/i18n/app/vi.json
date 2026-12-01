@@ -1403,5 +1403,16 @@
 "Study": "Học",
 "Are you sure?": "Bạn chắc chứ?",
 "Delete for good": "Xóa vĩnh viễn",
-"Add to a new page": "Thêm vào trang mới"
+"Add to a new page": "Thêm vào trang mới",
+"Chapters read": "Các chương đã đọc",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Ở cuối một chương, cho biết bạn đã đọc bao nhiêu chương của sách đó. Không huy hiệu, và không gì nhắc bạn.",
+"{n} of {total} chapters of {book} read": "Đã đọc {n} trên {total} chương sách {book}",
+"Where to start": "Bắt đầu từ đâu",
+"If you’re new to the Bible": "Nếu bạn mới đọc Kinh Thánh",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Bạn không cần kế hoạch. Nếu bạn mới đọc Kinh Thánh, hoặc đang trở lại với Kinh Thánh, bốn sách này là lối vào tốt. Đọc một chương, theo nhịp của bạn.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Sau một chương, chạm 🙏 và cầu nguyện về điều bạn đã đọc. Lỡ một ngày? Không cần áy náy. Chỉ cần mở lại.",
+"The shortest Gospel: Jesus at work, day by day.": "Sách Phúc Âm ngắn nhất: Chúa Giê-xu hành động, ngày qua ngày.",
+"Who Jesus is, written so that you may believe.": "Chúa Giê-xu là ai, được chép để bạn tin.",
+"The first believers, and the Holy Spirit at work.": "Những tín hữu đầu tiên, và Đức Thánh Linh hành động.",
+"The good news, explained step by step.": "Tin Lành, được giải thích từng bước."
 }

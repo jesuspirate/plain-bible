@@ -1403,5 +1403,16 @@
 "Study": "Aʻo",
 "Are you sure?": "Ua maopopo anei iā ʻoe?",
 "Delete for good": "Holoi loa",
-"Add to a new page": "Hoʻohui i kahi ʻaoʻao hou"
+"Add to a new page": "Hoʻohui i kahi ʻaoʻao hou",
+"Chapters read": "Nā mokuna i heluhelu ʻia",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Ma ka hopena o ka mokuna, hōʻike i ka nui o nā mokuna o ia puke āu i heluhelu ai. ʻAʻohe hōʻailona, a ʻaʻohe mea e hoʻomanaʻo iā ʻoe.",
+"{n} of {total} chapters of {book} read": "{n} o nā mokuna {total} o {book} i heluhelu ʻia",
+"Where to start": "Ma hea e hoʻomaka ai",
+"If you’re new to the Bible": "Inā he mea hou ka Baibala iā ʻoe",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "ʻAʻole pono he papahana. Inā he mea hou ka Baibala iā ʻoe, a i ʻole e hoʻi ana ʻoe i laila, he puka maikaʻi kēia mau puke ʻehā. E heluhelu i hoʻokahi mokuna, ma kou wikiwiki ponoʻī.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Ma hope o kekahi mokuna, kaomi i ka 🙏 a pule e pili ana i kāu i heluhelu ai. Ua hala kekahi lā? ʻAʻohe hewa. E wehe hou wale nō.",
+"The shortest Gospel: Jesus at work, day by day.": "Ka ʻEuanelio pōkole loa: ʻo Iesū e hana ana, i kēlā me kēia lā.",
+"Who Jesus is, written so that you may believe.": "ʻO wai ʻo Iesū, i kākau ʻia i manaʻoʻiʻo ʻoukou.",
+"The first believers, and the Holy Spirit at work.": "Ka poʻe manaʻoʻiʻo mua, a me ka ʻUhane Hemolele e hana ana.",
+"The good news, explained step by step.": "Ka ʻeuanelio, i wehewehe ʻia i kēlā me kēia kaʻina."
 }

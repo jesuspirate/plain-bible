@@ -38,7 +38,7 @@
 "readingH": "An yi shi don karatu",
 "readingP": "Rubutun haruffa shida, ɗaya an yi shi don masu raunin gani. Rubutu mai girma yadda kuke buƙata, da maɓallan da ba za a rasa su ba. Goge don juya babi. Haske, Sepia ko Duhu, kamar wannan shafi.",
 "notH": "Da abin da babu",
-"nots": "<li>Babu tsare-tsaren karatu. Babu darussan yau da kullum. Babu abin da aka zaɓa muku.</li><li>Babu talla. Babu bin diddigi. Babu kukis.</li><li>Babu biyan kuɗi. Babu abin da aka kulle.</li><li>Ba a buƙatar asusu. Shiga ne kawai idan kuna son daidaitawa.</li>",
+"nots": "<li>Babu tsare-tsaren karatu. Babu darussan yau da kullum. Babu abin da aka zaɓa muku.</li><li>Babu laifi idan kun rasa kwana ɗaya. Ku buɗe shi kawai.</li><li>Babu talla. Babu bin diddigi. Babu kukis.</li><li>Babu biyan kuɗi. Babu abin da aka kulle.</li><li>Ba a buƙatar asusu. Shiga ne kawai idan kuna son daidaitawa.</li>",
 "free": "My Quiet Bible kyauta ce, kuma za ta kasance haka koyaushe. Idan tana taimaka muku, za ku iya <a href=\"../support/\">taimaka a ci gaba da kunna fitilar</a>. Babu abin da zai taɓa dogara da shi.",
 "installSub": "Sannan yana buɗewa cikakken allo kamar kowace manhaja, yana tuna inda kuka tsaya, kuma yana aiki ba tare da haɗi ba.",
 "installSubComputer": "Sannan yana buɗewa a cikin tagarsa kamar kowace manhaja, yana tuna inda kuka tsaya, kuma yana aiki ba tare da haɗi ba.",
@@ -71,7 +71,7 @@
 "shareW": "Raba",
 "shareP": "addu’o’inku, idan kuna so, da ’yan mutane na kusa da ku.",
 "repeatW": "Maimaita",
-"repeatP": "gobe. Yana tuna inda kuka tsaya, da ƙididdigarku.",
+"repeatP": "gobe. Yana buɗewa inda kuka tsaya.",
 "mtip": "Taɓa don yin addu’a",
 "spotsLabel": "Addu’a da rabawa",
 "prayH": "Yi addu’a da maɓalli ɗaya",
@@ -92,5 +92,7 @@
 "macStore": "A kan Mac:",
 "msStore": "{svg}<span><small>Sauke a</small> Microsoft Store</span>",
 "orZap": "Ko daga Zapstore, shagon manhajoji ba tare da Google ba:",
-"zapStore": "{svg}<span><small>Sauke a</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Sauke a</small> Zapstore</span>",
+"continue": "Ci gaba da karatu",
+"floatContinue": "{svg}Ci gaba da karatu"
 }

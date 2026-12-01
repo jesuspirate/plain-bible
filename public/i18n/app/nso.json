@@ -1403,5 +1403,16 @@
 "Study": "Go ithuta",
 "Are you sure?": "Na o kgonthiša?",
 "Delete for good": "Phumola ka mo go sa felego",
-"Add to a new page": "Oketša letlakaleng le lefsa"
+"Add to a new page": "Oketša letlakaleng le lefsa",
+"Chapters read": "Dikgaolo tše di badilwego",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Mafelelong a kgaolo, bontšha gore o badile dikgaolo tše kae tša puku yeo. Ga go na dibetšhe, gomme ga go selo se se go gopotšago.",
+"{n} of {total} chapters of {book} read": "Dikgaolo tše {n} go tše {total} tša {book} di badilwe",
+"Where to start": "Moo o ka thomago",
+"If you’re new to the Bible": "Ge Beibele e le ye mpsha go wena",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Ga o nyake leano. Ge Beibele e le ye mpsha go wena, goba o boela go yona, dipuku tše nne tše ke kgoro ye botse. Bala kgaolo e tee, ka lebelo la gago.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Ka morago ga kgaolo, kgotla 🙏 o rapele ka seo o se badilego. O fošitše letšatši? Ga go molato. Bula gape fela.",
+"The shortest Gospel: Jesus at work, day by day.": "Ebangedi ye kopana kudu: Jesu a šoma, letšatši ka letšatši.",
+"Who Jesus is, written so that you may believe.": "Jesu ke mang, go ngwadilwe gore le dumele.",
+"The first believers, and the Holy Spirit at work.": "Badumedi ba pele, le Moya o Mokgethwa a šoma.",
+"The good news, explained step by step.": "Ditaba tše dibotse, di hlalositšwe mogato ka mogato."
 }

@@ -1403,5 +1403,16 @@
 "Study": "Kudzidza",
 "Are you sure?": "Une chokwadi here?",
 "Delete for good": "Dzima zvachose",
-"Add to a new page": "Wedzera papeji itsva"
+"Add to a new page": "Wedzera papeji itsva",
+"Chapters read": "Zvitsauko zvaverengwa",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Pakupera kwechitsauko, ratidza kuti waverenga zvitsauko zvingani zvebhuku iroro. Hapana mabheji, uye hapana chinokuyeuchidza.",
+"{n} of {total} chapters of {book} read": "Zvitsauko {n} pa{total} za{book} zvaverengwa",
+"Where to start": "Pekutangira",
+"If you’re new to the Bible": "Kana Bhaibheri riri idzva kwauri",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Haudi chirongwa. Kana Bhaibheri riri idzva kwauri, kana kuti uri kudzokera kwariri, mabhuku mana aya musuwo wakanaka. Verenga chitsauko chimwe, nekumhanya kwako.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Mushure mechitsauko, baya 🙏 unyengetere nezvawaverenga. Wapotsa zuva? Hapana mhosva. Ingorivhura zvakare.",
+"The shortest Gospel: Jesus at work, day by day.": "Evhangeri pfupi kupfuura dzose: Jesu achishanda, zuva nezuva.",
+"Who Jesus is, written so that you may believe.": "Kuti Jesu ndiani, zvakanyorwa kuti mutende.",
+"The first believers, and the Holy Spirit at work.": "Vatendi vekutanga, neMweya Mutsvene achishanda.",
+"The good news, explained step by step.": "Mashoko akanaka, akatsanangurwa nhanho nenhanho."
 }

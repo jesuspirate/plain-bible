@@ -1491,5 +1491,16 @@
 "Study": "Studijas",
 "Are you sure?": "Vai esat pārliecināts?",
 "Delete for good": "Dzēst neatgriezeniski",
-"Add to a new page": "Pievienot jaunā lapā"
+"Add to a new page": "Pievienot jaunā lapā",
+"Chapters read": "Izlasītās nodaļas",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Nodaļas beigās rādīt, cik šīs grāmatas nodaļu esat izlasījis. Bez nozīmītēm, un nekas jums neatgādina.",
+"{n} of {total} chapters of {book} read": "{book}: izlasītas {n} no {total} nodaļām",
+"Where to start": "Kur sākt",
+"If you’re new to the Bible": "Ja Bībele jums ir jauna",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Plāns nav vajadzīgs. Ja Bībele jums ir jauna vai jūs pie tās atgriežaties, šīs četras grāmatas ir labs sākums. Lasiet pa nodaļai, savā tempā.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Pēc nodaļas pieskarieties 🙏 un lūdziet par izlasīto. Izlaidāt dienu? Bez vainas apziņas. Vienkārši atveriet to atkal.",
+"The shortest Gospel: Jesus at work, day by day.": "Īsākais evaņģēlijs: Jēzus darbā, dienu no dienas.",
+"Who Jesus is, written so that you may believe.": "Kas ir Jēzus, uzrakstīts, lai jūs ticētu.",
+"The first believers, and the Holy Spirit at work.": "Pirmie ticīgie un Svētais Gars darbā.",
+"The good news, explained step by step.": "Labā vēsts, izskaidrota soli pa solim."
 }

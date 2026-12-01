@@ -1403,5 +1403,16 @@
 "Study": "공부",
 "Are you sure?": "정말 삭제할까요?",
 "Delete for good": "영구 삭제",
-"Add to a new page": "새 페이지에 추가"
+"Add to a new page": "새 페이지에 추가",
+"Chapters read": "읽은 장",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "장 끝에서 그 책의 몇 장을 읽었는지 보여 줍니다. 배지도 없고, 아무것도 알림을 보내지 않습니다.",
+"{n} of {total} chapters of {book} read": "{book} {total}장 중 {n}장 읽음",
+"Where to start": "어디서부터 읽을까",
+"If you’re new to the Bible": "성경이 처음이라면",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "계획은 필요 없습니다. 성경이 처음이거나 다시 돌아온 분이라면 이 네 권이 좋은 시작입니다. 자기 속도로 한 장씩 읽으세요.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "한 장을 읽은 뒤 🙏를 누르고 읽은 말씀으로 기도하세요. 하루를 놓쳤나요? 죄책감은 필요 없어요. 그냥 다시 여세요.",
+"The shortest Gospel: Jesus at work, day by day.": "가장 짧은 복음서: 날마다 일하시는 예수님.",
+"Who Jesus is, written so that you may believe.": "예수님이 누구신지, 너희로 믿게 하려고 기록되었습니다.",
+"The first believers, and the Holy Spirit at work.": "첫 믿는 이들과 일하시는 성령.",
+"The good news, explained step by step.": "복음을 한 걸음씩 풀어 설명합니다."
 }

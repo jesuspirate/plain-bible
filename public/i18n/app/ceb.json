@@ -1403,5 +1403,16 @@
 "Study": "Pagtuon",
 "Are you sure?": "Sigurado ka ba?",
 "Delete for good": "Papasa sa hingpit",
-"Add to a new page": "Idugang sa bag-ong panid"
+"Add to a new page": "Idugang sa bag-ong panid",
+"Chapters read": "Mga kapitulo nga nabasa",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Sa katapusan sa kapitulo, ipakita kon pila ka kapitulo sa maong libro ang imong nabasa. Walay badge, ug walay magpahinumdom.",
+"{n} of {total} chapters of {book} read": "{n} sa {total} ka kapitulo sa {book} ang nabasa",
+"Where to start": "Asa magsugod",
+"If you’re new to the Bible": "Kon bag-o pa kanimo ang Biblia",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Dili nimo kinahanglan ang plano. Kon bag-o pa kanimo ang Biblia, o mibalik ka niini, kining upat ka libro maayong sugdanan. Pagbasa og usa ka kapitulo, sa imong kaugalingong dagan.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Human sa usa ka kapitulo, i-tap ang 🙏 ug pag-ampo bahin sa imong nabasa. Nalaktawan ang usa ka adlaw? Walay pagbasol. Ablihi lang pag-usab.",
+"The shortest Gospel: Jesus at work, day by day.": "Ang labing mubo nga Ebanghelyo: si Jesus nga nagbuhat, adlaw-adlaw.",
+"Who Jesus is, written so that you may believe.": "Kinsa si Jesus, gisulat aron ikaw motuo.",
+"The first believers, and the Holy Spirit at work.": "Ang unang mga magtutuo, ug ang Espiritu Santo nga nagbuhat.",
+"The good news, explained step by step.": "Ang maayong balita, gipatin-aw lakang sa lakang."
 }

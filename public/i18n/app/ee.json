@@ -1403,5 +1403,16 @@
 "Study": "Nusɔsrɔ",
 "Are you sure?": "Èka ɖe edzi a?",
 "Delete for good": "Tutui keŋkeŋ",
-"Add to a new page": "Tsɔe ɖo axa yeye dzi"
+"Add to a new page": "Tsɔe ɖo axa yeye dzi",
+"Chapters read": "Ta siwo woxlẽ",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Le ta aɖe ƒe nuwuwu la, ɖee fia ta nenie nèxlẽ le agbalẽ ma me. Dzesi aɖeke meli o, eye naneke maɖo ŋku edzi na wò o.",
+"{n} of {total} chapters of {book} read": "Woxlẽ {book} ƒe ta {n} le {total} me",
+"Where to start": "Afi si nàdze egɔme",
+"If you’re new to the Bible": "Ne Biblia nye nu yeye na wò",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Mèhiã ɖoɖo aɖeke o. Ne Biblia nye nu yeye na wò, alo nègale egbɔ trɔm la, agbalẽ ene siawo nye mɔnu nyui. Xlẽ ta ɖeka, le wò ŋutɔ wò ɖoɖo nu.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Ne èxlẽ ta ɖeka vɔ la, zi 🙏 dzi eye nàdo gbe ɖa le nu si nèxlẽ ŋu. Ŋkeke ɖeka to ŋuwò? Mègabu fɔ wò ɖokui o. Ʋui ko ake.",
+"The shortest Gospel: Jesus at work, day by day.": "Nyanyui si le kpuie wu: Yesu le dɔ wɔm, ŋkeke sia ŋkeke.",
+"Who Jesus is, written so that you may believe.": "Ame si Yesu nye, woŋlɔe be miaxɔ edi.",
+"The first believers, and the Holy Spirit at work.": "Xɔsetɔ gbãtɔwo, kple Gbɔgbɔ Kɔkɔe le dɔ wɔm.",
+"The good news, explained step by step.": "Nyanyuia, woɖe eme afɔɖeɖe ɖeka ɖeka."
 }

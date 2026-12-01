@@ -38,7 +38,7 @@
 "readingH": "Laga for lesing",
 "readingP": "Seks skrifttypar, éin av dei laga for svaksynte. Tekst så stor du treng, og knappar du ikkje kan bomme på. Sveip for å bla til neste kapittel. Lys, Sepia eller Mørk, som denne sida.",
 "notH": "Og det som ikkje er her",
-"nots": "<li>Ingen leseplanar. Ingen andakter. Ingenting som er valt ut for deg.</li>\n          <li>Inga reklame. Inga sporing. Ingen informasjonskapslar.</li>\n          <li>Ingen betalingsmur. Ingenting er låst.</li>\n          <li>Ingen konto trengst. Logg berre inn om du vil synkronisere.</li>",
+"nots": "<li>Ingen leseplanar. Ingen andakter. Ingenting som er valt ut for deg.</li><li>Inga skuld om du hoppar over ein dag. Berre opna han.</li><li>Inga reklame. Inga sporing. Ingen informasjonskapslar.</li><li>Ingen betalingsmur. Ingenting er låst.</li><li>Ingen konto trengst. Logg berre inn om du vil synkronisere.</li>",
 "free": "My Quiet Bible er gratis, og vil alltid vere det. Om han hjelper deg, kan du <a href=\"../support/\">hjelpe til med å halde lampa tend</a>. Ingenting vil nokon gong vere avhengig av det.",
 "installSub": "Då opnar han seg i fullskjerm som alle andre appar, hugsar kvar du er, og verkar utan tilkopling.",
 "installSubComputer": "Då opnar han seg i sitt eige vindauge som alle andre appar, hugsar kvar du er, og verkar utan tilkopling.",
@@ -71,7 +71,7 @@
 "shareW": "Del",
 "shareP": "bønene dine, når du vil, med nokre få som står deg nær.",
 "repeatW": "Gjer det att",
-"repeatP": "i morgon. Han hugsar kvar du er, og kor mange dagar på rad.",
+"repeatP": "i morgon. Han opnar der du slapp.",
 "mtip": "Trykk for å be",
 "spotsLabel": "Be og del",
 "prayH": "Be med éin knapp",
@@ -92,5 +92,7 @@
 "macStore": "På ein Mac:",
 "msStore": "{svg}<span><small>Last ned frå</small> Microsoft Store</span>",
 "orZap": "Eller frå Zapstore, ein appbutikk utan Google:",
-"zapStore": "{svg}<span><small>Last ned frå</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Last ned frå</small> Zapstore</span>",
+"continue": "Les vidare",
+"floatContinue": "{svg}Les vidare"
 }

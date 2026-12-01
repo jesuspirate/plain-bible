@@ -1403,5 +1403,16 @@
 "Study": "പഠനം",
 "Are you sure?": "ഉറപ്പാണോ?",
 "Delete for good": "എന്നെന്നേക്കുമായി ഇല്ലാതാക്കുക",
-"Add to a new page": "പുതിയ പേജിൽ ചേർക്കുക"
+"Add to a new page": "പുതിയ പേജിൽ ചേർക്കുക",
+"Chapters read": "വായിച്ച അധ്യായങ്ങൾ",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "ഒരു അധ്യായത്തിന്റെ അവസാനം, ആ പുസ്തകത്തിലെ എത്ര അധ്യായങ്ങൾ നിങ്ങൾ വായിച്ചു എന്ന് കാണിക്കുക. ബാഡ്ജുകളില്ല, ഒന്നും ഓർമ്മിപ്പിക്കില്ല.",
+"{n} of {total} chapters of {book} read": "{book}: {total} അധ്യായങ്ങളിൽ {n} വായിച്ചു",
+"Where to start": "എവിടെ തുടങ്ങണം",
+"If you’re new to the Bible": "ബൈബിൾ നിങ്ങൾക്ക് പുതിയതാണെങ്കിൽ",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "നിങ്ങൾക്ക് ഒരു പദ്ധതി ആവശ്യമില്ല. ബൈബിൾ നിങ്ങൾക്ക് പുതിയതാണെങ്കിൽ, അല്ലെങ്കിൽ നിങ്ങൾ തിരികെ വരികയാണെങ്കിൽ, ഈ നാല് പുസ്തകങ്ങൾ നല്ല തുടക്കമാണ്. നിങ്ങളുടെ വേഗത്തിൽ ഒരു അധ്യായം വായിക്കുക.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "ഒരു അധ്യായത്തിന് ശേഷം 🙏 തൊട്ട്, വായിച്ചതിനെക്കുറിച്ച് പ്രാർത്ഥിക്കുക. ഒരു ദിവസം വിട്ടുപോയോ? കുറ്റബോധം വേണ്ട. വീണ്ടും തുറന്നാൽ മതി.",
+"The shortest Gospel: Jesus at work, day by day.": "ഏറ്റവും ചെറിയ സുവിശേഷം: ദിനംപ്രതി പ്രവർത്തിക്കുന്ന യേശു.",
+"Who Jesus is, written so that you may believe.": "യേശു ആരാണ്, നിങ്ങൾ വിശ്വസിക്കേണ്ടതിന് എഴുതിയത്.",
+"The first believers, and the Holy Spirit at work.": "ആദ്യ വിശ്വാസികൾ, പ്രവർത്തിക്കുന്ന പരിശുദ്ധാത്മാവ്.",
+"The good news, explained step by step.": "സുവിശേഷം, പടിപടിയായി വിശദീകരിച്ചത്."
 }

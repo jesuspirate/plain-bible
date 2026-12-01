@@ -1403,5 +1403,16 @@
 "Study": "Etid",
 "Are you sure?": "Ou sèten?",
 "Delete for good": "Efase pou tout tan",
-"Add to a new page": "Ajoute sou yon nouvo paj"
+"Add to a new page": "Ajoute sou yon nouvo paj",
+"Chapters read": "Chapit ou li",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Nan fen yon chapit, montre konbyen chapit nan liv sa a ou li deja. Pa gen badj, e anyen pa fè w sonje.",
+"{n} of {total} chapters of {book} read": "{n} sou {total} chapit nan {book} li",
+"Where to start": "Ki kote pou kòmanse",
+"If you’re new to the Bible": "Si Bib la nouvo pou ou",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Ou pa bezwen yon plan. Si Bib la nouvo pou ou, oswa w ap retounen ladan l, kat liv sa yo se yon bon pòt pou antre. Li yon chapit, nan pwòp rit ou.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Apre yon chapit, peze 🙏 epi priye sou sa ou li a. Ou rate yon jou? Pa gen kilpabilite. Jis ouvri l ankò.",
+"The shortest Gospel: Jesus at work, day by day.": "Levanjil ki pi kout la: Jezi k ap travay, jou apre jou.",
+"Who Jesus is, written so that you may believe.": "Kiyès Jezi ye, ekri pou nou ka kwè.",
+"The first believers, and the Holy Spirit at work.": "Premye kwayan yo, ak Sentespri k ap travay.",
+"The good news, explained step by step.": "Bon nouvèl la, eksplike etap pa etap."
 }

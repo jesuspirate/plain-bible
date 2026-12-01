@@ -1403,5 +1403,16 @@
 "Study": "Studie",
 "Are you sure?": "Weet je het zeker?",
 "Delete for good": "Voorgoed verwijderen",
-"Add to a new page": "Toevoegen aan een nieuwe pagina"
+"Add to a new page": "Toevoegen aan een nieuwe pagina",
+"Chapters read": "Gelezen hoofdstukken",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Aan het eind van een hoofdstuk tonen hoeveel hoofdstukken van dat boek je hebt gelezen. Geen badges, en niets herinnert je eraan.",
+"{n} of {total} chapters of {book} read": "{n} van {total} hoofdstukken van {book} gelezen",
+"Where to start": "Waar begin je",
+"If you’re new to the Bible": "Als de Bijbel nieuw voor je is",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Je hebt geen plan nodig. Is de Bijbel nieuw voor je, of kom je erop terug, dan zijn deze vier boeken een goede ingang. Lees een hoofdstuk, in je eigen tempo.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Tik na een hoofdstuk op 🙏 en bid over wat je las. Een dag gemist? Geen schuldgevoel. Open hem gewoon weer.",
+"The shortest Gospel: Jesus at work, day by day.": "Het kortste evangelie: Jezus aan het werk, dag na dag.",
+"Who Jesus is, written so that you may believe.": "Wie Jezus is, geschreven opdat je gelooft.",
+"The first believers, and the Holy Spirit at work.": "De eerste gelovigen, en de Heilige Geest aan het werk.",
+"The good news, explained step by step.": "Het goede nieuws, stap voor stap uitgelegd."
 }

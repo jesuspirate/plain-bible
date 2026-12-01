@@ -1403,5 +1403,16 @@
 "Study": "ಅಧ್ಯಯನ",
 "Are you sure?": "ನಿಮಗೆ ಖಚಿತವೇ?",
 "Delete for good": "ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ",
-"Add to a new page": "ಹೊಸ ಪುಟಕ್ಕೆ ಸೇರಿಸಿ"
+"Add to a new page": "ಹೊಸ ಪುಟಕ್ಕೆ ಸೇರಿಸಿ",
+"Chapters read": "ಓದಿದ ಅಧ್ಯಾಯಗಳು",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "ಅಧ್ಯಾಯದ ಕೊನೆಯಲ್ಲಿ, ಆ ಪುಸ್ತಕದ ಎಷ್ಟು ಅಧ್ಯಾಯಗಳನ್ನು ನೀವು ಓದಿದ್ದೀರಿ ಎಂದು ತೋರಿಸಿ. ಬ್ಯಾಡ್ಜ್‌ಗಳಿಲ್ಲ, ಏನೂ ನೆನಪಿಸುವುದಿಲ್ಲ.",
+"{n} of {total} chapters of {book} read": "{book}: {total} ಅಧ್ಯಾಯಗಳಲ್ಲಿ {n} ಓದಲಾಗಿದೆ",
+"Where to start": "ಎಲ್ಲಿಂದ ಆರಂಭಿಸಬೇಕು",
+"If you’re new to the Bible": "ಸತ್ಯವೇದ ನಿಮಗೆ ಹೊಸದಾಗಿದ್ದರೆ",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "ನಿಮಗೆ ಯೋಜನೆ ಬೇಕಿಲ್ಲ. ಸತ್ಯವೇದ ನಿಮಗೆ ಹೊಸದಾಗಿದ್ದರೆ, ಅಥವಾ ನೀವು ಮರಳಿ ಬರುತ್ತಿದ್ದರೆ, ಈ ನಾಲ್ಕು ಪುಸ್ತಕಗಳು ಒಳ್ಳೆಯ ಆರಂಭ. ನಿಮ್ಮ ವೇಗದಲ್ಲಿ ಒಂದು ಅಧ್ಯಾಯ ಓದಿ.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "ಒಂದು ಅಧ್ಯಾಯದ ನಂತರ 🙏 ಒತ್ತಿ, ಓದಿದ್ದರ ಕುರಿತು ಪ್ರಾರ್ಥಿಸಿ. ಒಂದು ದಿನ ತಪ್ಪಿತೇ? ಅಪರಾಧಭಾವ ಬೇಡ. ಮತ್ತೆ ತೆರೆಯಿರಿ ಸಾಕು.",
+"The shortest Gospel: Jesus at work, day by day.": "ಅತಿ ಚಿಕ್ಕ ಸುವಾರ್ತೆ: ದಿನದಿನವೂ ಕಾರ್ಯದಲ್ಲಿರುವ ಯೇಸು.",
+"Who Jesus is, written so that you may believe.": "ಯೇಸು ಯಾರು, ನೀವು ನಂಬುವಂತೆ ಬರೆಯಲಾಗಿದೆ.",
+"The first believers, and the Holy Spirit at work.": "ಮೊದಲ ವಿಶ್ವಾಸಿಗಳು, ಕಾರ್ಯದಲ್ಲಿರುವ ಪವಿತ್ರಾತ್ಮ.",
+"The good news, explained step by step.": "ಸುವಾರ್ತೆ, ಹಂತ ಹಂತವಾಗಿ ವಿವರಿಸಲಾಗಿದೆ."
 }

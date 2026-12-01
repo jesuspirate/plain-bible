@@ -4,6 +4,7 @@
 import { startAuthentication, startRegistration, WebAuthnAbortService } from '@simplewebauthn/browser'
 import { mergeMark, Marks, upgrade } from './marks'
 import { Days, mergeDays } from './streaks'
+import { mergeRead, readKey, type ReadChapters } from './readChapters'
 import { PRF_SALT } from './prayerCrypto'
 import { currentLang, t } from '../i18n'
 import { newerPlace, parseSynced, type SyncedPlace } from './place'
@@ -19,6 +20,8 @@ export interface SyncDoc {
   settingsT: SettingsT
   /** the days you read and prayed, for streaks (see streaks.ts) */
   days?: Days
+  /** the chapters you've read, book by book (see readChapters.ts) */
+  read?: ReadChapters
   /** where you last read, on whichever device read last (see place.ts) */
   place?: SyncedPlace
 }
@@ -53,7 +56,8 @@ export function mergeDocs(a: SyncDoc, b: SyncDoc | null | undefined): SyncDoc {
     settingsT[k] = useB ? tb : ta
   }
   const place = newerPlace(parseSynced(a.place), parseSynced(b.place))
-  return { v: 1, marks, settings, settingsT, days: mergeDays(a.days, b.days), ...(place ? { place } : {}) }
+  const read = mergeRead(a.read, b.read)
+  return { v: 1, marks, settings, settingsT, days: mergeDays(a.days, b.days), ...(Object.keys(read).length ? { read } : {}), ...(place ? { place } : {}) }
 }
 
 /** Stable text for comparing documents without caring about key order. */
@@ -66,7 +70,10 @@ export function docKey(d: SyncDoc) {
   const settings = Object.keys(d.settings ?? {}).sort().map(k => [k, d.settings[k], changedAt(d.settingsT, k)])
   const days = Object.keys(d.days ?? {}).sort().map(k => [k, d.days![k]])
   const p = parseSynced(d.place)
-  return JSON.stringify(p ? [marks, settings, days, [p.book, p.chapter, p.verse, p.version ?? '', p.t, p.dev, p.on, p.s ? [p.s.q, p.s.base, p.s.picked?.join() ?? '', p.s.at] : '']] : [marks, settings, days])
+  const key = JSON.stringify(p ? [marks, settings, days, [p.book, p.chapter, p.verse, p.version ?? '', p.t, p.dev, p.on, p.s ? [p.s.q, p.s.base, p.s.picked?.join() ?? '', p.s.at] : '']] : [marks, settings, days])
+  // Added later: a document with no chapters read keeps the key it had.
+  const read = readKey(d.read)
+  return read ? key + '|' + read : key
 }
 
 // ---------------------------------------------------------------------------

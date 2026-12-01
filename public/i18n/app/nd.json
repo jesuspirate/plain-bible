@@ -1403,5 +1403,16 @@
 "Study": "Ukufunda",
 "Are you sure?": "Uqinisekile?",
 "Delete for good": "Sula unomphela",
-"Add to a new page": "Engeza ekhasini elitsha"
+"Add to a new page": "Engeza ekhasini elitsha",
+"Chapters read": "Izahluko ezifundiweyo",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Ekupheleni kwesahluko, tshengisa ukuthi sewufunde izahluko ezingaki zalelo bhuku. Akulamabheji, njalo akulalutho olukukhumbuzayo.",
+"{n} of {total} chapters of {book} read": "Izahluko ezingu-{n} kwezingu-{total} zika{book} sezifundiwe",
+"Where to start": "Ungaqala ngaphi",
+"If you’re new to the Bible": "Nxa iBhayibhili intsha kuwe",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Kawudingi uhlelo. Nxa iBhayibhili intsha kuwe, kumbe ubuyela kuyo, lezi zingwalo ezine ziyisango elihle. Bala isahluko esisodwa, ngejubane lakho.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Emva kwesahluko, thinta u-🙏 ukhuleke ngalokho okubalileyo. Uphuthe usuku? Akulacala. Vula njalo nje.",
+"The shortest Gospel: Jesus at work, day by day.": "IVangeli elifitshane kakhulu: UJesu esebenza, insuku ngensuku.",
+"Who Jesus is, written so that you may believe.": "Ukuthi ungubani uJesu, kwabhalwa ukuze likholwe.",
+"The first believers, and the Holy Spirit at work.": "Abakholwayo bokuqala, loMoya oNgcwele esebenza.",
+"The good news, explained step by step.": "Izindaba ezinhle, zichasiswe isinyathelo ngesinyathelo."
 }

@@ -1403,5 +1403,16 @@
 "Study": "Ọmụmụ",
 "Are you sure?": "Ị ji n’aka?",
 "Delete for good": "Hichapụ kpamkpam",
-"Add to a new page": "Tinye na peeji ọhụrụ"
+"Add to a new page": "Tinye na peeji ọhụrụ",
+"Chapters read": "Isi ndị a gụrụ",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "N'ọgwụgwụ isi, gosi ole isi nke akwụkwọ ahụ ị gụrụ. Enweghị baajị, ọ dịghịkwa ihe na-echetara gị.",
+"{n} of {total} chapters of {book} read": "Agụọla isi {n} n'ime {total} nke {book}",
+"Where to start": "Ebe ị ga-amalite",
+"If you’re new to the Bible": "Ọ bụrụ na Baịbụl dị gị ọhụrụ",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Ịchọghị atụmatụ. Ọ bụrụ na Baịbụl dị gị ọhụrụ, ma ọ bụ na ị na-alaghachi na ya, akwụkwọ anọ ndị a bụ ọnụ ụzọ dị mma. Gụọ otu isi, n'ụzọ gị.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Mgbe otu isi gasịrị, pịa 🙏 ma kpee ekpere banyere ihe ị gụrụ. Ụbọchị gafere gị? Enweghị ikpe ọmụma. Naanị meghee ya ọzọ.",
+"The shortest Gospel: Jesus at work, day by day.": "Oziọma kachasị mkpụmkpụ: Jizọs na-arụ ọrụ, kwa ụbọchị.",
+"Who Jesus is, written so that you may believe.": "Onye Jizọs bụ, e dere ya ka unu wee kwere.",
+"The first believers, and the Holy Spirit at work.": "Ndị kwere ekwe mbụ, na Mmụọ Nsọ na-arụ ọrụ.",
+"The good news, explained step by step.": "Oziọma, a kọwara nzọụkwụ nzọụkwụ."
 }

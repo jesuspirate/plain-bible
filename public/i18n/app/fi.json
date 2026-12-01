@@ -1403,5 +1403,16 @@
 "Study": "Opiskelu",
 "Are you sure?": "Oletko varma?",
 "Delete for good": "Poista lopullisesti",
-"Add to a new page": "Lisää uudelle sivulle"
+"Add to a new page": "Lisää uudelle sivulle",
+"Chapters read": "Luetut luvut",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Näytä luvun lopussa, montako tämän kirjan lukua olet lukenut. Ei merkkejä, eikä mikään muistuta.",
+"{n} of {total} chapters of {book} read": "{book}: {n}/{total} lukua luettu",
+"Where to start": "Mistä aloittaa",
+"If you’re new to the Bible": "Jos Raamattu on sinulle uusi",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Et tarvitse suunnitelmaa. Jos Raamattu on sinulle uusi tai palaat sen pariin, nämä neljä kirjaa ovat hyvä alku. Lue luku kerrallaan, omaan tahtiisi.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Napauta luvun jälkeen 🙏 ja rukoile lukemastasi. Jäikö päivä väliin? Ei syyllisyyttä. Avaa se vain uudelleen.",
+"The shortest Gospel: Jesus at work, day by day.": "Lyhin evankeliumi: Jeesus työssä päivä päivältä.",
+"Who Jesus is, written so that you may believe.": "Kuka Jeesus on, kirjoitettu, että uskoisit.",
+"The first believers, and the Holy Spirit at work.": "Ensimmäiset uskovat ja Pyhä Henki työssä.",
+"The good news, explained step by step.": "Hyvä uutinen, selitetty askel askeleelta."
 }

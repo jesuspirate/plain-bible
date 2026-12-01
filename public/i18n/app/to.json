@@ -1403,5 +1403,16 @@
 "Study": "Ako",
 "Are you sure?": "ʻOku ke fakapapauʻi?",
 "Delete for good": "Tamateʻi ʻo taʻengata",
-"Add to a new page": "Tānaki ki ha peesi foʻou"
+"Add to a new page": "Tānaki ki ha peesi foʻou",
+"Chapters read": "Ngaahi vahe kuo lau",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "ʻI he ngataʻanga ʻo ha vahe, fakahaaʻi pe ko e vahe ʻe fiha ʻo e tohi ko iá kuó ke lau. ʻIkai ha mataʻitohi, pea ʻikai ha meʻa ʻe fakamanatu atu.",
+"{n} of {total} chapters of {book} read": "Vahe ʻe {n} mei he {total} ʻo {book} kuo lau",
+"Where to start": "Kamata ʻi fē",
+"If you’re new to the Bible": "Kapau ʻoku foʻou kiate koe ʻa e Tohitapu",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "ʻOku ʻikai te ke fiemaʻu ha palani. Kapau ʻoku foʻou kiate koe ʻa e Tohitapu, pe ʻokú ke foki ki ai, ko e ngaahi tohi ʻe fā ko ʻeni ko ha matapā lelei. Lau ha vahe ʻe taha, ʻi hoʻo vave pē ʻaʻau.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Hili ha vahe, tā ʻa e 🙏 pea lotu ʻo kau ki he meʻa naʻá ke lau. Naʻe mole ha ʻaho? ʻIkai ha halaia. Toe fakaava pē.",
+"The shortest Gospel: Jesus at work, day by day.": "Ko e Kosipeli nounou taha: Ko Sīsū ʻoku ngāue, ʻaho kotoa pē.",
+"Who Jesus is, written so that you may believe.": "Ko hai ʻa Sīsū, naʻe tohi koeʻuhi ke mou tui.",
+"The first believers, and the Holy Spirit at work.": "Ko e kau tui ʻuluaki, mo e Laumālie Māʻoniʻoni ʻoku ngāue.",
+"The good news, explained step by step.": "Ko e ongoongo lelei, kuo fakamatalaʻi ʻi he sitepu taki taha."
 }

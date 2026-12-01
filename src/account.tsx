@@ -10,6 +10,7 @@ import {
 } from './lib/sync'
 import { Settings, useApp } from './state'
 import { addDays, DAYS_EVENT, loadDays } from './lib/streaks'
+import { addRead, loadRead, READ_EVENT } from './lib/readChapters'
 import { latestPlace, ownPlace, PLACE_EVENT, takePlace } from './lib/place'
 import { DeviceLink, PasteMove } from './move'
 import { EnterDeviceCode } from './devicecode'
@@ -62,7 +63,7 @@ export function useSync(marks: Marks, setMarksState: (fn: (m: Marks) => Marks) =
   const running = useRef(false), again = useRef(false)
   const setAccount = (a: Account | null) => { saveAccount(a); setAccountState(a) }
   const localDoc = (): SyncDoc | null => latest.current.settings
-    ? { v: 1, marks: latest.current.marks, settings: latest.current.settings as unknown as Record<string, unknown>, settingsT: loadSettingsT(), days: loadDays(), ...(latestPlace() ? { place: latestPlace() } : {}) }
+    ? { v: 1, marks: latest.current.marks, settings: latest.current.settings as unknown as Record<string, unknown>, settingsT: loadSettingsT(), days: loadDays(), ...(Object.keys(loadRead()).length ? { read: loadRead() } : {}), ...(latestPlace() ? { place: latestPlace() } : {}) }
     : null
 
   // What this device last sent: if, after a sync, what's here still doesn't
@@ -88,6 +89,7 @@ export function useSync(marks: Marks, setMarksState: (fn: (m: Marks) => Marks) =
       // Merge again with the current state, in case something changed while syncing.
       setMarksState(cur => { const m = mergeDocs({ ...doc, marks: cur }, doc).marks; saveMarks(m); return m })
       addDays(doc.days)
+      addRead(doc.read)
       takePlace(doc.place)
       // A setting changed here while the sync was on its way (say, the theme
       // tapped) is newer than what came back: keep it, and send it next time.
@@ -144,8 +146,8 @@ export function useSync(marks: Marks, setMarksState: (fn: (m: Marks) => Marks) =
       clearTimeout(timer)
       timer = window.setTimeout(() => { if (unsent()) auto() }, 2000)
     }
-    addEventListener(DAYS_EVENT, on)
-    return () => { clearTimeout(timer); removeEventListener(DAYS_EVENT, on) }
+    addEventListener(DAYS_EVENT, on); addEventListener(READ_EVENT, on)
+    return () => { clearTimeout(timer); removeEventListener(DAYS_EVENT, on); removeEventListener(READ_EVENT, on) }
   }, [])
 
   // And when the place you read moves: soon after a new chapter, and once a

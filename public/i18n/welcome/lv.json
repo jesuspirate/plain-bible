@@ -38,7 +38,7 @@
 "readingH": "Veidota lasīšanai",
 "readingP": "Seši fonti, viens no tiem veidots vājredzīgajiem. Teksts tik liels, cik vajag, un pogas, kurām nevar netrāpīt. Velciet, lai pāršķirtu nodaļu. Gaišs, Sēpija vai Tumšs, kā šī lapa.",
 "notH": "Un kā tajā nav",
-"nots": "<li>Nav lasīšanas plānu. Nav dienas pārdomu. Nekā „atlasīta jums”.</li>\n          <li>Nav reklāmu. Nav izsekošanas. Nav sīkdatņu.</li>\n          <li>Nav maksas sienas. Nekas nav bloķēts.</li>\n          <li>Konts nav vajadzīgs. Pierakstieties tikai tad, ja vēlaties sinhronizēt.</li>",
+"nots": "<li>Nav lasīšanas plānu. Nav dienas pārdomu. Nekā „atlasīta jums”.</li><li>Bez vainas apziņas, ja izlaižat dienu. Vienkārši atveriet to.</li><li>Nav reklāmu. Nav izsekošanas. Nav sīkdatņu.</li><li>Nav maksas sienas. Nekas nav bloķēts.</li><li>Konts nav vajadzīgs. Pierakstieties tikai tad, ja vēlaties sinhronizēt.</li>",
 "free": "My Quiet Bible ir bez maksas un tāda arī paliks. Ja tā jums palīdz, varat <a href=\"../support/\">palīdzēt uzturēt lampu degošu</a>. Nekas nekad no tā nebūs atkarīgs.",
 "installSub": "Tad tā atveras pa visu ekrānu kā jebkura cita lietotne, atceras, kur palikāt, un darbojas bez savienojuma.",
 "installSubComputer": "Tad tā atveras savā logā kā jebkura cita lietotne, atceras, kur palikāt, un darbojas bez savienojuma.",
@@ -71,7 +71,7 @@
 "shareW": "Dalieties",
 "shareP": "ar savām lūgšanām, kad vēlaties, ar dažiem tuviem cilvēkiem.",
 "repeatW": "Atkārtojiet",
-"repeatP": "rīt. Tā atceras, kur palikāt, un cik dienas pēc kārtas.",
+"repeatP": "rīt. Tā atveras tur, kur palikāt.",
 "mtip": "Pieskarieties, lai lūgtu",
 "spotsLabel": "Lūgt un dalīties",
 "prayH": "Lūdziet ar vienu pogu",
@@ -92,5 +92,7 @@
 "macStore": "Mac datorā:",
 "msStore": "{svg}<span><small>Iegūstiet no</small> Microsoft Store</span>",
 "orZap": "Vai no Zapstore, lietotņu veikala bez Google:",
-"zapStore": "{svg}<span><small>Iegūstiet no</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Iegūstiet no</small> Zapstore</span>",
+"continue": "Lasīt tālāk",
+"floatContinue": "{svg}Lasīt tālāk"
 }

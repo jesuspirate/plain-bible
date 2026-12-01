@@ -38,7 +38,7 @@
 "readingH": "Olos ne somo",
 "readingP": "Kit ndiko auchiel, achiel olos ne joma wengegi ok neno maber. Ndiko maduong’ kaka idwaro, kod button ma ok inyal keth. Rieny mondo iloki sula. Ler, Sepia kata Mudho, kaka wech ni.",
 "notH": "Kod gik ma onge",
-"nots": "<li>Onge chenro mag somo. Onge puonj mag pile. Onge gima ng’ato oseyieroni.</li>\n          <li>Onge matangazo. Onge luwo bang’i. Onge cookies.</li>\n          <li>Onge chudo. Onge gima olor.</li>\n          <li>Ok idwar akaunt. Donj mana ka idwaro riwo.</li>",
+"nots": "<li>Onge chenro mag somo. Onge puonj mag pile. Onge gima ng’ato oseyieroni.</li><li>Onge kuyo ka odiechieng' moro okalo. Mana yawe.</li><li>Onge matangazo. Onge luwo bang’i. Onge cookies.</li><li>Onge chudo. Onge gima olor.</li><li>Ok idwar akaunt. Donj mana ka idwaro riwo.</li>",
 "free": "My Quiet Bible en nono, kendo biro bedo nono nyaka chieng’. Ka konyi, inyalo <a href=\"../support/\">konyo mondo taa osik kamaliel</a>. Onge gima biro ng’adore kuom mano.",
 "installSub": "Eka yawore e skrin duto kaka app moro amora, paro kama ni iye, kendo tiyo ka onge intanet.",
 "installSubComputer": "Eka yawore e dirisa mare kaka app moro amora, paro kama ni iye, kendo tiyo ka onge intanet.",
@@ -71,7 +71,7 @@
 "shareW": "Pog",
 "shareP": "lemo mari, ka idwaro, gi ji manok machiegni kodi.",
 "repeatW": "Tim kamano kendo",
-"repeatP": "kiny. Paro kama ni iye, kod ndalo maluwore.",
+"repeatP": "kiny. Yawore kama ne ichung'e.",
 "mtip": "Mul mondo ilam",
 "spotsLabel": "Lam kendo ipog",
 "prayH": "Lam gi button achiel",
@@ -92,5 +92,7 @@
 "macStore": "E Mac:",
 "msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
 "orZap": "Kata koa e Zapstore, duka mar app ma onge Google:",
-"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>"
+"zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>",
+"continue": "Dhi nyime gi somo",
+"floatContinue": "{svg}Dhi nyime gi somo"
 }

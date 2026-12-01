@@ -1513,5 +1513,16 @@
 "Study": "Nauka",
 "Are you sure?": "Na pewno?",
 "Delete for good": "Usuń na zawsze",
-"Add to a new page": "Dodaj na nowej stronie"
+"Add to a new page": "Dodaj na nowej stronie",
+"Chapters read": "Przeczytane rozdziały",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Na końcu rozdziału pokaż, ile rozdziałów tej księgi przeczytano. Bez odznak i bez przypomnień.",
+"{n} of {total} chapters of {book} read": "Przeczytane rozdziały księgi {book}: {n} z {total}",
+"Where to start": "Od czego zacząć",
+"If you’re new to the Bible": "Jeśli Biblia jest dla ciebie nowa",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Plan nie jest potrzebny. Jeśli Biblia jest dla ciebie nowa albo do niej wracasz, te cztery księgi są dobrym początkiem. Czytaj po rozdziale, we własnym tempie.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Po rozdziale dotknij 🙏 i pomódl się o tym, co przeczytałeś. Opuszczony dzień? Bez poczucia winy. Po prostu otwórz ją znowu.",
+"The shortest Gospel: Jesus at work, day by day.": "Najkrótsza Ewangelia: Jezus w działaniu, dzień po dniu.",
+"Who Jesus is, written so that you may believe.": "Kim jest Jezus, napisane, abyście uwierzyli.",
+"The first believers, and the Holy Spirit at work.": "Pierwsi wierzący i Duch Święty w działaniu.",
+"The good news, explained step by step.": "Dobra nowina, wyjaśniona krok po kroku."
 }

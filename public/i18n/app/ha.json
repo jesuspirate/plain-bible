@@ -1403,5 +1403,16 @@
 "Study": "Nazari",
 "Are you sure?": "Ka tabbata?",
 "Delete for good": "Share har abada",
-"Add to a new page": "Ƙara a sabon shafi"
+"Add to a new page": "Ƙara a sabon shafi",
+"Chapters read": "Surorin da aka karanta",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "A ƙarshen sura, a nuna surori nawa na wannan littafi kuka karanta. Babu lamba, kuma babu abin da zai tunatar da ku.",
+"{n} of {total} chapters of {book} read": "An karanta surori {n} cikin {total} na {book}",
+"Where to start": "Inda za a fara",
+"If you’re new to the Bible": "Idan Littafi Mai Tsarki sabo ne gare ku",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Ba ku buƙatar tsari. Idan Littafi Mai Tsarki sabo ne gare ku, ko kuna komawa gare shi, waɗannan littattafai huɗu ƙofa ce mai kyau. Ku karanta sura ɗaya, a hankalinku.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Bayan sura ɗaya, taɓa 🙏 ku yi addu'a game da abin da kuka karanta. Kun rasa kwana ɗaya? Babu laifi. Ku sake buɗe shi kawai.",
+"The shortest Gospel: Jesus at work, day by day.": "Bishara mafi gajarta: Yesu yana aiki, kowace rana.",
+"Who Jesus is, written so that you may believe.": "Wanene Yesu, an rubuta domin ku ba da gaskiya.",
+"The first believers, and the Holy Spirit at work.": "Masu bi na farko, da Ruhu Mai Tsarki yana aiki.",
+"The good news, explained step by step.": "Labari mai daɗi, an bayyana shi mataki-mataki."
 }

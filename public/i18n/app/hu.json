@@ -1403,5 +1403,16 @@
 "Study": "Tanulmány",
 "Are you sure?": "Biztos vagy benne?",
 "Delete for good": "Végleges törlés",
-"Add to a new page": "Hozzáadás új oldalhoz"
+"Add to a new page": "Hozzáadás új oldalhoz",
+"Chapters read": "Elolvasott fejezetek",
+"At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.": "Egy fejezet végén megmutatja, hány fejezetet olvasott el a könyvből. Nincsenek jelvények, és semmi sem emlékezteti.",
+"{n} of {total} chapters of {book} read": "{book}: {total} fejezetből {n} elolvasva",
+"Where to start": "Hol kezdjem",
+"If you’re new to the Bible": "Ha új Önnek a Biblia",
+"You don’t need a plan. If you’re new to the Bible, or coming back to it, these four books are a good way in. Read a chapter, at your own pace.": "Nem kell terv. Ha új Önnek a Biblia, vagy visszatér hozzá, ez a négy könyv jó kezdet. Olvasson egy fejezetet, a saját tempójában.",
+"After a chapter, tap 🙏 and pray about what you read. Missed a day? No guilt. Just open it again.": "Egy fejezet után koppintson a 🙏 gombra, és imádkozzon arról, amit olvasott. Kimaradt egy nap? Semmi bűntudat. Csak nyissa meg újra.",
+"The shortest Gospel: Jesus at work, day by day.": "A legrövidebb evangélium: Jézus munkában, napról napra.",
+"Who Jesus is, written so that you may believe.": "Ki Jézus, megírva, hogy higgyetek.",
+"The first believers, and the Holy Spirit at work.": "Az első hívők, és a Szentlélek munkában.",
+"The good news, explained step by step.": "Az örömhír, lépésről lépésre elmagyarázva."
 }
