@@ -127,7 +127,7 @@ export function leaf(box: HTMLElement, from: HTMLElement, k: number, dir: 1 | -1
   // in the air comes toward you, so its free edge grows a little and its top
   // and bottom slant, as paper's do. (Set here, on the turning page's own
   // parent: one level further up it does nothing.)
-  const PERSPECTIVE = Math.max(2400, pw * 7)
+  const PERSPECTIVE = Math.max(1600, pw * 7)
   layer.style.perspective = `${PERSPECTIVE}px`
   // The page that stays still: the left one going on, the right one going back.
   const still = pane(from, dir === 1 ? 2 * k : 2 * k + 1, pw, dir === 1 ? 'left' : 'right')
@@ -252,14 +252,16 @@ export function leaf(box: HTMLElement, from: HTMLElement, k: number, dir: 1 | -1
         // higher the edge stands, short and dark as it nears the book. Going
         // on it trails the lifting page; going back it runs ahead of the
         // landing one.
-        // It begins just under the page, never outside it: over on the
-        // left the page covers it all, and the few pixels that showed
-        // beyond the page's edge there were a dark line down the left page.
-        ...fade(cast, steps(t => ({ transform: band(edge(t) - 3, high(t) * .4 + 10), opacity: edge(t) <= 0 ? 0 : air(t) * smooth(0, .22, up(t)) * (1 - .5 * up(t)) }))),
+        // It begins just under the page, never outside it: the few pixels
+        // that showed beyond the page's edge, once it was over on the left,
+        // were a dark line down the left page. Over there the page still
+        // keeps the lamp off the right page for a moment, so the shadow
+        // begins at the spine, and draws back to it as the page comes down.
+        ...fade(cast, steps(t => { const from = Math.max(0, edge(t) - 3), wide = Math.max(0, edge(t) + high(t) * .4 + 10 - from); return { transform: band(from, wide), opacity: wide < 1 ? 0 : air(t) * smooth(0, .22, up(t)) * (1 - .5 * up(t)) } })),
         // And on the lamp's side of the edge, only the dusk under a page
         // that keeps the room's light off the one below: close and dark
         // when the edge is low, wide and faint when it stands high.
-        ...fade(near, steps(t => ({ transform: band(edge(t) + 3, -(high(t) * .2 + 10)), opacity: edge(t) >= 0 ? 0 : air(t) * smooth(0, .18, up(t)) * (1 - .72 * up(t)) * .8 }))),
+        ...fade(near, steps(t => ({ transform: band(edge(t) + 3, -(high(t) * .2 + 10)), opacity: edge(t) > -1 ? 0 : air(t) * smooth(0, .18, up(t)) * (1 - .72 * up(t)) * .8 }))),
       ]
       // The copy of the page being landed on goes away just before the
       // turning page lies on it (by then all but its outer margin is
