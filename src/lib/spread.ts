@@ -252,11 +252,14 @@ export function leaf(box: HTMLElement, from: HTMLElement, k: number, dir: 1 | -1
         // higher the edge stands, short and dark as it nears the book. Going
         // on it trails the lifting page; going back it runs ahead of the
         // landing one.
-        ...fade(cast, steps(t => ({ transform: band(edge(t) - 3, high(t) * .4 + 10), opacity: air(t) * smooth(0, .22, up(t)) * (1 - .5 * up(t)) }))),
+        // It begins just under the page, never outside it: over on the
+        // left the page covers it all, and the few pixels that showed
+        // beyond the page's edge there were a dark line down the left page.
+        ...fade(cast, steps(t => ({ transform: band(edge(t) - 3, high(t) * .4 + 10), opacity: edge(t) <= 0 ? 0 : air(t) * smooth(0, .22, up(t)) * (1 - .5 * up(t)) }))),
         // And on the lamp's side of the edge, only the dusk under a page
         // that keeps the room's light off the one below: close and dark
         // when the edge is low, wide and faint when it stands high.
-        ...fade(near, steps(t => ({ transform: band(edge(t) + 3, -(high(t) * .2 + 10)), opacity: air(t) * smooth(0, .18, up(t)) * (1 - .72 * up(t)) }))),
+        ...fade(near, steps(t => ({ transform: band(edge(t) + 3, -(high(t) * .2 + 10)), opacity: edge(t) >= 0 ? 0 : air(t) * smooth(0, .18, up(t)) * (1 - .72 * up(t)) * .8 }))),
       ]
       // The copy of the page being landed on goes away just before the
       // turning page lies on it (by then all but its outer margin is
