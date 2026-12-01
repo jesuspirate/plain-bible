@@ -1340,6 +1340,8 @@ article.chapter.spread {
   column-count: 2; column-gap: calc(2 * var(--pp)); column-fill: auto;
   orphans: 2; widows: 2;
 }
+/* The pages of the book are one layer that slides two pages at a time (reader toSheet), drawn once and kept, so a page turning back uncovers pages already drawn. */
+:not(.leaf-pane) > article.chapter.spread > .spread-flow { will-change: transform; }
 .spread-flow > .chapter-title { margin: .1em 0 .7em; padding: 0; }
 .spread-flow .ct-num { font-size: 1.6em; }
 .spread-flow .verse { scroll-margin: 0; }

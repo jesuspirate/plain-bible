@@ -535,7 +535,11 @@ export function Reader({ route }: { route: Route }) {
     const pw = pageWidth(a)
     k = Math.max(0, Math.min(k, sheetsOf(f, pw) - 1))
     sheet.current = k
-    f.style.transform = k ? `translateX(${-k * 2 * pw}px)` : ''
+    // Always a transform, even on the first pages: the pages stay one layer
+    // that simply slides. Taking it away on the first pages made Safari
+    // draw them all again from nothing, so turning back to the start of a
+    // chapter showed a blank page under the turning one, its heading last.
+    f.style.transform = `translateX(${-k * 2 * pw}px)`
     setTimeout(markPray, 400)
     const v = firstVerseOn(f, k, pw)
     startVerse.current = 0
