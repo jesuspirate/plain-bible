@@ -211,6 +211,14 @@ export function leaf(box: HTMLElement, from: HTMLElement, k: number, dir: 1 | -1
         shown.animate([{ opacity: 1 }, { opacity: 1, offset: .5 }, { opacity: 0, offset: .5 }, { opacity: 0 }], opts),
         hidden.animate([{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1, offset: .5 }, { opacity: 1 }], opts),
       )
+      // The words on the page in the air fade as it stands up, and come back
+      // as it lies down: seen at a steep angle they were squeezed into tall,
+      // thin letters that seemed to jump about over the middle of the book.
+      // The paper still turns; only its words rest while it is on its edge.
+      const words = (pane: Element) => pane.querySelector<HTMLElement>('article')
+      const sw = words(shown), hw = words(hidden)
+      if (sw) runs.push(sw.animate([{ opacity: 1 }, { opacity: 1, offset: .12 }, { opacity: 0, offset: .36 }, { opacity: 0 }], opts))
+      if (hw) runs.push(hw.animate([{ opacity: 0 }, { opacity: 0, offset: .64 }, { opacity: 1, offset: .88 }, { opacity: 1 }], opts))
       return new Promise<void>(done => {
         // iPhone and iPad can leave an animation frozen (Low Power Mode, the
         // app put away); it lands anyway a little after it should have.
