@@ -1370,6 +1370,8 @@ body.selecting .spread-turn { display: none; }
 .leaf .leaf-pane > .leaf-shade, .leaf .leaf-pane > .leaf-deep { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 /* So are the page's words: moved along the chapter, they are a layer too (and lib/spread fades each side out as it turns away, for Safari). */
 .leaf .leaf-pane > article.chapter.spread, .leaf .leaf-pane .spread-flow { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+/* The faint 🙏 on a copy of the page is already there, as on the page itself: it doesn't fade in again as a turn begins. */
+.leaf-layer .vt::after { animation: none !important; }
 .leaf .leaf-pane.back { transform: rotateY(180deg); border-radius: 8px 0 0 8px; }
 /* The fold down the middle, where the two pages meet: one strip lying over
    the book and over a page as it turns, which is never redrawn. (Drawn on

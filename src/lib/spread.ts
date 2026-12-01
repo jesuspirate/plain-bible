@@ -131,6 +131,11 @@ export function leaf(box: HTMLElement, from: HTMLElement, k: number, dir: 1 | -1
   const shown = pane(from, dir === 1 ? 2 * k + 1 : 2 * k, pw, 'right', dir === 1 ? 'front' : 'back', true)
   let hidden = document.createElement('div')
   hidden.className = `leaf-pane right ${dir === 1 ? 'back' : 'front'}`
+  // The side facing down is not there at all until the page stands on its
+  // edge (turn fades it in). Safari can draw a side that faces away straight
+  // through the page: going back, the page waits on the left, turned over,
+  // and its other side (the page before) showed through it, mirrored.
+  hidden.style.opacity = '0'
   sheet.append(shown, hidden)
   if (dir === -1) sheet.style.transform = 'rotateY(-180deg)'
   layer.append(sheet)
@@ -146,6 +151,7 @@ export function leaf(box: HTMLElement, from: HTMLElement, k: number, dir: 1 | -1
   return {
     fill(copy, page) {
       const p = pane(copy, page, pw, 'right', dir === 1 ? 'back' : 'front', true)
+      p.style.opacity = '0'
       hidden.replaceWith(p)
       hidden = p
     },
