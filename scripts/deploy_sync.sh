@@ -16,6 +16,9 @@ npm ci --silent >&2
 if [ "$DB" != plain-bible-sync ]; then
   sed -i "s/^name = .*/name = \"$DB\"/; s/^database_name = .*/database_name = \"$DB\"/" wrangler.toml
   [ -n "${SYNC_ORIGINS:-}" ] && sed -i "s|^ORIGINS = .*|ORIGINS = \"$SYNC_ORIGINS\"|" wrangler.toml
+  # Only the real service starts the daily posts (and the free plan allows
+  # few timers per account).
+  sed -i '/^\[triggers\]/,/^crons/d' wrangler.toml
 fi
 
 db_id() { npx wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s).find(d=>d.name===process.argv[1]);process.stdout.write(r?r.uuid:"")})' "$DB"; }
@@ -78,6 +81,11 @@ fi
 if [ -n "${APNS_KEY_ID:-}" ] && [ -n "${APNS_KEY_P8:-}" ]; then
   printf '%s' "$APNS_KEY_ID" | npx wrangler secret put APNS_KEY_ID >&2
   printf '%s' "$APNS_KEY_P8" | npx wrangler secret put APNS_KEY_P8 >&2
+fi
+# The daily verse on X at 6:30 AM sharp: on once SOCIAL_DISPATCH_TOKEN is a
+# repository secret (real service only).
+if [ "$DB" = plain-bible-sync ] && [ -n "${SOCIAL_DISPATCH_TOKEN:-}" ]; then
+  printf '%s' "$SOCIAL_DISPATCH_TOKEN" | npx wrangler secret put SOCIAL_DISPATCH_TOKEN >&2
 fi
 # Notifications for circles: the service's own key (VAPID), made here once
 # and kept only as a Worker secret. Never changed after, or every phone
