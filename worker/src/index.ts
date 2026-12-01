@@ -2,6 +2,7 @@
 // email, and one small JSON document per account (highlights, bookmarks,
 // settings). No passwords, no tracking, and email addresses are never
 // stored, only a fingerprint of them. The app works fully without it.
+import { startDailyPost } from './daily'
 import { originAllowed } from './origins'
 import {
   generateAuthenticationOptions, generateRegistrationOptions,
@@ -42,6 +43,11 @@ export interface Env {
    *  that account's bookmarks under its title, a new one each time. Only that
    *  one account is ever read. */
   STATS_EMAIL?: string
+  /** The daily verse on X starts at 6:30 AM New York time when set: a
+   *  GitHub fine-grained token for jesuspirate/plain-bible with only
+   *  "Actions: read and write", used to start the posting job (see
+   *  wrangler.toml [triggers] and .github/workflows/social.yml). */
+  SOCIAL_DISPATCH_TOKEN?: string
   /** Recorded Bible readings the app serves itself (/audio/…), when the
    *  account has R2 storage (scripts/deploy_sync.sh). Verse pictures for
    *  shared links' cards live there too, under cards/ (card.ts). */
@@ -2274,5 +2280,8 @@ export default {
     }
     for (const [k, v] of Object.entries(headers)) res.headers.set(k, v)
     return res
+  },
+  async scheduled(event: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(startDailyPost(env, new Date(event.scheduledTime)))
   },
 }

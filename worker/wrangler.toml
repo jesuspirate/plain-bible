@@ -32,3 +32,11 @@ migrations_dir = "migrations"
 [[r2_buckets]]
 binding = "AUDIO"
 bucket_name = "plain-bible-audio"
+
+# The daily verse on X at 6:30 AM New York time, sharp: GitHub's own
+# schedule often starts hours late, so this Worker starts the posting job
+# (.github/workflows/social.yml) itself. Two times because New York moves
+# between UTC-5 and UTC-4; the Worker acts only on the one that is 6:30
+# there. Off until SOCIAL_DISPATCH_TOKEN is set. Test services drop this.
+[triggers]
+crons = ["30 10 * * *", "30 11 * * *"]

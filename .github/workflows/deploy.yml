@@ -60,6 +60,7 @@ jobs:
           REPORT_EMAIL: ${{ secrets.REPORT_EMAIL }}
           APNS_KEY_ID: ${{ secrets.APNS_KEY_ID }}
           APNS_KEY_P8: ${{ secrets.APNS_KEY_P8 }}
+          SOCIAL_DISPATCH_TOKEN: ${{ secrets.SOCIAL_DISPATCH_TOKEN }}
         run: bash scripts/deploy_sync.sh >> "$GITHUB_ENV"
       # The test site (scripts/deploy_test_site.sh): a pull request gets its
       # own test sync service first, so the build below talks to that one and
