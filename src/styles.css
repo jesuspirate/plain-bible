@@ -1288,6 +1288,13 @@ button.link.dc-or { display: block; margin: 4px 0 8px; padding: 6px 0; font-size
     background: var(--surface); border-radius: 8px; box-shadow: 0 1px 2px rgba(60,40,10,.08), 0 12px 40px rgba(60,40,10,.10);
   }
   article.chapter.cols-1.turning, .turn-peek article.chapter.cols-1 { background: var(--surface); }
+  /* The chapter beside yours, drawn for the turn, lies exactly where the
+     page will be once it lands: placed by the page's own top, so without
+     the sheet's margin again, and with its heading's own space above it
+     (on the sheet that space no longer runs into the margin). It lay 14px
+     lower, so every chapter jumped up a little just after a turn. */
+  .turn-peek article.chapter.cols-1 { margin-top: 0; }
+  .turn-peek article.chapter.cols-1 > .chapter-title:first-child { margin-top: 10px; }
   .chapter.cols-1:not(.spread) + .pager, .reader > .pager { max-width: 34em; }
 }
 
