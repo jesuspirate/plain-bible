@@ -294,9 +294,12 @@ main.with-bar { padding-bottom: 120px; }
 .sb {
   /* Centred with screen widths only, no 50% and no shift: after the phone
      turns back upright, iOS can keep a fixed bar's 50% from when it was on
-     its side, pushing it half off the screen. */
-  position: fixed; z-index: 30; left: calc(50vw - min(300px, 50vw - 16px)); bottom: calc(14px + env(safe-area-inset-bottom));
-  width: min(600px, calc(100vw - 32px));
+     its side, pushing it half off the screen. And the width is the one the
+     page measures itself (--sw, see lib/screenWidth), not vw: an iPad turned
+     on its side and back kept an old vw in these sums, and the bar sat
+     narrow at the left. */
+  position: fixed; z-index: 30; left: calc(var(--sw, 100vw) / 2 - min(300px, var(--sw, 100vw) / 2 - 16px)); bottom: calc(14px + env(safe-area-inset-bottom));
+  width: min(600px, calc(var(--sw, 100vw) - 32px));
   transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .25s;
 }
 .sb-field {
@@ -1138,7 +1141,7 @@ p > button.link { padding: 0; text-decoration: underline; text-underline-offset:
    so you can go to any chapter or book. Tapped verses join the list. */
 .pick-verse {
   position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); bottom: calc(88px + env(safe-area-inset-bottom));
-  width: min(600px, calc(100vw - 32px)); box-sizing: border-box; padding: 12px 12px 12px 16px; border-radius: 22px;
+  width: min(600px, calc(var(--sw, 100vw) - 32px)); box-sizing: border-box; padding: 12px 12px 12px 16px; border-radius: 22px;
   font: 500 17px/1.35 var(--sans); background: var(--surface); color: var(--text); border: 1px solid var(--line);
   box-shadow: 0 8px 30px rgba(0, 0, 0, .22); animation: pick-rise .22s cubic-bezier(.2, .8, .2, 1);
 }
@@ -1198,8 +1201,8 @@ body:has(.sb.sb-open) .pick-verse, body:has(.pick-verse) .listen { display: none
   padding: 0 3px; border-radius: 26px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.14);
 }
 .listen.listen-float {
-  position: fixed; z-index: 29; left: calc(50vw - min(300px, 50vw - 16px)); bottom: calc(14px + env(safe-area-inset-bottom));
-  width: min(600px, calc(100vw - 32px)); flex: none;
+  position: fixed; z-index: 29; left: calc(var(--sw, 100vw) / 2 - min(300px, var(--sw, 100vw) / 2 - 16px)); bottom: calc(14px + env(safe-area-inset-bottom));
+  width: min(600px, calc(var(--sw, 100vw) - 32px)); flex: none;
 }
 body.selecting .listen { display: none; }
 .listen button { all: unset; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -1231,7 +1234,7 @@ body.selecting .listen { display: none; }
 .sb-follow .sb-follow-sub .sb-follow-q { flex: 0 1 auto; min-width: 0; }
 /* The result you opened last, in the list. */
 .sb-item.sb-here { background: var(--chip); box-shadow: inset 4px 0 0 var(--accent); }
-.sb.sb-mini.sb-reading { left: calc(50vw - min(300px, 50vw - 16px)); right: auto; width: min(600px, calc(100vw - 32px)); }
+.sb.sb-mini.sb-reading { left: calc(var(--sw, 100vw) / 2 - min(300px, var(--sw, 100vw) / 2 - 16px)); right: auto; width: min(600px, calc(var(--sw, 100vw) - 32px)); }
 .speaking { background: color-mix(in srgb, var(--accent) 9%, transparent); border-radius: 14px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 9%, transparent); transition: background .4s, box-shadow .4s; }
 .follow-band {
   position: absolute; z-index: 0; pointer-events: none; border-radius: .55em;
@@ -1303,6 +1306,12 @@ button.link.dc-or { display: block; margin: 4px 0 8px; padding: 6px 0; font-size
    columns of .spread-flow; the book is a window that shows two at a time. */
 html.spread-on { overflow: hidden; }
 html.spread-on main { max-width: none; padding-bottom: 0; }
+/* Nothing scrolls in the open book, so a finger on it never moves the
+   screen up or down. A swipe is rarely dead level, and on iPad and iPhone
+   its little rise or fall pulled the whole screen along (the rubber band at
+   the top and bottom) while the page turned. Pinching to zoom still works. */
+html.spread-on, html.spread-on body { overscroll-behavior-y: none; }
+html.spread-on .spread-box, html.spread-on article.chapter.spread { touch-action: pinch-zoom; }
 html.spread-on body.selecting main { padding-bottom: 0; }
 html.spread-on .reader > .pager, html.spread-on .reader > .credit, html.spread-on .reader > .chapters-read { display: none; }
 /* Where there are no words, the mouse shows the plain arrow: beside the open
@@ -1455,7 +1464,7 @@ body.selecting .spread-turn { display: none; }
    with the words, so they aren't tiny specks at the edges. */
 @media (min-width: 1900px) and (min-height: 1050px) {
   header.top, .sb { zoom: 1.25; }
-  .sb:not(.sb-mini) { left: calc(50vw / 1.25 - 300px); }
+  .sb:not(.sb-mini) { left: calc(var(--sw, 100vw) / 2.5 - 300px); }
   .sb.sb-open { top: calc(var(--vv-top) / 1.25); height: calc(var(--vv-h) / 1.25); }
   .spread-box { --book-h: calc(100dvh - 216px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
   .spread-turn { width: 62px; height: 62px; font-size: 32px; }
@@ -1514,8 +1523,8 @@ header.top, .sb-field, .listen, .sb-circles, .sb-pray { transition: translate .4
 /* ---- "Continue at Romans 8" from another device (continue.tsx) --------------
    A quiet pill just above the bottom bar, the same glass, with big words. */
 .continue {
-  position: fixed; z-index: 28; left: calc(50vw - min(300px, 50vw - 16px)); bottom: calc(78px + env(safe-area-inset-bottom));
-  width: min(600px, calc(100vw - 32px)); box-sizing: border-box; display: flex; align-items: center; gap: 8px;
+  position: fixed; z-index: 28; left: calc(var(--sw, 100vw) / 2 - min(300px, var(--sw, 100vw) / 2 - 16px)); bottom: calc(78px + env(safe-area-inset-bottom));
+  width: min(600px, calc(var(--sw, 100vw) - 32px)); box-sizing: border-box; display: flex; align-items: center; gap: 8px;
   padding: 6px 6px 6px 8px; border-radius: 30px; background: var(--surface); border: 1px solid var(--line);
   box-shadow: 0 10px 30px rgba(0,0,0,.14); animation: sb-fade .3s;
 }
