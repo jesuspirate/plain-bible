@@ -792,7 +792,20 @@ button.danger, .set-row.danger { color: #b3261e; }
   background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(16px) saturate(1.4);
   border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 10px 40px rgba(0,0,0,.18);
 }
+/* Moved up when it would cover the picked verse at the bottom (reader.tsx). */
+.selbar.top { bottom: auto; top: max(var(--selbar-top, 8px), calc(env(safe-area-inset-top) + 8px)); }
 .selbar-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+/* A short screen (a phone on its side): Pray sits beside the colors, so the
+   bar is a row shorter and the picked verse has room above it. */
+@media (max-height: 480px) and (min-width: 560px) {
+  .selbar:has(> .selbar-big) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 220px); column-gap: 12px; padding-top: 8px; padding-bottom: 6px; }
+  .selbar:has(> .selbar-big) > * { grid-column: 1 / -1; }
+  .selbar:has(> .selbar-big) > .selbar-head { margin-bottom: 4px; }
+  .selbar:has(> .selbar-big) > .swatches { grid-column: 1; grid-row: 2; margin-bottom: 0; align-self: center; }
+  .selbar:has(> .selbar-big) > .selbar-big { grid-column: 2; grid-row: 2; margin: 0; align-self: center; }
+  .selbar:has(> .selbar-big) > .selbar-big button { min-height: 46px; }
+}
+
 .selbar-head strong { font-weight: 600; font-size: 17px; white-space: nowrap; }
 .selbar-head .muted { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .selbar .swatches { flex-wrap: nowrap; overflow-x: auto; margin: -6px -6px 4px; padding: 6px; scrollbar-width: none; }
