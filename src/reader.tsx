@@ -543,6 +543,8 @@ export function Reader({ route }: { route: Route }) {
     // chapter showed a blank page under the turning one, its heading last.
     f.style.transform = `translateX(${-k * 2 * pw}px)`
     setTimeout(markPray, 400)
+    // The verse bar finds its place again once the page has turned.
+    setTimeout(() => dispatchEvent(new Event('quietbible:page')), 450)
     const v = firstVerseOn(f, k, pw)
     startVerse.current = 0
     if (!v) return
@@ -1717,16 +1719,74 @@ function SelectionBar({ book, chapter, verses, versions, bibles, onClose, onNote
     }
   }, [])
 
-  // A verse tapped low on the screen would sit under this bar: lift it into
-  // view, never so far that its top goes under the top bar.
+  // This bar never covers the verses it is for. A verse tapped low on the
+  // screen is lifted clear of it, never so far that its top goes under the
+  // top bar (as always). Where that can't be done (the open book doesn't
+  // scroll; a short screen on its side has no room to lift), the bar moves
+  // instead: to the top of the screen, or over the other page of the book.
   const bar = useRef<HTMLDivElement>(null)
   const barLeave = useLeave(bar)
-  useEffect(() => {
-    const el = document.getElementById('v' + verses[0])
-    if (!el || !bar.current) return
-    const at = el.getBoundingClientRect(), over = at.bottom + 16 - bar.current.getBoundingClientRect().top
-    if (over > 0) window.scrollBy({ top: Math.min(over, at.top - 90), behavior: 'smooth' })
-  }, [])
+  const had = useRef<number[]>([])
+  useLayoutEffect(() => {
+    const place = (again = false) => {
+      const el = bar.current
+      if (!el) return
+      // The picked verses as they show now (in the open book, the pages out of sight don't count).
+      // On a page that scrolls, only the verses just tapped: adding one to
+      // those picked doesn't move the page for the others.
+      const book = document.querySelector('.reader article.chapter.spread')
+      const fresh = verses.filter(v => !had.current.includes(v))
+      had.current = verses
+      // Already moved to the top of a page that scrolls: it stays there while verses are added.
+      if (!book && !again && fresh.length < verses.length && el.classList.contains('top')) return
+      el.classList.remove('top')
+      el.style.cssText = ''
+      const rects: DOMRect[] = []
+      for (const v of book || again ? verses : fresh) for (const r of document.getElementById('v' + v)?.getClientRects() ?? []) {
+        if (r.width && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight) rects.push(r)
+      }
+      if (!rects.length) return
+      const top = Math.min(...rects.map(r => r.top)), bottom = Math.max(...rects.map(r => r.bottom))
+      const b = el.getBoundingClientRect(), gap = 8
+      if (bottom + gap <= b.top) return
+      const head = Math.max(document.querySelector('header.top')?.getBoundingClientRect().bottom ?? 0, 0)
+      const up = head + gap
+      const toTop = () => { el.classList.add('top'); el.style.setProperty('--selbar-top', up + 'px') }
+      if (book) {
+        // The open book doesn't scroll, so the bar goes where it covers
+        // nothing picked: the top of the screen, or over the page the verse
+        // isn't on (bottom, then top). With verses picked all over both
+        // pages, where it covers the least.
+        const mid = innerWidth / 2, w = Math.min(mid - 18, b.width)
+        const sides = w >= 300 ? [(mid - w) / 2, mid + (mid - w) / 2] : []
+        const spots = [{ x: b.left, w: b.width, y: up }, ...sides.flatMap(x => [{ x, w, y: b.top }, { x, w, y: up }])]
+        // How much of the picked lines a bar there would cover.
+        const covered = (s: { x: number; w: number; y: number }) => rects.reduce((n, r) =>
+          n + Math.max(0, Math.min(r.right, s.x + s.w) - Math.max(r.left, s.x)) * Math.max(0, Math.min(r.bottom + gap, s.y + b.height) - Math.max(r.top - gap, s.y)), 0)
+        let best = { x: b.left, w: b.width, y: b.top }, least = covered(best)
+        for (const s of spots) { const n = covered(s); if (n < least) { best = s; least = n } if (!n) break }
+        if (best.y !== b.top) toTop()
+        if (best.x !== b.left) { el.style.width = best.w + 'px'; el.style.left = best.x + 'px'; el.style.transform = 'none' }
+        return
+      }
+      const above = top >= up + b.height + gap
+      // A page that scrolls: the verse is lifted clear, as before; on a short
+      // screen as far as just under the top bar when that's what it takes.
+      const over = bottom + 16 - b.top, room = top - up
+      const lift = over <= top - 90 ? over : bottom + gap - b.top <= room ? Math.min(over, room) : 0
+      const below = document.documentElement.scrollHeight - innerHeight - scrollY
+      if (lift && lift <= below + 1) { window.scrollBy({ top: lift, behavior: 'smooth' }); return }
+      // No room to lift it (the end of the page): the bar goes above it instead.
+      if (above) return toTop()
+      // A verse taller than the room there is: its beginning shows.
+      window.scrollBy({ top: Math.min(over, room), behavior: 'smooth' })
+    }
+    place()
+    const again = () => place(true)
+    addEventListener('resize', again)
+    addEventListener('quietbible:page', again)
+    return () => { removeEventListener('resize', again); removeEventListener('quietbible:page', again) }
+  }, [verses.join()])
 
   const showCompare = () => {
     const ids = settings.myVersions.filter(id => byId.get(id)?.books.includes(book))
