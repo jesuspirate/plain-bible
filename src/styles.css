@@ -1288,6 +1288,13 @@ button.link.dc-or { display: block; margin: 4px 0 8px; padding: 6px 0; font-size
     background: var(--surface); border-radius: 8px; box-shadow: 0 1px 2px rgba(60,40,10,.08), 0 12px 40px rgba(60,40,10,.10);
   }
   article.chapter.cols-1.turning, .turn-peek article.chapter.cols-1 { background: var(--surface); }
+  /* The chapter beside yours, drawn for the turn, lies exactly where the
+     page will be once it lands: placed by the page's own top, so without
+     the sheet's margin again, and with its heading's own space above it
+     (on the sheet that space no longer runs into the margin). It lay 14px
+     lower, so every chapter jumped up a little just after a turn. */
+  .turn-peek article.chapter.cols-1 { margin-top: 0; }
+  .turn-peek article.chapter.cols-1 > .chapter-title:first-child { margin-top: 10px; }
   .chapter.cols-1:not(.spread) + .pager, .reader > .pager { max-width: 34em; }
 }
 
@@ -1427,6 +1434,18 @@ body.selecting .spread-turn { display: none; }
        the middle of the room beside the camera: on the iPhone Duo the camera
        strip takes room on one side only, and centring the book in what was
        left put the spine off the fold. (main's left padding is undone here.) */
+    margin-left: calc(50vw - var(--pw) - max(16px, env(safe-area-inset-left))); margin-right: 0;
+  }
+  .spread-turn { display: none; }
+}
+/* A tablet held upright (lib/spread UPRIGHT), for those who asked for the
+   book there too (Settings, Big screen): the same edge to edge book, two
+   narrow pages. The book is only ever on here when that tick is. */
+@media (hover: none) and (min-width: 700px) and (min-height: 900px) and (max-aspect-ratio: 5/4) {
+  .spread-box {
+    --pw: calc(50vw - 16px - max(env(safe-area-inset-left), env(safe-area-inset-right))); --pp: 1.15em;
+    --book-h: calc(100dvh - 158px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    margin-top: 8px;
     margin-left: calc(50vw - var(--pw) - max(16px, env(safe-area-inset-left))); margin-right: 0;
   }
   .spread-turn { display: none; }

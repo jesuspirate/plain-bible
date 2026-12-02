@@ -54,6 +54,8 @@ export interface Settings {
   verseNumbers: 'small' | 'medium' | 'large'
   /** how the page turns when you swipe to another chapter: over the next one, or side by side */
   turn: 'stack' | 'slide' | 'off'
+  /** The open book on a tablet held upright too (off unless asked for). */
+  spreadUpright: boolean
   /** on a wide screen (an iPad on its side, a computer): an open book of two pages, or one page that scrolls */
   spread: 'double' | 'single'
   /** skin tone of the 🙏 on the prayer button: a modifier character, or '' for the plain one */
@@ -106,7 +108,7 @@ export function defaultSettings(catalog?: Catalog): Settings {
   const local = catalog?.translations.filter(t => (t.lang === lang || t.lang.split('-')[0] === lang) && lang !== 'en')
     .sort((a, b) => rank(a.id) - rank(b.id)).slice(0, 3).map(t => t.id) ?? []
   return {
-    language: picked ?? 'auto', theme: 'sepia', fontSize: DEFAULT_FONT_SIZE, font: 'literata', searchBar: true, sideways: ['top', 'search', 'pray'], hideBars: false, layout: 'verses', highlight: 'marker', penSlow: false, recentColors: [], follow: 'words', readSilent: false, versionPill: false, alongPill: false, verseNumbers: 'medium', turn: 'stack', spread: 'double', prayTone: '', discs: 'quiet', noteReminders: true, streaks: false, chaptersRead: true, worldMap: true, shareStreaks: [], topicsSetAside: [], circleOrder: [], strongs: false, strongsNumbers: false,
+    language: picked ?? 'auto', theme: 'sepia', fontSize: DEFAULT_FONT_SIZE, font: 'literata', searchBar: true, sideways: ['top', 'search', 'pray'], hideBars: false, layout: 'verses', highlight: 'marker', penSlow: false, recentColors: [], follow: 'words', readSilent: false, versionPill: false, alongPill: false, verseNumbers: 'medium', turn: 'stack', spread: 'double', spreadUpright: false, prayTone: '', discs: 'quiet', noteReminders: true, streaks: false, chaptersRead: true, worldMap: true, shareStreaks: [], topicsSetAside: [], circleOrder: [], strongs: false, strongsNumbers: false,
     myVersions: ['BSB', 'NHEB', 'KJV', 'ASV', 'DRC', 'YLT', ...local, 'OSHB', 'StatResGNT'],
     version: local[0] ?? 'KJV', parallel: [], searchVersions: [local[0] ?? 'KJV'],
     searchOptions: { caseSensitive: false, accentSensitive: false, partialWords: false },
