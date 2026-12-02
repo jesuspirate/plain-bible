@@ -309,16 +309,22 @@ export const pickVerses = (p: VersePick | undefined) => { picking = p; holdUpdat
 
 // ---- hash routing ------------------------------------------------------------
 
-export interface Route { path: string[]; params: URLSearchParams }
+/** `n` counts the times the app went somewhere new (not a replace, not
+ *  Back): going to the very same verse again is still a new landing. */
+export interface Route { path: string[]; params: URLSearchParams; n?: number }
 
+let gone = 0
+/** How many times the app has gone somewhere new so far. */
+export const trips = () => gone
 export function parseHash(): Route {
   const h = location.hash.replace(/^#\/?/, '')
   const [p, q] = h.split('?')
-  return { path: p.split('/').filter(Boolean).map(decodeURIComponent), params: new URLSearchParams(q || '') }
+  return { path: p.split('/').filter(Boolean).map(decodeURIComponent), params: new URLSearchParams(q || ''), n: gone }
 }
 
 export function go(path: string, replace = false) {
   const url = '#/' + path.replace(/^\//, '')
+  if (!replace) gone++
   if (replace) history.replaceState(null, '', url)
   else history.pushState(null, '', url)
   window.dispatchEvent(new HashChangeEvent('hashchange'))

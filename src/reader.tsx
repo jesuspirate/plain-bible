@@ -124,6 +124,8 @@ export function Reader({ route }: { route: Route }) {
   const targetEnd = Math.max(target, +(route.params.get('e') || 0) || 0)
   // Back to a place in your history: that verse at the top, not marked.
   const resumeAt = +(route.params.get('at') || 0)
+  // Bumped each time you go somewhere, even to the verse you're already on.
+  const goneN = route.n ?? 0
   const parallel = (route.params.get('p')?.split(',') ?? settings.parallel).filter(id => byId.has(id) && id !== version)
   // Recording mode (this device only): the version picked for it large, and
   // your Bible small under each verse to follow along. It never changes
@@ -296,7 +298,7 @@ export function Reader({ route }: { route: Route }) {
   // its height: the screen doesn't fall to the chapter's top in between.
   const tall = useRef(0)
   useLayoutEffect(() => { if (loaded && readerEl.current) tall.current = readerEl.current.offsetHeight }, [loaded, book, chapter, versions.join(), settings.layout, settings.fontSize, settings.font, spread])
-  const shown = useRef<{ book: string; chapter: number; target: number; at: number; version: string }>()
+  const shown = useRef<{ book: string; chapter: number; target: number; at: number; version: string; n: number }>()
   // A layout effect: when you only switch Bibles (or the text size), your
   // verse is put back before the screen is drawn, so the chapter's top
   // never flashes by.
@@ -304,14 +306,17 @@ export function Reader({ route }: { route: Route }) {
     document.title = `${formatRef({ book, chapter })} (${version}) · My Quiet Bible`
     if (!loaded) return
     const prev = shown.current
-    shown.current = { book, chapter, target, at: resumeAt, version }
+    shown.current = { book, chapter, target, at: resumeAt, version, n: goneN }
     const same = prev && prev.book === book && prev.chapter === chapter
-    if (!same) topVerse.current = startVerse.current = 0
+    // You searched (or tapped a link to) the verse you're already on: land on
+    // it again, as if new, even if you've read on since.
+    const again = !!same && !!target && prev.version === version && prev.target === target && prev.n !== goneN
+    if (!same || again) topVerse.current = startVerse.current = 0
     // Same chapter in another Bible (the switcher): stay on the verse you're
     // reading, even when you came here from a search result or your
     // history and have read on since (the switcher doesn't carry those).
     const switched = same && prev.version !== version && (!target || target === prev.target) && (!resumeAt || resumeAt === prev.at)
-    const keep = same && topVerse.current > 0 && (switched || (prev.target === target && prev.at === resumeAt))
+    const keep = !again && same && topVerse.current > 0 && (switched || (prev.target === target && prev.at === resumeAt))
     // Only a real landing marks a verse you came to; a switch keeps the 🙏 where it was.
     if (!keep) landedOn = target
     if (keep) stayPut()
@@ -322,8 +327,27 @@ export function Reader({ route }: { route: Route }) {
       arriving.current = 0
       // Same chapter, different version, columns, layout or text size: keep your verse.
       if (keep) { if (!spreadOn.current) stayPut() }
-      else if (same && prev.target === target && prev.at === resumeAt) seek.current(topVerse.current)
-      else if (target) spreadOn.current ? seek.current(target) : document.getElementById('v' + target)?.scrollIntoView({ block: 'center' })
+      else if (!again && same && prev.target === target && prev.at === resumeAt) seek.current(topVerse.current)
+      else if (target) {
+        const show = () => document.getElementById('v' + target)?.scrollIntoView({ block: 'center' })
+        if (spreadOn.current) seek.current(target)
+        else {
+          show()
+          // The keyboard going away (or search putting the page back where it
+          // was) can move the page again a moment later, and leave the verse
+          // out of sight: bring it back, unless you've started scrolling.
+          let hands = false
+          const touched = () => { hands = true }
+          addEventListener('touchstart', touched, { passive: true, once: true })
+          addEventListener('wheel', touched, { passive: true, once: true })
+          for (const ms of [350, 900]) setTimeout(() => {
+            const now = shown.current, r = document.getElementById('v' + target)?.getBoundingClientRect()
+            if (hands || spreadOn.current || !r || !now || now.n !== goneN || now.target !== target || now.book !== book || now.chapter !== chapter) return
+            if (r.bottom < headerBottom() + 12 || r.top > innerHeight - 90) show()
+          }, ms)
+          setTimeout(() => { removeEventListener('touchstart', touched); removeEventListener('wheel', touched) }, 1000)
+        }
+      }
       else if (resumeAt) seek.current(resumeAt)
       // Opening the app, or coming back from Settings: the verse you were on.
       else if (!prev) { const p = loadPlace(); seek.current(p && p.book === book && p.chapter === chapter ? p.verse : 1) }
@@ -341,7 +365,7 @@ export function Reader({ route }: { route: Route }) {
         l.turn().then(() => leafDown(l))
       }
     })
-  }, [book, chapter, version, target, resumeAt, loaded, versions.join(), settings.layout, settings.fontSize, settings.font, spread])
+  }, [book, chapter, version, target, resumeAt, goneN, loaded, versions.join(), settings.layout, settings.fontSize, settings.font, spread])
 
   // Back from an update: the page faded out before the reload; it fades in
   // again once the chapter is in its place (index.html hid it).
@@ -399,26 +423,35 @@ export function Reader({ route }: { route: Route }) {
   // verse. Scrolling to read around it keeps it.
   const [glow, setGlow] = useState(0)
   const [leaving, setLeaving] = useState(false)
-  const landed = useRef('')
+  const landed = useRef(''), landedN = useRef(-1), landedV = useRef('')
   useEffect(() => {
-    // Once per landing (a version that loads later doesn't light it up again).
+    // Once per landing (a version that loads later doesn't light it up again),
+    // but going to the same verse once more (search John 3:16 again after
+    // tapping another verse let it go) is a new landing: it lights up again.
     const at = `${book}/${chapter}/${target}`
+    if (landedN.current !== goneN && landedV.current === version) landed.current = ''
+    landedN.current = goneN; landedV.current = version
     if (!target) { landed.current = ''; return setGlow(0) }
-    if (landed.current === at) return setGlow(0)
+    // Already landed here: a Bible switch (or one that loads later) leaves
+    // the verse as it is, lit if you haven't tapped it away, dark if you have.
+    if (landed.current === at) return
     if (!loaded) return
     landed.current = at
     setGlow(target); setLeaving(false)
+  }, [book, chapter, target, goneN, version, loaded])
+  useEffect(() => {
+    if (!glow) return
     let gone = 0
     // A tap anywhere on the page lets it go (a drag to scroll isn't a click).
     const letGo = (e: Event) => {
       if (gone || !(e.target as Element).closest?.('.reader')) return
       setLeaving(true)
-      gone = window.setTimeout(() => setGlow(0), 600)
+      gone = window.setTimeout(() => { gone = 0; setGlow(0) }, 600)
     }
     // Not the tap that brought you here.
     const arm = setTimeout(() => addEventListener('click', letGo), 400)
-    return () => { clearTimeout(arm); clearTimeout(gone); removeEventListener('click', letGo) }
-  }, [book, chapter, target, loaded])
+    return () => { clearTimeout(arm); removeEventListener('click', letGo); if (gone) { clearTimeout(gone); setGlow(0) } }
+  }, [glow, goneN])
   useEffect(() => { if (glow && selected.includes(glow)) setGlow(0) }, [selected])
   useEffect(() => { if (glow && marks[markKey(book, chapter, glow)]?.c) setGlow(0) }, [marks])
   // Verses you select are offered if you go to pray soon after.

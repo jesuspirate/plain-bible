@@ -12,7 +12,7 @@ import { parseRef, formatRef, Ref, spoken } from './lib/refs'
 import { plain } from './lib/text'
 import { call } from './searchClient'
 import type { PageResponse, PageVerse, SearchResponse } from './search.worker'
-import { go, inCircles, openCircles, openPrayer, readHere, readPath, SEARCH_EVENT, TONES, useApp } from './state'
+import { go, inCircles, openCircles, openPrayer, readHere, readPath, SEARCH_EVENT, TONES, trips, useApp } from './state'
 import { circlesWithNews, useCircleNews } from './lib/circleNews'
 import { SYNC_URL } from './lib/sync'
 import { CircleIcon, CloseIcon, ReadIcon } from './icons'
@@ -250,8 +250,9 @@ export function SearchBar({ here, mini, above }: {
       set(vv.offsetTop, vv.height)
     }, 900) : undefined
     // iOS can scroll the page under the panel while the keyboard comes up;
-    // closing puts you back where you were reading.
-    const y = scrollY, at = location.hash
+    // closing puts you back where you were reading (unless you went
+    // somewhere from the search, even to the verse you were already on).
+    const y = scrollY, at = location.hash, trip = trips()
     root.classList.add('sb-lock')
     vv?.addEventListener('resize', fit); vv?.addEventListener('scroll', fit)
     vk?.addEventListener('geometrychange', fit)
@@ -260,7 +261,7 @@ export function SearchBar({ here, mini, above }: {
       thaw()
       clearTimeout(noKeyboard)
       vk?.removeEventListener('geometrychange', fit); overlayKeyboard(false)
-      if (location.hash === at && Math.abs(scrollY - y) > 1) scrollTo(0, y)
+      if (location.hash === at && trips() === trip && Math.abs(scrollY - y) > 1) scrollTo(0, y)
       root.classList.remove('sb-lock', 'sb-floor')
       root.style.removeProperty('--vv-top'); root.style.removeProperty('--vv-h')
       vv?.removeEventListener('resize', fit); vv?.removeEventListener('scroll', fit)
