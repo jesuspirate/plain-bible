@@ -311,7 +311,7 @@ export function Reader({ route }: { route: Route }) {
     // You searched (or tapped a link to) the verse you're already on: land on
     // it again, as if new, even if you've read on since.
     const again = !!same && !!target && prev.version === version && prev.target === target && prev.n !== goneN
-    if (!same) topVerse.current = startVerse.current = 0
+    if (!same || again) topVerse.current = startVerse.current = 0
     // Same chapter in another Bible (the switcher): stay on the verse you're
     // reading, even when you came here from a search result or your
     // history and have read on since (the switcher doesn't carry those).
@@ -328,7 +328,26 @@ export function Reader({ route }: { route: Route }) {
       // Same chapter, different version, columns, layout or text size: keep your verse.
       if (keep) { if (!spreadOn.current) stayPut() }
       else if (!again && same && prev.target === target && prev.at === resumeAt) seek.current(topVerse.current)
-      else if (target) spreadOn.current ? seek.current(target) : document.getElementById('v' + target)?.scrollIntoView({ block: 'center' })
+      else if (target) {
+        const show = () => document.getElementById('v' + target)?.scrollIntoView({ block: 'center' })
+        if (spreadOn.current) seek.current(target)
+        else {
+          show()
+          // The keyboard going away (or search putting the page back where it
+          // was) can move the page again a moment later, and leave the verse
+          // out of sight: bring it back, unless you've started scrolling.
+          let hands = false
+          const touched = () => { hands = true }
+          addEventListener('touchstart', touched, { passive: true, once: true })
+          addEventListener('wheel', touched, { passive: true, once: true })
+          for (const ms of [350, 900]) setTimeout(() => {
+            const now = shown.current, r = document.getElementById('v' + target)?.getBoundingClientRect()
+            if (hands || spreadOn.current || !r || !now || now.n !== goneN || now.target !== target || now.book !== book || now.chapter !== chapter) return
+            if (r.bottom < headerBottom() + 12 || r.top > innerHeight - 90) show()
+          }, ms)
+          setTimeout(() => { removeEventListener('touchstart', touched); removeEventListener('wheel', touched) }, 1000)
+        }
+      }
       else if (resumeAt) seek.current(resumeAt)
       // Opening the app, or coming back from Settings: the verse you were on.
       else if (!prev) { const p = loadPlace(); seek.current(p && p.book === book && p.chapter === chapter ? p.verse : 1) }

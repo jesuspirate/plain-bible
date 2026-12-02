@@ -314,6 +314,8 @@ export const pickVerses = (p: VersePick | undefined) => { picking = p; holdUpdat
 export interface Route { path: string[]; params: URLSearchParams; n?: number }
 
 let gone = 0
+/** How many times the app has gone somewhere new so far. */
+export const trips = () => gone
 export function parseHash(): Route {
   const h = location.hash.replace(/^#\/?/, '')
   const [p, q] = h.split('?')
