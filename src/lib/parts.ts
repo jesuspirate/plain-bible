@@ -1,3 +1,4 @@
+import { holdUpdate } from './update'
 /** One prayer, played on one player: its parts in turn (a prayer picked up again
  *  after the phone locked is several recordings), with pause and a place to jump
  *  to anywhere in the whole prayer. The player is the one a tap made, since an
@@ -67,10 +68,14 @@ export function playParts(el: HTMLAudioElement, urls: string[], ms: number[], on
   // A jump into a part not loaded yet waits for it to open.
   let want: number | undefined
   const keep = () => { if (opts.spot) { keptAt = Date.now(); keepSpot(opts.spot, now) } }
+  // A prayer playing (on the lock screen too) keeps the app from switching
+  // to a new version under it (src/lib/update.ts).
+  const sounding = (x: boolean) => holdUpdate('prayer-playing', x)
   // Not allowed to sound yet (no tap started it): it waits, paused, and the
   // next tap carries on. Cut off by the next part or a jump: nothing wrong.
   const play = () => { el.play().catch((e: unknown) => {
     const name = (e as DOMException)?.name
+    if (name !== 'AbortError') sounding(false)
     if (name === 'NotAllowedError') on.playing(false); else if (name !== 'AbortError') on.fail()
   }) }
   const tell = (to: number) => {
@@ -79,9 +84,9 @@ export function playParts(el: HTMLAudioElement, urls: string[], ms: number[], on
     if (Date.now() - keptAt > 4000) keep()
   }
   el.ontimeupdate = () => tell(starts[i] + el.currentTime * 1000)
-  el.onplay = () => on.playing(true)
+  el.onplay = () => { sounding(true); on.playing(true) }
   // The end of a part isn't a pause: the next part follows.
-  el.onpause = () => { if (!el.ended) { keep(); on.playing(false) } }
+  el.onpause = () => { if (!el.ended) { sounding(false); keep(); on.playing(false) } }
   el.onloadedmetadata = () => {
     if (want === undefined) return
     const at = want
@@ -89,7 +94,7 @@ export function playParts(el: HTMLAudioElement, urls: string[], ms: number[], on
     if (Math.abs(el.currentTime - at) > .25) el.currentTime = at
   }
   el.onended = () => {
-    if (++i >= urls.length) { if (opts.spot) keepSpot(opts.spot); opts.spot = undefined; on.end(); return }
+    if (++i >= urls.length) { sounding(false); if (opts.spot) keepSpot(opts.spot); opts.spot = undefined; on.end(); return }
     el.src = urls[i]; play()
   }
   const seek = (to: number, start = false) => {
@@ -120,6 +125,7 @@ export function playParts(el: HTMLAudioElement, urls: string[], ms: number[], on
     // Done with: nothing it says afterwards (a late pause) reaches the page.
     stop() {
       el.ontimeupdate = el.onplay = el.onpause = el.onloadedmetadata = el.onended = null
+      sounding(false)
       if (!el.ended) keep()
       el.pause()
     },

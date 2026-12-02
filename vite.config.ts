@@ -7,7 +7,11 @@ import { LANGS } from './src/i18n'
 // Shown in Settings, so you can tell which version you have: the day it was
 // built and its commit.
 const sha = (process.env.GITHUB_SHA || '').slice(0, 7)
-const BUILD = new Date().toISOString().slice(0, 10) + (sha ? ' · ' + sha : '')
+const BUILT = new Date().toISOString()
+const BUILD = BUILT.slice(0, 10) + (sha ? ' · ' + sha : '')
+// The same, to the minute, for the daily hello (src/lib/hello.ts): which
+// version each device opens, so devices left behind show on the stats page.
+const APP_VERSION = BUILT.slice(0, 16) + (sha ? '-' + sha : '')
 
 // The test site (scripts/deploy_test_site.sh): named so it can't be mistaken
 // for the real app, in a browser tab or on a Home Screen.
@@ -102,7 +106,7 @@ const themedManifests: Plugin = {
 }
 
 export default defineConfig({
-  define: { __BUILD__: JSON.stringify(BUILD) },
+  define: { __BUILD__: JSON.stringify(BUILD), __APP_VERSION__: JSON.stringify(APP_VERSION) },
   // Relative base works on a custom domain and on a GitHub Pages project path.
   base: './',
   // Three pages: the Bible at the root, the welcome page at /welcome/

@@ -17,6 +17,11 @@ describe('hello', () => {
     expect(q(was('2026-11-01T09:00:00Z'))).toBe('week=1&lang=en')
     expect(q({ ...periods(new Date('2026-10-31T09:00:00Z')), first: '2026-10-31' })).toBe('week=1&month=1&lang=en')
   })
+  it('says which version of the app it opens', () => {
+    const now = periods(new Date('2026-11-04T09:00:00Z'))
+    const r = helloQuery({ ...periods(new Date('2026-11-03T09:00:00Z')), first: '2026-11-01' }, now, false, 'en', { app: '2026-11-02T18:04-abc1234' })!
+    expect(new URLSearchParams(r.q).get('av')).toBe('2026-11-02T18:04-abc1234')
+  })
   it('starts counting days for a device from before, once', () => {
     const now = periods(new Date('2026-11-04T09:00:00Z'))
     const r = helloQuery(periods(new Date('2026-11-03T09:00:00Z')), now, false)!

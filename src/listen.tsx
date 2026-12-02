@@ -34,6 +34,7 @@ import { locale, N_, t } from './i18n'
 import { noteError } from './lib/errors'
 import { heard } from './lib/heard'
 import { keepAwake } from './lib/silence'
+import { holdUpdate } from './lib/update'
 
 export interface Spot {
   version: string; lang: string; book: string; chapter: number; verse: number
@@ -88,6 +89,9 @@ const emit = () => {
     nowPlaying(formatRef({ book: now.book, chapter: now.chapter }), now.version, credit && { artist: credit.text, art: credit.logo })
   }
   stayAwake()
+  // Reading aloud (in a car, on the lock screen) never stops for a new
+  // version of the app: it switches once the reading pauses or ends.
+  holdUpdate('listen', !!now?.playing)
   if (ANDROID) keepAwake(!now ? 'stop' : now.playing && keptVoice() ? 'play' : 'pause')
   // While it's on, a press held on a verse bookmarks it: no text selection or callout in the way.
   document.documentElement.classList.toggle('reading-aloud', !!now)

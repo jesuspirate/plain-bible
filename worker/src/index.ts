@@ -3,6 +3,7 @@
 // settings). No passwords, no tracking, and email addresses are never
 // stored, only a fingerprint of them. The app works fully without it.
 import { startDailyPost } from './daily'
+import { APP_VERSION, byVersion } from './versions'
 import { originAllowed } from './origins'
 import {
   generateAuthenticationOptions, generateRegistrationOptions,
@@ -1523,6 +1524,9 @@ async function helloRoute(req: Request, env: Env) {
   const bible = q.get('bible'), on = q.get('on'), h = Number(q.get('h') ?? NaN), wd = Number(q.get('wd') ?? NaN)
   if (bible && /^[A-Za-z0-9_-]{1,20}$/.test(bible)) counts.push([day, `bible:${bible}`])
   if (on && PLATFORMS.some(([id]) => id === on)) counts.push([day, `on:${on}`])
+  // Which version of the app it opens (when it was built, and its commit).
+  const av = q.get('av')
+  if (av && APP_VERSION.test(av)) counts.push([day, `app:${av}`])
   if (Number.isInteger(h) && h >= 0 && h < 24) counts.push([day, `hour:${h}`])
   if (Number.isInteger(wd) && wd >= 0 && wd < 7) counts.push([day, `wd:${wd}`])
   // How pages turn on one page (Stack, Side by side, None), and on a screen
@@ -1884,6 +1888,15 @@ ${reportActs(r)}</div>`).join('')}` : ''
     return { id: `y-${k}`, label, value: n(x), sub: `${ofOpened(x)} · ${many(total, one, more)}` }
   })
   const weekId = isoWeek(now), weekDevices = get(weekId, 'week')
+  // App versions: today's devices, and the last 7 days'.
+  const appCounts = (from: string) => {
+    const m = new Map<string, number>()
+    for (const r of rows.results) if (r.kind.startsWith('app:') && r.period >= from && !r.period.includes('W')) m.set(r.kind.slice(4), (m.get(r.kind.slice(4)) ?? 0) + r.n)
+    return m
+  }
+  const appWeek = byVersion(appCounts(since7))
+  // "Newest" is the newest seen this week, so today's share is against that.
+  const appToday = { newest: appWeek.newest, total: [...appCounts(day).values()].reduce((a, x) => a + x, 0) }
   const ofWeek = (x: number) => weekDevices ? `${Math.round(100 * x / weekDevices)}% of ${n(weekDevices)} devices` : 'devices'
   const weekTotal = (k: string) => sum(`total:${k}`, mondayOf(now))
   const didWeek: Tile[] = DID.map(([k, label, one, more]) => {
@@ -1895,13 +1908,19 @@ ${reportActs(r)}</div>`).join('')}` : ''
       { id: 'today', label: 'Devices', value: n(get(day, 'day')), sub: 'opened the app today' },
       { id: 'today-new', label: 'New devices', value: n(get(day, 'new')), sub: 'opened it for the first time today' },
       { id: 'today-home', label: 'On a Home Screen', value: n(get(day, 'home')), sub: 'of today’s devices' },
+      { id: 'today-latest', label: 'On the newest version', value: pct(appToday.newest ? get(day, `app:${appToday.newest}`) : 0, appToday.total), sub: `${n(appToday.total - (appToday.newest ? get(day, `app:${appToday.newest}`) : 0))} of today’s devices opened an older one`, zero: !appToday.total },
     ] },
     { title: 'Yesterday', tiles: [
       { id: 'y-day', label: 'Devices', value: n(opened), sub: 'opened the app' },
       ...didDay,
       { id: 'y-heard', label: 'Listened', value: n(get(yesterday, 'heard')), sub: ofOpened(get(yesterday, 'heard')) },
     ] },
-    { title: 'This week', tiles: [
+    { title: 'This week', groups: [
+      // Which version of the app devices opened: the first opening of each
+      // day, before any update that day, so a day behind is normal; older
+      // than that is a device the update hasn't reached yet.
+      { id: 'app-versions', title: 'App versions', last: 'last 7 days', tiles: appWeek.rows.map(r => ({ id: '', label: r.label, value: pct(r.n, appWeek.total), sub: `${n(r.n)} device day${r.n === 1 ? '' : 's'}` })) },
+    ], tiles: [
       { id: 'week', label: 'Devices', value: n(weekDevices), sub: 'opened the app since Monday' },
       ...didWeek,
       { id: 'heard-week', label: 'Listened', value: n(get(weekId, 'heard-week')), sub: ofWeek(get(weekId, 'heard-week')) },
