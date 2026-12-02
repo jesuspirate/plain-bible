@@ -2,6 +2,11 @@
 <!-- The "nochrome" build (Amazon Appstore, Huawei AppGallery): adds the
      WebView screen and the microphone, for praying out loud. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The Google Play app never needed these: Chrome loads the site there.
+         Our own WebView does the loading here, so it must ask for the
+         internet itself (without it: "Webpage not available"). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <application>
