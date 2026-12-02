@@ -1,1 +1,1 @@
-First release on Zapstore. This version opens My Quiet Bible in its own screen, so it works without Chrome, and praying out loud works too.
+Fixes a blank "Webpage not available" screen at start: the app now asks Android for internet access, so the Bible opens.
