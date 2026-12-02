@@ -161,6 +161,14 @@ final class NotifyBridge: NSObject, WKScriptMessageHandlerWithReply {
             // "Pray" on the app icon, in the app's language.
             if let word = body["pray"] as? String { PrayShortcut.name(word) }
             replyHandler(true, nil)
+        case "clock":
+            // Hide the clock on an upright iPad (BibleViewController.prefersStatusBarHidden).
+            let hide = body["hide"] as? Bool ?? false
+            if hide != UserDefaults.standard.bool(forKey: BibleViewController.clockKey) {
+                UserDefaults.standard.set(hide, forKey: BibleViewController.clockKey)
+                NotificationCenter.default.post(name: BibleViewController.clockChanged, object: nil)
+            }
+            replyHandler(true, nil)
         case "forget":
             SharedCircles.forget()
             replyHandler(true, nil)

@@ -20,6 +20,7 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
     private var watchArrivals: NSObjectProtocol?
     private var circleTaps: NSObjectProtocol?
     private var circleNews: NSObjectProtocol?
+    private var clockPicked: NSObjectProtocol?
     private var macKeyboard: [NSObjectProtocol] = []
     private var macAway: [NSObjectProtocol] = []
     private var lastPicture: UIImage?
@@ -54,7 +55,21 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
     override var prefersStatusBarHidden: Bool {
         guard !ProcessInfo.processInfo.isiOSAppOnMac, isViewLoaded else { return false }
         let size = view.bounds.size
-        return size.width > size.height
+        return size.width > size.height || Self.hideClockUpright
+    }
+
+    // Settings > Font and layout > Extras > "Hide the clock when upright"
+    // (off unless picked): on an iPad held upright too, the clock, signal and
+    // battery go away. Only an iPad: the choice syncs to a person's other
+    // devices, and an iPhone upright keeps its clock. Kept here so it holds
+    // from the first moment the app opens, before the page has loaded.
+    static let clockKey = "hideClockUpright"
+    static let clockChanged = Notification.Name("QuietBibleClockChanged")
+    static var canHideClock: Bool {
+        !ProcessInfo.processInfo.isiOSAppOnMac && UIDevice.current.userInterfaceIdiom == .pad
+    }
+    static var hideClockUpright: Bool {
+        canHideClock && UserDefaults.standard.bool(forKey: clockKey)
     }
 
     override var preferredStatusBarUpdateAnimation: UIStatusBarAnimation { .fade }
@@ -115,6 +130,13 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
             config.userContentController.addUserScript(SpeechBridge.voices)
             config.userContentController.addUserScript(SpeechBridge.script)
             config.userContentController.add(speech, contentWorld: .page, name: SpeechBridge.name)
+        }
+
+        // Tells the page this app can hide the clock on an upright iPad, so
+        // only then does Settings offer it (older apps can't).
+        if Self.canHideClock {
+            config.userContentController.addUserScript(WKUserScript(
+                source: "window.__qbClock = 1", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         }
 
         // Behave exactly like the app on an iPhone Home Screen (no "Add to
@@ -180,6 +202,10 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
         // One arrived while the app is open: the page lights its dot.
         circleNews = NotificationCenter.default.addObserver(forName: Notify.arrived, object: nil, queue: .main) { [weak self] _ in
             self?.web.evaluateJavaScript("dispatchEvent(new Event('quietbible:circle-news'))")
+        }
+        // "Hide the clock when upright" was ticked or unticked in Settings.
+        clockPicked = NotificationCenter.default.addObserver(forName: Self.clockChanged, object: nil, queue: .main) { [weak self] _ in
+            UIView.animate(withDuration: 0.25) { self?.setNeedsStatusBarAppearanceUpdate() }
         }
         openTappedCircle()
         watchMacKeyboardStrip()

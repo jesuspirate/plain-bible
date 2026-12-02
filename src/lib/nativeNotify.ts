@@ -17,3 +17,6 @@ export async function askNative<T>(m: Record<string, unknown>, h = nativeNotify(
 
 /** Fire and forget. */
 export const tellNative = (m: Record<string, unknown>, h = nativeNotify()) => { askNative(m, h).catch(() => {}) }
+
+/** The App Store app on an iPad, new enough (1.2.20) to hide the clock when upright. */
+export const canHideClock = () => !!(globalThis as { __qbClock?: number }).__qbClock
