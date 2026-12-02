@@ -25,7 +25,7 @@ import { Versions } from './versions'
 import { saveRecording, useRecording } from './lib/recordMode'
 import { StreakRow } from './streaks'
 import { bookName } from './lib/books'
-import { UNFOLDED, useWide } from './lib/spread'
+import { UNFOLDED, UPRIGHT, useWide } from './lib/spread'
 import { clearSteps } from './lib/steps'
 import { currentLang, deviceLang, intlTag, LANGS, locale, N_, t, tj } from './i18n'
 
@@ -452,8 +452,10 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
   const saved = Object.values(marks).filter(hasContent).length
   // The open book is showing now (see Reader): then the page turns like a
   // book, and Chapter turn does nothing, so it's left out until one page is used.
-  const wide = useWide(), recording = useRecording()
-  const bigScreen = matchMedia(`(min-width: 1000px), ${UNFOLDED}`).matches
+  const wide = useWide(settings.spreadUpright), recording = useRecording()
+  // A tablet, whichever way it is held now: the choice for upright shows on its side too.
+  const tablet = matchMedia('(hover: none)').matches && Math.min(screen.width, screen.height) >= 700
+  const bigScreen = tablet || matchMedia(`(min-width: 1000px), ${UNFOLDED}, ${UPRIGHT}`).matches
   const bookOn = wide && settings.spread !== 'single' && (recording.on || !settings.parallel.some(id => id !== settings.version))
   const sel = <K extends keyof Settings>(k: K, opts: [Settings[K], string][]) => (
     <div class="seg" role="radiogroup">
@@ -466,7 +468,7 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
 
   // Grouped like the Settings page itself: a small heading over each kind of
   // choice. A tick box has a short bold name, and what it does in quiet words under it.
-  const check = (k: 'penSlow' | 'noteReminders' | 'streaks' | 'chaptersRead' | 'worldMap' | 'strongs' | 'strongsNumbers' | 'searchBar', label: string, note?: string) => (
+  const check = (k: 'spreadUpright' | 'penSlow' | 'noteReminders' | 'streaks' | 'chaptersRead' | 'worldMap' | 'strongs' | 'strongsNumbers' | 'searchBar', label: string, note?: string) => (
     <label class="check"><input type="checkbox" checked={settings[k]} onChange={e => update({ [k]: (e.target as HTMLInputElement).checked } as Partial<Settings>)} />
       <span class="check-text"><span class={note ? "check-name" : undefined}>{label}</span>{note && <span class="muted small">{note}</span>}</span></label>
   )
@@ -534,6 +536,7 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
         <span class="muted small">{settings.spread === 'single' ? t('One long page that scrolls, as on a phone.') : bookOn ? t('On now: an open book, two pages side by side, and you turn the page like a book. Chapter turn is only for one page.') : t('An open book: two pages side by side, and you turn the page. Used when the screen is wider than it is tall.')}</span>
       </div>
     </div>}
+    {tablet && settings.spread !== 'single' && <div class="field">{check('spreadUpright', t('Two pages when held upright too'), t('The open book also when the tablet stands upright, with two narrow pages.'))}</div>}
   </div>
 
   if (page === 'searchBar') return <div class="layout-page">

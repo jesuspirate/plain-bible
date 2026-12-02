@@ -1438,6 +1438,18 @@ body.selecting .spread-turn { display: none; }
   }
   .spread-turn { display: none; }
 }
+/* A tablet held upright (lib/spread UPRIGHT), for those who asked for the
+   book there too (Settings, Big screen): the same edge to edge book, two
+   narrow pages. The book is only ever on here when that tick is. */
+@media (hover: none) and (min-width: 700px) and (min-height: 900px) and (max-aspect-ratio: 5/4) {
+  .spread-box {
+    --pw: calc(50vw - 16px - max(env(safe-area-inset-left), env(safe-area-inset-right))); --pp: 1.15em;
+    --book-h: calc(100dvh - 158px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    margin-top: 8px;
+    margin-left: calc(50vw - var(--pw) - max(16px, env(safe-area-inset-left))); margin-right: 0;
+  }
+  .spread-turn { display: none; }
+}
 
 /* A big monitor: the top bar, the search bar and the turning buttons grow
    with the words, so they aren't tiny specks at the edges. */

@@ -15,14 +15,21 @@ export const UNFOLDED = '(hover: none) and (min-width: 600px) and (max-width: 99
 /** Where the open book is used: an iPad on its side, computers and unfolded phones, not phones or an iPad held upright. */
 export const WIDE = `(min-width: 1000px) and (min-aspect-ratio: 5/4) and (min-height: 600px), ${UNFOLDED}`
 
-/** Whether the screen is one the open book is used on now; follows the iPad turning and the window being resized. */
-export function useWide() {
-  const [wide, setWide] = useState(() => matchMedia(WIDE).matches)
+/** A tablet held upright: a touch screen wide enough for two narrow pages,
+ *  taller than wide. The open book is only used here when asked for
+ *  (Settings, Big screen, "Two pages when held upright too"). */
+export const UPRIGHT = '(hover: none) and (min-width: 700px) and (min-height: 900px) and (max-aspect-ratio: 5/4)'
+
+/** Whether the screen is one the open book is used on now; follows the iPad turning and the window being resized. `upright`: also on a tablet held upright. */
+export function useWide(upright = false) {
+  const q = upright ? `${WIDE}, ${UPRIGHT}` : WIDE
+  const [wide, setWide] = useState(() => matchMedia(q).matches)
   useEffect(() => {
-    const m = matchMedia(WIDE), on = () => setWide(m.matches)
+    const m = matchMedia(q), on = () => setWide(m.matches)
+    on()
     m.addEventListener?.('change', on)
     return () => m.removeEventListener?.('change', on)
-  }, [])
+  }, [q])
   return wide
 }
 

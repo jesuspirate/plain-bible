@@ -136,7 +136,7 @@ export function Reader({ route }: { route: Route }) {
   // by side versions keep their columns, which scroll. Teaching mode is one
   // column too (your Bible small under each verse), so it keeps the book and
   // the page of paper you chose: it only adds its own changes.
-  const wide = useWide()
+  const wide = useWide(settings.spreadUpright)
   const cols = big ? 1 : versions.length
   const spread = wide && settings.spread !== 'single' && cols === 1
   useEffect(() => {
