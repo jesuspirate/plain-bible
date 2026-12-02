@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Pray", the shortcut on the app icon (from public/i18n/app/it.json). -->
+<resources>
+    <string name="shortcut_name_0">Prega</string>
+    <string name="shortcut_short_name_0">Prega</string>
+</resources>

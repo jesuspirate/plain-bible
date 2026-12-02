@@ -33,7 +33,7 @@ import { overlayOpen } from './lib/overlay'
 import { enterPutsKeyboardAway } from './lib/enter'
 import { fediWelcomeDue } from './lib/nostr'
 import { HOME_SCREEN_EVENT, homeScreenDue, inStoreApp, markHomeScreenShown } from './lib/install'
-import { nativeNotify } from './lib/nativeNotify'
+import { nativeNotify, tellNative } from './lib/nativeNotify'
 import { hello } from './lib/hello'
 import { AWAY, useSideways } from './sideways'
 import { useRecording } from './lib/recordMode'
@@ -140,6 +140,13 @@ export function App() {
   useEffect(() => {
     if (language && language !== currentLang()) setLang(language).then(() => setWords(n => n + 1)).catch(() => {})
   }, [language])
+
+  // Holding the app icon on iPhone, iPad and Mac shows "Pray", which opens
+  // the prayer screen already listening (#/pray, as the widget's 🙏). The app
+  // names it in its own three languages; this hands it the word in yours.
+  useEffect(() => {
+    if (inStoreApp()) tellNative({ op: 'shortcut', pray: t('Pray') })
+  }, [language, words])
 
   // The iPhone widget's verse of the day: read in your Bible, named in the
   // app's language, from a month of days and your saved verses. Handed over

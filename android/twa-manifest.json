@@ -22,7 +22,14 @@
   },
   "appVersionName": "1.0.0",
   "appVersionCode": 1,
-  "shortcuts": [],
+  "shortcuts": [
+    {
+      "name": "Pray",
+      "short_name": "Pray",
+      "url": "https://myquietbible.com/#/pray",
+      "icon": "shortcut_pray"
+    }
+  ],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://myquietbible.com/manifest.webmanifest",
   "fallbackType": "customtabs",

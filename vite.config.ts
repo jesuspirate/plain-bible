@@ -13,6 +13,20 @@ const BUILD = new Date().toISOString().slice(0, 10) + (sha ? ' · ' + sha : '')
 // for the real app, in a browser tab or on a Home Screen.
 const TEST_SITE = !!process.env.VITE_TEST_SITE
 
+// "Pray" in every language the app speaks (public/i18n/app), for the
+// shortcut on the app icon.
+function prayWords() {
+  const out: Record<string, string> = {}
+  for (const { id } of LANGS) {
+    if (id === 'en') continue
+    try {
+      const w = (JSON.parse(readFileSync(new URL(`./public/i18n/app/${id}.json`, import.meta.url), 'utf8')) as Record<string, string>).Pray
+      if (w) out[id.replace(/-(han[st])$/, (_, x: string) => '-' + x[0].toUpperCase() + x.slice(1))] = w
+    } catch { /* that language's words are missing: English */ }
+  }
+  return out
+}
+
 const manifest = {
   name: TEST_SITE ? 'TEST My Quiet Bible' : 'My Quiet Bible',
   short_name: TEST_SITE ? 'MQB Test' : 'My Quiet Bible',
@@ -27,6 +41,19 @@ const manifest = {
   id: '/',
   start_url: './',
   scope: './',
+  // Holding the app icon (Android, Windows, Chromebook): "Pray" opens the
+  // prayer screen already listening, like the iPhone widget's 🙏 (src/app.tsx).
+  // The name in every language the app speaks, for the systems that read
+  // name_localized; the others show it in English.
+  shortcuts: [{
+    name: 'Pray',
+    name_localized: prayWords(),
+    url: './#/pray',
+    icons: [
+      { src: 'shortcut-pray-96.png', sizes: '96x96', type: 'image/png' },
+      { src: 'shortcut-pray-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+  }],
   icons: [
     { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
     { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },

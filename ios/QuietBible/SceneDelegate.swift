@@ -14,6 +14,10 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if let url = options.urlContexts.first?.url {
             bible.openWidgetLink(url)
         }
+        // Opened from "Pray" on the app icon (PrayShortcut.swift).
+        if let item = options.shortcutItem, item.type == PrayShortcut.type {
+            bible.openWidgetLink(PrayShortcut.link)
+        }
         let window = UIWindow(windowScene: scene)
         window.rootViewController = bible
         window.makeKeyAndVisible()
@@ -24,6 +28,13 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if userActivity.activityType == NSUserActivityTypeBrowsingWeb, let url = userActivity.webpageURL {
             bible.open(url)
         }
+    }
+
+    func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UIApplicationShortcutItem,
+                     completionHandler: @escaping (Bool) -> Void) {
+        guard shortcutItem.type == PrayShortcut.type else { return completionHandler(false) }
+        bible.openWidgetLink(PrayShortcut.link)
+        completionHandler(true)
     }
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {

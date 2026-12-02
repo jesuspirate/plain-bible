@@ -157,6 +157,10 @@ final class NotifyBridge: NSObject, WKScriptMessageHandlerWithReply {
             // The verse of the day and your saved verses, for the widget (SharedVerses.swift).
             SharedVerses.save(SharedVerses.from(body))
             replyHandler(true, nil)
+        case "shortcut":
+            // "Pray" on the app icon, in the app's language.
+            if let word = body["pray"] as? String { PrayShortcut.name(word) }
+            replyHandler(true, nil)
         case "forget":
             SharedCircles.forget()
             replyHandler(true, nil)
