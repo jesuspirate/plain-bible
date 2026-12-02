@@ -419,7 +419,7 @@ export function Reader({ route }: { route: Route }) {
     if (!loaded) return
     landed.current = at
     setGlow(target); setLeaving(false)
-  }, [book, chapter, target, goneN, loaded])
+  }, [book, chapter, target, goneN, version, loaded])
   useEffect(() => {
     if (!glow) return
     let gone = 0
