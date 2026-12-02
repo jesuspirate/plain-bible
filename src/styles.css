@@ -1306,6 +1306,12 @@ button.link.dc-or { display: block; margin: 4px 0 8px; padding: 6px 0; font-size
    columns of .spread-flow; the book is a window that shows two at a time. */
 html.spread-on { overflow: hidden; }
 html.spread-on main { max-width: none; padding-bottom: 0; }
+/* Nothing scrolls in the open book, so a finger on it never moves the
+   screen up or down. A swipe is rarely dead level, and on iPad and iPhone
+   its little rise or fall pulled the whole screen along (the rubber band at
+   the top and bottom) while the page turned. Pinching to zoom still works. */
+html.spread-on, html.spread-on body { overscroll-behavior-y: none; }
+html.spread-on .spread-box, html.spread-on article.chapter.spread { touch-action: pinch-zoom; }
 html.spread-on body.selecting main { padding-bottom: 0; }
 html.spread-on .reader > .pager, html.spread-on .reader > .credit, html.spread-on .reader > .chapters-read { display: none; }
 /* Where there are no words, the mouse shows the plain arrow: beside the open
