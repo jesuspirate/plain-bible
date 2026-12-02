@@ -8,6 +8,7 @@ import { Arriving } from './move'
 import { parseMoveLink } from './lib/move'
 import { savedLang, setLang, t } from './i18n'
 import { noteError, watchErrors } from './lib/errors'
+import { watchScreenWidth } from './lib/screenWidth'
 import { canSuggest, SuggestPage } from './suggest'
 
 // The reader puts you back on your verse itself; the browser's own scroll
@@ -18,6 +19,7 @@ w.plainBibleStarted = true
 document.getElementById('boot-stuck')?.remove()
 
 watchErrors()
+watchScreenWidth()
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 
