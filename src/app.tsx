@@ -33,7 +33,7 @@ import { overlayOpen } from './lib/overlay'
 import { enterPutsKeyboardAway } from './lib/enter'
 import { fediWelcomeDue } from './lib/nostr'
 import { HOME_SCREEN_EVENT, homeScreenDue, inStoreApp, markHomeScreenShown } from './lib/install'
-import { nativeNotify, tellNative } from './lib/nativeNotify'
+import { canHideClock, nativeNotify, tellNative } from './lib/nativeNotify'
 import { hello } from './lib/hello'
 import { AWAY, useSideways } from './sideways'
 import { useRecording } from './lib/recordMode'
@@ -147,6 +147,13 @@ export function App() {
   useEffect(() => {
     if (inStoreApp()) tellNative({ op: 'shortcut', pray: t('Pray') })
   }, [language, words])
+
+  // Settings > Extras > Hide the clock when upright: the App Store app on an
+  // iPad does it (BibleViewController.swift) and keeps it for the next start.
+  const hideClock = !!settings?.hideClock
+  useEffect(() => {
+    if (settings && inStoreApp() && canHideClock()) tellNative({ op: 'clock', hide: hideClock })
+  }, [hideClock, !!settings])
 
   // The iPhone widget's verse of the day: read in your Bible, named in the
   // app's language, from a month of days and your saved verses. Handed over

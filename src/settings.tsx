@@ -27,6 +27,7 @@ import { StreakRow } from './streaks'
 import { bookName } from './lib/books'
 import { UNFOLDED, UPRIGHT, useWide } from './lib/spread'
 import { clearSteps } from './lib/steps'
+import { canHideClock } from './lib/nativeNotify'
 import { currentLang, deviceLang, intlTag, LANGS, locale, N_, t, tj } from './i18n'
 
 // The version, quietly at the very bottom of Settings. Tap it to copy it
@@ -468,14 +469,14 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
 
   // Grouped like the Settings page itself: a small heading over each kind of
   // choice. A tick box has a short bold name, and what it does in quiet words under it.
-  const check = (k: 'spreadUpright' | 'penSlow' | 'noteReminders' | 'streaks' | 'chaptersRead' | 'worldMap' | 'strongs' | 'strongsNumbers' | 'searchBar', label: string, note?: string) => (
+  const check = (k: 'spreadUpright' | 'hideClock' | 'penSlow' | 'noteReminders' | 'streaks' | 'chaptersRead' | 'worldMap' | 'strongs' | 'strongsNumbers' | 'searchBar', label: string, note?: string) => (
     <label class="check"><input type="checkbox" checked={settings[k]} onChange={e => update({ [k]: (e.target as HTMLInputElement).checked } as Partial<Settings>)} />
       <span class="check-text"><span class={note ? "check-name" : undefined}>{label}</span>{note && <span class="muted small">{note}</span>}</span></label>
   )
   // Font and layout: a short list, one row for each kind of choice with what
   // it's set to now. Each row opens a page with only that choice on it.
   const turnName = bookOn ? t('Two pages') : t(settings.turn === 'slide' ? 'Side by side' : settings.turn === 'off' ? 'None' : 'Stack')
-  const extras = [settings.noteReminders && t('Notes'), settings.chaptersRead && t('Chapters read'), settings.streaks && t('Streaks'), settings.strongs && t("Strong's numbers")].filter(Boolean).join(', ')
+  const extras = [settings.noteReminders && t('Notes'), settings.chaptersRead && t('Chapters read'), settings.streaks && t('Streaks'), settings.strongs && t("Strong's numbers"), settings.hideClock && canHideClock() && t('Hide the clock when upright')].filter(Boolean).join(', ')
   if (page === 'reading') return <div class="layout-page">
     <section class="set-group"><div class="set-list">
       <Row label={t('Font')} value={fontName && t(fontName)} onClick={() => setPage('font')} />
@@ -556,6 +557,7 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
     <div class="field">{check('noteReminders', t('Notes'), t('Under each chapter title, show how many notes you have on it, including notes elsewhere that mention it (like “see John 3:16”) or share a #tag with one here.'))}</div>
     <div class="field">{check('chaptersRead', t('Chapters read'), t('At the end of a chapter, show how many chapters of that book you’ve read. No badges, and nothing reminds you.'))}</div>
     <div class="field">{check('streaks', t('Streaks'), t('At the top of Settings, show how many days in a row you’ve read the word and prayed. Nothing ever reminds you.'))}</div>
+    {canHideClock() && <div class="field">{check('hideClock', t('Hide the clock when upright'), t('The time, signal and battery at the top of the screen go away when the iPad stands upright too, as they do when it lies on its side.'))}</div>}
     <div class="field">{check('worldMap', t('Count my prayers on the map'), t('After Amen, a map shows the countries where people prayed this week. Your prayers count by country only: never a city, a name or a word.'))}</div>
     <div class="field"><div class="col">
       {check('strongs', t("Strong's numbers"), t('Make tagged words tappable (KJV, BSB, LSG, Hebrew and Greek texts)'))}
