@@ -11,11 +11,12 @@ name: Daily posts (X and Facebook)
 
 on:
   schedule:
-    # 6:30 AM in New York in winter (7:30 AM in summer: GitHub's clock has
-    # no daylight saving). GitHub often starts scheduled runs late (hours, at
-    # busy times), so a few more tries follow; whichever runs first posts,
-    # and the others find the day's marks and post nothing.
-    - cron: '30 11 * * *'
+    # The 6:30 AM post itself is started by the sync Worker's timer
+    # (worker/wrangler.toml [triggers]), because GitHub often starts
+    # scheduled runs hours late. These are only back-ups in case that fails:
+    # whichever runs first posts, the others find the day's marks and post
+    # nothing, and a late one that lands before 6:30 AM in New York (the
+    # next day already) waits for its own day's time instead of posting early.
     - cron: '7 12 * * *'
     - cron: '41 12 * * *'
     - cron: '13 14 * * *'
@@ -95,11 +96,19 @@ jobs:
         id: day
         env:
           DATE: ${{ inputs.date }}
+          EVENT: ${{ github.event_name }}
         run: |
           if [ -n "$DATE" ] && ! [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
             echo "::error::The day must look like YYYY-MM-DD."; exit 1
           fi
           echo "day=${DATE:-$(TZ=America/New_York date +%F)}" >> "$GITHUB_OUTPUT"
+          # A back-up run GitHub started very late can land before 6:30 AM in
+          # New York; it must not post that day's verse early.
+          early=false
+          if [ "$EVENT" = schedule ] && [ "$(TZ=America/New_York date +%H%M)" -lt 0630 ]; then
+            early=true; echo "Before 6:30 AM in New York: this late back-up run posts nothing."
+          fi
+          echo "early=$early" >> "$GITHUB_OUTPUT"
           mkdir -p social-out
       - name: Posted on X already?
         id: x
@@ -117,7 +126,7 @@ jobs:
           lookup-only: true
       - name: Stop if both are done
         id: done
-        run: echo "both=${{ steps.x.outputs.cache-hit == 'true' && (steps.fb.outputs.cache-hit == 'true' || vars.SOCIAL_FACEBOOK != 'on') }}" >> "$GITHUB_OUTPUT"
+        run: echo "both=${{ steps.day.outputs.early == 'true' || (steps.x.outputs.cache-hit == 'true' && (steps.fb.outputs.cache-hit == 'true' || vars.SOCIAL_FACEBOOK != 'on')) }}" >> "$GITHUB_OUTPUT"
       - run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
         if: steps.done.outputs.both != 'true'
       - name: Post today's verse
