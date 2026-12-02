@@ -8,6 +8,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         WatchInbox.shared.start()
         // Circle notifications (Notify.swift).
         Notify.shared.start()
+        // Holding the app icon shows "Pray" (PrayShortcut.swift).
+        PrayShortcut.setUpOnce()
         return true
     }
 

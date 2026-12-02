@@ -41,7 +41,11 @@ def twaManifest = [
     // - short_name: Shorter string used if |name| is too long.
     // - url: Absolute path of the URL to launch the app with (e.g '/create').
     // - icon: Name of the resource in the drawable folder to use as an icon.
-    shortcuts: [],
+    // "Pray" (holding the app icon): the prayer screen, already listening. Its
+    // name in the other languages is in res/values-*/shortcut_strings.xml.
+    shortcuts: [
+        [name: 'Pray', short_name: 'Pray', url: 'https://myquietbible.com/#/pray', icon: 'shortcut_pray'],
+    ],
     // The duration of fade out animation in milliseconds to be played when removing splash screen.
     splashScreenFadeOutDuration: 300,
     generatorApp: 'bubblewrap-cli', // Application that generated the Android Project
