@@ -75,6 +75,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           REPORT_EMAIL: ${{ secrets.REPORT_EMAIL }}
+          # The test numbers page (<test site>/stats/) opens with the same word.
+          STATS_KEY: ${{ secrets.STATS_KEY }}
         run: bash scripts/deploy_test_site.sh sync >> "$GITHUB_ENV"
       - run: npm run build
       # An easy address for the private numbers page (the MQB Observatory):

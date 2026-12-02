@@ -1,9 +1,10 @@
 // A few running counts on this device, told to the service with the next
 // daily hello (see hello.ts) and then started again: prayers recorded,
-// chapters read, verses shared and bookmarks saved. Just numbers, never
-// which prayer, chapter, verse or bookmark.
+// chapters read, verses shared, bookmarks saved, verses highlighted, notes
+// written and searches run. Just numbers, never which prayer, chapter,
+// verse, bookmark, note or search.
 const KEY = 'plain-bible:tally'
-export const TALLY_KINDS = ['pr', 'ch', 'sh', 'bm'] as const
+export const TALLY_KINDS = ['pr', 'ch', 'sh', 'bm', 'hl', 'nt', 'se'] as const
 export type TallyKind = typeof TALLY_KINDS[number]
 export type Tally = Partial<Record<TallyKind, number>>
 

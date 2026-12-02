@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { BOOKS, SCOPES, bookAbbr, bookName } from './lib/books'
 import { parseQuery, queryStrongs, SearchOptions } from './lib/query'
+import { tally } from './lib/tally'
 import { formatRef, parseRef } from './lib/refs'
 import { plain } from './lib/text'
 import { copyText } from './lib/native'
@@ -64,12 +65,15 @@ export function Search({ route, onGo }: { route: Route; onGo?: (path: string, re
     ? versions.filter(v => byId.get(v)?.strongsFile) : []
 
   // Run the search when the query, versions, scope, or options change.
+  // A search is counted once (see lib/tally.ts), not again for each option.
+  const counted = useRef('')
   useEffect(() => {
     setResult(undefined); setShown([]); setLimit(PAGE); setError('')
     if (!q.trim() || !versions.length) return
     document.title = `${q} · ${t('Search')} · My Quiet Bible`
     if (versions.join() !== settings.searchVersions.join()) update({ searchVersions: versions })
     rememberSearch(q.trim())
+    if (counted.current !== q.trim()) { counted.current = q.trim(); tally('se') }
     let books = scopeBooks()
     if (bookFilter) books = [bookFilter]
     setBusy(t('Searching…'))

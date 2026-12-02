@@ -721,6 +721,7 @@ export function Reader({ route }: { route: Route }) {
       if (had) delete next.c; else { next.c = lastColor(settings.recentColors); next.v = version; penDown([key]) }
       return { ...all, [key]: tidy(next as never) }
     })
+    if (!had) tally('hl')
     return !had
   }
   const toggleBookmark = (v: number) => {
@@ -1519,7 +1520,7 @@ function useVerseActions(book: string, chapter: number, verses: number[], versio
   const current = colors.size === 1 && keys.every(k => marks[k]?.c) ? [...colors][0] : undefined
   const allBookmarked = keys.every(k => marks[k]?.b)
   const hasNote = notesCovering(marks, book, chapter, verses[0]).length > 0
-  const apply = (patch: { c?: string | null; b?: 1 | null }) => { if (patch.c) penDown(keys); if (patch.b === 1) tally('bm'); setMarks(all => {
+  const apply = (patch: { c?: string | null; b?: 1 | null }) => { if (patch.c) { penDown(keys); tally('hl') } if (patch.b === 1) tally('bm'); setMarks(all => {
     const out = { ...all }, t = Date.now()
     for (const key of keys) {
       const next = { ...all[key], t } as Record<string, unknown>
@@ -1943,6 +1944,7 @@ function NoteEditor({ at: markK, id, verses, passage, onDone, onShare }: {
   const save = (s: string, remove = false) => {
     if (s.trim() === saved.current.trim()) return
     if (!s.trim() && !remove) return
+    if (!saved.current.trim()) tally('nt')
     saved.current = s
     setMarks(m => setNote(m, markK, id, s, undefined, verses))
   }
