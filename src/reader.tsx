@@ -413,21 +413,26 @@ export function Reader({ route }: { route: Route }) {
     if (landedN.current !== goneN && landedV.current === version) landed.current = ''
     landedN.current = goneN; landedV.current = version
     if (!target) { landed.current = ''; return setGlow(0) }
-    if (landed.current === at) return setGlow(0)
+    // Already landed here: a Bible switch (or one that loads later) leaves
+    // the verse as it is, lit if you haven't tapped it away, dark if you have.
+    if (landed.current === at) return
     if (!loaded) return
     landed.current = at
     setGlow(target); setLeaving(false)
+  }, [book, chapter, target, goneN, loaded])
+  useEffect(() => {
+    if (!glow) return
     let gone = 0
     // A tap anywhere on the page lets it go (a drag to scroll isn't a click).
     const letGo = (e: Event) => {
       if (gone || !(e.target as Element).closest?.('.reader')) return
       setLeaving(true)
-      gone = window.setTimeout(() => setGlow(0), 600)
+      gone = window.setTimeout(() => { gone = 0; setGlow(0) }, 600)
     }
     // Not the tap that brought you here.
     const arm = setTimeout(() => addEventListener('click', letGo), 400)
-    return () => { clearTimeout(arm); clearTimeout(gone); removeEventListener('click', letGo) }
-  }, [book, chapter, target, goneN, loaded])
+    return () => { clearTimeout(arm); removeEventListener('click', letGo); if (gone) { clearTimeout(gone); setGlow(0) } }
+  }, [glow, goneN])
   useEffect(() => { if (glow && selected.includes(glow)) setGlow(0) }, [selected])
   useEffect(() => { if (glow && marks[markKey(book, chapter, glow)]?.c) setGlow(0) }, [marks])
   // Verses you select are offered if you go to pray soon after.
