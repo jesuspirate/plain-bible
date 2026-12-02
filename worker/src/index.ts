@@ -1478,6 +1478,9 @@ async function deviceCodeRoute(req: Request, env: Env, parts: string[]): Promise
 // Each device says hello at most once a day with a few yes/no answers; the
 // service adds one to some counters. No id, no address, nothing else kept.
 
+/** The Monday that starts the ISO week a day falls in, like "2026-11-30". */
+export const mondayOf = (d: Date) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - ((d.getUTCDay() + 6) % 7))).toISOString().slice(0, 10)
+
 /** The ISO week a day falls in, like "2026-W45". */
 export function isoWeek(d: Date) {
   const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()))
@@ -1491,7 +1494,8 @@ export function isoWeek(d: Date) {
 // notifications have words in English, French and Spanish; the others read English.
 const LANGS = ['en', 'fr', 'es']
 const KEEPS = ['7', '30', '90']
-const TALLIES = ['pr', 'ch', 'sh', 'bm']
+const TALLIES = ['pr', 'ch', 'sh', 'bm', 'hl', 'nt', 'se']
+const TURNS = ['stack', 'slide', 'off']
 const HEARD_MODES = ['listen', 'along']
 // Who reads aloud (src/lib/recordings.ts ids, the phone's voice, or nobody).
 const VOICES: Record<string, string> = { hays: 'Barry Hays (BSB)', david: 'David (KJV)', tresor: 'Trésor Sonore (LSG)', voice: 'The phone’s voice', silent: 'No voice (highlight only)' }
@@ -1521,24 +1525,41 @@ async function helloRoute(req: Request, env: Env) {
   if (on && PLATFORMS.some(([id]) => id === on)) counts.push([day, `on:${on}`])
   if (Number.isInteger(h) && h >= 0 && h < 24) counts.push([day, `hour:${h}`])
   if (Number.isInteger(wd) && wd >= 0 && wd < 7) counts.push([day, `wd:${wd}`])
-  // How many prayers, chapters, shares and bookmarks since the last hello.
+  // How pages turn on one page (Stack, Side by side, None), and on a screen
+  // wide enough for the open book, two pages or one.
+  const tn = q.get('tn'), pg = q.get('pg')
+  if (tn && TURNS.includes(tn)) counts.push([day, `turn:${tn}`])
+  if (pg === '1' || pg === '2') counts.push([day, `pages:${pg}`])
+  // What happened since the last hello, counted on the day it happened: the
+  // day of that hello ("td"), if it's a day of the last 40.
+  const td = q.get('td') ?? '', tdAt = Date.parse(`${td}T12:00:00Z`)
+  const at = /^\d{4}-\d{2}-\d{2}$/.test(td) && td <= day && now.getTime() - tdAt < 40 * DAY ? td : day
+  const atDate = new Date(`${at}T12:00:00Z`)
+  // How many prayers, chapters, shares, bookmarks, highlights, notes and
+  // searches, and that this device did each (once that day, and once that
+  // week and month when it says it's the first time).
   const adds: [string, string, number][] = counts.map(([period, kind]) => [period, kind, 1])
+  const firstIn = (k: string) => new Set((q.get(k) ?? '').split(','))
+  const dw = firstIn('dw'), dm = firstIn('dm')
   for (const k of TALLIES) {
     const n = Number(q.get(k) ?? 0)
-    if (Number.isInteger(n) && n > 0) adds.push([day, `total:${k}`, Math.min(n, 500)])
+    if (!Number.isInteger(n) || n <= 0) continue
+    adds.push([at, `total:${k}`, Math.min(n, 500)], [at, `did:${k}`, 1])
+    if (dw.has(k)) adds.push([isoWeek(atDate), `did-week:${k}`, 1])
+    if (dm.has(k)) adds.push([at.slice(0, 7), `did-month:${k}`, 1])
   }
   // Listened since the last hello (src/lib/heard.ts): each kind once.
   const said = (k: string, ok: (x: string) => boolean) => [...new Set((q.get(k) ?? '').split(',').filter(ok))].slice(0, 12)
   const modes = said('am', x => HEARD_MODES.includes(x))
   if (modes.length) {
-    adds.push([day, 'heard', 1])
-    if (q.get('aw') === '1') adds.push([isoWeek(now), 'heard-week', 1])
-    if (q.get('amo') === '1') adds.push([day.slice(0, 7), 'heard-month', 1])
-    for (const m of modes) adds.push([day, `heard:${m}`, 1])
+    adds.push([at, 'heard', 1])
+    if (q.get('aw') === '1') adds.push([isoWeek(atDate), 'heard-week', 1])
+    if (q.get('amo') === '1') adds.push([at.slice(0, 7), 'heard-month', 1])
+    for (const m of modes) adds.push([at, `heard:${m}`, 1])
     const id = (x: string) => /^[A-Za-z0-9_-]{1,20}$/.test(x)
-    for (const x of said('as', id)) adds.push([day, `heardby:${x}`, 1])
-    for (const x of said('ab', id)) adds.push([day, `heardin:${x}`, 1])
-    for (const x of said('al', x => /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(x))) adds.push([day, `heardlang:${x}`, 1])
+    for (const x of said('as', id)) adds.push([at, `heardby:${x}`, 1])
+    for (const x of said('ab', id)) adds.push([at, `heardin:${x}`, 1])
+    for (const x of said('al', x => /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(x))) adds.push([at, `heardlang:${x}`, 1])
   }
   // The prayer map: prayed, and counting on the map (at most once in any 7
   // days, see src/lib/hello.ts). Only the country Cloudflare guesses from the
@@ -1603,7 +1624,7 @@ h3{font-size:.85em;letter-spacing:.06em;text-transform:uppercase;color:#9fc3d6;m
 .pick label:has(input:checked){border-color:#e9d6a8;color:#fff;font-weight:bold;background:#e9d6a81f}.pick input[type=radio]{width:22px;height:22px;margin:0;accent-color:#e9d6a8}
 .card{border:2px solid #9fd8f040;border-radius:14px;padding:14px 16px;background:#0a1226f7}
 .card b{display:block;font-size:2.4em;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}.card span{color:#b9c7e6;font-size:.85em}
-table{border-collapse:collapse;margin-top:12px;width:100%;background:#0a1226f7;border-radius:12px}td,th{text-align:right;padding:6px 10px;border-bottom:1px solid #9fd8f026;font-variant-numeric:tabular-nums}
+div.wide{overflow-x:auto;margin-top:12px;border-radius:12px}@media (max-width:520px){table{font-size:.75em!important}td,th{padding:6px 5px!important}}@media (max-width:440px){td:nth-child(3),th:nth-child(3){display:none}}table{border-collapse:collapse;width:100%;font-size:.85em;white-space:nowrap;background:#0a1226f7;border-radius:12px}td,th{text-align:right;padding:6px 10px;border-bottom:1px solid #9fd8f026;font-variant-numeric:tabular-nums}
 th{color:#bfe9f7}td:first-child,th:first-child{text-align:left}p.note{color:#b9c7e6;font-size:.85em}
 input,button{font:inherit;font-size:1.1em;padding:12px 14px;border-radius:12px;border:2px solid #9fd8f066;width:100%;box-sizing:border-box;margin-top:10px;background:#0a1226;color:#eef3ff}
 button{background:#e9d6a8;color:#1a1408;border-color:#e9d6a8;font-weight:bold;min-height:56px;cursor:pointer}p.error{color:#ff8a80;font-weight:bold}
@@ -1687,7 +1708,7 @@ const statsPage = (body: string, status = 200, verse: MyVerse | string = '') => 
 interface Tile { id: string; label: string; value: string; sub: string; zero?: boolean }
 /** Tiles that come and go together (a share of each Bible, say), shown or
  *  hidden as one. */
-interface Group { id: string; title: string; tiles: Tile[] }
+interface Group { id: string; title: string; tiles: Tile[]; last?: string }
 interface Section { title: string; tiles: Tile[]; groups?: Group[] }
 /** Rows of even tiles: as few gaps in the last row as can be (4 tiles make
  *  2 rows of 2, 7 make 4 and 3), so no tile sits alone under a full row. */
@@ -1702,7 +1723,7 @@ function sectionHtml(sec: Section, layout: Layout) {
   const groups = (sec.groups ?? []).filter(g => g.tiles.length && shows(layout, g.id, false))
   if (!tiles.length && !groups.length) return ''
   return `<h2>${esc(sec.title)}</h2>${tiles.length ? gridHtml(tiles) : ''}
-${groups.map(g => `<h3>${esc(g.title)}, last 30 days</h3>${gridHtml(g.tiles)}`).join('')}`
+${groups.map(g => `<h3>${esc(g.title)}, ${esc(g.last ?? 'last 30 days')}</h3>${gridHtml(g.tiles)}`).join('')}`
 }
 /** "Choose what shows": for each tile, Show (even at 0), Unless 0 (the
  *  usual), or Hide. Big round choices, one row per tile. */
@@ -1817,10 +1838,10 @@ ${reportActs(r)}</div>`).join('')}` : ''
   const n = (x: number) => x.toLocaleString('en')
   const pct = (part: number, whole: number) => whole ? `${Math.round(100 * part / whole)}%` : '0%'
   // Shares of the last 30 days' hellos: kind of device, Bible, app language.
-  const split = (prefix: string, name: (id: string) => string, keep = 6, unit = 'daily hello'): Tile[] => {
-    const ids = [...new Set(rows.results.filter(r => r.kind.startsWith(prefix) && r.period >= since30).map(r => r.kind.slice(prefix.length)))]
-    const list = ids.map(id => [id, sum(prefix + id, since30)] as const).filter(([, x]) => x > 0).sort((a, b) => b[1] - a[1]).slice(0, keep)
-    const all = ids.reduce((a, id) => a + sum(prefix + id, since30), 0)
+  const split = (prefix: string, name: (id: string) => string, keep = 6, unit = 'daily hello', from = since30): Tile[] => {
+    const ids = [...new Set(rows.results.filter(r => r.kind.startsWith(prefix) && r.period >= from && !r.period.includes('W')).map(r => r.kind.slice(prefix.length)))]
+    const list = ids.map(id => [id, sum(prefix + id, from)] as const).filter(([, x]) => x > 0).sort((a, b) => b[1] - a[1]).slice(0, keep)
+    const all = ids.reduce((a, id) => a + sum(prefix + id, from), 0)
     return list.map(([id, x]) => ({ id: '', label: name(id), value: pct(x, all), sub: `${n(x)} ${unit}${x === 1 ? '' : 's'}` }))
   }
   // The busiest hour and day of the week for opening the app, last 30 days.
@@ -1840,14 +1861,50 @@ ${reportActs(r)}</div>`).join('')}` : ''
     const still = sum(`kept:${days}`)
     return { id: `kept${days}`, label, value: pct(still, old), sub: `${n(still)} of ${n(old)} devices still opening it`, zero: !still }
   }
+  // What people did, each counted once per device: told with the device's
+  // next daily hello and counted on the day it happened (see helloRoute), so
+  // a day fills in as its devices come back, mostly by the next day. That's
+  // why the day to read is yesterday, not today.
+  const yesterday = new Date(now.getTime() - DAY).toISOString().slice(0, 10)
+  const opened = get(yesterday, 'day')
+  const ofOpened = (x: number) => opened ? `${Math.round(100 * x / opened)}% of ${n(opened)} devices` : 'devices'
+  const DID: [string, string, string, string][] = [
+    // kind, what they did, one of it, many of it
+    ['pr', 'Prayed', 'prayer', 'prayers'],
+    ['sh', 'Shared a verse', 'share', 'shares'],
+    ['ch', 'Read a chapter', 'chapter', 'chapters'],
+    ['hl', 'Highlighted', 'verse', 'verses'],
+    ['bm', 'Bookmarked', 'bookmark', 'bookmarks'],
+    ['nt', 'Wrote a note', 'note', 'notes'],
+    ['se', 'Searched', 'search', 'searches'],
+  ]
+  const many = (x: number, one: string, more: string) => `${n(x)} ${x === 1 ? one : more}`
+  const didDay: Tile[] = DID.map(([k, label, one, more]) => {
+    const x = get(yesterday, `did:${k}`), total = get(yesterday, `total:${k}`)
+    return { id: `y-${k}`, label, value: n(x), sub: `${ofOpened(x)} · ${many(total, one, more)}` }
+  })
+  const weekId = isoWeek(now), weekDevices = get(weekId, 'week')
+  const ofWeek = (x: number) => weekDevices ? `${Math.round(100 * x / weekDevices)}% of ${n(weekDevices)} devices` : 'devices'
+  const weekTotal = (k: string) => sum(`total:${k}`, mondayOf(now))
+  const didWeek: Tile[] = DID.map(([k, label, one, more]) => {
+    const x = get(weekId, `did-week:${k}`)
+    return { id: `w-${k}`, label, value: n(x), sub: `${ofWeek(x)} · ${many(weekTotal(k), one, more)}` }
+  })
   const sections: Section[] = [
     { title: 'Today', tiles: [
       { id: 'today', label: 'Devices', value: n(get(day, 'day')), sub: 'opened the app today' },
       { id: 'today-new', label: 'New devices', value: n(get(day, 'new')), sub: 'opened it for the first time today' },
       { id: 'today-home', label: 'On a Home Screen', value: n(get(day, 'home')), sub: 'of today’s devices' },
     ] },
+    { title: 'Yesterday', tiles: [
+      { id: 'y-day', label: 'Devices', value: n(opened), sub: 'opened the app' },
+      ...didDay,
+      { id: 'y-heard', label: 'Listened', value: n(get(yesterday, 'heard')), sub: ofOpened(get(yesterday, 'heard')) },
+    ] },
     { title: 'This week', tiles: [
-      { id: 'week', label: 'Devices', value: n(get(isoWeek(now), 'week')), sub: 'opened the app since Monday' },
+      { id: 'week', label: 'Devices', value: n(weekDevices), sub: 'opened the app since Monday' },
+      ...didWeek,
+      { id: 'heard-week', label: 'Listened', value: n(get(weekId, 'heard-week')), sub: ofWeek(get(weekId, 'heard-week')) },
       { id: 'week-accounts', label: 'New accounts', value: n(newAccounts), sub: 'in the last 7 days' },
       { id: 'week-active', label: 'Active circles', value: n(activeCircles), sub: 'shared something, last 7 days' },
       { id: 'week-shared', label: 'Shared in circles', value: n(shared), sub: 'verses, notes and prayers, last 7 days' },
@@ -1856,22 +1913,16 @@ ${reportActs(r)}</div>`).join('')}` : ''
       { id: 'week-door-ask', label: 'Prayer requests', value: n(sum('door:ask', since7)), sub: 'sent to Open door leaders, last 7 days' },
       { id: 'week-door-prayed', label: 'Prayed for', value: n(sum('door:prayed', since7)), sub: 'requests a leader prayed for, last 7 days' },
     ] },
-    { title: 'This month', tiles: [
-      { id: 'month', label: 'Devices', value: n(get(day.slice(0, 7), 'month')), sub: 'opened the app this month' },
-      { id: 'month-new', label: 'New in 30 days', value: n(sum('new', since30)), sub: 'devices opened it for the first time' },
-      { id: 'hour', label: 'Busiest hour', value: hour < 0 ? '' : `${hour % 12 || 12} ${hour < 12 ? 'AM' : 'PM'}`, sub: 'when most open it first each day', zero: hour < 0 },
-      { id: 'weekday', label: 'Busiest day', value: weekday < 0 ? '' : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][weekday], sub: 'of the week, last 30 days', zero: weekday < 0 },
-    ], groups: [
-      { id: 'devices', title: 'Kind of device', tiles: split('on:', id => PLATFORMS.find(([p]) => p === id)?.[1] ?? id) },
-      { id: 'bibles', title: 'Bibles', tiles: split('bible:', id => id) },
-      { id: 'languages', title: 'App languages', tiles: split('lang:', langName) },
+    // How people read: two pages or one on big screens, and how a page
+    // turns on one page. Shares of the last 7 days' daily hellos, so a device
+    // that opens every day counts every day.
+    { title: 'How pages turn', tiles: [], groups: [
+      { id: 'pages', title: 'Big screens: two pages or one', last: 'last 7 days', tiles: split('pages:', id => id === '2' ? 'Two pages' : 'One page', 2, 'device day', since7) },
+      { id: 'turns', title: 'Chapter turn, on one page', last: 'last 7 days', tiles: split('turn:', id => id === 'slide' ? 'Side by side' : id === 'off' ? 'None' : 'Stack', 3, 'device day', since7) },
     ] },
-    // Listening (src/lib/heard.ts): told with the next day's hello, so a day
-    // late, once a day per device whatever it played.
+    // Listening (src/lib/heard.ts): once a day per device whatever it played,
+    // counted on the day it happened.
     { title: 'Listening', tiles: [
-      { id: 'heard-today', label: 'Listened', value: n(get(day, 'heard')), sub: 'devices, told with today’s hello' },
-      { id: 'heard-week', label: 'This week', value: n(get(isoWeek(now), 'heard-week')), sub: 'devices that listened' },
-      { id: 'heard-month', label: 'This month', value: n(get(day.slice(0, 7), 'heard-month')), sub: 'devices that listened' },
       { id: 'heard-share', label: 'Of all openings', value: pct(sum('heard', since30), sum('day', since30)), sub: 'daily hellos with listening, last 30 days', zero: !sum('heard', since30) },
     ], groups: [
       { id: 'heard-how', title: 'Listen or Read along', tiles: split('heard:', id => id === 'listen' ? 'Listen (picked verses)' : 'Read along', 6, 'listening day') },
@@ -1887,6 +1938,18 @@ ${reportActs(r)}</div>`).join('')}` : ''
       { id: 'map-any', label: 'Countries praying', value: n(mapAny), sub: `any praying device, last ${MAP_DAYS} days`, zero: !mapAny },
       { id: 'map-names', label: 'Lit now', value: mapLit.length ? mapLit.map(regionName).join(', ') : 'None yet', sub: 'what everyone sees after Amen', zero: !mapLit.length },
     ] },
+    { title: 'This month', tiles: [
+      { id: 'month', label: 'Devices', value: n(get(day.slice(0, 7), 'month')), sub: 'opened the app this month' },
+      { id: 'month-new', label: 'New in 30 days', value: n(sum('new', since30)), sub: 'devices opened it for the first time' },
+      ...DID.map(([k, label]): Tile => ({ id: `m-${k}`, label, value: n(get(day.slice(0, 7), `did-month:${k}`)), sub: 'devices this month' })),
+      { id: 'heard-month', label: 'Listened', value: n(get(day.slice(0, 7), 'heard-month')), sub: 'devices this month' },
+      { id: 'hour', label: 'Busiest hour', value: hour < 0 ? '' : `${hour % 12 || 12} ${hour < 12 ? 'AM' : 'PM'}`, sub: 'when most open it first each day', zero: hour < 0 },
+      { id: 'weekday', label: 'Busiest day', value: weekday < 0 ? '' : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][weekday], sub: 'of the week, last 30 days', zero: weekday < 0 },
+    ], groups: [
+      { id: 'devices', title: 'Kind of device', tiles: split('on:', id => PLATFORMS.find(([p]) => p === id)?.[1] ?? id) },
+      { id: 'bibles', title: 'Bibles', tiles: split('bible:', id => id) },
+      { id: 'languages', title: 'App languages', tiles: split('lang:', langName) },
+    ] },
     { title: 'Lifetime', tiles: [
       { id: 'ever', label: 'All devices ever', value: n(ever), sub: own ? `since the count began, not counting your own ${n(own)}` : 'counted since the count began' },
       { id: 'accounts', label: 'Accounts', value: n(accounts), sub: 'signed up to sync' },
@@ -1898,20 +1961,28 @@ ${reportActs(r)}</div>`).join('')}` : ''
       { id: 'total-ch', label: 'Chapters read', value: n(sum('total:ch')), sub: 'open half a minute or more', zero: !sum('total:ch') },
       { id: 'total-sh', label: 'Verses shared', value: n(sum('total:sh')), sub: 'outside the app or in circles', zero: !sum('total:sh') },
       { id: 'total-bm', label: 'Bookmarks saved', value: n(sum('total:bm')), sub: 'since this count began', zero: !sum('total:bm') },
+      { id: 'total-hl', label: 'Verses highlighted', value: n(sum('total:hl')), sub: 'since this count began', zero: !sum('total:hl') },
+      { id: 'total-nt', label: 'Notes written', value: n(sum('total:nt')), sub: 'since this count began', zero: !sum('total:nt') },
+      { id: 'total-se', label: 'Searches', value: n(sum('total:se')), sub: 'since this count began', zero: !sum('total:se') },
       kept(7, 'Still opening after a week'),
       kept(30, 'Still opening after a month'),
       kept(90, 'Still opening after 3 months'),
     ] },
   ]
-  const days = [...new Set(rows.results.filter(r => r.kind === 'day').map(r => r.period))].sort().reverse().slice(0, 30)
+  // Daily and weekly first, then the day by day table, then the rest.
+  const FIRST = 4
+  const shortDay = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+  const days = [...new Set(rows.results.filter(r => r.kind === 'day').map(r => r.period))].sort().reverse().slice(0, 14)
   // A quiet word among the stars: every device here found the app on its
   // own, with no ads and no social media. No target, no countdown.
   const found = ever && layout.get('mark') !== 'hide' ? `${n(ever)} device${ever === 1 ? ' has' : 's have'} found My Quiet Bible, all without a single ad.` : ''
   return statsPage(`${reportList}${leadList}${found ? `<p class="mark">\u2726 ${esc(found)}</p>` : ''}
-${sections.map(sec => sectionHtml(sec, layout)).join('')}
-${layout.get('table') === 'hide' ? '' : `<h2>Day by day</h2><table><tr><th>Day</th><th>Devices</th><th>New</th><th>Home Screen</th></tr>
-${days.map(d => `<tr><td>${d}</td><td>${get(d, 'day')}</td><td>${get(d, 'new')}</td><td>${get(d, 'home')}</td></tr>`).join('')}
-</table>`}<p class="note">Each device says hello at most once a day, with no name, id or address, so these count devices, not people.
+${sections.slice(0, FIRST).map(sec => sectionHtml(sec, layout)).join('')}
+${layout.get('table') === 'hide' ? '' : `<h2>Day by day</h2><div class="wide"><table><tr><th>Day</th><th>Opened</th><th>New</th><th>Prayed</th><th>Shared</th><th>Read</th><th>Heard</th></tr>
+${days.map(d => `<tr><td>${shortDay(d)}</td>${[get(d, 'day'), get(d, 'new')].map(x => `<td>${n(x)}</td>`).join('')}${['did:pr', 'did:sh', 'did:ch', 'heard'].map(k => `<td>${d === day ? '…' : n(get(d, k))}</td>`).join('')}</tr>`).join('')}
+</table></div><p class="note">Devices, each once a day. Prayed, shared, read and heard (listened) are told with a device’s next daily hello, so a day fills in once its devices come back, mostly by the next day.</p>`}
+${sections.slice(FIRST).map(sec => sectionHtml(sec, layout)).join('')}
+<p class="note">Each device says hello at most once a day, with no name, id or address, so these count devices, not people.
 On the first day, every device already using the app counts as new. Days are in UTC.</p>
 ${chooser(sections, layout, key)}`, 200, await myVerse(env))
 }
