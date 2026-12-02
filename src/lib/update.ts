@@ -3,7 +3,11 @@
 // and half new. The update button shows for a minute: tap it to switch right
 // away. If you don't, the app switches by itself after that minute, at the
 // first quiet moment (never while you pray, write, listen or scroll), and
-// comes back on the same verse. Leaving the app switches it too.
+// comes back on the same verse. Leaving the app switches it too, unless
+// something is still going on (a reading or prayer playing, a prayer being
+// recorded, words typed and not sent): then as soon as it ends. And a new
+// version found while the app is only just opening is switched to at once,
+// before there's anything to interrupt.
 import { useEffect, useState } from 'preact/hooks'
 import { withoutVerse } from './place'
 import { inMacApp } from './install'
@@ -40,11 +44,19 @@ const controlled = () => !!navigator.serviceWorker?.controller
 export function registered(r: ServiceWorkerRegistration | undefined) {
   reg = r
   if (!r) return
+  // Another tab (or window) of the app switched to the new version: this
+  // one still runs the old one, whose files the site may no longer have.
+  // It comes along at a quiet moment too, the same way.
+  const had = controlled()
+  navigator.serviceWorker?.addEventListener('controllerchange', () => { if (had && !applying) newVersionReady() })
+  const follow = (w: ServiceWorker | null) => w?.addEventListener('statechange', () => { if (w.state === 'installed' && controlled()) newVersionReady() })
   if (r.waiting && controlled()) newVersionReady()
-  r.addEventListener('updatefound', () => {
-    const w = r.installing
-    w?.addEventListener('statechange', () => { if (w.state === 'installed' && controlled()) newVersionReady() })
-  })
+  // Opening the app asks the site by itself, and a new version found that
+  // way may already be on its way down before the page is listening: the
+  // app opened on the old one and never heard of the new one until the next
+  // opening (or left open, never).
+  else follow(r.installing)
+  r.addEventListener('updatefound', () => follow(r.installing))
   watch(r)
 }
 
@@ -61,8 +73,12 @@ let asked = 0
  *  ask is one small request for sw.js; nothing is downloaded unless a new
  *  version is really there. */
 function watch(r: ServiceWorkerRegistration) {
-  const ask = () => {
-    if (document.visibilityState !== 'visible' || !navigator.onLine) return
+  // A tab left behind another one (on a computer, for days) asks too, every
+  // so often: found while it's out of sight, the new version is switched to
+  // there and then, so it's ready when you come back to it. (A phone stops
+  // an app it can't see; it asks again as soon as it's back.)
+  const ask = (e?: unknown) => {
+    if ((e !== 'timer' && document.visibilityState !== 'visible') || !navigator.onLine) return
     if (state === 'ready' || state === 'checking' || Date.now() - asked < GAP) return
     asked = Date.now()
     r.update().catch(() => {})
@@ -73,7 +89,7 @@ function watch(r: ServiceWorkerRegistration) {
   addEventListener('pageshow', e => { if ((e as PageTransitionEvent).persisted) ask() })
   addEventListener('online', ask)
   // Timers stop while the phone sleeps; the visibility check covers waking up.
-  setInterval(ask, EVERY)
+  setInterval(() => ask('timer'), EVERY)
 }
 
 // ---- without a service worker -------------------------------------------------
@@ -133,7 +149,60 @@ let lastTouch = 0
 /** Things that keep the app from switching by itself while they last
  *  (a prayer being recorded, verses being picked, a sync on its way). */
 const holds = new Set<string>()
-export function holdUpdate(why: string, on: boolean) { on ? holds.add(why) : holds.delete(why) }
+export function holdUpdate(why: string, on: boolean) {
+  if (on) holds.add(why)
+  else if (holds.delete(why)) setTimeout(whileAway, 0)
+}
+
+// Whether you've touched the app since it opened (a scroll alone may be the
+// reader placing its verse), and whether it was opened to pray (the 🙏 on
+// the widget, or Pray on the app icon), which a reload would forget.
+let tapped = false
+const openedToPray = typeof location !== 'undefined' && /^#\/?pray\b/.test(location.hash)
+if (typeof addEventListener === 'function') {
+  const touched = (e: Event) => { lastTouch = Date.now(); if (e.type !== 'scroll') tapped = true }
+  for (const e of ['pointerdown', 'keydown', 'wheel', 'scroll', 'touchmove']) addEventListener(e, touched, { capture: true, passive: true })
+}
+
+/** Out of sight, only what's still going on holds the switch: a reading or
+ *  a prayer playing (in a car, on the lock screen), a prayer being recorded,
+ *  a sync on its way, words typed and not yet sent. A page left open on a
+ *  list or with a menu open comes back fine on the new version. */
+export function heldAway(d: Pick<Document, 'activeElement'> = document) {
+  if (holds.size) return true
+  const a = d.activeElement as (HTMLElement & { value?: string; type?: string }) | null
+  if (!a) return false
+  if (a.isContentEditable) return !!a.textContent?.trim()
+  if (a.matches?.('textarea')) return !!a.value?.trim()
+  if (a.matches?.('input') && !/^(checkbox|radio|range|button|submit|color|file)$/.test(a.type ?? '')) return !!a.value?.trim()
+  return false
+}
+
+/** Switching while you're away is unseen on a phone or a tab behind another.
+ *  A Mac's window is only on another desktop (Space) and back in a swipe:
+ *  there you'd come back to the page loading again, so it waits for a quiet
+ *  moment instead. */
+function whileAway() {
+  if (state !== 'ready' || applying || document.visibilityState !== 'hidden' || inMacApp() || heldAway()) return
+  applyUpdate()
+}
+
+// Just opened (or the Home Screen app started again): a new version that
+// comes in within these first seconds, before any tap, is switched to
+// straight away, while the page is still settling. Once per few minutes at
+// most, so a version that won't take over can't keep reloading the page.
+const OPENING = 10 * 1000
+const TRIED = 'plain-bible:opened-update'
+function justOpened() {
+  if (holds.size || tapped || openedToPray || typeof performance === 'undefined' || performance.now() > OPENING) return false
+  if (document.visibilityState !== 'visible') return false
+  try {
+    const t = Number(sessionStorage.getItem(TRIED) || 0)
+    if (Date.now() - t < 5 * 60 * 1000) return false
+    sessionStorage.setItem(TRIED, String(Date.now()))
+  } catch { return false }
+  return true
+}
 
 /** Whether switching now could lose or interrupt something: anything open
  *  over the word (a note, the prayer screen, Settings, search), typing,
@@ -159,22 +228,19 @@ export function newVersionReady() {
   if (state === 'checking') { set('ready'); return applyUpdate() }
   readyAt = Date.now()
   set('ready')
-  // Switching while you're away is unseen on a phone. A Mac's window is
-  // only on another desktop (Space) and back in a swipe: there you'd come
-  // back to the page loading again, so it waits for a quiet moment instead.
-  const away = () => { if (document.visibilityState === 'hidden' && !inMacApp()) applyUpdate() }
-  document.addEventListener('visibilitychange', away)
-  const touched = () => { lastTouch = Date.now() }
-  for (const e of ['pointerdown', 'keydown', 'wheel', 'scroll', 'touchmove']) addEventListener(e, touched, { capture: true, passive: true })
+  if (justOpened()) return applyUpdate()
+  document.addEventListener('visibilitychange', whileAway)
   // Timers stop while the phone sleeps; checking every couple of seconds
-  // picks up again as soon as it wakes.
+  // picks up again as soon as it wakes. Out of sight (a tab behind another,
+  // a reading that just ended in the car), it switches once nothing holds it.
   const tick = setInterval(() => {
     if (applying) return clearInterval(tick)
-    if (document.visibilityState !== 'visible' || Date.now() - readyAt < COUNTDOWN || busy()) return
+    if (document.visibilityState !== 'visible') return whileAway()
+    if (Date.now() - readyAt < COUNTDOWN || busy()) return
     clearInterval(tick)
     applyUpdate()
   }, 2000)
-  away()
+  whileAway()
 }
 
 /** When the update button showed, for its countdown ring. */

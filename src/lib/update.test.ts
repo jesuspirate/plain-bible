@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { busy, holdUpdate } from './update'
+import { busy, heldAway, holdUpdate } from './update'
 
 // A page with nothing open, or with one thing matching `open`.
 let reading = true
@@ -31,5 +31,27 @@ describe('updating by itself', () => {
     expect(busy(later, page())).toBe(true)
     holdUpdate('prayer', false)
     expect(busy(later, page())).toBe(false)
+  })
+})
+
+describe('updating while away', () => {
+  const el = (tag: string, value = '', type = 'text') => ({ value, type, isContentEditable: false, textContent: '', matches: (s: string) => s.split(', ').includes(tag) })
+  it('goes ahead out of sight, even on a list or with a menu open', () => {
+    expect(heldAway({ activeElement: null })).toBe(false)
+    expect(heldAway({ activeElement: el('button') as unknown as Element })).toBe(false)
+  })
+  it('waits for words typed and not sent', () => {
+    expect(heldAway({ activeElement: el('textarea', 'Lord, ') as unknown as Element })).toBe(true)
+    expect(heldAway({ activeElement: el('input', 'grace') as unknown as Element })).toBe(true)
+    expect(heldAway({ activeElement: el('input', '') as unknown as Element })).toBe(false)
+    expect(heldAway({ activeElement: el('input', 'on', 'checkbox') as unknown as Element })).toBe(false)
+  })
+  it('waits while a reading or a prayer plays, or a prayer is recorded', () => {
+    for (const why of ['listen', 'prayer-playing', 'prayer']) {
+      holdUpdate(why, true)
+      expect(heldAway({ activeElement: null })).toBe(true)
+      holdUpdate(why, false)
+      expect(heldAway({ activeElement: null })).toBe(false)
+    }
   })
 })
