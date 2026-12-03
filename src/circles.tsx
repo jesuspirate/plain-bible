@@ -18,6 +18,7 @@ import { audioUrl, dropAudioUrl } from './lib/audioUrl'
 import { PrayerVerse, verseLabel, versesOf } from './lib/prayerVerses'
 import { chapterSize, inYourBible, readerVersions, Shown } from './lib/passage'
 import { renumbered, toStandard } from './lib/versification'
+import { EmailCode } from './account'
 import { emailSignInOn, loadAccount, noPasskey, prepareSignIn, register, signIn, SYNC_URL } from './lib/sync'
 import { inFedi, nostrSignIn } from './lib/nostr'
 import { AskApproval } from './approve'
@@ -179,7 +180,17 @@ function SignIn({ joining }: { joining?: boolean }) {
   useEffect(() => { if (navigator.onLine !== false) prepareSignIn() }, [])
   // Inside Fedi: no passkeys there, but the person's Nostr key signs in.
   if (inFedi()) return <NostrSignIn />
-  if (typeof PublicKeyCredential === 'undefined') return <p class="note">{t('This browser can’t use passkeys, which circles need. Try Safari or Chrome.')}</p>
+  if (typeof PublicKeyCredential === 'undefined') {
+    // No passkeys here (Android WebView: the Amazon and Huawei app, and other
+    // in-app browsers): an email code makes the account right here instead.
+    if (!emailSignInOn()) return <p class="note">{t('This browser can’t use passkeys, which circles need. Try Safari or Chrome.')}</p>
+    return (
+      <div class="c-card">
+        <p class="small">{t('No password: we email you a code. New here? The same code makes your account.')}</p>
+        <EmailCode onToken={sync.signedIn} />
+      </div>
+    )
+  }
   const act = (label: string, fn: () => Promise<string | undefined>) => async () => {
     setWorking(label); setMsg('')
     try { const token = await fn(); if (token) sync.signedIn(token) } catch (e) {

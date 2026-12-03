@@ -261,7 +261,7 @@ export function LeftNote() {
 /** Sign in with a 6-digit code sent by email, or with `token`, add an email
  *  to that account. A code rather than a link: on iPhone a link would open
  *  Safari, not the Home Screen app, and the two keep separate storage. */
-function EmailCode({ token, onToken, onAdded }: { token?: string; onToken?: (t: string) => void; onAdded?: (hint: string) => void }) {
+export function EmailCode({ token, onToken, onAdded }: { token?: string; onToken?: (t: string) => void; onAdded?: (hint: string) => void }) {
   const [email, setEmail] = useState('')
   const [sent, setSent] = useState(false)
   const [code, setCode] = useState('')
