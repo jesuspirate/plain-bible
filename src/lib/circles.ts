@@ -537,8 +537,11 @@ export type Upload = { onProgress?: (done: number, total: number) => void; held?
 const HEAD = 4000
 
 /** One piece of a prayer's audio, with how far it got as it goes (fetch
- *  can't tell that). A dropped connection gets one more quick try. */
-function putChunk(url: string, tok: string, piece: Uint8Array, onSent: (n: number) => void, again = true): Promise<void> {
+ *  can't tell that). A dropped connection, or the service failing for a
+ *  moment (a long prayer to several circles is many pieces), gets a few
+ *  more tries, each after a longer wait, before the share stops. */
+const WAITS = [800, 2500, 6000, 12000]
+function putChunk(url: string, tok: string, piece: Uint8Array, onSent: (n: number) => void, tries = 0): Promise<void> {
   return new Promise((resolve, reject) => {
     const x = new XMLHttpRequest()
     x.open('PUT', url)
@@ -546,18 +549,23 @@ function putChunk(url: string, tok: string, piece: Uint8Array, onSent: (n: numbe
     x.setRequestHeader('Content-Type', 'application/octet-stream')
     x.timeout = 120_000
     x.upload.onprogress = e => onSent(e.loaded)
-    const dropped = () => {
+    const again = (fail: () => void) => {
       onSent(0)
-      if (again && navigator.onLine !== false) setTimeout(() => putChunk(url, tok, piece, onSent, false).then(resolve, reject), 800)
-      else reject(new SyncError('The connection dropped while sending. Try again.'))
+      if (tries < WAITS.length && navigator.onLine !== false) setTimeout(() => putChunk(url, tok, piece, onSent, tries + 1).then(resolve, reject), WAITS[tries])
+      else fail()
     }
+    const dropped = () => again(() => reject(new SyncError('The connection dropped while sending. Try again.')))
     x.onerror = dropped
     x.ontimeout = dropped
     x.onload = () => {
       if (x.status >= 200 && x.status < 300) { onSent(piece.length); return resolve() }
       let error = ''
       try { error = JSON.parse(x.responseText).error } catch { /* not JSON */ }
-      reject(new SyncError(error || t('Sync service error ({status})', { status: x.status }), x.status))
+      const fail = () => reject(new SyncError(error || t('Sync service error ({status})', { status: x.status }), x.status))
+      // Busy or failing for a moment: worth another try. Anything else (too
+      // large, full, not yours) would only fail the same way again.
+      if (x.status >= 500 || x.status === 429) again(fail)
+      else fail()
     }
     x.send(piece as unknown as XMLHttpRequestBodyInit)
   })
@@ -578,7 +586,15 @@ async function send(circle: string, body: Shared, audio?: Uint8Array, up: Upload
   const report = (n: number) => up.onProgress?.(Math.min(n, total), total)
   report(s.listed ? HEAD + s.next * CHUNK : 0)
   if (!s.listed) {
-    await api(`/circles/${circle}/items/${id}`, { method: 'PUT', token: tok, body: { body: s.body, chunks, size: sealed?.length ?? 0 } })
+    // Busy or failing for a moment: tried again, like the audio below.
+    // (Sending it twice is harmless: the server keeps the first.)
+    for (let tries = 0; ; tries++) {
+      try { await api(`/circles/${circle}/items/${id}`, { method: 'PUT', token: tok, body: { body: s.body, chunks, size: sealed?.length ?? 0 } }); break } catch (e) {
+        const status = e instanceof SyncError ? e.status ?? 0 : 0
+        if (tries >= WAITS.length || !(status >= 500 || status === 429) || navigator.onLine === false) throw e
+        await new Promise(r => setTimeout(r, WAITS[tries]))
+      }
+    }
     s.listed = true
   }
   for (; s.next < chunks; s.next++) {

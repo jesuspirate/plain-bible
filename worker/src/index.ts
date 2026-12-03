@@ -488,10 +488,64 @@ async function nostrVerify(req: Request, env: Env) {
 const PRAYER_ID = /^[a-z0-9]{4,40}$/
 const bytes = (v: unknown) => v instanceof ArrayBuffer ? v : new Uint8Array(v as number[]).buffer
 
-async function prayerRoute(req: Request, env: Env, parts: string[]): Promise<Response> {
+// Prayer audio lives in R2 (env.AUDIO) when the account has it: the free
+// plan's database stops taking anything new at 500 MB. Its row keeps an
+// empty `data` and the byte count in `size` (migration 0025). Older rows
+// still hold their bytes, until moveOldAudio takes them over.
+const STORED = 'COALESCE(size, LENGTH(data))'
+const prayerKey = (user: string, prayer: string, part?: number, n?: number) => `prayer-audio/${user}/${prayer}/${part === undefined ? '' : `${part}/${n}`}`
+const circleKey = (circle: string, item?: string, n?: number) => `circle-audio/${circle}/${item === undefined ? '' : `${item}/${n ?? ''}`}`
+/** A piece of audio from its row: here, or in R2 when the row is empty. */
+async function audioOf(env: Env, data: unknown, key: string): Promise<ArrayBuffer | null> {
+  const b = bytes(data)
+  if (b.byteLength || !env.AUDIO) return b.byteLength ? b : null
+  const obj = await env.AUDIO.get(key)
+  return obj ? obj.arrayBuffer() : null
+}
+/** Every piece of audio under a prefix, gone from R2. */
+async function dropAudio(env: Env, prefix: string) {
+  if (!env.AUDIO) return
+  let cursor: string | undefined
+  do {
+    const list = await env.AUDIO.list({ prefix, cursor })
+    if (list.objects.length) await env.AUDIO.delete(list.objects.map(o => o.key))
+    cursor = list.truncated ? list.cursor : undefined
+  } while (cursor)
+}
+/** Pieces still held in the database go over to R2, a few at a time, which
+ *  makes room for everything else (the free plan's 500 MB). Each row is
+ *  emptied only once its copy is safely in R2. */
+async function moveOldAudio(env: Env, most = 25) {
+  const bucket = env.AUDIO
+  if (!bucket) return 0
+  const db = env.DB
+  let moved = 0
+  const circle = await db.prepare('SELECT circle_id, item, n, data FROM circle_chunks WHERE size IS NULL LIMIT ?').bind(most)
+    .all<{ circle_id: string; item: string; n: number; data: unknown }>()
+  for (const r of circle.results) {
+    const b = bytes(r.data)
+    if (b.byteLength) await bucket.put(circleKey(r.circle_id, r.item, r.n), b)
+    await db.prepare("UPDATE circle_chunks SET data = X'', size = ? WHERE circle_id = ? AND item = ? AND n = ? AND size IS NULL").bind(b.byteLength, r.circle_id, r.item, r.n).run()
+    moved++
+  }
+  if (moved >= most) return moved
+  const own = await db.prepare('SELECT user_id, prayer, part, n, data FROM prayer_chunks WHERE size IS NULL LIMIT ?').bind(most - moved)
+    .all<{ user_id: string; prayer: string; part: number; n: number; data: unknown }>()
+  for (const r of own.results) {
+    const b = bytes(r.data)
+    if (b.byteLength) await bucket.put(prayerKey(r.user_id, r.prayer, r.part, r.n), b)
+    await db.prepare("UPDATE prayer_chunks SET data = X'', size = ? WHERE user_id = ? AND prayer = ? AND part = ? AND n = ? AND size IS NULL").bind(b.byteLength, r.user_id, r.prayer, r.part, r.n).run()
+    moved++
+  }
+  return moved
+}
+
+async function prayerRoute(req: Request, env: Env, parts: string[], ctx: ExecutionContext): Promise<Response> {
   const userId = await session(req, env)
   const db = env.DB
   const [a, b, c] = parts
+  // Each device's check for new prayers moves one old piece out of the database.
+  if (req.method === 'GET' && !a) ctx.waitUntil(moveOldAudio(env, 1).catch(() => {}))
   // Everything there is, so a device can see what it is missing.
   if (req.method === 'GET' && !a) {
     const [key, list, gone] = await Promise.all([
@@ -527,6 +581,7 @@ async function prayerRoute(req: Request, env: Env, parts: string[]): Promise<Res
       db.prepare('DELETE FROM prayer_parts WHERE user_id = ?').bind(userId),
       db.prepare('DELETE FROM study_pages WHERE user_id = ?').bind(userId),
     ])
+    await dropAudio(env, prayerKey(userId, '').slice(0, -1))
     return json({ ok: true })
   }
   // The key wrapped for one passkey.
@@ -558,14 +613,16 @@ async function prayerRoute(req: Request, env: Env, parts: string[]): Promise<Res
       db.prepare('DELETE FROM prayer_parts WHERE user_id = ? AND prayer = ?').bind(userId, a),
       db.prepare('INSERT INTO prayer_gone (user_id, prayer, at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING').bind(userId, a, Date.now()),
     ])
+    await dropAudio(env, prayerKey(userId, a))
     return json({ ok: true })
   }
   const part = Number(b), n = Number(c)
   if (!Number.isInteger(part) || part < 0 || part > 999 || !Number.isInteger(n) || n < 0 || n >= MAX_CHUNKS) throw new HttpError(404, 'Not found')
   if (req.method === 'GET') {
     const row = await db.prepare('SELECT data FROM prayer_chunks WHERE user_id = ? AND prayer = ? AND part = ? AND n = ?').bind(userId, a, part, n).first<{ data: unknown }>()
-    if (!row) throw new HttpError(404, 'Not found')
-    return new Response(bytes(row.data), { headers: { 'Content-Type': 'application/octet-stream', 'Cache-Control': 'no-store' } })
+    const audio = row && await audioOf(env, row.data, prayerKey(userId, a, part, n))
+    if (!audio) throw new HttpError(404, 'Not found')
+    return new Response(audio, { headers: { 'Content-Type': 'application/octet-stream', 'Cache-Control': 'no-store' } })
   }
   if (req.method === 'PUT') {
     const of = Number(new URL(req.url).searchParams.get('of'))
@@ -577,13 +634,22 @@ async function prayerRoute(req: Request, env: Env, parts: string[]): Promise<Res
     // part that is never finished would otherwise take room for free). The
     // check and the write are one statement, so uploads sent side by side
     // can't all slip under it, and a chunk being replaced isn't counted twice.
-    const stored = await db.prepare(`INSERT INTO prayer_chunks (user_id, prayer, part, n, of, data) SELECT ?1, ?2, ?3, ?4, ?5, ?6
-      WHERE (SELECT COALESCE(SUM(LENGTH(data)), 0) FROM prayer_chunks WHERE user_id = ?1 AND NOT (prayer = ?2 AND part = ?3 AND n = ?4)) + ?7 <= ?8
-      ON CONFLICT DO UPDATE SET of = excluded.of, data = excluded.data`)
-      .bind(userId, a, part, n, of, data, data.byteLength, PRAYER_QUOTA).run()
+    // In R2 when there is one: the row then holds only the size.
+    const r2 = !!env.AUDIO, key = prayerKey(userId, a, part, n)
+    const stored = await db.prepare(`INSERT INTO prayer_chunks (user_id, prayer, part, n, of, data, size) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?9
+      WHERE (SELECT COALESCE(SUM(${STORED}), 0) FROM prayer_chunks WHERE user_id = ?1 AND NOT (prayer = ?2 AND part = ?3 AND n = ?4)) + ?7 <= ?8
+      ON CONFLICT DO UPDATE SET of = excluded.of, data = excluded.data, size = excluded.size`)
+      .bind(userId, a, part, n, of, r2 ? new ArrayBuffer(0) : data, data.byteLength, PRAYER_QUOTA, r2 ? data.byteLength : null).run()
     if (!stored.meta.changes) throw new HttpError(413, 'Your synced prayers have reached the storage limit')
+    if (r2) {
+      try { await env.AUDIO!.put(key, data) } catch (e) {
+        // Not kept: the row goes too, so the part never looks whole without it.
+        await db.prepare('DELETE FROM prayer_chunks WHERE user_id = ? AND prayer = ? AND part = ? AND n = ?').bind(userId, a, part, n).run()
+        throw e
+      }
+    }
     // The part is listed once all its chunks are in.
-    const have = await db.prepare('SELECT COUNT(*) AS c, SUM(LENGTH(data)) AS size FROM prayer_chunks WHERE user_id = ? AND prayer = ? AND part = ? AND of = ?')
+    const have = await db.prepare(`SELECT COUNT(*) AS c, SUM(${STORED}) AS size FROM prayer_chunks WHERE user_id = ? AND prayer = ? AND part = ? AND of = ?`)
       .bind(userId, a, part, of).first<{ c: number; size: number }>()
     if (have?.c === of) {
       await db.prepare('INSERT INTO prayer_parts (user_id, prayer, part, chunks, size, created) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET chunks = excluded.chunks, size = excluded.size')
@@ -723,6 +789,16 @@ const capOf = async (db: D1Database, circle: string) =>
 /** One more of an anonymous daily count (on the /stats page). */
 const countUp = (db: D1Database, kind: string) =>
   db.prepare('INSERT INTO hello (period, kind, n) VALUES (?, ?, 1) ON CONFLICT (period, kind) DO UPDATE SET n = n + 1').bind(new Date().toISOString().slice(0, 10), kind).run()
+
+/** leaveCircle, run, with the audio of what they shared gone from R2 too
+ *  (and the whole circle's, when it closed). `more`: written with it. */
+async function leave(env: Env, circle: string, userId: string, more: D1PreparedStatement[] = []) {
+  const db = env.DB
+  const mine = await db.prepare('SELECT id FROM circle_items WHERE circle_id = ? AND user_id = ? AND chunks > 0').bind(circle, userId).all<{ id: string }>()
+  await db.batch([...leaveCircle(db, circle, userId), ...more])
+  for (const i of mine.results) await dropAudio(env, circleKey(circle, i.id))
+  if (!(await db.prepare('SELECT 1 FROM circles WHERE id = ?').bind(circle).first())) await dropAudio(env, circleKey(circle))
+}
 
 /** Take a member out, with what they shared. The last one out closes the circle. */
 function leaveCircle(db: D1Database, circle: string, userId: string) {
@@ -1033,6 +1109,8 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
 
   // Who's in it and what's been shared, newest first.
   if (req.method === 'GET' && !b) {
+    // Each look at a circle moves one old piece of audio out of the database.
+    ctx.waitUntil(moveOldAudio(env, 1).catch(() => {}))
     const [named, members, items, amens, replies, reacts, blocked] = await Promise.all([
       db.prepare('SELECT name FROM circles WHERE id = ?').bind(circle).first<{ name: string }>(),
       db.prepare('SELECT mid, name, streak FROM circle_members WHERE circle_id = ? ORDER BY joined').bind(circle).all(),
@@ -1078,8 +1156,8 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     if (!leading) throw new HttpError(403, 'Only the circle’s leader can do that here.')
     const who = await db.prepare('SELECT user_id FROM circle_members WHERE circle_id = ? AND mid = ?').bind(circle, c).first<{ user_id: string }>()
     if (!who || who.user_id === userId) throw new HttpError(404, 'They’re no longer in this circle.')
-    await db.batch([...leaveCircle(db, circle, who.user_id),
-      db.prepare('INSERT INTO circle_door_bans (circle_id, user_id, at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING').bind(circle, who.user_id, now)])
+    await leave(env, circle, who.user_id,
+      [db.prepare('INSERT INTO circle_door_bans (circle_id, user_id, at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING').bind(circle, who.user_id, now)])
     return json({ ok: true })
   }
   // Open door prayer requests: sealed to the leader's key, so only the
@@ -1166,7 +1244,7 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
       await db.prepare('UPDATE circle_members SET name = ? WHERE circle_id = ? AND user_id = ?').bind(me, circle, userId).run()
       return json({ ok: true })
     }
-    if (req.method === 'DELETE') { await db.batch(leaveCircle(db, circle, userId)); return json({ ok: true }) }
+    if (req.method === 'DELETE') { await leave(env, circle, userId); return json({ ok: true }) }
   }
   // Your streaks, for this circle to see, if you turned that on.
   if (b === 'streak' && !c) {
@@ -1247,6 +1325,7 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
       if (!(await own())) throw new HttpError(404, 'Not found')
       await db.batch(['circle_chunks', 'circle_amens', 'circle_reacts', 'circle_replies'].map(t => db.prepare(`DELETE FROM ${t} WHERE circle_id = ? AND item = ?`).bind(circle, item)).concat(
         db.prepare('DELETE FROM circle_items WHERE circle_id = ? AND id = ?').bind(circle, item)))
+      await dropAudio(env, circleKey(circle, item))
       return json({ ok: true })
     }
   }
@@ -1316,8 +1395,11 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
   if (!d || e || !Number.isInteger(n) || n < 0 || n >= MAX_CHUNKS) throw new HttpError(404, 'Not found')
   if (req.method === 'GET') {
     const row = await db.prepare('SELECT data FROM circle_chunks WHERE circle_id = ? AND item = ? AND n = ?').bind(circle, item, n).first<{ data: unknown }>()
-    if (!row) throw new HttpError(404, 'Not found')
-    return new Response(bytes(row.data), { headers: { 'Content-Type': 'application/octet-stream', 'Cache-Control': 'no-store' } })
+    const audio = row && await audioOf(env, row.data, circleKey(circle, item, n))
+    if (!audio) throw new HttpError(404, 'Not found')
+    // Heard from the database: it moves over to R2 (one more piece too) while this goes out.
+    if (env.AUDIO && bytes(row.data).byteLength) ctx.waitUntil(moveOldAudio(env, 1).catch(() => {}))
+    return new Response(audio, { headers: { 'Content-Type': 'application/octet-stream', 'Cache-Control': 'no-store' } })
   }
   if (req.method === 'PUT') {
     const it = await own()
@@ -1327,16 +1409,27 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     // The circle's limit counts each item at the size it declared, so its
     // audio may not grow past that: the chunks stored, with this one in
     // place of any it replaces, must fit. Checked inside each write.
-    const fits = '(SELECT COALESCE(SUM(LENGTH(data)), 0) FROM circle_chunks WHERE circle_id = ?1 AND item = ?2 AND n != ?3) + ?5 <= ?6'
-    const res = await db.prepare(`INSERT INTO circle_chunks (circle_id, item, n, data) SELECT ?1, ?2, ?3, ?4 WHERE ${fits} ON CONFLICT DO NOTHING`)
-      .bind(circle, item, n, data, data.byteLength, it.size).run()
+    // In R2 when there is one: the row then holds only the size. R2 first,
+    // so a piece is never counted as there before its bytes are.
+    const r2 = !!env.AUDIO
+    if (r2) await env.AUDIO!.put(circleKey(circle, item, n), data)
+    const fits = `(SELECT COALESCE(SUM(${STORED}), 0) FROM circle_chunks WHERE circle_id = ?1 AND item = ?2 AND n != ?3) + ?5 <= ?6`
+    const row = r2 ? new ArrayBuffer(0) : data, size = r2 ? data.byteLength : null
+    const res = await db.prepare(`INSERT INTO circle_chunks (circle_id, item, n, data, size) SELECT ?1, ?2, ?3, ?4, ?7 WHERE ${fits} ON CONFLICT DO NOTHING`)
+      .bind(circle, item, n, row, data.byteLength, it.size, size).run()
     if (!res.meta.changes) {
-      const replaced = await db.prepare(`UPDATE circle_chunks SET data = ?4 WHERE circle_id = ?1 AND item = ?2 AND n = ?3 AND ${fits}`)
-        .bind(circle, item, n, data, data.byteLength, it.size).run()
-      if (!replaced.meta.changes) throw new HttpError(413, 'This prayer is larger than it said it would be')
+      const replaced = await db.prepare(`UPDATE circle_chunks SET data = ?4, size = ?7 WHERE circle_id = ?1 AND item = ?2 AND n = ?3 AND ${fits}`)
+        .bind(circle, item, n, row, data.byteLength, it.size, size).run()
+      if (!replaced.meta.changes) {
+        // Too big for what it said: if no row holds this piece, its R2 copy goes.
+        if (r2 && !(await db.prepare('SELECT 1 FROM circle_chunks WHERE circle_id = ? AND item = ? AND n = ?').bind(circle, item, n).first())) await env.AUDIO!.delete(circleKey(circle, item, n))
+        throw new HttpError(413, 'This prayer is larger than it said it would be')
+      }
     }
+    // Each piece sent moves a few old ones out of the database too.
+    if (r2) ctx.waitUntil(moveOldAudio(env, 1).catch(() => {}))
     // The last piece of a prayer's audio: now the others can hear it.
-    else if ((await db.prepare('SELECT COUNT(*) AS n FROM circle_chunks WHERE circle_id = ? AND item = ?').bind(circle, item).first<{ n: number }>())?.n === it.chunks) {
+    if (res.meta.changes && ((await db.prepare('SELECT COUNT(*) AS n FROM circle_chunks WHERE circle_id = ? AND item = ?').bind(circle, item).first<{ n: number }>())?.n === it.chunks)) {
       ctx.waitUntil(notifyCircle(env, circle, userId))
     }
     return json({ ok: true })
@@ -2038,7 +2131,8 @@ async function moderate(env: Env, act: string, id: string) {
     const own = await db.prepare('SELECT 1 FROM circle_items WHERE circle_id = ? AND id = ? AND user_id = ?').bind(r.circle_id, r.item, r.about).first()
     if (own) await db.batch(['circle_chunks', 'circle_amens', 'circle_reacts', 'circle_replies'].map(t => db.prepare(`DELETE FROM ${t} WHERE circle_id = ? AND item = ?`).bind(r.circle_id, r.item))
       .concat(db.prepare('DELETE FROM circle_items WHERE circle_id = ? AND id = ?').bind(r.circle_id, r.item)))
-  } else if (act === 'out') await db.batch(leaveCircle(db, r.circle_id, r.about))
+    if (own) await dropAudio(env, circleKey(r.circle_id, r.item))
+  } else if (act === 'out') await leave(env, r.circle_id, r.about)
   else if (act !== 'keep') return
   await db.prepare('UPDATE circle_reports SET done = ? WHERE id = ?').bind(Date.now(), id).run()
 }
@@ -2120,7 +2214,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     return moveRoute(req, env, pathname.split('/').slice(2).filter(Boolean))
   }
   if (pathname === '/prayers' || pathname.startsWith('/prayers/')) {
-    return prayerRoute(req, env, pathname.split('/').slice(2).filter(Boolean).map(decodeURIComponent))
+    return prayerRoute(req, env, pathname.split('/').slice(2).filter(Boolean).map(decodeURIComponent), ctx)
   }
   if (pathname === '/study' || pathname.startsWith('/study/')) {
     return studyRoute(req, env, pathname.split('/').slice(2).filter(Boolean))
@@ -2321,11 +2415,12 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
       const userId = await session(req, env)
       // Out of every circle first, taking what they shared with them.
       const circles = await env.DB.prepare('SELECT circle_id FROM circle_members WHERE user_id = ?').bind(userId).all<{ circle_id: string }>()
-      for (const c of circles.results) await env.DB.batch(leaveCircle(env.DB, c.circle_id, userId))
+      for (const c of circles.results) await leave(env, c.circle_id, userId)
       await env.DB.prepare('DELETE FROM push_circles WHERE endpoint IN (SELECT endpoint FROM push_subs WHERE user_id = ?)').bind(userId).run()
       await env.DB.batch(['circle_replies', 'circle_amens', 'circle_reacts', 'circle_invites', 'circle_blocks', 'circle_requests', 'door_leaders', 'prayer_chunks', 'prayer_parts', 'prayer_gone', 'study_pages', 'prayer_wraps', 'prayer_keys', 'data', 'emails', 'email_codes', 'nostr_keys', 'approvals', 'push_subs', 'sessions', 'credentials', 'challenges'].map(t =>
         env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(userId)).concat(
         env.DB.prepare('DELETE FROM users WHERE id = ?').bind(userId)))
+      await dropAudio(env, prayerKey(userId, '').slice(0, -1))
       return json({ ok: true })
     }
 
@@ -2373,5 +2468,7 @@ export default {
   },
   async scheduled(event: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
     ctx.waitUntil(startDailyPost(env, new Date(event.scheduledTime)))
+    // Old prayer audio, a few pieces at a time, out of the database into R2.
+    ctx.waitUntil(moveOldAudio(env, 10).catch(e => console.error(e)))
   },
 }
