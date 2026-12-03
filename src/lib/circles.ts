@@ -617,18 +617,20 @@ export async function editShared(circle: string, item: string, body: Shared) {
   await api(`/circles/${circle}/items/${item}/body`, { method: 'PUT', token: token(), body: { body: await sealJson(await keyOf(circle), clean, `${circle}/${item}`) } })
 }
 /** A prayer's verses were changed: its copies in these circles follow, so
- *  everyone there sees the verses it has now. One way only: verses changed
- *  on a circle's copy stay that circle's. Words and audio are untouched.
- *  A circle that can't be reached now is left as it was. */
-export async function followVerses(prayerId: string, circles: string[], standard = (v: PrayerVerse) => v) {
+ *  everyone there sees the verses it has now. Only a copy that still had
+ *  the prayer's verses of before (`before`) follows: one whose verses were
+ *  chosen for that circle (changed there, or some left out when sharing)
+ *  is that circle's own and stays. One way only. Words and audio are
+ *  untouched. A circle that can't be reached now is left as it was. */
+export async function followVerses(prayerId: string, circles: string[], before: PrayerVerse[], standard = (v: PrayerVerse) => v) {
   const p = await prayers.get(prayerId)
   if (!p) return
-  const verses = versesOf(p).map(standard)
+  const verses = versesOf(p).map(standard), was = before.map(standard)
   await Promise.all(circles.map(async circle => {
     try {
       const feed = await loadFeed(circle)
       for (const i of feed.items) {
-        if (i.by !== feed.me || i.body.k !== 'prayer' || i.body.prayed !== p.at || sameVerses(sharedVerses(i.body), verses)) continue
+        if (i.by !== feed.me || i.body.k !== 'prayer' || i.body.prayed !== p.at || !sameVerses(sharedVerses(i.body), was) || sameVerses(was, verses)) continue
         await editShared(circle, i.id, withVerses(i.body, verses))
       }
     } catch { /* offline, or no longer in that circle */ }

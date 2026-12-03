@@ -519,11 +519,12 @@ export function Reader({ route }: { route: Route }) {
       if (p.share) shareWithCircle({ prayer })
       else setTied(p.verses.length ? t('Your prayer is tied to {verse}.', { verse: p.verses.map(verseLabel).join(', ') }) : t('Your prayer has no verses now.'))
       import('./lib/prayerSync').then(m => m.syncPrayers()).catch(() => {})
-      // Already shared in circles: their copies get the same verses. (The
+      // Already shared in circles: copies that still had the verses of
+      // before get the new ones; one changed in its circle stays. (The
       // circles code loads only when there is one to change.)
       Promise.all([prayers.get(prayer), import('./lib/prayerShared').then(m => m.loadShared())]).then(([kept, { shared }]) => {
         const there = kept ? [...shared].filter(([, have]) => have.has(kept.at)).map(([id]) => id) : []
-        if (there.length) return import('./lib/circles').then(m => m.followVerses(prayer, there, v => toStandard(primary, v)))
+        if (there.length) return import('./lib/circles').then(m => m.followVerses(prayer, there, p.from, v => toStandard(primary, v)))
       }).catch(() => {})
     }, () => setTied(t('That prayer is no longer on this device.')))
   }
