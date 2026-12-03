@@ -13,7 +13,7 @@ import { forgetSent, keepSent as keepPrayerSent } from './prayerShared'
 import { aesKey, b64url, keyCode, open, prayerKey, seal } from './prayerCrypto'
 import { api, loadAccount, SYNC_URL, SyncError } from './sync'
 import { keepStorage, unlockKey } from './prayerSync'
-import { cleanVerse, cleanVerses, PrayerVerse, versesOf } from './prayerVerses'
+import { cleanVerse, cleanVerses, PrayerVerse, sameVerses, versesOf } from './prayerVerses'
 import { shareLink } from './native'
 import { setInCircles } from '../state'
 import { Days, fromShared, loadDays, shareable } from './streaks'
@@ -616,6 +616,27 @@ export async function editShared(circle: string, item: string, body: Shared) {
   if (!clean) return // a request with no words (Save is off then)
   await api(`/circles/${circle}/items/${item}/body`, { method: 'PUT', token: token(), body: { body: await sealJson(await keyOf(circle), clean, `${circle}/${item}`) } })
 }
+/** A prayer's verses were changed: its copies in these circles follow, so
+ *  everyone there sees the verses it has now. Only a copy that still had
+ *  the prayer's verses of before (`before`) follows: one whose verses were
+ *  chosen for that circle (changed there, or some left out when sharing)
+ *  is that circle's own and stays. One way only. Words and audio are
+ *  untouched. A circle that can't be reached now is left as it was. */
+export async function followVerses(prayerId: string, circles: string[], before: PrayerVerse[], standard = (v: PrayerVerse) => v) {
+  const p = await prayers.get(prayerId)
+  if (!p) return
+  const verses = versesOf(p).map(standard), was = before.map(standard)
+  await Promise.all(circles.map(async circle => {
+    try {
+      const feed = await loadFeed(circle)
+      for (const i of feed.items) {
+        if (i.by !== feed.me || i.body.k !== 'prayer' || i.body.prayed !== p.at || !sameVerses(sharedVerses(i.body), was) || sameVerses(was, verses)) continue
+        await editShared(circle, i.id, withVerses(i.body, verses))
+      }
+    } catch { /* offline, or no longer in that circle */ }
+  }))
+}
+
 /** A body with these verses in place of its own (the first one is `verse`
  *  on a prayer, for apps that show only one). */
 export function withVerses(body: Shared, verses: PrayerVerse[]): Shared {
