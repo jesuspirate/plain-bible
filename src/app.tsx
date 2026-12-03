@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import { Catalog, DataSource, refreshSaved } from './lib/data'
 import { Reader } from './reader'
 import { Search } from './search'
-import { AppContext, defaultSettings, FONTS, go, loadSettings, prayNow, PRAY_EVENT, readPath, resumePath, Route, saveSettings, Settings, SETTINGS_EVENT, PrayAt, SHARE_EVENT, ShareRequest, inCircles, useApp, useRoute, welcomeTheme, TOUR_EVENT, SHOW_VERSE_BAR, VERSE_BAR_EVENT, SHOW_SEARCH_WAYS, tourDue, parseHash, STUDY_EVENT, openStudy } from './state'
+import { AppContext, defaultSettings, FONTS, go, loadSettings, prayNow, PRAY_EVENT, readPath, resumePath, Route, saveSettings, Settings, SETTINGS_EVENT, PrayAt, SHARE_EVENT, ShareRequest, inCircles, useApp, useRoute, welcomeTheme, TOUR_EVENT, SHOW_VERSE_BAR, VERSE_BAR_EVENT, SHOW_SEARCH_WAYS, tourDue, parseHash, STUDY_EVENT, openStudy, PICK_EVENT, versePick } from './state'
 import { Versions } from './versions'
 import { SearchBar } from './searchbar'
 import { followSettings, ListenPlayer } from './listen'
@@ -401,6 +401,13 @@ export function App() {
     return () => removeEventListener(SHARE_EVENT, on)
   }, [])
   useEffect(() => { if (page === 'circles' || page === 'join') loadCircles() }, [page])
+  // Picking verses on the page (from the share card, say) needs the page:
+  // the prayer screen steps aside.
+  useEffect(() => {
+    const on = () => { if (versePick()) { setPraying(false); setPrayAt(undefined) } }
+    addEventListener(PICK_EVENT, on)
+    return () => removeEventListener(PICK_EVENT, on)
+  }, [])
 
   const byId = useMemo(() => new Map(catalog?.translations.map(t => [t.id, t]) ?? []), [catalog])
   // Remember whether Settings was opened over the reader, so closing it can

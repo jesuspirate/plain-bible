@@ -304,7 +304,9 @@ export type VersePick = { prayer?: string; verses: PrayerVerse[]; from: PrayerVe
   /** something you shared in a circle (a request or a prayer): Done changes
    *  its verses there (`body`: what it holds now, maybe with new words) and
    *  goes back to the circle */
-  circle?: { id: string; name: string; item: string; body: unknown } }
+  circle?: { id: string; name: string; item: string; body: unknown }
+  /** started from the share card: Done or Cancel opens it again for this prayer */
+  share?: boolean }
 let picking: VersePick | undefined
 /** The verses being picked for a prayer, if any. */
 export const versePick = () => picking

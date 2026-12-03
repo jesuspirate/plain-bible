@@ -15,7 +15,7 @@ import { duration, partsOf, Prayer, prayers } from './lib/prayers'
 import { circlesWithAll, loadShared, SHARED_EVENT, SharedIn } from './lib/prayerShared'
 import { playable } from './lib/mp4'
 import { audioUrl, dropAudioUrl } from './lib/audioUrl'
-import { PrayerVerse, verseLabel, versesOf } from './lib/prayerVerses'
+import { MAX_TIED, PrayerVerse, verseLabel, versesOf } from './lib/prayerVerses'
 import { chapterSize, inYourBible, readerVersions, Shown } from './lib/passage'
 import { renumbered, toStandard } from './lib/versification'
 import { EmailCode } from './account'
@@ -1768,6 +1768,11 @@ export function ShareSheet({ request, onClose }: { request: ShareRequest; onClos
               <button type="button" class="c-said-x" aria-label={`${t(off ? 'Undo' : 'Remove')} ${name}`} title={t(off ? 'Undo' : 'Remove')} onClick={() => flip(i)}>
                 {off ? <ReturnIcon size={20} /> : <CloseIcon size={18} />}</button></p>
           })}
+          {/* A prayer started straight away (the widget, the app icon's Pray)
+              may hold only the verse that was on screen: pick others on the
+              page, then this card opens again with them. */}
+          {'prayer' in request && !busy && !done && said.verses.length < MAX_TIED &&
+            <button type="button" class="c-btn c-said-add" onClick={() => { pickVerses({ prayer: request.prayer, verses: said.verses, from: said.verses, share: true }); onClose() }}>+ {t('Add a verse')}</button>}
         </div> : <p><strong>{what}</strong></p>}
         {'verse' in request && <>
           <div class="seg c-pick" role="radiogroup" aria-label={t('Share as')}>
