@@ -512,9 +512,12 @@ export function Reader({ route }: { route: Route }) {
     // The prayer about to be prayed opens again, with them.
     if (!p.prayer) return prayOver(...p.verses)
     const { prayers } = await import('./lib/prayers')
+    const prayer = p.prayer
     // Prayers load only once you've prayed, so reading never waits on them.
-    prayers.tie(p.prayer, p.verses).then(() => {
-      setTied(p.verses.length ? t('Your prayer is tied to {verse}.', { verse: p.verses.map(verseLabel).join(', ') }) : t('Your prayer has no verses now.'))
+    prayers.tie(prayer, p.verses).then(() => {
+      // From the share card: back to it, now with these verses (it shows them itself).
+      if (p.share) shareWithCircle({ prayer })
+      else setTied(p.verses.length ? t('Your prayer is tied to {verse}.', { verse: p.verses.map(verseLabel).join(', ') }) : t('Your prayer has no verses now.'))
       import('./lib/prayerSync').then(m => m.syncPrayers()).catch(() => {})
     }, () => setTied(t('That prayer is no longer on this device.')))
   }
@@ -523,6 +526,7 @@ export function Reader({ route }: { route: Route }) {
     const p = picking
     pickVerses(undefined)
     if (p?.circle) openCircles({ id: p.circle.id, name: p.circle.name })
+    else if (p?.share && p.prayer) shareWithCircle({ prayer: p.prayer })
     else if (p && !p.prayer) prayOver(...p.from)
   }
 

@@ -223,6 +223,7 @@ button.c-btn.c-del-quiet { background: var(--surface); border: 1.5px solid #b326
 .c-said-verse.off strong { text-decoration: line-through; opacity: .45; }
 .c-said-verse.off > svg { opacity: .35; }
 .c-said-verse.off .c-said-x { color: var(--text); border-color: var(--text); }
+.c-said-add { justify-self: start; min-height: 46px; }
 
 /* A prayer request in a circle: its words, a quiet bar of who prayed
    ("2 of 3 prayed"), and one big button. Everyone prayed is a warm state. */
