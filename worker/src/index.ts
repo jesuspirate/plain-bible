@@ -540,10 +540,12 @@ async function moveOldAudio(env: Env, most = 25) {
   return moved
 }
 
-async function prayerRoute(req: Request, env: Env, parts: string[]): Promise<Response> {
+async function prayerRoute(req: Request, env: Env, parts: string[], ctx: ExecutionContext): Promise<Response> {
   const userId = await session(req, env)
   const db = env.DB
   const [a, b, c] = parts
+  // Each device's check for new prayers moves one old piece out of the database.
+  if (req.method === 'GET' && !a) ctx.waitUntil(moveOldAudio(env, 1).catch(() => {}))
   // Everything there is, so a device can see what it is missing.
   if (req.method === 'GET' && !a) {
     const [key, list, gone] = await Promise.all([
@@ -1107,6 +1109,8 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
 
   // Who's in it and what's been shared, newest first.
   if (req.method === 'GET' && !b) {
+    // Each look at a circle moves one old piece of audio out of the database.
+    ctx.waitUntil(moveOldAudio(env, 1).catch(() => {}))
     const [named, members, items, amens, replies, reacts, blocked] = await Promise.all([
       db.prepare('SELECT name FROM circles WHERE id = ?').bind(circle).first<{ name: string }>(),
       db.prepare('SELECT mid, name, streak FROM circle_members WHERE circle_id = ? ORDER BY joined').bind(circle).all(),
@@ -1394,7 +1398,7 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     const audio = row && await audioOf(env, row.data, circleKey(circle, item, n))
     if (!audio) throw new HttpError(404, 'Not found')
     // Heard from the database: it moves over to R2 (one more piece too) while this goes out.
-    if (env.AUDIO && bytes(row.data).byteLength) ctx.waitUntil(moveOldAudio(env, 2).catch(() => {}))
+    if (env.AUDIO && bytes(row.data).byteLength) ctx.waitUntil(moveOldAudio(env, 1).catch(() => {}))
     return new Response(audio, { headers: { 'Content-Type': 'application/octet-stream', 'Cache-Control': 'no-store' } })
   }
   if (req.method === 'PUT') {
@@ -1423,7 +1427,7 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
       }
     }
     // Each piece sent moves a few old ones out of the database too.
-    if (r2) ctx.waitUntil(moveOldAudio(env, 3).catch(() => {}))
+    if (r2) ctx.waitUntil(moveOldAudio(env, 1).catch(() => {}))
     // The last piece of a prayer's audio: now the others can hear it.
     if (res.meta.changes && ((await db.prepare('SELECT COUNT(*) AS n FROM circle_chunks WHERE circle_id = ? AND item = ?').bind(circle, item).first<{ n: number }>())?.n === it.chunks)) {
       ctx.waitUntil(notifyCircle(env, circle, userId))
@@ -2210,7 +2214,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     return moveRoute(req, env, pathname.split('/').slice(2).filter(Boolean))
   }
   if (pathname === '/prayers' || pathname.startsWith('/prayers/')) {
-    return prayerRoute(req, env, pathname.split('/').slice(2).filter(Boolean).map(decodeURIComponent))
+    return prayerRoute(req, env, pathname.split('/').slice(2).filter(Boolean).map(decodeURIComponent), ctx)
   }
   if (pathname === '/study' || pathname.startsWith('/study/')) {
     return studyRoute(req, env, pathname.split('/').slice(2).filter(Boolean))
@@ -2465,6 +2469,6 @@ export default {
   async scheduled(event: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
     ctx.waitUntil(startDailyPost(env, new Date(event.scheduledTime)))
     // Old prayer audio, a few pieces at a time, out of the database into R2.
-    ctx.waitUntil(moveOldAudio(env, 40).catch(e => console.error(e)))
+    ctx.waitUntil(moveOldAudio(env, 10).catch(e => console.error(e)))
   },
 }
