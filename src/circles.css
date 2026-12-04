@@ -333,3 +333,15 @@ button.c-btn.danger-quiet { background: transparent; border-color: #b3261e; colo
 @media (prefers-color-scheme: dark) { :root[data-theme='system'] .c-react-pop { box-shadow: 0 12px 32px rgba(0, 0, 0, .5), 0 0 0 100vmax rgba(0, 0, 0, .55); } }
 /* Change the order as a page: its ‹ back and Save are the only ways out. */
 body:has(.c-arrange) header.top .done-btn { visibility: hidden; }
+
+/* A Remnant: the leader's dashed "Add a Remnant" card on Requests, the link
+   to it once made, and its Newcomers tab. */
+.c-remnant-add { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; border-style: dashed; border-width: 1.5px; color: var(--text); font: inherit; cursor: pointer; }
+.c-remnant-add > span:last-child { display: flex; flex-direction: column; gap: 4px; }
+.c-remnant-add .c-card-title { margin: 0; }
+.c-remnant-plus { flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--chip); color: var(--accent); }
+.c-remnant-open { display: block; width: 100%; min-height: 46px; margin: 4px 0 12px; font-weight: 600; font-size: 17px; }
+.c-remnant-row { align-items: center; }
+.c-remnant-row > span.muted { flex: 1 1 auto; }
+.c-remnant-row .c-keep, .c-remnant-row .c-prayed { flex: 0 0 48%; }
+.c-prayed-n { margin: 4px 0 0; }
