@@ -1558,5 +1558,10 @@
  "other": "{n} человека помолились за вас"
 },
 "This circle already has a Remnant.": "У этого круга уже есть Остаток.",
-"Update": "Обновить"
+"Update": "Обновить",
+"Over highlights": "Поверх выделений",
+"Soft": "Мягко",
+"Deeper": "Глубже",
+"Underline": "Подчёркивание",
+"How the words being read show on a verse you’ve highlighted.": "Как видны читаемые слова в стихе, который вы выделили."
 }

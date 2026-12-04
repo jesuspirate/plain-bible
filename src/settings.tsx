@@ -574,6 +574,12 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
         <label><input type="checkbox" checked={settings.readSilent} onChange={e => update({ readSilent: (e.target as HTMLInputElement).checked })} /> {t('No voice: the highlight moves through the words by itself, so you can read along quietly at your own pace.')}</label>
       </div>
     </div>
+    <div class="field"><span>{t('Over highlights')}</span>
+      <div class="col">
+        {sel('overHl', [['soft', t('Soft')], ['deeper', t('Deeper')], ['underline', t('Underline')]])}
+        <span class="muted small">{t('How the words being read show on a verse you’ve highlighted.')}</span>
+      </div>
+    </div>
   </>
 
   if (page === 'saved') return <Saved onImport={() => setPage('data')} />

@@ -1438,5 +1438,10 @@
 "{n} person prayed for you": "{n} ember imádkozott érted",
 "{n} people prayed for you": "{n} ember imádkozott érted",
 "This circle already has a Remnant.": "Ennek a körnek már van Maradéka.",
-"Update": "Frissítés"
+"Update": "Frissítés",
+"Over highlights": "Kiemelések fölött",
+"Soft": "Halvány",
+"Deeper": "Mélyebb",
+"Underline": "Aláhúzás",
+"How the words being read show on a verse you’ve highlighted.": "Hogyan látszanak a felolvasott szavak egy általad kiemelt versben."
 }

@@ -1438,5 +1438,10 @@
 "{n} person prayed for you": "Mtu {n} amekuombea",
 "{n} people prayed for you": "Watu {n} wamekuombea",
 "This circle already has a Remnant.": "Duara hili tayari lina Mabaki.",
-"Update": "Sasisha"
+"Update": "Sasisha",
+"Over highlights": "Juu ya alama za rangi",
+"Soft": "Laini",
+"Deeper": "Nzito zaidi",
+"Underline": "Mstari chini",
+"How the words being read show on a verse you’ve highlighted.": "Jinsi maneno yanayosomwa yanavyoonekana kwenye mstari uliouwekea rangi."
 }

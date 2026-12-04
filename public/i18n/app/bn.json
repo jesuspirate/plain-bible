@@ -1438,5 +1438,10 @@
 "{n} person prayed for you": "{n} জন আপনার জন্য প্রার্থনা করেছেন",
 "{n} people prayed for you": "{n} জন আপনার জন্য প্রার্থনা করেছেন",
 "This circle already has a Remnant.": "এই চক্রের ইতিমধ্যে একটি অবশিষ্টাংশ আছে।",
-"Update": "আপডেট"
+"Update": "আপডেট",
+"Over highlights": "হাইলাইটের উপর",
+"Soft": "নরম",
+"Deeper": "গাঢ়",
+"Underline": "নিচে রেখা",
+"How the words being read show on a verse you’ve highlighted.": "আপনার হাইলাইট করা পদে পড়া শব্দগুলো কীভাবে দেখায়।"
 }

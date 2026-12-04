@@ -1438,5 +1438,10 @@
 "{n} person prayed for you": "Munthu {n} wakupempherera",
 "{n} people prayed for you": "Anthu {n} akupempherera",
 "This circle already has a Remnant.": "Gulu ili lili kale ndi Otsala.",
-"Update": "Sinthani"
+"Update": "Sinthani",
+"Over highlights": "Pamwamba pa zowunikira",
+"Soft": "Mofewa",
+"Deeper": "Mozama",
+"Underline": "Mzere pansi",
+"How the words being read show on a verse you’ve highlighted.": "Momwe mawu owerengedwa amaonekera pa vesi limene mwaliwunikira."
 }

@@ -1438,5 +1438,10 @@
 "{n} person prayed for you": "Umuntu o-{n} ukukhulekele",
 "{n} people prayed for you": "Abantu abangu-{n} bakukhulekele",
 "This circle already has a Remnant.": "Lesi sigungu sesilayo iNsalela.",
-"Update": "Buyekeza"
+"Update": "Buyekeza",
+"Over highlights": "Phezu kokugqanyisiweyo",
+"Soft": "Kancane",
+"Deeper": "Okutshone",
+"Underline": "Umugqa ngaphansi",
+"How the words being read show on a verse you’ve highlighted.": "Indlela amazwi abalwayo avela ngayo evesini oligqamisileyo."
 }

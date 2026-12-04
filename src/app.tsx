@@ -175,6 +175,7 @@ export function App() {
     const root = document.documentElement
     root.dataset.theme = settings.theme
     root.dataset.hl = settings.highlight
+    root.dataset.over = settings.overHl ?? 'soft'
     root.dataset.vn = settings.verseNumbers
     root.style.setProperty('--font-size', settings.fontSize + 'px')
     root.style.setProperty('--reading', FONTS.find(f => f.id === settings.font)!.family)

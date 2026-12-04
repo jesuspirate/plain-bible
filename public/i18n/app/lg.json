@@ -1438,5 +1438,10 @@
 "{n} person prayed for you": "Omuntu {n} yakusabidde",
 "{n} people prayed for you": "Abantu {n} baakusabidde",
 "This circle already has a Remnant.": "Enkulungo eno erina dda Abasigaddeko.",
-"Update": "Teekamu"
+"Update": "Teekamu",
+"Over highlights": "Ku langi",
+"Soft": "Kya mpola",
+"Deeper": "Kikwafu",
+"Underline": "Olukoloboze wansi",
+"How the words being read show on a verse you’ve highlighted.": "Engeri ebigambo ebisomebwa gye birabikamu ku lunyiriri lw’oteeseeko langi."
 }
