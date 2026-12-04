@@ -1963,7 +1963,7 @@ function LeaderRequests({ circle, door, nameOf }: { circle: string; door: Door; 
   if (needCode) return <CodeEntry busy={busy} onCode={c => load(c)} onCancel={() => setNeedCode(false)} onApproved={() => load()} />
   return (
     <div class="c-requests">
-      <p class="muted small">{door.remnant ? t('Only you and your Remnant can read these. When someone prays, the one who asked is told.') : t('Only you can read these. When you tap I prayed, they’re told.')}</p>
+      <p class="muted small">{door.remnant ? t('Only you and your Remnants can read these. When someone prays, the one who asked is told.') : t('Only you can read these. When you tap I prayed, they’re told.')}</p>
       {list && !list.length && <p class="muted c-empty">{t('No prayer requests yet. When someone here sends you one, it shows here.')}</p>}
       {!list && !msg && <p class="muted">{t('Opening…')}</p>}
       <ol class="c-feed">
@@ -2053,14 +2053,14 @@ function AskPrayer({ circle, door, leader, feed }: { circle: string; door: Door;
 function RemnantCard({ circle, door, doorName, me }: { circle: string; door: Door; doorName: string; me: string }) {
   const nav = useNav()
   const [open, setOpen] = useState(false)
-  const [name, setName] = useState(() => t('Remnant'))
+  const [name, setName] = useState(() => t('Remnants'))
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
   const [needCode, setNeedCode] = useState(false)
   if (typeof door.remnant === 'string') {
     const id = door.remnant
     return (
-      <button class="c-btn c-remnant-open" onClick={() => keptCircles().then(cs => nav.open(cs.find(c => c.id === id) ?? { id, name: t('Remnant') }))}>{t('Your Remnant prays for these with you')} ›</button>
+      <button class="c-btn c-remnant-open" onClick={() => keptCircles().then(cs => nav.open(cs.find(c => c.id === id) ?? { id, name: t('Remnants') }))}>{t('Your Remnants pray for these with you')} ›</button>
     )
   }
   const make = async (code?: string) => {
@@ -2075,18 +2075,18 @@ function RemnantCard({ circle, door, doorName, me }: { circle: string; door: Doo
   if (!open) return (
     <button class="c-card c-remnant-add" onClick={() => setOpen(true)}>
       <span class="c-remnant-plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg></span>
-      <span><strong class="c-card-title">{t('Add a Remnant')}</strong>
+      <span><strong class="c-card-title">{t('Add Remnants')}</strong>
         <span class="muted small">{t('A few seasoned believers you invite, who pray for these requests with you. The people who ask see how many prayed, never who.')}</span></span>
     </button>
   )
   return (
     <div class="c-card">
-      <p class="c-card-title">{t('Add a Remnant')}</p>
+      <p class="c-card-title">{t('Add Remnants')}</p>
       <p class="muted small">{t('It’s a small circle of its own. Invite people who have walked with God a while. Prayer requests sent from now on show there too.')}</p>
       <label class="c-label">{t('Circle name')}<input value={name} maxLength={40} onInput={e => setName((e.target as HTMLInputElement).value)} /></label>
       <div class="c-row c-two">
         <button class="c-btn" onClick={() => setOpen(false)}>{t('Cancel')}</button>
-        <button class="c-btn primary" disabled={busy || !name.trim()} onClick={() => make()}>{busy ? t('Making…') : t('Make the Remnant')}</button>
+        <button class="c-btn primary" disabled={busy || !name.trim()} onClick={() => make()}>{busy ? t('Making…') : t('Make the Remnants circle')}</button>
       </div>
       {msg && <p class="note small">{msg}</p>}
     </div>

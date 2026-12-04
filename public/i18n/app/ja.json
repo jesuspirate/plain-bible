@@ -1421,15 +1421,15 @@
 "Open in Study mode": "学習モードで開く",
 "Hold Note in that bar to take the verses into Study mode.": "そのバーの「メモ」を長押しすると、節を学習モードに持っていけます。",
 "Newcomers": "新しく来た人",
-"Only you and your Remnant can read these. When someone prays, the one who asked is told.": "読めるのはあなたとあなたの「残りの者」だけです。誰かが祈ると、お願いした人に知らされます。",
+"Only you and your Remnants can read these. When someone prays, the one who asked is told.": "読めるのはあなたとあなたの「残りの者」だけです。誰かが祈ると、お願いした人に知らされます。",
 "Sent. {name} and a small prayer team will pray for you.": "送りました。{name}と小さな祈りのチームがあなたのために祈ります。",
 "Only {name} and a small prayer team can read this. Nobody else in the circle sees it.": "これを読めるのは{name}と小さな祈りのチームだけです。サークルの他の人には見えません。",
-"Remnant": "残りの者",
-"Your Remnant prays for these with you": "あなたの「残りの者」があなたと一緒に祈っています",
-"Add a Remnant": "「残りの者」を加える",
+"Remnants": "残りの者",
+"Your Remnants pray for these with you": "あなたの「残りの者」があなたと一緒に祈っています",
+"Add Remnants": "「残りの者」を加える",
 "A few seasoned believers you invite, who pray for these requests with you. The people who ask see how many prayed, never who.": "あなたが招く、信仰の歩みの長い数人の信者です。あなたと一緒にこれらの祈りの願いのために祈ります。お願いした人には何人が祈ったかだけが見え、誰かは見えません。",
 "It’s a small circle of its own. Invite people who have walked with God a while. Prayer requests sent from now on show there too.": "これは独立した小さなサークルです。しばらく神と共に歩んできた人を招いてください。これから届く祈りの願いはそこにも表示されます。",
-"Make the Remnant": "「残りの者」を作る",
+"Make the Remnants circle": "「残りの者」を作る",
 "Prayer requests from {circle}. The people who ask see how many prayed, never who.": "{circle}からの祈りの願いです。お願いした人には何人が祈ったかだけが見え、誰かは見えません。",
 "No prayer requests yet. When someone in {circle} asks for prayer, it shows here.": "まだ祈りの願いはありません。{circle}で誰かが祈りを願うと、ここに表示されます。",
 "Someone new": "新しい人",
@@ -1437,5 +1437,5 @@
 "{n} people prayed": "{n}人が祈りました",
 "{n} person prayed for you": "{n}人があなたのために祈りました",
 "{n} people prayed for you": "{n}人があなたのために祈りました",
-"This circle already has a Remnant.": "このサークルにはすでに「残りの者」があります。"
+"This circle already has Remnants.": "このサークルにはすでに「残りの者」があります。"
 }

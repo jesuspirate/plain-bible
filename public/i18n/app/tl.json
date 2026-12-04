@@ -1421,15 +1421,15 @@
 "Open in Study mode": "Buksan sa Mode ng pag-aaral",
 "Hold Note in that bar to take the verses into Study mode.": "Pindutin nang matagal ang Tala sa bar na iyon para dalhin ang mga talata sa Mode ng pag-aaral.",
 "Newcomers": "Mga bagong dating",
-"Only you and your Remnant can read these. When someone prays, the one who asked is told.": "Ikaw at ang iyong Nalabi lang ang makakabasa nito. Kapag may nanalangin, sinasabihan ang humiling.",
+"Only you and your Remnants can read these. When someone prays, the one who asked is told.": "Ikaw at ang iyong Nalabi lang ang makakabasa nito. Kapag may nanalangin, sinasabihan ang humiling.",
 "Sent. {name} and a small prayer team will pray for you.": "Naipadala na. Ipapanalangin ka ni {name} at ng isang maliit na pangkat ng panalangin.",
 "Only {name} and a small prayer team can read this. Nobody else in the circle sees it.": "Si {name} at ang isang maliit na pangkat ng panalangin lang ang makakabasa nito. Walang iba sa bilog ang nakakakita.",
-"Remnant": "Nalabi",
-"Your Remnant prays for these with you": "Ipinapanalangin ito ng iyong Nalabi kasama mo",
-"Add a Remnant": "Magdagdag ng Nalabi",
+"Remnants": "Nalabi",
+"Your Remnants pray for these with you": "Ipinapanalangin ito ng iyong Nalabi kasama mo",
+"Add Remnants": "Magdagdag ng Nalabi",
 "A few seasoned believers you invite, who pray for these requests with you. The people who ask see how many prayed, never who.": "Ilang hinog na mananampalatayang inaanyayahan mo, na nananalangin kasama mo para sa mga hiling na ito. Nakikita ng mga humiling kung ilan ang nanalangin, hindi kailanman kung sino.",
 "It’s a small circle of its own. Invite people who have walked with God a while. Prayer requests sent from now on show there too.": "Isa itong sariling maliit na bilog. Anyayahan ang mga matagal nang lumalakad kasama ng Diyos. Lalabas din doon ang mga hiling sa panalangin mula ngayon.",
-"Make the Remnant": "Gawin ang Nalabi",
+"Make the Remnants circle": "Gawin ang Nalabi",
 "Prayer requests from {circle}. The people who ask see how many prayed, never who.": "Mga hiling sa panalangin mula sa {circle}. Nakikita ng mga humiling kung ilan ang nanalangin, hindi kailanman kung sino.",
 "No prayer requests yet. When someone in {circle} asks for prayer, it shows here.": "Wala pang hiling sa panalangin. Kapag may humiling ng panalangin sa {circle}, lalabas ito rito.",
 "Someone new": "Isang bago",
@@ -1437,5 +1437,5 @@
 "{n} people prayed": "{n} tao ang nanalangin",
 "{n} person prayed for you": "{n} tao ang nanalangin para sa iyo",
 "{n} people prayed for you": "{n} tao ang nanalangin para sa iyo",
-"This circle already has a Remnant.": "May Nalabi na ang bilog na ito."
+"This circle already has Remnants.": "May Nalabi na ang bilog na ito."
 }

@@ -1421,15 +1421,15 @@
 "Open in Study mode": "अभ्यास मोडमध्ये उघडा",
 "Hold Note in that bar to take the verses into Study mode.": "वचने अभ्यास मोडमध्ये नेण्यासाठी त्या पट्टीतील टीप दाबून धरा.",
 "Newcomers": "नवीन लोक",
-"Only you and your Remnant can read these. When someone prays, the one who asked is told.": "हे फक्त तुम्ही आणि तुमचे अवशेष वाचू शकता. कोणी प्रार्थना केली की मागणाऱ्याला कळवले जाते.",
+"Only you and your Remnants can read these. When someone prays, the one who asked is told.": "हे फक्त तुम्ही आणि तुमचे अवशेष वाचू शकता. कोणी प्रार्थना केली की मागणाऱ्याला कळवले जाते.",
 "Sent. {name} and a small prayer team will pray for you.": "पाठवले. {name} आणि एक छोटी प्रार्थना टीम तुमच्यासाठी प्रार्थना करेल.",
 "Only {name} and a small prayer team can read this. Nobody else in the circle sees it.": "हे फक्त {name} आणि एक छोटी प्रार्थना टीम वाचू शकते. मंडळातील इतर कोणीही हे पाहत नाही.",
-"Remnant": "अवशेष",
-"Your Remnant prays for these with you": "तुमचे अवशेष तुमच्यासोबत यांच्यासाठी प्रार्थना करतात",
-"Add a Remnant": "अवशेष जोडा",
+"Remnants": "अवशेष",
+"Your Remnants pray for these with you": "तुमचे अवशेष तुमच्यासोबत यांच्यासाठी प्रार्थना करतात",
+"Add Remnants": "अवशेष जोडा",
 "A few seasoned believers you invite, who pray for these requests with you. The people who ask see how many prayed, never who.": "तुम्ही आमंत्रित केलेले काही परिपक्व विश्वासणारे, जे तुमच्यासोबत या विनंत्यांसाठी प्रार्थना करतात. मागणारे पाहतात किती जणांनी प्रार्थना केली, कोणी हे कधीच नाही.",
 "It’s a small circle of its own. Invite people who have walked with God a while. Prayer requests sent from now on show there too.": "हे स्वतःचे एक छोटे मंडळ आहे. काही काळापासून देवासोबत चालणाऱ्या लोकांना आमंत्रित करा. आतापासून पाठवलेल्या प्रार्थना विनंत्या तिथेही दिसतील.",
-"Make the Remnant": "अवशेष तयार करा",
+"Make the Remnants circle": "अवशेष तयार करा",
 "Prayer requests from {circle}. The people who ask see how many prayed, never who.": "{circle} मधील प्रार्थना विनंत्या. मागणारे पाहतात किती जणांनी प्रार्थना केली, कोणी हे कधीच नाही.",
 "No prayer requests yet. When someone in {circle} asks for prayer, it shows here.": "अजून प्रार्थना विनंत्या नाहीत. {circle} मध्ये कोणी प्रार्थना मागितली की ती इथे दिसेल.",
 "Someone new": "कोणी नवीन",
@@ -1437,5 +1437,5 @@
 "{n} people prayed": "{n} लोकांनी प्रार्थना केली",
 "{n} person prayed for you": "{n} व्यक्तीने तुमच्यासाठी प्रार्थना केली",
 "{n} people prayed for you": "{n} लोकांनी तुमच्यासाठी प्रार्थना केली",
-"This circle already has a Remnant.": "या मंडळाकडे आधीच अवशेष आहेत."
+"This circle already has Remnants.": "या मंडळाकडे आधीच अवशेष आहेत."
 }

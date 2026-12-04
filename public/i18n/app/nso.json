@@ -1421,15 +1421,15 @@
 "Open in Study mode": "Bula ka mokgwa wa go ithuta",
 "Hold Note in that bar to take the verses into Study mode.": "Swara Sengwalo ka bareng yeo go iša ditemana mokgweng wa go ithuta.",
 "Newcomers": "Ba bafsa",
-"Only you and your Remnant can read these. When someone prays, the one who asked is told.": "Ke wena le Mašaledi a gago fela bao le ka balago tše. Ge motho a rapela, yo a kgopetšego o a tsebišwa.",
+"Only you and your Remnants can read these. When someone prays, the one who asked is told.": "Ke wena le Mašaledi a gago fela bao le ka balago tše. Ge motho a rapela, yo a kgopetšego o a tsebišwa.",
 "Sent. {name} and a small prayer team will pray for you.": "E rometšwe. {name} le sehlopha se sennyane sa thapelo ba tla go rapelela.",
 "Only {name} and a small prayer team can read this. Nobody else in the circle sees it.": "Ke {name} le sehlopha se sennyane sa thapelo fela bao ba ka balago se. Ga go yo mongwe sedikothaleng yo a se bonago.",
-"Remnant": "Mašaledi",
-"Your Remnant prays for these with you": "Mašaledi a gago a rapelela tše mmogo le wena",
-"Add a Remnant": "Oketša Mašaledi",
+"Remnants": "Mašaledi",
+"Your Remnants pray for these with you": "Mašaledi a gago a rapelela tše mmogo le wena",
+"Add Remnants": "Oketša Mašaledi",
 "A few seasoned believers you invite, who pray for these requests with you. The people who ask see how many prayed, never who.": "Badumedi ba mmalwa ba ba godilego bao o ba laletšago, bao ba rapelago le wena ka dikgopelo tše. Bao ba kgopetšego ba bona gore ke ba bakae bao ba rapetšego, e sego gore ke bomang.",
 "It’s a small circle of its own. Invite people who have walked with God a while. Prayer requests sent from now on show there too.": "Ke sedikothala se sennyane sa sona. Laletša batho bao ba sepetšego le Modimo nakwana. Dikgopelo tša thapelo tše di romelwago go tloga bjale di tla bonagala gona le tšona.",
-"Make the Remnant": "Hlama Mašaledi",
+"Make the Remnants circle": "Hlama Mašaledi",
 "Prayer requests from {circle}. The people who ask see how many prayed, never who.": "Dikgopelo tša thapelo go tšwa go {circle}. Bao ba kgopetšego ba bona gore ke ba bakae bao ba rapetšego, e sego gore ke bomang.",
 "No prayer requests yet. When someone in {circle} asks for prayer, it shows here.": "Ga go na dikgopelo tša thapelo ga bjale. Ge motho ka go {circle} a kgopela thapelo, e tla bonagala mo.",
 "Someone new": "Motho yo moswa",
@@ -1437,5 +1437,5 @@
 "{n} people prayed": "Batho ba {n} ba rapetše",
 "{n} person prayed for you": "Motho o {n} o go rapeletše",
 "{n} people prayed for you": "Batho ba {n} ba go rapeletše",
-"This circle already has a Remnant.": "Sedikothala se se šetše se na le Mašaledi."
+"This circle already has Remnants.": "Sedikothala se se šetše se na le Mašaledi."
 }
