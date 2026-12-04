@@ -1425,15 +1425,15 @@
 "Open in Study mode": "פתיחה במצב לימוד",
 "Hold Note in that bar to take the verses into Study mode.": "החזיקו את „הערה” בסרגל הזה כדי להעביר את הפסוקים למצב לימוד.",
 "Newcomers": "חדשים",
-"Only you and your Remnants can read these. When someone prays, the one who asked is told.": "רק אתה והשארית שלך יכולים לקרוא אותן. כשמישהו מתפלל, מי שביקש מקבל הודעה.",
+"Only you and your Remnant can read these. When someone prays, the one who asked is told.": "רק אתה והשארית שלך יכולים לקרוא אותן. כשמישהו מתפלל, מי שביקש מקבל הודעה.",
 "Sent. {name} and a small prayer team will pray for you.": "נשלח. {name} וצוות תפילה קטן יתפללו בשבילך.",
 "Only {name} and a small prayer team can read this. Nobody else in the circle sees it.": "רק {name} וצוות תפילה קטן יכולים לקרוא את זה. אף אחד אחר במעגל לא רואה.",
-"Remnants": "השארית",
-"Your Remnants pray for these with you": "השארית שלך מתפללת עליהן איתך",
-"Add Remnants": "הוספת שארית",
+"The Remnant": "השארית",
+"Your Remnant prays for these with you": "השארית שלך מתפללת עליהן איתך",
+"Add the Remnant": "הוספת שארית",
 "A few seasoned believers you invite, who pray for these requests with you. The people who ask see how many prayed, never who.": "כמה מאמינים בוגרים שאתה מזמין, שמתפללים איתך על הבקשות האלה. המבקשים רואים כמה התפללו, אף פעם לא מי.",
 "It’s a small circle of its own. Invite people who have walked with God a while. Prayer requests sent from now on show there too.": "זה מעגל קטן בפני עצמו. הזמן אנשים שהולכים עם אלוהים כבר זמן מה. בקשות תפילה שיישלחו מעכשיו יופיעו גם שם.",
-"Make the Remnants circle": "יצירת השארית",
+"Make the Remnant circle": "יצירת השארית",
 "Prayer requests from {circle}. The people who ask see how many prayed, never who.": "בקשות תפילה מ„{circle}”. המבקשים רואים כמה התפללו, אף פעם לא מי.",
 "No prayer requests yet. When someone in {circle} asks for prayer, it shows here.": "אין עדיין בקשות תפילה. כשמישהו ב„{circle}” יבקש תפילה, זה יופיע כאן.",
 "Someone new": "מישהו חדש",
@@ -1441,5 +1441,5 @@
 "{n} people prayed": "{n} אנשים התפללו",
 "{n} person prayed for you": "אדם {n} התפלל בשבילך",
 "{n} people prayed for you": "{n} אנשים התפללו בשבילך",
-"This circle already has Remnants.": "למעגל הזה כבר יש שארית."
+"This circle already has a Remnant.": "למעגל הזה כבר יש שארית."
 }

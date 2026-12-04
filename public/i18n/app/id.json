@@ -1421,15 +1421,15 @@
 "Open in Study mode": "Buka di Mode belajar",
 "Hold Note in that bar to take the verses into Study mode.": "Tahan Catatan di bilah itu untuk membawa ayat-ayatnya ke Mode belajar.",
 "Newcomers": "Pendatang baru",
-"Only you and your Remnants can read these. When someone prays, the one who asked is told.": "Hanya kamu dan Sisa-mu yang bisa membacanya. Saat seseorang berdoa, yang meminta diberi tahu.",
+"Only you and your Remnant can read these. When someone prays, the one who asked is told.": "Hanya kamu dan Sisa-mu yang bisa membacanya. Saat seseorang berdoa, yang meminta diberi tahu.",
 "Sent. {name} and a small prayer team will pray for you.": "Terkirim. {name} dan tim doa kecil akan mendoakanmu.",
 "Only {name} and a small prayer team can read this. Nobody else in the circle sees it.": "Hanya {name} dan tim doa kecil yang bisa membaca ini. Tak ada orang lain di lingkaran yang melihatnya.",
-"Remnants": "Sisa",
-"Your Remnants pray for these with you": "Sisa-mu mendoakannya bersamamu",
-"Add Remnants": "Tambah Sisa",
+"The Remnant": "Sisa",
+"Your Remnant prays for these with you": "Sisa-mu mendoakannya bersamamu",
+"Add the Remnant": "Tambah Sisa",
 "A few seasoned believers you invite, who pray for these requests with you. The people who ask see how many prayed, never who.": "Beberapa orang percaya yang dewasa yang kamu undang, yang berdoa bersamamu untuk permintaan ini. Yang meminta melihat berapa orang berdoa, tak pernah siapa.",
 "It’s a small circle of its own. Invite people who have walked with God a while. Prayer requests sent from now on show there too.": "Ini lingkaran kecil tersendiri. Undang orang yang sudah cukup lama berjalan bersama Tuhan. Permintaan doa yang dikirim mulai sekarang juga muncul di sana.",
-"Make the Remnants circle": "Buat Sisa",
+"Make the Remnant circle": "Buat Sisa",
 "Prayer requests from {circle}. The people who ask see how many prayed, never who.": "Permintaan doa dari {circle}. Yang meminta melihat berapa orang berdoa, tak pernah siapa.",
 "No prayer requests yet. When someone in {circle} asks for prayer, it shows here.": "Belum ada permintaan doa. Saat seseorang di {circle} meminta didoakan, akan muncul di sini.",
 "Someone new": "Seseorang yang baru",
@@ -1437,5 +1437,5 @@
 "{n} people prayed": "{n} orang berdoa",
 "{n} person prayed for you": "{n} orang mendoakanmu",
 "{n} people prayed for you": "{n} orang mendoakanmu",
-"This circle already has Remnants.": "Lingkaran ini sudah punya Sisa."
+"This circle already has a Remnant.": "Lingkaran ini sudah punya Sisa."
 }

@@ -1421,15 +1421,15 @@
 "Open in Study mode": "在学习模式中打开",
 "Hold Note in that bar to take the verses into Study mode.": "在那条栏里长按“笔记”，即可把经文带进学习模式。",
 "Newcomers": "新来的人",
-"Only you and your Remnants can read these. When someone prays, the one who asked is told.": "只有你和你的“余民”能读这些。有人祷告时，提出请求的人会收到通知。",
+"Only you and your Remnant can read these. When someone prays, the one who asked is told.": "只有你和你的“余民”能读这些。有人祷告时，提出请求的人会收到通知。",
 "Sent. {name} and a small prayer team will pray for you.": "已发送。{name}和一个小祷告团队会为你祷告。",
 "Only {name} and a small prayer team can read this. Nobody else in the circle sees it.": "只有{name}和一个小祷告团队能读到这个。圈子里的其他人看不到。",
-"Remnants": "余民",
-"Your Remnants pray for these with you": "你的“余民”和你一起为这些祷告",
-"Add Remnants": "添加“余民”",
+"The Remnant": "余民",
+"Your Remnant prays for these with you": "你的“余民”和你一起为这些祷告",
+"Add the Remnant": "添加“余民”",
 "A few seasoned believers you invite, who pray for these requests with you. The people who ask see how many prayed, never who.": "你邀请的几位成熟信徒，和你一起为这些代祷请求祷告。提出请求的人只看到有几个人祷告，永远看不到是谁。",
 "It’s a small circle of its own. Invite people who have walked with God a while. Prayer requests sent from now on show there too.": "这是一个独立的小圈子。邀请那些与神同行有一段时间的人。从现在起发来的代祷请求也会显示在那里。",
-"Make the Remnants circle": "建立“余民”",
+"Make the Remnant circle": "建立“余民”",
 "Prayer requests from {circle}. The people who ask see how many prayed, never who.": "来自「{circle}」的代祷请求。提出请求的人只看到有几个人祷告，永远看不到是谁。",
 "No prayer requests yet. When someone in {circle} asks for prayer, it shows here.": "还没有代祷请求。当「{circle}」里有人请求代祷时，会显示在这里。",
 "Someone new": "新来的人",
@@ -1437,5 +1437,5 @@
 "{n} people prayed": "{n} 人祷告了",
 "{n} person prayed for you": "{n} 人为你祷告了",
 "{n} people prayed for you": "{n} 人为你祷告了",
-"This circle already has Remnants.": "这个圈子已经有“余民”了。"
+"This circle already has a Remnant.": "这个圈子已经有“余民”了。"
 }

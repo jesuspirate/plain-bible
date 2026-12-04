@@ -1421,15 +1421,15 @@
 "Open in Study mode": "Åbn i studietilstand",
 "Hold Note in that bar to take the verses into Study mode.": "Hold Note nede i den bjælke for at tage versene med i studietilstand.",
 "Newcomers": "Nye",
-"Only you and your Remnants can read these. When someone prays, the one who asked is told.": "Kun du og din Rest kan læse dem. Når nogen beder, får den, der spurgte, besked.",
+"Only you and your Remnant can read these. When someone prays, the one who asked is told.": "Kun du og din Rest kan læse dem. Når nogen beder, får den, der spurgte, besked.",
 "Sent. {name} and a small prayer team will pray for you.": "Sendt. {name} og et lille bedehold beder for dig.",
 "Only {name} and a small prayer team can read this. Nobody else in the circle sees it.": "Kun {name} og et lille bedehold kan læse dette. Ingen andre i cirklen ser det.",
-"Remnants": "Resten",
-"Your Remnants pray for these with you": "Din Rest beder for dem sammen med dig",
-"Add Remnants": "Tilføj en Rest",
+"The Remnant": "Resten",
+"Your Remnant prays for these with you": "Din Rest beder for dem sammen med dig",
+"Add the Remnant": "Tilføj en Rest",
 "A few seasoned believers you invite, who pray for these requests with you. The people who ask see how many prayed, never who.": "Nogle få modne troende, du inviterer, som beder med dig for disse bønner. De, der spørger, ser hvor mange der bad, aldrig hvem.",
 "It’s a small circle of its own. Invite people who have walked with God a while. Prayer requests sent from now on show there too.": "Det er en lille cirkel for sig. Inviter folk, der har vandret med Gud et stykke tid. Bønneemner sendt fra nu af vises også der.",
-"Make the Remnants circle": "Opret Resten",
+"Make the Remnant circle": "Opret Resten",
 "Prayer requests from {circle}. The people who ask see how many prayed, never who.": "Bønneemner fra {circle}. De, der spørger, ser hvor mange der bad, aldrig hvem.",
 "No prayer requests yet. When someone in {circle} asks for prayer, it shows here.": "Ingen bønneemner endnu. Når nogen i {circle} beder om forbøn, vises det her.",
 "Someone new": "En ny",
@@ -1437,5 +1437,5 @@
 "{n} people prayed": "{n} personer bad",
 "{n} person prayed for you": "{n} person bad for dig",
 "{n} people prayed for you": "{n} personer bad for dig",
-"This circle already has Remnants.": "Denne cirkel har allerede en Rest."
+"This circle already has a Remnant.": "Denne cirkel har allerede en Rest."
 }

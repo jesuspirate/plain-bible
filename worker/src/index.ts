@@ -971,7 +971,7 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     if (remnant && (door || typeof remnant.of !== 'string' || !CIRCLE_ID.test(remnant.of) || !sealedText(remnant.priv, 2000))) throw new HttpError(400, 'Bad request')
     // A Remnant: made only by the Open door's leader, one for each door.
     if (remnant && !(await db.prepare('SELECT 1 FROM circles WHERE id = ? AND leader = ?').bind(remnant.of, userId).first())) throw new HttpError(403, 'Only the circle’s leader can do that here.')
-    if (remnant && await db.prepare('SELECT 1 FROM circles WHERE remnant_of = ?').bind(remnant.of).first()) throw new HttpError(409, 'This circle already has Remnants.')
+    if (remnant && await db.prepare('SELECT 1 FROM circles WHERE remnant_of = ?').bind(remnant.of).first()) throw new HttpError(409, 'This circle already has a Remnant.')
     if (door && !(await db.prepare('SELECT 1 FROM door_leaders WHERE user_id = ? AND allowed IS NOT NULL').bind(userId).first())) throw new HttpError(403, 'Open door circles need a yes from My Quiet Bible first.')
     // One Open door circle each: the one link you share.
     if (door && await db.prepare('SELECT 1 FROM circles WHERE leader = ?').bind(userId).first()) throw new HttpError(409, 'You already lead an Open door circle.')

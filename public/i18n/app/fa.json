@@ -1421,15 +1421,15 @@
 "Open in Study mode": "باز کردن در حالت مطالعه",
 "Hold Note in that bar to take the verses into Study mode.": "یادداشت را در آن نوار نگه دارید تا آیه‌ها به حالت مطالعه بروند.",
 "Newcomers": "تازه‌واردان",
-"Only you and your Remnants can read these. When someone prays, the one who asked is told.": "فقط شما و باقی‌ماندهٔ شما می‌توانید این‌ها را بخوانید. وقتی کسی دعا می‌کند، درخواست‌کننده باخبر می‌شود.",
+"Only you and your Remnant can read these. When someone prays, the one who asked is told.": "فقط شما و باقی‌ماندهٔ شما می‌توانید این‌ها را بخوانید. وقتی کسی دعا می‌کند، درخواست‌کننده باخبر می‌شود.",
 "Sent. {name} and a small prayer team will pray for you.": "فرستاده شد. {name} و یک گروه کوچک دعا برایتان دعا می‌کنند.",
 "Only {name} and a small prayer team can read this. Nobody else in the circle sees it.": "فقط {name} و یک گروه کوچک دعا می‌توانند این را بخوانند. هیچ‌کس دیگری در حلقه آن را نمی‌بیند.",
-"Remnants": "باقی‌مانده",
-"Your Remnants pray for these with you": "باقی‌ماندهٔ شما همراه شما برای این‌ها دعا می‌کند",
-"Add Remnants": "افزودن باقی‌مانده",
+"The Remnant": "باقی‌مانده",
+"Your Remnant prays for these with you": "باقی‌ماندهٔ شما همراه شما برای این‌ها دعا می‌کند",
+"Add the Remnant": "افزودن باقی‌مانده",
 "A few seasoned believers you invite, who pray for these requests with you. The people who ask see how many prayed, never who.": "چند ایماندار باتجربه که دعوتشان می‌کنید و همراه شما برای این درخواست‌ها دعا می‌کنند. درخواست‌کنندگان می‌بینند چند نفر دعا کردند، هرگز نه چه کسانی.",
 "It’s a small circle of its own. Invite people who have walked with God a while. Prayer requests sent from now on show there too.": "این یک حلقهٔ کوچک جداگانه است. کسانی را دعوت کنید که مدتی است با خدا گام برمی‌دارند. درخواست‌های دعایی که از این به بعد فرستاده شوند آنجا هم نشان داده می‌شوند.",
-"Make the Remnants circle": "ساختن باقی‌مانده",
+"Make the Remnant circle": "ساختن باقی‌مانده",
 "Prayer requests from {circle}. The people who ask see how many prayed, never who.": "درخواست‌های دعا از {circle}. درخواست‌کنندگان می‌بینند چند نفر دعا کردند، هرگز نه چه کسانی.",
 "No prayer requests yet. When someone in {circle} asks for prayer, it shows here.": "هنوز درخواست دعایی نیست. وقتی کسی در {circle} درخواست دعا کند، اینجا نشان داده می‌شود.",
 "Someone new": "یک تازه‌وارد",
@@ -1437,5 +1437,5 @@
 "{n} people prayed": "{n} نفر دعا کردند",
 "{n} person prayed for you": "{n} نفر برای شما دعا کرد",
 "{n} people prayed for you": "{n} نفر برای شما دعا کردند",
-"This circle already has Remnants.": "این حلقه از قبل یک باقی‌مانده دارد."
+"This circle already has a Remnant.": "این حلقه از قبل یک باقی‌مانده دارد."
 }

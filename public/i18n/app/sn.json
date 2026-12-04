@@ -1421,15 +1421,15 @@
 "Open in Study mode": "Vhura munzira yekudzidza",
 "Hold Note in that bar to take the verses into Study mode.": "Bata Chinyorwa pabhawa iroro kuti utore mavhesi uende nawo kunzira yekudzidza.",
 "Newcomers": "Vatsva",
-"Only you and your Remnants can read these. When someone prays, the one who asked is told.": "Iwe neVakasara vako chete ndimi munogona kuverenga izvi. Kana mumwe akanamata, akakumbira anoziviswa.",
+"Only you and your Remnant can read these. When someone prays, the one who asked is told.": "Iwe neVakasara vako chete ndimi munogona kuverenga izvi. Kana mumwe akanamata, akakumbira anoziviswa.",
 "Sent. {name} and a small prayer team will pray for you.": "Zvatumirwa. {name} nechikwata chidiki chekunamata vachakunamatira.",
 "Only {name} and a small prayer team can read this. Nobody else in the circle sees it.": "Izvi zvinogona kuverengwa na{name} nechikwata chidiki chekunamata chete. Hapana mumwe mudenderedzwa anozviona.",
-"Remnants": "Vakasara",
-"Your Remnants pray for these with you": "Vakasara vako vanozvinamatira pamwe chete newe",
-"Add Remnants": "Wedzera Vakasara",
+"The Remnant": "Vakasara",
+"Your Remnant prays for these with you": "Vakasara vako vanozvinamatira pamwe chete newe",
+"Add the Remnant": "Wedzera Vakasara",
 "A few seasoned believers you invite, who pray for these requests with you. The people who ask see how many prayed, never who.": "Vatendi vashoma vakakura vaunokoka, vanonamata newe pamusoro pezvikumbiro izvi. Vanokumbira vanoona kuti vangani vakanamata, kwete kuti ndivanaani.",
 "It’s a small circle of its own. Invite people who have walked with God a while. Prayer requests sent from now on show there too.": "Idenderedzwa diki rakazvimiririra. Koka vanhu vakafamba naMwari kwechinguva. Zvikumbiro zvekunamatirwa zvinotumirwa kubva zvino zvichaonekwawo ikoko.",
-"Make the Remnants circle": "Gadzira Vakasara",
+"Make the Remnant circle": "Gadzira Vakasara",
 "Prayer requests from {circle}. The people who ask see how many prayed, never who.": "Zvikumbiro zvekunamatirwa kubva ku{circle}. Vanokumbira vanoona kuti vangani vakanamata, kwete kuti ndivanaani.",
 "No prayer requests yet. When someone in {circle} asks for prayer, it shows here.": "Hapasati pava nezvikumbiro zvekunamatirwa. Kana mumwe mu{circle} akakumbira kunamatirwa, zvichaonekwa pano.",
 "Someone new": "Mumwe mutsva",
@@ -1437,5 +1437,5 @@
 "{n} people prayed": "Vanhu {n} vakanamata",
 "{n} person prayed for you": "Munhu {n} akakunamatira",
 "{n} people prayed for you": "Vanhu {n} vakakunamatira",
-"This circle already has Remnants.": "Denderedzwa iri rine Vakasara kare."
+"This circle already has a Remnant.": "Denderedzwa iri rine Vakasara kare."
 }

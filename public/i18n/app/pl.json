@@ -1531,15 +1531,15 @@
 "Open in Study mode": "Otwórz w trybie nauki",
 "Hold Note in that bar to take the verses into Study mode.": "Przytrzymaj Notatkę na tym pasku, aby przenieść wersety do trybu nauki.",
 "Newcomers": "Nowi",
-"Only you and your Remnants can read these. When someone prays, the one who asked is told.": "Tylko ty i twoja Reszta możecie je czytać. Gdy ktoś się pomodli, osoba, która prosiła, dostaje wiadomość.",
+"Only you and your Remnant can read these. When someone prays, the one who asked is told.": "Tylko ty i twoja Reszta możecie je czytać. Gdy ktoś się pomodli, osoba, która prosiła, dostaje wiadomość.",
 "Sent. {name} and a small prayer team will pray for you.": "Wysłano. {name} i mała drużyna modlitewna będą się za ciebie modlić.",
 "Only {name} and a small prayer team can read this. Nobody else in the circle sees it.": "Tylko {name} i mała drużyna modlitewna mogą to przeczytać. Nikt inny w kręgu tego nie widzi.",
-"Remnants": "Reszta",
-"Your Remnants pray for these with you": "Twoja Reszta modli się o nie razem z tobą",
-"Add Remnants": "Dodaj Resztę",
+"The Remnant": "Reszta",
+"Your Remnant prays for these with you": "Twoja Reszta modli się o nie razem z tobą",
+"Add the Remnant": "Dodaj Resztę",
 "A few seasoned believers you invite, who pray for these requests with you. The people who ask see how many prayed, never who.": "Kilku dojrzałych wierzących, których zapraszasz, by modlili się z tobą o te prośby. Proszący widzą, ile osób się modliło, nigdy kto.",
 "It’s a small circle of its own. Invite people who have walked with God a while. Prayer requests sent from now on show there too.": "To osobny mały krąg. Zaproś ludzi, którzy od dawna chodzą z Bogiem. Prośby modlitewne wysłane od teraz pojawią się też tam.",
-"Make the Remnants circle": "Utwórz Resztę",
+"Make the Remnant circle": "Utwórz Resztę",
 "Prayer requests from {circle}. The people who ask see how many prayed, never who.": "Prośby modlitewne z „{circle}”. Proszący widzą, ile osób się modliło, nigdy kto.",
 "No prayer requests yet. When someone in {circle} asks for prayer, it shows here.": "Na razie brak próśb modlitewnych. Gdy ktoś w „{circle}” poprosi o modlitwę, pojawi się to tutaj.",
 "Someone new": "Ktoś nowy",
@@ -1557,5 +1557,5 @@
  "many": "{n} osób modliło się za ciebie",
  "other": "{n} osoby modliło się za ciebie"
 },
-"This circle already has Remnants.": "Ten krąg ma już Resztę."
+"This circle already has a Remnant.": "Ten krąg ma już Resztę."
 }

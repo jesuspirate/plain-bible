@@ -1509,15 +1509,15 @@
 "Open in Study mode": "Atvērt studiju režīmā",
 "Hold Note in that bar to take the verses into Study mode.": "Turiet nospiestu Piezīmi tajā joslā, lai pantus pārnestu uz studiju režīmu.",
 "Newcomers": "Jaunpienācēji",
-"Only you and your Remnants can read these. When someone prays, the one who asked is told.": "Tos varat lasīt tikai jūs un jūsu Atlikums. Kad kāds lūdz, tas, kurš lūdza, to uzzina.",
+"Only you and your Remnant can read these. When someone prays, the one who asked is told.": "Tos varat lasīt tikai jūs un jūsu Atlikums. Kad kāds lūdz, tas, kurš lūdza, to uzzina.",
 "Sent. {name} and a small prayer team will pray for you.": "Nosūtīts. {name} un neliela lūgšanu komanda lūgs par jums.",
 "Only {name} and a small prayer team can read this. Nobody else in the circle sees it.": "To var lasīt tikai {name} un neliela lūgšanu komanda. Neviens cits lokā to neredz.",
-"Remnants": "Atlikums",
-"Your Remnants pray for these with you": "Jūsu Atlikums lūdz par tiem kopā ar jums",
-"Add Remnants": "Pievienot Atlikumu",
+"The Remnant": "Atlikums",
+"Your Remnant prays for these with you": "Jūsu Atlikums lūdz par tiem kopā ar jums",
+"Add the Remnant": "Pievienot Atlikumu",
 "A few seasoned believers you invite, who pray for these requests with you. The people who ask see how many prayed, never who.": "Daži nobrieduši ticīgie, kurus uzaicināt un kuri kopā ar jums lūdz par šiem lūgumiem. Lūdzēji redz, cik daudzi lūdza, nekad ne kas.",
 "It’s a small circle of its own. Invite people who have walked with God a while. Prayer requests sent from now on show there too.": "Tas ir atsevišķs mazs loks. Uzaiciniet cilvēkus, kuri jau kādu laiku staigā ar Dievu. Lūgšanu lūgumi, kas nosūtīti no šī brīža, parādīsies arī tur.",
-"Make the Remnants circle": "Izveidot Atlikumu",
+"Make the Remnant circle": "Izveidot Atlikumu",
 "Prayer requests from {circle}. The people who ask see how many prayed, never who.": "Lūgšanu lūgumi no “{circle}”. Lūdzēji redz, cik daudzi lūdza, nekad ne kas.",
 "No prayer requests yet. When someone in {circle} asks for prayer, it shows here.": "Vēl nav lūgšanu lūgumu. Kad kāds lokā “{circle}” lūgs lūgšanu, tas parādīsies šeit.",
 "Someone new": "Kāds jauns",
@@ -1533,5 +1533,5 @@
  "one": "{n} cilvēks lūdza par jums",
  "other": "{n} cilvēki lūdza par jums"
 },
-"This circle already has Remnants.": "Šim lokam jau ir Atlikums."
+"This circle already has a Remnant.": "Šim lokam jau ir Atlikums."
 }
