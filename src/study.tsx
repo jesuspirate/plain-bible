@@ -53,7 +53,23 @@ function useWide() {
   return wide
 }
 
-export function Study({ start, pageId, onClose }: { start?: Place; pageId?: string; onClose: () => void }) {
+/** Verses as runs of neighbours: [[3,4,5],[8]]. */
+const runsOf = (vs: number[]) => [...vs].sort((a, b) => a - b).reduce<number[][]>((out, v) => {
+  const last = out[out.length - 1]
+  if (last && v === last[last.length - 1] + 1) last.push(v); else if (!last || v !== last[last.length - 1]) out.push([v])
+  return out
+}, [])
+const runRef = (p: Place, r: number[]) => formatRef({ book: p.book, chapter: p.chapter, verse: r[0], ...(r.length > 1 ? { verseEnd: r[r.length - 1] } : {}) })
+/** Verses as they go into a page: each run of neighbours one quote, with where it's from. */
+const quotesOf = (p: Place, vs: number[], verses: string[], lang?: string) =>
+  runsOf(vs).map(r => quote(r.map(v => plain(verses[v - 1] ?? '')).join(' '), runRef(p, r), lang)).join('\n')
+
+export function Study({ start, pageId, bring: brought, onClose }: {
+  start?: Place; pageId?: string
+  /** Verses picked in the Bible (held Note, or Study these verses): they start a new page. */
+  bring?: { verses: number[] }
+  onClose: () => void
+}) {
   const { settings, data, byId, marks } = useApp()
   const version = settings.version
   const info = byId.get(version)
@@ -167,6 +183,35 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
       if (!live) return
       setAll(list)
       const chosen = pageId ? list.find(p => p.id === pageId) : undefined
+      // Verses brought from the Bible: a new page with them in it, named
+      // after them and kept at once, the cursor under them, ready to write.
+      const from = brought?.verses.length && start ? await data.bible(version).catch(() => undefined) : undefined
+      const vs = from && start ? from.books[start.book]?.[start.chapter - 1] : undefined
+      if (!live) return
+      if (vs && start && brought) {
+        const fresh = newPage(placeKey(start))
+        const text = quotesOf(start, brought.verses, vs, info?.lang) + '\n'
+        const title = runsOf(brought.verses).map(r => runRef(start, r)).join(', ')
+        const p = { ...fresh, title, text }
+        cur.current = p
+        setPage(p)
+        setAll([...list, p])
+        caret.current = text.length
+        hist.current = { id: p.id, past: [], at: 0 }
+        setCanUndo(false)
+        keepDraft(p)
+        await within(studyPages.put(p, true)).then(() => dropDraft(p.id)).catch(() => {})
+        if (!live) return
+        setSaved(true)
+        soonSync()
+        const sorted = [...brought.verses].sort((a, b) => a - b)
+        scrollTo.current = sorted[0]
+        setMoved(m => m + 1)
+        setLit(sorted)
+        setFlash(sorted[0])
+        if (!wide) setMode('notes')
+        return
+      }
       const p = chosen ?? newPage(placeKey(place))
       cur.current = p
       setPage(p)
@@ -253,7 +298,8 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
   useEffect(() => { if (bible && !verses && books.length) setPlaceState({ book: books.includes(place.book) ? place.book : books[0], chapter: 1 }) }, [bible, verses])
   useEffect(() => {
     const box = versesBox.current
-    if (!box) return
+    // Still loading: the verse to show waits for the chapter.
+    if (!box || !verses) return
     const v = scrollTo.current
     const el = v ? box.querySelector<HTMLElement>(`[data-v="${v}"]`) : null
     if (el) box.scrollTop = Math.max(0, el.offsetTop - box.offsetTop - 16)
@@ -319,12 +365,8 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
   /** A verse tapped: picked, or not any more. */
   const pick = (v: number) => setPicked(p => p.includes(v) ? p.filter(x => x !== v) : [...p, v].sort((a, b) => a - b))
   /** The picked verses as runs of neighbours: [[3,4,5],[8]]. */
-  const runs = useMemo(() => picked.reduce<number[][]>((out, v) => {
-    const last = out[out.length - 1]
-    if (last && v === last[last.length - 1] + 1) last.push(v); else out.push([v])
-    return out
-  }, []), [picked])
-  const pickedRef = runs.map(r => formatRef({ book: place.book, chapter: place.chapter, verse: r[0], ...(r.length > 1 ? { verseEnd: r[r.length - 1] } : {}) })).join(', ')
+  const runs = useMemo(() => runsOf(picked), [picked])
+  const pickedRef = runs.map(r => runRef(place, r)).join(', ')
   /** The picked verses into the page, where the cursor was: each run of
    *  neighbours as one quote with where it's from. */
   const bring = async () => {
@@ -337,8 +379,7 @@ export function Study({ start, pageId, onClose }: { start?: Place; pageId?: stri
       cur.current = fresh; setPage(fresh); setCanUndo(false); caret.current = 0
     }
     if (!cur.current) return
-    const piece = runs.map(r => quote(r.map(v => plain(verses[v - 1] ?? '')).join(' '),
-      formatRef({ book: place.book, chapter: place.chapter, verse: r[0], ...(r.length > 1 ? { verseEnd: r[r.length - 1] } : {}) }), info?.lang)).join('\n')
+    const piece = quotesOf(place, picked, verses, info?.lang)
     const text = cur.current.text
     const at = caret.current ?? text.length
     const out = insertAt(text, at, piece)

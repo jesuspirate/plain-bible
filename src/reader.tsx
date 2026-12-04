@@ -8,15 +8,15 @@ import { afterUsing, colorsByUse, FoundNote, hlVars, lastColor, markKey, newNote
 import { touch as touchTrail } from './lib/history'
 import { chapterNotes, LinkedNote, linkNotes, NoteLinks, related } from './lib/notelinks'
 import { plain } from './lib/text'
-import { canShare, copyText, share, shareLink } from './lib/native'
-import { go, parseHash, prayHere, MARK_HERE, setPrayHere, canShareInCircles as inCircles, openCircles, openSearch, PICK_EVENT, pickVerses, READ_HERE_EVENT, VERSE_BAR_EVENT, prayOver, versePick, readPath, Route, sharedPath, shareWithCircle, useApp, versesPicked, versesUnpicked, prayingOver, PRAYING_EVENT } from './state'
+import { canShare, copyText, holdTap, share, shareLink } from './lib/native'
+import { go, parseHash, prayHere, MARK_HERE, setPrayHere, canShareInCircles as inCircles, openCircles, openSearch, PICK_EVENT, pickVerses, READ_HERE_EVENT, VERSE_BAR_EVENT, prayOver, versePick, readPath, Route, sharedPath, shareWithCircle, useApp, versesPicked, versesUnpicked, prayingOver, PRAYING_EVENT, openStudy } from './state'
 import { TURN_EVENT, watchReading } from './lib/streaks'
 import { toggleVerse, verseLabel } from './lib/prayerVerses'
 import { LexiconSheet, Sheet, VerseText } from './ui'
 import { DefinePill, DefineSheet, dictLangFor, useSelectedWord } from './define'
 import { toStandard } from './lib/versification'
 import { useRecording } from './lib/recordMode'
-import { BookmarkIcon, CircleIcon, CloseIcon, CompareIcon, CopyIcon, FacebookIcon, LinkIcon, NoteIcon, ReadIcon, ShareIcon, SpeakerIcon, TurnIcon, WhatsAppIcon, XIcon } from './icons'
+import { BookmarkIcon, CircleIcon, CloseIcon, CompareIcon, CopyIcon, FacebookIcon, LinkIcon, NoteIcon, ReadIcon, ShareIcon, SpeakerIcon, StudyIcon, TurnIcon, WhatsAppIcon, XIcon } from './icons'
 import { canSharePicture, drawPicture, pictureName, sheetHasApps } from './lib/versePicture'
 import { SYNC_URL } from './lib/sync'
 import { cardLink, facebookUrl, SHARE_ORIGIN, whatsappUrl, xUrl } from './lib/shareTo'
@@ -1497,7 +1497,8 @@ export function Reader({ route }: { route: Route }) {
         version={versions.find(v => byId.get(v)?.lang === defining.lang) ?? version} onClose={() => setDefining(undefined)} />}
       {lex && <LexiconSheet num={lex} onClose={() => setLex(undefined)} onSearch={n => { setLex(undefined); go(`search?q=${n}&v=${versions.filter(v => byId.get(v)?.strongs).join(',') || 'KJV'}`) }} />}
       {selected.length > 0 && <SelectionBar book={book} chapter={chapter} verses={selected} versions={versions} bibles={bibles} onClose={() => setSelected([])}
-        onNote={vs => { barHeld.current = false; setSelected([]); openNote(vs) }} onPray={vs => { barHeld.current = false; setSelected([]); prayOver({ book, chapter, verses: vs }) }} />}
+        onNote={vs => { barHeld.current = false; setSelected([]); openNote(vs) }}
+        onStudy={vs => { barHeld.current = false; setSelected([]); openStudy({ book, chapter, verses: vs }) }} onPray={vs => { barHeld.current = false; setSelected([]); prayOver({ book, chapter, verses: vs }) }} />}
       {picking && (
         <div class="pick-verse" ref={pickLeave} role="region" aria-label={t('Verses for your prayer')}>
           <p class="pick-head"><span aria-hidden="true">{'🙏' + settings.prayTone} </span>{(picking.circle?.body as { k?: string } | undefined)?.k === 'ask' ? t('Tap verses for your prayer request') : t('Tap verses for your prayer')}</p>
@@ -1600,10 +1601,27 @@ function toApp(text: string) {
 
 // Shown while verses are selected: tap more verses to add them, then
 // highlight, bookmark, copy, share or compare them together.
-function SelectionBar({ book, chapter, verses, versions, bibles, onClose, onNote, onPray }: {
+function SelectionBar({ book, chapter, verses, versions, bibles, onClose, onNote, onStudy, onPray }: {
   book: string; chapter: number; verses: number[]; versions: string[]; bibles: Record<string, Bible>; onClose: () => void; onNote: (vs: number[]) => void
+  /** Note held: the verses go into Study mode, on a new page. */
+  onStudy: (vs: number[]) => void
   onPray: (vs: number[]) => void
 }) {
+  // Hold Note: straight into Study mode with these verses (a tap is the note).
+  const noteHold = useRef<{ timer: number; x: number; y: number; done: boolean }>()
+  const noteDown = (e: PointerEvent) => {
+    if (e.button) return
+    clearTimeout(noteHold.current?.timer)
+    const h = { timer: 0, x: e.clientX, y: e.clientY, done: false }
+    h.timer = window.setTimeout(() => { h.done = true; holdTap(); onStudy(verses) }, 500)
+    noteHold.current = h
+  }
+  const noteMove = (e: PointerEvent) => {
+    const h = noteHold.current
+    if (h && !h.done && Math.hypot(e.clientX - h.x, e.clientY - h.y) > 10) clearTimeout(h.timer)
+  }
+  const noteUp = () => { const h = noteHold.current; if (h && !h.done) clearTimeout(h.timer) }
+  useEffect(() => () => clearTimeout(noteHold.current?.timer), [])
   const { settings, update, byId, data } = useApp()
   // Just after Try it now: the fingertip taps Listen.
   const listenBtn = useRef<HTMLButtonElement>(null)
@@ -1895,7 +1913,8 @@ function SelectionBar({ book, chapter, verses, versions, bibles, onClose, onNote
             <button class={allBookmarked ? 'on' : ''} aria-pressed={allBookmarked} onClick={() => { if (allBookmarked) setAskUnmark(true); else { apply({ b: 1 }); onClose() } }}>
               <BookmarkIcon size={22} class="bm-icon" filled={allBookmarked} /><span>{allBookmarked ? t('Saved') : t('Bookmark')}</span>
             </button>
-            <button class={hasNote ? 'on' : ''} onClick={() => onNote(verses)}><NoteIcon size={22} /><span>{t('Note')}</span></button>
+            <button class={'note-btn' + (hasNote ? ' on' : '')} onPointerDown={noteDown as never} onPointerMove={noteMove as never} onPointerUp={noteUp} onPointerCancel={noteUp} onPointerLeave={noteUp}
+              onContextMenu={e => e.preventDefault()} onClick={() => { if (!noteHold.current?.done) onNote(verses) }}><NoteIcon size={22} /><span>{t('Note')}</span></button>
             {/* Listen: from the first verse picked, it reads on (chapter after
                 chapter) until you stop it, the words lighting up (11-28: Read
                 along moved here from the search bar). With no voice for this
@@ -1963,7 +1982,11 @@ export function NotesSheet({ book, chapter, version, verses, start, text, dir, l
   })
   const fromList = useRef(!editing)
   const ref = (vs: number[]) => `${bookName(book)} ${chapter}:${verseRanges(vs)}`
-  const passage = (vs: number[]) => <Passage verses={vs} text={text} dir={dir} />
+  // Under the verses: take them into Study mode, on a new page of their own.
+  const passage = (vs: number[]) => <>
+    <Passage verses={vs} text={text} dir={dir} />
+    <button class="link note-study" onClick={() => { onClose(); openStudy({ book, chapter, verses: vs }) }}><StudyIcon size={20} /><span>{t('Open in Study mode')}</span></button>
+  </>
   const done = () => fromList.current ? setEditing(undefined) : onClose()
   return (
     <Sheet title={editing ? `${t('Note')} · ${ref(editing.verses)}` : `${list.length > 1 ? t('Notes') : t('Note')} · ${ref(verses)}`} onClose={onClose}>
