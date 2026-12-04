@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
 "orZap": "Anaa fi Zapstore, app sotɔɔ a Google nni mu:",
 "zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>",
+"orFire": "Wɔ Fire tablet anaa Huawei fon so:",
+"amazonStore": "{svg}<span><small>Get it from</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Get it from</small> AppGallery</span>",
 "continue": "Kɔ so kenkan",
 "floatContinue": "{svg}Kɔ so kenkan"
 }

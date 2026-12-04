@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Laiša go</small> Microsoft Store</span>",
 "orZap": "Goba go tšwa go Zapstore, lebenkele la di-app le se nago Google:",
 "zapStore": "{svg}<span><small>Laiša go</small> Zapstore</span>",
+"orFire": "Go tablete ya Fire goba founu ya Huawei:",
+"amazonStore": "{svg}<span><small>Laiša go</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Laiša go</small> AppGallery</span>",
 "continue": "Tšwela pele o bala",
 "floatContinue": "{svg}Tšwela pele o bala"
 }

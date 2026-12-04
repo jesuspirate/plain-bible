@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Elŝutu el la</small> Microsoft Store</span>",
 "orZap": "Aŭ el Zapstore, aplikaĵa vendejo sen Google:",
 "zapStore": "{svg}<span><small>Elŝutu el la</small> Zapstore</span>",
+"orFire": "Ĉe tabulkomputilo Fire aŭ telefono Huawei:",
+"amazonStore": "{svg}<span><small>Elŝutu el la</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Elŝutu el la</small> AppGallery</span>",
 "continue": "Daŭrigi legadon",
 "floatContinue": "{svg}Daŭrigi legadon"
 }

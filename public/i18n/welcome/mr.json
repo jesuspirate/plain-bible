@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>मिळवा</small> Microsoft Store वरून</span>",
 "orZap": "किंवा Google शिवायच्या ॲप स्टोअर Zapstore वरून:",
 "zapStore": "{svg}<span><small>मिळवा</small> Zapstore</span>",
+"orFire": "Fire टॅबलेट किंवा Huawei फोनवर:",
+"amazonStore": "{svg}<span><small>मिळवा</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>मिळवा</small> AppGallery</span>",
 "continue": "वाचन सुरू ठेवा",
 "floatContinue": "{svg}वाचन सुरू ठेवा"
 }

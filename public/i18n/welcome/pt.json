@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Baixar na</small> Microsoft Store</span>",
 "orZap": "Ou pela Zapstore, uma loja de apps sem Google:",
 "zapStore": "{svg}<span><small>Baixar na</small> Zapstore</span>",
+"orFire": "Num tablet Fire ou num celular Huawei:",
+"amazonStore": "{svg}<span><small>Baixar na</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Baixar na</small> AppGallery</span>",
 "continue": "Continuar lendo",
 "floatContinue": "{svg}Continuar lendo"
 }

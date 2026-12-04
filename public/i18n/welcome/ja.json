@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>入手先</small> Microsoft Store</span>",
 "orZap": "または、Google を使わないアプリストア Zapstore から：",
 "zapStore": "{svg}<span><small>入手先</small> Zapstore</span>",
+"orFire": "Fire タブレットや Huawei のスマホなら：",
+"amazonStore": "{svg}<span><small>入手先</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>入手先</small> AppGallery</span>",
 "continue": "続きを読む",
 "floatContinue": "{svg}続きを読む"
 }

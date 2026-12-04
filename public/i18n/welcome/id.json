@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Dapatkan di</small> Microsoft Store</span>",
 "orZap": "Atau dari Zapstore, toko aplikasi tanpa Google:",
 "zapStore": "{svg}<span><small>Dapatkan di</small> Zapstore</span>",
+"orFire": "Di tablet Fire atau ponsel Huawei:",
+"amazonStore": "{svg}<span><small>Dapatkan di</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Dapatkan di</small> AppGallery</span>",
 "continue": "Lanjutkan membaca",
 "floatContinue": "{svg}Lanjutkan membaca"
 }

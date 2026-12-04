@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Shkarkoje në</small> Microsoft Store</span>",
 "orZap": "Ose nga Zapstore, një dyqan aplikacionesh pa Google:",
 "zapStore": "{svg}<span><small>Shkarkoje në</small> Zapstore</span>",
+"orFire": "Në një tablet Fire ose telefon Huawei:",
+"amazonStore": "{svg}<span><small>Shkarkoje në</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Shkarkoje në</small> AppGallery</span>",
 "continue": "Vazhdo leximin",
 "floatContinue": "{svg}Vazhdo leximin"
 }

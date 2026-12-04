@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
 "orZap": "De sang Zapstore, sidohwa en app me sohte Google:",
 "zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>",
+"orFire": "Nan Fire tablet de Huawei telepwohn:",
+"amazonStore": "{svg}<span><small>Get it from</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Get it from</small> AppGallery</span>",
 "continue": "Wadek wiewiewei",
 "floatContinue": "{svg}Wadek wiewiewei"
 }

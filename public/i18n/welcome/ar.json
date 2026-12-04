@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>احصل عليه من</small> Microsoft Store</span>",
 "orZap": "أو من Zapstore، متجر تطبيقات بلا Google:",
 "zapStore": "{svg}<span><small>احصل عليه من</small> Zapstore</span>",
+"orFire": "على جهاز Fire اللوحي أو هاتف Huawei:",
+"amazonStore": "{svg}<span><small>احصل عليه من</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>احصل عليه من</small> AppGallery</span>",
 "continue": "تابع القراءة",
 "floatContinue": "{svg}تابع القراءة"
 }

@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Last ned frå</small> Microsoft Store</span>",
 "orZap": "Eller frå Zapstore, ein appbutikk utan Google:",
 "zapStore": "{svg}<span><small>Last ned frå</small> Zapstore</span>",
+"orFire": "På eit Fire-nettbrett eller ein Huawei-telefon:",
+"amazonStore": "{svg}<span><small>Last ned frå</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Last ned frå</small> AppGallery</span>",
 "continue": "Les vidare",
 "floatContinue": "{svg}Les vidare"
 }

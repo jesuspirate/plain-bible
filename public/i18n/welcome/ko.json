@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>다운로드:</small> Microsoft Store</span>",
 "orZap": "또는 Google 없는 앱 스토어 Zapstore에서:",
 "zapStore": "{svg}<span><small>다운로드:</small> Zapstore</span>",
+"orFire": "Fire 태블릿이나 Huawei 휴대폰에서는:",
+"amazonStore": "{svg}<span><small>다운로드:</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>다운로드:</small> AppGallery</span>",
 "continue": "이어 읽기",
 "floatContinue": "{svg}이어 읽기"
 }

@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Lataa</small> Microsoft Storesta</span>",
 "orZap": "Tai Zapstoresta, sovelluskaupasta ilman Googlea:",
 "zapStore": "{svg}<span><small>Lataa</small> Zapstore</span>",
+"orFire": "Fire-tabletilla tai Huawei-puhelimella:",
+"amazonStore": "{svg}<span><small>Lataa</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Lataa</small> AppGallery</span>",
 "continue": "Jatka lukemista",
 "floatContinue": "{svg}Jatka lukemista"
 }

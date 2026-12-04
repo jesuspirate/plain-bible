@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Tsitsani pa</small> Microsoft Store</span>",
 "orZap": "Kapena kuchokera ku Zapstore, sitolo ya mapulogalamu yopanda Google:",
 "zapStore": "{svg}<span><small>Tsitsani pa</small> Zapstore</span>",
+"orFire": "Pa tabuleti ya Fire kapena foni ya Huawei:",
+"amazonStore": "{svg}<span><small>Tsitsani pa</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Tsitsani pa</small> AppGallery</span>",
 "continue": "Pitirizani kuwerenga",
 "floatContinue": "{svg}Pitirizani kuwerenga"
 }

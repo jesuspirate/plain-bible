@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
 "orZap": "Kana kuuma Zapstore, thoko ya app itarĩ na Google:",
 "zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>",
+"orFire": "Thĩinĩ wa Fire tablet kana thimu ya Huawei:",
+"amazonStore": "{svg}<span><small>Get it from</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Get it from</small> AppGallery</span>",
 "continue": "Thiĩ na mbere gũthoma",
 "floatContinue": "{svg}Thiĩ na mbere gũthoma"
 }

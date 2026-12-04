@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Ներբեռնեք՝</small> Microsoft Store</span>",
 "orZap": "Կամ Zapstore-ից՝ առանց Google-ի հավելվածների խանութից՝",
 "zapStore": "{svg}<span><small>Ներբեռնեք՝</small> Zapstore</span>",
+"orFire": "Fire պլանշետում կամ Huawei հեռախոսում՝",
+"amazonStore": "{svg}<span><small>Ներբեռնեք՝</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Ներբեռնեք՝</small> AppGallery</span>",
 "continue": "Շարունակել կարդալը",
 "floatContinue": "{svg}Շարունակել կարդալը"
 }

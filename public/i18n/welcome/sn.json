@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Dhawunirodha pa</small> Microsoft Store</span>",
 "orZap": "Kana kubva kuZapstore, chitoro chemaapp chisina Google:",
 "zapStore": "{svg}<span><small>Dhawunirodha pa</small> Zapstore</span>",
+"orFire": "PaFire tablet kana foni yeHuawei:",
+"amazonStore": "{svg}<span><small>Dhawunirodha pa</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Dhawunirodha pa</small> AppGallery</span>",
 "continue": "Ramba uchiverenga",
 "floatContinue": "{svg}Ramba uchiverenga"
 }

@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Kunin sa</small> Microsoft Store</span>",
 "orZap": "O mula sa Zapstore, isang app store na walang Google:",
 "zapStore": "{svg}<span><small>Kunin sa</small> Zapstore</span>",
+"orFire": "Sa Fire tablet o Huawei na telepono:",
+"amazonStore": "{svg}<span><small>Kunin sa</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Kunin sa</small> AppGallery</span>",
 "continue": "Ituloy ang pagbasa",
 "floatContinue": "{svg}Ituloy ang pagbasa"
 }

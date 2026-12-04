@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Завантажте з</small> Microsoft Store</span>",
 "orZap": "Або з Zapstore, магазину застосунків без Google:",
 "zapStore": "{svg}<span><small>Завантажте з</small> Zapstore</span>",
+"orFire": "На планшеті Fire або телефоні Huawei:",
+"amazonStore": "{svg}<span><small>Завантажте з</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Завантажте з</small> AppGallery</span>",
 "continue": "Читати далі",
 "floatContinue": "{svg}Читати далі"
 }

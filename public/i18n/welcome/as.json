@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>ইয়াৰ পৰা লওক</small> Microsoft Store</span>",
 "orZap": "অথবা Zapstoreৰ পৰা, Google নথকা এখন এপ ষ্ট’ৰ:",
 "zapStore": "{svg}<span><small>ইয়াৰ পৰা লওক</small> Zapstore</span>",
+"orFire": "Fire টেবলেট বা Huawei ফোনত:",
+"amazonStore": "{svg}<span><small>ইয়াৰ পৰা লওক</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>ইয়াৰ পৰা লওক</small> AppGallery</span>",
 "continue": "পঢ়ি থাকক",
 "floatContinue": "{svg}পঢ়ি থাকক"
 }

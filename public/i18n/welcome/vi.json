@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Tải về từ</small> Microsoft Store</span>",
 "orZap": "Hoặc từ Zapstore, kho ứng dụng không có Google:",
 "zapStore": "{svg}<span><small>Tải về từ</small> Zapstore</span>",
+"orFire": "Trên máy tính bảng Fire hoặc điện thoại Huawei:",
+"amazonStore": "{svg}<span><small>Tải về từ</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Tải về từ</small> AppGallery</span>",
 "continue": "Đọc tiếp",
 "floatContinue": "{svg}Đọc tiếp"
 }

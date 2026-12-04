@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Sauke a</small> Microsoft Store</span>",
 "orZap": "Ko daga Zapstore, shagon manhajoji ba tare da Google ba:",
 "zapStore": "{svg}<span><small>Sauke a</small> Zapstore</span>",
+"orFire": "A kan kwamfutar hannu ta Fire ko wayar Huawei:",
+"amazonStore": "{svg}<span><small>Sauke a</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Sauke a</small> AppGallery</span>",
 "continue": "Ci gaba da karatu",
 "floatContinue": "{svg}Ci gaba da karatu"
 }

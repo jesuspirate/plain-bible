@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Kitisa na</small> Microsoft Store</span>",
 "orZap": "To na Zapstore, magazini ya ba application oyo ezali na Google te:",
 "zapStore": "{svg}<span><small>Kitisa na</small> Zapstore</span>",
+"orFire": "Na tablette Fire to telefone Huawei:",
+"amazonStore": "{svg}<span><small>Kitisa na</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Kitisa na</small> AppGallery</span>",
 "continue": "Kobá kotánga",
 "floatContinue": "{svg}Kobá kotánga"
 }

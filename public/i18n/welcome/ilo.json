@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Alaen iti</small> Microsoft Store</span>",
 "orZap": "Wenno manipud iti Zapstore, maysa nga app store nga awan ti Google:",
 "zapStore": "{svg}<span><small>Alaen iti</small> Zapstore</span>",
+"orFire": "Iti Fire tablet wenno Huawei a telepono:",
+"amazonStore": "{svg}<span><small>Alaen iti</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Alaen iti</small> AppGallery</span>",
 "continue": "Ituloy ti panagbasa",
 "floatContinue": "{svg}Ituloy ti panagbasa"
 }

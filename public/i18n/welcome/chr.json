@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>ᏗᏛᏓᏍᏓ</small> Microsoft Store</span>",
 "orZap": "ᎠᎴ Zapstore ᏗᏓᎴᏂᏍᎬ, Google ᏂᎨᏒᎾ:",
 "zapStore": "{svg}<span><small>ᏗᏛᏓᏍᏓ</small> Zapstore</span>",
+"orFire": "Fire tablet ᎠᎴ Huawei phone:",
+"amazonStore": "{svg}<span><small>ᏗᏛᏓᏍᏓ</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>ᏗᏛᏓᏍᏓ</small> AppGallery</span>",
 "continue": "ᎯᎪᎵᏰᏍᎨᏍᏗ",
 "floatContinue": "{svg}ᎯᎪᎵᏰᏍᎨᏍᏗ"
 }
