@@ -1287,8 +1287,8 @@ body.following .chapter .vt, body.following .chapter .vn { position: relative; z
   :root[data-over='deeper'][data-theme='system'] .follow-band.on-hl.lead { background: color-mix(in srgb, var(--hl) 30%, transparent); }
 }
 /* Colored text has no color behind the words: the wash simply takes the verse's color. */
-:root[data-over='deeper'][data-hl='text'] .follow-band.on-hl { z-index: 0; mix-blend-mode: normal; background: color-mix(in srgb, var(--hl) 22%, transparent); }
-:root[data-over='deeper'][data-hl='text'] .follow-band.on-hl.lead { background: color-mix(in srgb, var(--hl) 42%, transparent); }
+:root[data-over='deeper'][data-hl='text'] .follow-band.on-hl { z-index: 0; mix-blend-mode: normal; background: color-mix(in srgb, var(--hl) 32%, transparent); }
+:root[data-over='deeper'][data-hl='text'] .follow-band.on-hl.lead { background: color-mix(in srgb, var(--hl) 60%, transparent); }
 /* Underline: no wash on the highlight, just a thin line in its ink under the words. */
 :root[data-over='underline'] .follow-band.on-hl { z-index: 2; background: linear-gradient(var(--hl-ink-now, color-mix(in oklab, var(--hl) 45%, #000)), var(--hl-ink-now, color-mix(in oklab, var(--hl) 45%, #000))) left bottom / 100% max(2px, .09em) no-repeat; border-radius: 0; opacity: .45; }
 :root[data-over='underline'] .follow-band.on-hl.lead { opacity: 1; }
