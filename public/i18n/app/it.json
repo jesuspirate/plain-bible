@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "{n} persona ha pregato per te",
 "{n} people prayed for you": "{n} persone hanno pregato per te",
 "This circle already has a Remnant.": "Questo cerchio ha già un Residuo.",
-"Update": "Aggiorna"
+"Update": "Aggiorna",
+"Passkey didn’t work?": "La passkey non ha funzionato?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Il telefono conserva le passkey nella sua app delle password. Se è disattivata o rimossa, nessuna passkey può essere creata o trovata.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Impostazioni → il tuo nome → iCloud → Password: attiva la sincronizzazione.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Impostazioni → Generali → Riempimento automatico e password: attiva Riempi automaticamente password e passkey, e spunta Password.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Hai rimosso l’app Password? Scaricala di nuovo gratis dall’App Store.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "Impostazioni di Sistema → il tuo nome → iCloud → Password: attiva la sincronizzazione.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "Impostazioni di Sistema → Generali → Riempimento automatico e password: attiva Riempi automaticamente password e passkey.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Imposta un blocco schermo: PIN, sequenza o impronta.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Impostazioni → Password e account (o Google → Compilazione automatica): attiva Gestore delle password di Google.",
+"Update Google Play services and Chrome, then try again.": "Aggiorna Google Play Services e Chrome, poi riprova.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Attiva il gestore delle password del browser, oppure prova Safari o Chrome.",
+"Use my email instead": "Usa la mia email",
+"Try the passkey again": "Riprova la passkey"
 }

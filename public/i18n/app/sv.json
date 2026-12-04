@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "{n} person bad för dig",
 "{n} people prayed for you": "{n} personer bad för dig",
 "This circle already has a Remnant.": "Den här cirkeln har redan en Kvarleva.",
-"Update": "Uppdatera"
+"Update": "Uppdatera",
+"Passkey didn’t work?": "Fungerade inte lösennyckeln?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Telefonen sparar lösennycklar i sin lösenordsapp. Om den är avstängd eller borttagen kan ingen lösennyckel skapas eller hittas.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Inställningar → ditt namn → iCloud → Lösenord: slå på synkronisering.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Inställningar → Allmänt → Autofyll och lösenord: slå på Autofyll lösenord och lösennycklar och bocka för Lösenord.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Tagit bort appen Lösenord? Hämta den gratis igen från App Store.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "Systeminställningar → ditt namn → iCloud → Lösenord: slå på synkronisering.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "Systeminställningar → Allmänt → Autofyll och lösenord: slå på Autofyll lösenord och lösennycklar.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Ställ in ett skärmlås: en PIN-kod, ett mönster eller ett fingeravtryck.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Inställningar → Lösenord och konton (eller Google → Autofyll): slå på Googles lösenordshanterare.",
+"Update Google Play services and Chrome, then try again.": "Uppdatera Google Play-tjänster och Chrome och försök igen.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Slå på webbläsarens lösenordshanterare, eller prova Safari eller Chrome.",
+"Use my email instead": "Använd min e-post i stället",
+"Try the passkey again": "Prova lösennyckeln igen"
 }

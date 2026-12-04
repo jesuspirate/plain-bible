@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "Munhu {n} akakunamatira",
 "{n} people prayed for you": "Vanhu {n} vakakunamatira",
 "This circle already has a Remnant.": "Denderedzwa iri rine Vakasara kare.",
-"Update": "Gadzirisa"
+"Update": "Gadzirisa",
+"Passkey didn’t work?": "Passkey haina kushanda?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Foni yako inochengeta ma-passkey muapp yayo yemapassword. Kana yadzimwa kana kubviswa, hapana passkey inogona kugadzirwa kana kuwanikwa.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Settings → zita rako → iCloud → Passwords: batidza Sync.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Settings → General → AutoFill & Passwords: batidza AutoFill Passwords and Passkeys, uye utike Passwords.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Wakabvisa app yePasswords? Iwane zvakare mahara kubva kuApp Store.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "System Settings → zita rako → iCloud → Passwords: batidza Sync.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "System Settings → General → AutoFill & Passwords: batidza AutoFill Passwords and Passkeys.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Isa kiyi yeskrini: PIN, pateni kana chigunwe.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Settings → Passwords and accounts (kana Google → Autofill): batidza Google Password Manager.",
+"Update Google Play services and Chrome, then try again.": "Vandudza Google Play services neChrome, wobva wazoedza zvakare.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Batidza maneja wemapassword webrowser yako, kana edza Safari kana Chrome.",
+"Use my email instead": "Shandisa email yangu panzvimbo",
+"Try the passkey again": "Edza passkey zvakare"
 }

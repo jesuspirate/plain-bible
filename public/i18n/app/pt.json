@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "{n} pessoa orou por você",
 "{n} people prayed for you": "{n} pessoas oraram por você",
 "This circle already has a Remnant.": "Este círculo já tem um Remanescente.",
-"Update": "Atualizar"
+"Update": "Atualizar",
+"Passkey didn’t work?": "A chave-senha não funcionou?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Seu telefone guarda as chaves-senha no app de senhas. Se ele estiver desativado ou removido, nenhuma chave-senha pode ser criada ou encontrada.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Ajustes → seu nome → iCloud → Senhas: ative a sincronização.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Ajustes → Geral → Preenchimento Automático e Senhas: ative Preencher Senhas e Chaves-senha e marque Senhas.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Removeu o app Senhas? Baixe de novo de graça na App Store.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "Ajustes do Sistema → seu nome → iCloud → Senhas: ative a sincronização.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "Ajustes do Sistema → Geral → Preenchimento Automático e Senhas: ative Preencher Senhas e Chaves-senha.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Defina um bloqueio de tela: um PIN, um padrão ou uma digital.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Configurações → Senhas e contas (ou Google → Preenchimento automático): ative o Gerenciador de Senhas do Google.",
+"Update Google Play services and Chrome, then try again.": "Atualize o Google Play Services e o Chrome e tente de novo.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Ative o gerenciador de senhas do navegador, ou tente Safari ou Chrome.",
+"Use my email instead": "Usar meu e-mail",
+"Try the passkey again": "Tentar a chave-senha de novo"
 }

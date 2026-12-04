@@ -1704,6 +1704,28 @@ body.selecting .continue { display: none; }
 .signin-way button { min-height: 46px; }
 .signin-way .row button { flex: 1 1 100%; }
 
+/* A passkey that didn't work: why, the fix steps for this phone, and the
+   email code as the easy way on. Calm, not an error. */
+.passkey-help { display: flex; flex-direction: column; gap: 10px; margin: 12px 0 0; padding: 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); text-align: left; }
+.passkey-help p { margin: 0; }
+.passkey-help .ph-title { display: flex; align-items: center; gap: 8px; font: 600 18px/1.25 var(--sans); }
+.passkey-help .ph-title svg, .passkey-help .ph-email svg { color: var(--accent); flex: none; }
+.passkey-help .ph-why { font-size: 15px; color: var(--muted); }
+.passkey-help .ph-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.35; }
+.passkey-help .ph-steps li { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 10px; align-items: flex-start; margin: 0; padding: 0; border: 0; background: none; min-height: 0; }
+.passkey-help .ph-steps li > span:last-child { flex: 1; min-width: 0; }
+.passkey-help .ph-n { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--chip); color: var(--accent); font: 700 13px/24px var(--sans); text-align: center; }
+.passkey-help .ph-email { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.passkey-help .ph-buttons { display: flex; flex-direction: column; gap: 8px; }
+.passkey-help button { min-height: 46px; }
+.passkey-help .email-code { margin-top: 0; }
+.passkey-help .email-code .row { margin: 0; }
+.signin-steps .passkey-help { margin: 0; }
+/* Inside a circle card it is part of that card, not a card in a card. */
+.c-card .passkey-help { margin-top: 14px; padding: 14px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+.c-by-email { margin-top: 10px; }
+.c-by-email p { margin: 0 0 8px; }
+
 /* Font and layout: grouped under small headings, like the Settings page. A
    tick box shows a short bold name with what it does in quiet words under it. */
 .layout-page .set-group { margin-bottom: 26px; }

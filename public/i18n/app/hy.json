@@ -1441,5 +1441,18 @@
 "{n} person prayed for you": "{n} մարդ աղոթեց ձեզ համար",
 "{n} people prayed for you": "{n} մարդ աղոթեց ձեզ համար",
 "This circle already has a Remnant.": "Այս շրջանակն արդեն ունի Մնացորդ։",
-"Update": "Թարմացնել"
+"Update": "Թարմացնել",
+"Passkey didn’t work?": "Մուտքի բանալին չաշխատե՞ց։",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Հեռախոսը մուտքի բանալիները պահում է գաղտնաբառերի հավելվածում։ Եթե այն անջատված է կամ ջնջված, մուտքի բանալի չի կարող ստեղծվել կամ գտնվել։",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Կարգավորումներ → ձեր անունը → iCloud → Գաղտնաբառեր․ միացրեք համաժամեցումը։",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Կարգավորումներ → Ընդհանուր → Ինքնալրացում և գաղտնաբառեր․ միացրեք գաղտնաբառերի և մուտքի բանալիների ինքնալրացումը և նշեք Գաղտնաբառեր։",
+"Removed the Passwords app? Get it again for free from the App Store.": "Ջնջե՞լ եք Գաղտնաբառեր հավելվածը։ Կրկին անվճար ներբեռնեք App Store-ից։",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "Համակարգի կարգավորումներ → ձեր անունը → iCloud → Գաղտնաբառեր․ միացրեք համաժամեցումը։",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "Համակարգի կարգավորումներ → Ընդհանուր → Ինքնալրացում և գաղտնաբառեր․ միացրեք գաղտնաբառերի և մուտքի բանալիների ինքնալրացումը։",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Դրեք էկրանի կողպում՝ PIN, նախշ կամ մատնահետք։",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Կարգավորումներ → Գաղտնաբառեր և հաշիվներ (կամ Google → Ինքնալրացում)․ միացրեք Google-ի գաղտնաբառերի կառավարիչը։",
+"Update Google Play services and Chrome, then try again.": "Թարմացրեք Google Play ծառայությունները և Chrome-ը, ապա նորից փորձեք։",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Միացրեք դիտարկիչի գաղտնաբառերի կառավարիչը կամ փորձեք Safari կամ Chrome։",
+"Use my email instead": "Ավելի լավ է՝ իմ էլ. փոստով",
+"Try the passkey again": "Կրկին փորձել մուտքի բանալին"
 }

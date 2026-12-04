@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "{n} person ba for deg",
 "{n} people prayed for you": "{n} personer ba for deg",
 "This circle already has a Remnant.": "Denne sirkelen har allerede en Levning.",
-"Update": "Oppdater"
+"Update": "Oppdater",
+"Passkey didn’t work?": "Virket ikke passnøkkelen?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Telefonen lagrer passnøkler i passord-appen sin. Er den slått av eller slettet, kan ingen passnøkkel lages eller finnes.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Innstillinger → navnet ditt → iCloud → Passord: slå på synkronisering.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Innstillinger → Generelt → Autoutfyll og passord: slå på Autoutfyll passord og passnøkler, og huk av for Passord.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Har du slettet Passord-appen? Last den ned gratis igjen fra App Store.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "Systeminnstillinger → navnet ditt → iCloud → Passord: slå på synkronisering.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "Systeminnstillinger → Generelt → Autoutfyll og passord: slå på Autoutfyll passord og passnøkler.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Velg en skjermlås: PIN-kode, mønster eller fingeravtrykk.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Innstillinger → Passord og kontoer (eller Google → Autofyll): slå på Googles passordlagring.",
+"Update Google Play services and Chrome, then try again.": "Oppdater Google Play-tjenester og Chrome, og prøv igjen.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Slå på nettleserens passordlagring, eller prøv Safari eller Chrome.",
+"Use my email instead": "Bruk e-posten min i stedet",
+"Try the passkey again": "Prøv passnøkkelen igjen"
 }

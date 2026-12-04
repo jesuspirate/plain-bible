@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "Ua pule ʻo {n} kanaka nou",
 "{n} people prayed for you": "Ua pule ʻo {n} kānaka nou",
 "This circle already has a Remnant.": "He Koena ko kēia pōʻai.",
-"Update": "Hōʻano hou"
+"Update": "Hōʻano hou",
+"Passkey didn’t work?": "ʻAʻole i holo ke kī komo?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Mālama kāu kelepona i nā kī komo ma kāna polokalamu hua huna. Inā ua hoʻopio ʻia a i ʻole ua kāpae ʻia, ʻaʻohe kī komo e hiki ke hana ʻia a loaʻa paha.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Settings → kou inoa → iCloud → Passwords: hoʻā Sync.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Settings → General → AutoFill & Passwords: hoʻā AutoFill Passwords and Passkeys, a kaha i Passwords.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Ua kāpae ʻoe i ka polokalamu Passwords? Kiʻi hou manuahi mai ka App Store.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "System Settings → kou inoa → iCloud → Passwords: hoʻā Sync.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "System Settings → General → AutoFill & Passwords: hoʻā AutoFill Passwords and Passkeys.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Kau i kahi laka pākaukau: PIN, kumu a i ʻole manamana lima.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Settings → Passwords and accounts (a i ʻole Google → Autofill): hoʻā Google Password Manager.",
+"Update Google Play services and Chrome, then try again.": "Hoʻopuka hou i ka Google Play services a me Chrome, a laila hoʻāʻo hou.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Hoʻā i ka luna hua huna o kāu polokalamu kele pūnaewele, a i ʻole e hoʻāʻo iā Safari a i ʻole Chrome.",
+"Use my email instead": "E hoʻohana i kaʻu leka uila",
+"Try the passkey again": "Hoʻāʻo hou i ke kī komo"
 }

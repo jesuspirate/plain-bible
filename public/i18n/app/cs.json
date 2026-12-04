@@ -1558,5 +1558,18 @@
  "other": "{n} lidí se za vás modlilo"
 },
 "This circle already has a Remnant.": "Tento kruh už má Ostatek.",
-"Update": "Aktualizovat"
+"Update": "Aktualizovat",
+"Passkey didn’t work?": "Přístupový klíč nefungoval?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Telefon uchovává přístupové klíče v aplikaci hesel. Když je vypnutá nebo smazaná, přístupový klíč nejde vytvořit ani najít.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Nastavení → vaše jméno → iCloud → Hesla: zapněte synchronizaci.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Nastavení → Obecné → Automatické vyplňování a hesla: zapněte automatické vyplňování hesel a přístupových klíčů a zaškrtněte Hesla.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Smazali jste aplikaci Hesla? Stáhněte ji znovu zdarma z App Storu.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "Nastavení systému → vaše jméno → iCloud → Hesla: zapněte synchronizaci.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "Nastavení systému → Obecné → Automatické vyplňování a hesla: zapněte automatické vyplňování hesel a přístupových klíčů.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Nastavte zámek obrazovky: PIN, gesto nebo otisk prstu.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Nastavení → Hesla a účty (nebo Google → Automatické vyplňování): zapněte Správce hesel Google.",
+"Update Google Play services and Chrome, then try again.": "Aktualizujte Služby Google Play a Chrome a zkuste to znovu.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Zapněte správce hesel v prohlížeči, nebo zkuste Safari či Chrome.",
+"Use my email instead": "Raději můj e-mail",
+"Try the passkey again": "Zkusit přístupový klíč znovu"
 }

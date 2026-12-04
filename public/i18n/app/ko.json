@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "{n}명이 당신을 위해 기도했어요",
 "{n} people prayed for you": "{n}명이 당신을 위해 기도했어요",
 "This circle already has a Remnant.": "이 서클에는 이미 '남은 자'가 있어요.",
-"Update": "업데이트"
+"Update": "업데이트",
+"Passkey didn’t work?": "패스키가 안 되나요?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "휴대폰은 패스키를 암호 앱에 보관합니다. 그 앱이 꺼져 있거나 삭제되면 패스키를 만들거나 찾을 수 없습니다.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "설정 → 내 이름 → iCloud → 암호: 동기화를 켜세요.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "설정 → 일반 → 자동 완성 및 암호: 암호 및 패스키 자동 완성을 켜고 암호를 선택하세요.",
+"Removed the Passwords app? Get it again for free from the App Store.": "암호 앱을 지웠나요? App Store에서 무료로 다시 받으세요.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "시스템 설정 → 내 이름 → iCloud → 암호: 동기화를 켜세요.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "시스템 설정 → 일반 → 자동 완성 및 암호: 암호 및 패스키 자동 완성을 켜세요.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "화면 잠금을 설정하세요: PIN, 패턴 또는 지문.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "설정 → 비밀번호 및 계정(또는 Google → 자동 완성): Google 비밀번호 관리자를 켜세요.",
+"Update Google Play services and Chrome, then try again.": "Google Play 서비스와 Chrome을 업데이트한 뒤 다시 시도하세요.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "브라우저의 비밀번호 관리자를 켜거나 Safari 또는 Chrome을 써 보세요.",
+"Use my email instead": "이메일로 할게요",
+"Try the passkey again": "패스키 다시 시도"
 }

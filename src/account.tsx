@@ -6,7 +6,7 @@ import { Marks, saveMarks } from './lib/marks'
 import {
   Account, accountInfo, changedAt, checkPasskey, stopPasskey, PasskeyInfo, NostrKeyInfo, removePasskey, removeNostrKey, renamePasskey, checkEmailSignIn, deleteAccount, docKey, emailSignInOn, loadAccount, mergeDocs, register,
   noteOwner, removeEmail, saveAccount, prepareSignIn, sendEmailCode, signIn, signOut, SYNC_URL, SyncDoc, SyncError, syncNow, takeSwitched,
-  verifyEmailCode,
+  verifyEmailCode, isPasskeyFail,
 } from './lib/sync'
 import { Settings, useApp } from './state'
 import { addDays, DAYS_EVENT, loadDays } from './lib/streaks'
@@ -15,6 +15,7 @@ import { latestPlace, ownPlace, PLACE_EVENT, takePlace } from './lib/place'
 import { DeviceLink, PasteMove } from './move'
 import { EnterDeviceCode } from './devicecode'
 import { showTapHints } from './taphint'
+import { PasskeyHelp } from './passkeyhelp'
 import { KeyBackup } from './approve'
 import { DownloadEverything } from './exporter'
 import { inFedi, nostrPubkey, nostrSignIn } from './lib/nostr'
@@ -451,6 +452,8 @@ export function AccountSection() {
   const [info, setInfo] = useState<{ passkeys: number; list?: PasskeyInfo[]; created: number; email: string | null; nostr?: boolean; nostrKeys?: NostrKeyInfo[] }>()
   const [email, setEmailOn] = useState(emailSignInOn)
   const [addEmail, setAddEmail] = useState(false)
+  // A passkey sheet that failed: which button, for Try again (see PasskeyHelp).
+  const [failed, setFailed] = useState<'' | 'create' | 'login'>('')
   const acct = sync.account
   useEffect(() => { if (acct) accountInfo(acct.token).then(setInfo).catch(() => {}) }, [acct?.token, msg])
   useEffect(() => { if (!acct && SYNC_URL && navigator.onLine !== false) prepareSignIn() }, [acct?.token])
@@ -480,11 +483,14 @@ export function AccountSection() {
   const fedi = inFedi()
 
   const act = (label: string, fn: () => Promise<void>) => async () => {
-    setWorking(label); setMsg('')
+    setWorking(label); setMsg(''); setFailed('')
     try { await fn() } catch (e) {
       const m = (e as Error).message
+      // The phone tells us only "canceled", also when it couldn't make or
+      // find a passkey at all: say why, how to fix it, and offer email.
+      if ((label === 'login' || label === 'create') && isPasskeyFail(e)) setFailed(label)
       // Safari also reports a passkey sheet that never opened as canceled.
-      if (m !== 'Cancelled') setMsg(m)
+      else if (m !== 'Cancelled') setMsg(m)
       else if (label === 'nostr') setMsg(t('Fedi didn’t sign in. Tap to try again.'))
       else if (label === 'login' || label === 'create') setMsg(t('The passkey request was canceled or timed out. Tap the button to try again.'))
     }
@@ -500,6 +506,12 @@ export function AccountSection() {
     if (r.token) { sync.signedIn(r.token); setTimeout(() => import('./lib/prayerSync').then(m => m.syncPrayers()).catch(() => {}), 0) }
     else if (r.added) setMsg(t('You can now also sign in with Nostr in Fedi.'))
   })
+  const toEmail = () => {
+    const box = document.querySelector<HTMLInputElement>('.signin-way input[type=email]')
+    box?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    box?.focus({ preventScroll: true })
+  }
+  const help = failed && <PasskeyHelp email={email && !fedi} onEmail={toEmail} onRetry={failed === 'create' ? create : login} />
   const fediButton = fedi && <>
     <div class="row wrap">
       <button class="primary" disabled={!!working} onClick={nostr}>{working === 'nostr' ? t('Waiting for Fedi…') : t('Sign in with Nostr')}</button>
@@ -580,6 +592,7 @@ export function AccountSection() {
             <button disabled={!!working} onClick={create}>{working === 'create' ? t('Waiting for passkey…') : t('New account with a passkey')}</button>
           </div>
           <p class="muted small">{t('No passkey? We can email you a code instead. New here? The same code makes your account.')}</p>
+          {help}
         </>}
         <EmailCode onToken={sync.signedIn} />
         <details class="account-more">
@@ -604,6 +617,7 @@ export function AccountSection() {
                 <button class="signin-new" disabled={!!working} onClick={create}>{working === 'create' ? t('Waiting for passkey…') : t('New account with a passkey')}</button>
               </div>
             </div>}
+            {help}
             <div class="signin-way">
               <span class="way-name"><MailIcon size={22} />{t('Email')}<span class="what">{t('We email you a 6-digit code. New here? It makes your account.')}</span></span>
               <EmailCode onToken={sync.signedIn} />
@@ -632,6 +646,7 @@ export function AccountSection() {
             <button disabled={!!working} onClick={login}>{working === 'login' ? t('Waiting for passkey…') : t('Sign in')}</button>
           </div>
         ) : !fedi && <p class="note">{t('This browser does not support passkeys.')}</p>}
+        {help}
         <details class="account-more">
           <summary>{t('Signed in on another device?')}</summary>
           <EnterDeviceCode />

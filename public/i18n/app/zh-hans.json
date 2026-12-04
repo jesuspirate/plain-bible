@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "{n} 人为你祷告了",
 "{n} people prayed for you": "{n} 人为你祷告了",
 "This circle already has a Remnant.": "这个圈子已经有“余民”了。",
-"Update": "更新"
+"Update": "更新",
+"Passkey didn’t work?": "通行密钥没成功？",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "手机把通行密钥存在它的密码应用里。如果它被关闭或删除，就无法创建或找到通行密钥。",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "设置 → 你的名字 → iCloud → 密码：打开同步。",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "设置 → 通用 → 自动填充与密码：打开“自动填充密码和通行密钥”，并勾选“密码”。",
+"Removed the Passwords app? Get it again for free from the App Store.": "删除了“密码”应用？到 App Store 免费重新下载。",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "系统设置 → 你的名字 → iCloud → 密码：打开同步。",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "系统设置 → 通用 → 自动填充与密码：打开“自动填充密码和通行密钥”。",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "设置屏幕锁定：PIN 码、图案或指纹。",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "设置 → 密码和账号（或 Google → 自动填充）：打开 Google 密码管理工具。",
+"Update Google Play services and Chrome, then try again.": "更新 Google Play 服务和 Chrome，然后再试一次。",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "打开浏览器的密码管理器，或试试 Safari 或 Chrome。",
+"Use my email instead": "改用我的电子邮件",
+"Try the passkey again": "再试一次通行密钥"
 }

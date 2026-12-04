@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "{n} பேர் உங்களுக்காக ஜெபித்தார்",
 "{n} people prayed for you": "{n} பேர் உங்களுக்காக ஜெபித்தார்கள்",
 "This circle already has a Remnant.": "இந்த வட்டத்துக்கு ஏற்கனவே மீதியானவர்கள் உள்ளனர்.",
-"Update": "புதுப்பி"
+"Update": "புதுப்பி",
+"Passkey didn’t work?": "கடவுச்சாவி வேலை செய்யவில்லையா?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "உங்கள் போன் கடவுச்சாவிகளைத் தன் கடவுச்சொல் ஆப்பில் வைக்கிறது. அது அணைக்கப்பட்டிருந்தாலோ நீக்கப்பட்டிருந்தாலோ, கடவுச்சாவியை உருவாக்கவோ கண்டுபிடிக்கவோ முடியாது.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Settings → உங்கள் பெயர் → iCloud → Passwords: Sync-ஐ இயக்கவும்.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Settings → General → AutoFill & Passwords: AutoFill Passwords and Passkeys-ஐ இயக்கி, Passwords-ஐத் தேர்ந்தெடுக்கவும்.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Passwords ஆப்பை நீக்கிவிட்டீர்களா? App Store-இல் இருந்து இலவசமாக மீண்டும் பெறுங்கள்.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "System Settings → உங்கள் பெயர் → iCloud → Passwords: Sync-ஐ இயக்கவும்.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "System Settings → General → AutoFill & Passwords: AutoFill Passwords and Passkeys-ஐ இயக்கவும்.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "திரைப் பூட்டை அமைக்கவும்: PIN, பேட்டர்ன் அல்லது கைரேகை.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Settings → Passwords and accounts (அல்லது Google → Autofill): Google Password Manager-ஐ இயக்கவும்.",
+"Update Google Play services and Chrome, then try again.": "Google Play services, Chrome இரண்டையும் புதுப்பித்து, மீண்டும் முயலவும்.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "உலாவியின் கடவுச்சொல் மேலாளரை இயக்கவும், அல்லது Safari அல்லது Chrome-ஐ முயலவும்.",
+"Use my email instead": "பதிலாக என் மின்னஞ்சலைப் பயன்படுத்து",
+"Try the passkey again": "கடவுச்சாவியை மீண்டும் முயல்க"
 }

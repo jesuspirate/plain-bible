@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "{n} ଜଣ ଆପଣଙ୍କ ପାଇଁ ପ୍ରାର୍ଥନା କଲେ",
 "{n} people prayed for you": "{n} ଜଣ ଆପଣଙ୍କ ପାଇଁ ପ୍ରାର୍ଥନା କଲେ",
 "This circle already has a Remnant.": "ଏହି ମଣ୍ଡଳୀର ପୂର୍ବରୁ ଅବଶିଷ୍ଟାଂଶ ଅଛି।",
-"Update": "ଅପଡେଟ୍"
+"Update": "ଅପଡେଟ୍",
+"Passkey didn’t work?": "ପାସକୀ କାମ କଲା ନାହିଁ?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "ଆପଣଙ୍କ ଫୋନ ପାସକୀକୁ ତାହାର ପାସୱାର୍ଡ ଆପରେ ରଖେ। ତାହା ବନ୍ଦ କିମ୍ବା ହଟାଯାଇଥିଲେ, କୌଣସି ପାସକୀ ତିଆରି କିମ୍ବା ମିଳିପାରିବ ନାହିଁ।",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Settings → ଆପଣଙ୍କ ନାମ → iCloud → Passwords: Sync ଚାଲୁ କରନ୍ତୁ।",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Settings → General → AutoFill & Passwords: AutoFill Passwords and Passkeys ଚାଲୁ କରନ୍ତୁ, ଏବଂ Passwords ରେ ଟିକ୍ ଦିଅନ୍ତୁ।",
+"Removed the Passwords app? Get it again for free from the App Store.": "Passwords ଆପ ହଟାଇଦେଲେ? App Store ରୁ ମାଗଣାରେ ପୁଣି ନିଅନ୍ତୁ।",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "System Settings → ଆପଣଙ୍କ ନାମ → iCloud → Passwords: Sync ଚାଲୁ କରନ୍ତୁ।",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "System Settings → General → AutoFill & Passwords: AutoFill Passwords and Passkeys ଚାଲୁ କରନ୍ତୁ।",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "ସ୍କ୍ରିନ ଲକ୍ ଦିଅନ୍ତୁ: ପିନ୍, ପାଟର୍ନ କିମ୍ବା ଆଙ୍ଗୁଠି ଚିହ୍ନ।",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Settings → Passwords and accounts (କିମ୍ବା Google → Autofill): Google Password Manager ଚାଲୁ କରନ୍ତୁ।",
+"Update Google Play services and Chrome, then try again.": "Google Play services ଓ Chrome ଅପଡେଟ୍ କରନ୍ତୁ, ତାପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "ବ୍ରାଉଜରର ପାସୱାର୍ଡ ମ୍ୟାନେଜର ଚାଲୁ କରନ୍ତୁ, କିମ୍ବା Safari କିମ୍ବା Chrome ଚେଷ୍ଟା କରନ୍ତୁ।",
+"Use my email instead": "ଏହା ବଦଳରେ ମୋ ଇମେଲ ବ୍ୟବହାର କରନ୍ତୁ",
+"Try the passkey again": "ପାସକୀ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
 }

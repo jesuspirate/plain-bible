@@ -91,8 +91,20 @@ export function saveAccount(a: Account | null) {
 /** Something sync (or the sync service) couldn't do, in your language. The
  *  service answers in English; those sentences are translated here too. */
 export class SyncError extends Error {
+  /** The passkey itself didn't work (canceled, or the phone couldn't make or
+   *  find one), not the server: the app then shows how to fix it. */
+  passkey = false
   constructor(message: string, public status = 0, public body?: any) { super(message === 'Cancelled' ? message : t(message)) }
 }
+/** iOS and Android give the page only "canceled" when no passkey can be made
+ *  or found (passwords app off or removed, no screen lock…), so every failed
+ *  passkey sheet counts the same. */
+const passkeyFailed = (e: unknown) => {
+  const err = new SyncError(cancelled(e) ? 'Cancelled' : (e as Error).message)
+  err.passkey = true
+  return err
+}
+export const isPasskeyFail = (e: unknown) => e instanceof SyncError && e.passkey
 
 const TIMEOUT_MS = 15000
 const offline = () => navigator.onLine === false
@@ -148,8 +160,7 @@ export async function register(token?: string): Promise<string | undefined> {
   const { challengeId, options } = await api<{ challengeId: string; options: any }>('/auth/register/options', { method: 'POST', token, body: {} })
   let response
   try { response = await startRegistration({ optionsJSON: withPrf(options) }) } catch (e) {
-    if (cancelled(e)) throw new SyncError('Cancelled')
-    throw new SyncError((e as Error).message)
+    throw passkeyFailed(e)
   }
   // Only some passkeys give the secret as they're made (iCloud Keychain does).
   const secret = takeSecret(response as Answer)
@@ -180,8 +191,7 @@ export async function signIn(): Promise<string> {
   const { challengeId, options } = await ready
   let response
   try { response = await startAuthentication({ optionsJSON: withPrf(options) }) } catch (e) {
-    if (cancelled(e)) throw new SyncError('Cancelled')
-    throw new SyncError((e as Error).message)
+    throw passkeyFailed(e)
   }
   const secret = takeSecret(response as Answer)
   const { token } = await api<{ token: string }>('/auth/login/verify', { method: 'POST', body: { challengeId, response } })
@@ -250,8 +260,7 @@ export async function checkPasskey(token: string) {
   const { challengeId, options } = await loginOptions()
   let response
   try { response = await startAuthentication({ optionsJSON: options }) } catch (e) {
-    if (cancelled(e)) throw new SyncError('Cancelled')
-    throw new SyncError((e as Error).message)
+    throw passkeyFailed(e)
   }
   return api<{ id: string }>('/auth/passkey/check', { method: 'POST', token, body: { challengeId, response } })
 }

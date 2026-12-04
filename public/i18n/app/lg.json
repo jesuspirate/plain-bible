@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "Omuntu {n} yakusabidde",
 "{n} people prayed for you": "Abantu {n} baakusabidde",
 "This circle already has a Remnant.": "Enkulungo eno erina dda Abasigaddeko.",
-"Update": "Teekamu"
+"Update": "Teekamu",
+"Passkey didn’t work?": "Passkey tekoze?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Essimu yo ekuuma passkey mu app yaayo ey'ebigambo by'ekyama. Bw'eba nga nzikiddwa oba ng'eggyiddwamu, tewali passkey esobola kukolebwa wadde okuzuulibwa.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Settings → erinnya lyo → iCloud → Passwords: zimba Sync.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Settings → General → AutoFill & Passwords: zimba AutoFill Passwords and Passkeys, era olambe Passwords.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Waggyamu app ya Passwords? Ggyayo nate bwereere ku App Store.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "System Settings → erinnya lyo → iCloud → Passwords: zimba Sync.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "System Settings → General → AutoFill & Passwords: zimba AutoFill Passwords and Passkeys.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Teeka ekisiba ku ssirini: PIN, enkula oba engalo.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Settings → Passwords and accounts (oba Google → Autofill): zimba Google Password Manager.",
+"Update Google Play services and Chrome, then try again.": "Zza buggya Google Play services ne Chrome, olwo ogezeeko nate.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Zimba ekikuuma ebigambo by'ekyama mu browser yo, oba gezaako Safari oba Chrome.",
+"Use my email instead": "Kozesa email yange mu kifo ky'ekyo",
+"Try the passkey again": "Gezaako passkey nate"
 }

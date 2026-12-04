@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "{n} person bad for dig",
 "{n} people prayed for you": "{n} personer bad for dig",
 "This circle already has a Remnant.": "Denne cirkel har allerede en Rest.",
-"Update": "Opdater"
+"Update": "Opdater",
+"Passkey didn’t work?": "Virkede adgangsnøglen ikke?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Din telefon gemmer adgangsnøgler i sin adgangskode-app. Hvis den er slået fra eller slettet, kan der ikke laves eller findes nogen adgangsnøgle.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Indstillinger → dit navn → iCloud → Adgangskoder: slå synkronisering til.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Indstillinger → Generelt → Autoudfyld og adgangskoder: slå Autoudfyld adgangskoder og adgangsnøgler til, og sæt flueben ved Adgangskoder.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Har du slettet Adgangskoder-appen? Hent den gratis igen i App Store.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "Systemindstillinger → dit navn → iCloud → Adgangskoder: slå synkronisering til.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "Systemindstillinger → Generelt → Autoudfyld og adgangskoder: slå Autoudfyld adgangskoder og adgangsnøgler til.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Indstil en skærmlås: en pinkode, et mønster eller et fingeraftryk.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Indstillinger → Adgangskoder og konti (eller Google → Autofyld): slå Google Adgangskodeadministrator til.",
+"Update Google Play services and Chrome, then try again.": "Opdater Google Play-tjenester og Chrome, og prøv igen.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Slå browserens adgangskodeadministrator til, eller prøv Safari eller Chrome.",
+"Use my email instead": "Brug min e-mail i stedet",
+"Try the passkey again": "Prøv adgangsnøglen igen"
 }
