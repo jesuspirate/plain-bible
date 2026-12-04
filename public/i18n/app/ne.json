@@ -1451,5 +1451,10 @@
 "Update Google Play services and Chrome, then try again.": "Google Play services र Chrome अपडेट गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्।",
 "Turn on your browser’s password manager, or try Safari or Chrome.": "आफ्नो ब्राउजरको पासवर्ड म्यानेजर खोल्नुहोस्, वा Safari वा Chrome प्रयोग गर्नुहोस्।",
 "Use my email instead": "बरु मेरो इमेल प्रयोग गर्नुहोस्",
-"Try the passkey again": "पासकी फेरि प्रयास गर्नुहोस्"
+"Try the passkey again": "पासकी फेरि प्रयास गर्नुहोस्",
+"Over highlights": "हाइलाइटमाथि",
+"Soft": "हल्का",
+"Deeper": "गाढा",
+"Underline": "तलको रेखा",
+"How the words being read show on a verse you’ve highlighted.": "तपाईंले हाइलाइट गरेको पदमा पढिँदै गरेका शब्द कसरी देखिन्छन्।"
 }

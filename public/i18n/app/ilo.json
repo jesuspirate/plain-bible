@@ -1451,5 +1451,10 @@
 "Update Google Play services and Chrome, then try again.": "I-update ti Google Play services ken Chrome, sa padasen manen.",
 "Turn on your browser’s password manager, or try Safari or Chrome.": "I-on ti password manager ti browser-mo, wenno padasen ti Safari wenno Chrome.",
 "Use my email instead": "Ti email-ko laengen ti usarek",
-"Try the passkey again": "Padasen manen ti passkey"
+"Try the passkey again": "Padasen manen ti passkey",
+"Over highlights": "Iti rabaw dagiti highlight",
+"Soft": "Nalamuyot",
+"Deeper": "Nalalidem",
+"Underline": "Linia iti baba",
+"How the words being read show on a verse you’ve highlighted.": "No kasano nga agparang dagiti sao a mabasbasa iti bersikulo nga in-highlight-mo."
 }

@@ -280,6 +280,24 @@ function place(ranges: Range[], i: number, ms: number) {
   // The soft leading edge is on the line being read only.
   const last = bands.find(x => Math.abs(x.top - (rects[rects.length - 1].top - oy - py)) < fs * .5)
   for (const b of bands) b.el.classList.toggle('lead', b === last)
+  overHighlight(range)
+}
+
+/** Over a highlighted verse the plain wash hides under the highlight's own
+ *  color, so (if picked in Settings → Audio) the bands take that color: a
+ *  deeper shade of it, or a thin line under the words in its ink. */
+function overHighlight(range: Range) {
+  const hl = range.startContainer.parentElement?.closest<HTMLElement>('.hl, mark.hl-part')
+  const css = hl && getComputedStyle(hl)
+  const color = css?.getPropertyValue('--hl').trim()
+  for (const b of bands) {
+    b.el.classList.toggle('on-hl', !!color)
+    if (!color) continue
+    b.el.style.setProperty('--hl', color)
+    const ink = css!.getPropertyValue('--hl-ink-now').trim()
+    if (ink) b.el.style.setProperty('--hl-ink-now', ink)
+    else b.el.style.removeProperty('--hl-ink-now')
+  }
 }
 
 function showWord(i: number, ms: number) {

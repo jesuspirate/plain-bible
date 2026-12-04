@@ -1451,5 +1451,10 @@
 "Update Google Play services and Chrome, then try again.": "Google Play 서비스와 Chrome을 업데이트한 뒤 다시 시도하세요.",
 "Turn on your browser’s password manager, or try Safari or Chrome.": "브라우저의 비밀번호 관리자를 켜거나 Safari 또는 Chrome을 써 보세요.",
 "Use my email instead": "이메일로 할게요",
-"Try the passkey again": "패스키 다시 시도"
+"Try the passkey again": "패스키 다시 시도",
+"Over highlights": "하이라이트 위에서",
+"Soft": "은은하게",
+"Deeper": "더 진하게",
+"Underline": "밑줄",
+"How the words being read show on a verse you’ve highlighted.": "하이라이트한 구절에서 읽고 있는 단어가 보이는 방식입니다."
 }

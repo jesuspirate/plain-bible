@@ -1451,5 +1451,10 @@
 "Update Google Play services and Chrome, then try again.": "Google Play 開発者サービスと Chrome を更新して、もう一度試す。",
 "Turn on your browser’s password manager, or try Safari or Chrome.": "ブラウザのパスワードマネージャーをオンにするか、Safari か Chrome を試す。",
 "Use my email instead": "メールを使う",
-"Try the passkey again": "パスキーをもう一度試す"
+"Try the passkey again": "パスキーをもう一度試す",
+"Over highlights": "ハイライトの上",
+"Soft": "やわらか",
+"Deeper": "濃く",
+"Underline": "下線",
+"How the words being read show on a verse you’ve highlighted.": "ハイライトした節で、読んでいる言葉がどう見えるか。"
 }

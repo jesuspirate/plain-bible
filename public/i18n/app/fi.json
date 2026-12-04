@@ -1451,5 +1451,10 @@
 "Update Google Play services and Chrome, then try again.": "Päivitä Google Play Palvelut ja Chrome, ja yritä uudelleen.",
 "Turn on your browser’s password manager, or try Safari or Chrome.": "Laita selaimen salasanojen hallinta päälle tai kokeile Safaria tai Chromea.",
 "Use my email instead": "Käytä mieluummin sähköpostiani",
-"Try the passkey again": "Yritä pääsyavainta uudelleen"
+"Try the passkey again": "Yritä pääsyavainta uudelleen",
+"Over highlights": "Korostusten päällä",
+"Soft": "Pehmeä",
+"Deeper": "Syvempi",
+"Underline": "Alleviivaus",
+"How the words being read show on a verse you’ve highlighted.": "Miltä luettavat sanat näyttävät jakeessa, jonka olet korostanut."
 }

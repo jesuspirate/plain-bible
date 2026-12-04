@@ -1274,6 +1274,24 @@ body.following .speaking { background: color-mix(in srgb, var(--accent) 4%, tran
 .follow-band.lead { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - .6em), transparent); mask-image: linear-gradient(to right, #000 calc(100% - .6em), transparent); }
 .follow-band.lead.rtl { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - .6em), transparent); mask-image: linear-gradient(to left, #000 calc(100% - .6em), transparent); }
 body.following .chapter .vt, body.following .chapter .vn { position: relative; z-index: 1; }
+/* Read along over a highlighted verse (Settings → Audio → Over highlights).
+   Soft leaves the wash as it was. Deeper (the default) lays the highlight's own
+   color over the words with multiply, so the letters stay dark and only the
+   color deepens a shade (screen on dark pages, so it brightens instead). */
+:root[data-over='deeper'] .follow-band.on-hl { z-index: 2; mix-blend-mode: multiply; background: color-mix(in srgb, var(--hl) 34%, transparent); }
+:root[data-over='deeper'] .follow-band.on-hl.lead { background: color-mix(in srgb, var(--hl) 62%, transparent); }
+:root[data-over='deeper'][data-theme='dark'] .follow-band.on-hl { mix-blend-mode: screen; background: color-mix(in srgb, var(--hl) 16%, transparent); }
+:root[data-over='deeper'][data-theme='dark'] .follow-band.on-hl.lead { background: color-mix(in srgb, var(--hl) 30%, transparent); }
+@media (prefers-color-scheme: dark) {
+  :root[data-over='deeper'][data-theme='system'] .follow-band.on-hl { mix-blend-mode: screen; background: color-mix(in srgb, var(--hl) 16%, transparent); }
+  :root[data-over='deeper'][data-theme='system'] .follow-band.on-hl.lead { background: color-mix(in srgb, var(--hl) 30%, transparent); }
+}
+/* Colored text has no color behind the words: the wash simply takes the verse's color. */
+:root[data-over='deeper'][data-hl='text'] .follow-band.on-hl { z-index: 0; mix-blend-mode: normal; background: color-mix(in srgb, var(--hl) 32%, transparent); }
+:root[data-over='deeper'][data-hl='text'] .follow-band.on-hl.lead { background: color-mix(in srgb, var(--hl) 60%, transparent); }
+/* Underline: no wash on the highlight, just a thin line in its ink under the words. */
+:root[data-over='underline'] .follow-band.on-hl { z-index: 2; background: linear-gradient(var(--hl-ink-now, color-mix(in oklab, var(--hl) 45%, #000)), var(--hl-ink-now, color-mix(in oklab, var(--hl) 45%, #000))) left bottom / 100% max(2px, .09em) no-repeat; border-radius: 0; opacity: .45; }
+:root[data-over='underline'] .follow-band.on-hl.lead { opacity: 1; }
 /* Reading aloud: a press held on a verse bookmarks it, so no text selection or callout. */
 :root.reading-aloud .chapter { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .voice-help { margin: 2px 0 4px; }
