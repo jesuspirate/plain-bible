@@ -1529,5 +1529,33 @@
 "Hide the clock when upright": "Скрывать часы и в вертикальном положении",
 "The time, signal and battery at the top of the screen go away when the iPad stands upright too, as they do when it lies on its side.": "Время, сигнал и заряд вверху экрана исчезают и тогда, когда iPad стоит вертикально, как и когда он лежит на боку.",
 "Open in Study mode": "Открыть в режиме изучения",
-"Hold Note in that bar to take the verses into Study mode.": "Удерживайте «Заметка» на этой панели, чтобы перенести стихи в режим изучения."
+"Hold Note in that bar to take the verses into Study mode.": "Удерживайте «Заметка» на этой панели, чтобы перенести стихи в режим изучения.",
+"Newcomers": "Новички",
+"Only you and your Remnant can read these. When someone prays, the one who asked is told.": "Их можете читать только вы и ваш Остаток. Когда кто-то молится, тот, кто просил, узнаёт об этом.",
+"Sent. {name} and a small prayer team will pray for you.": "Отправлено. {name} и небольшая молитвенная команда помолятся за вас.",
+"Only {name} and a small prayer team can read this. Nobody else in the circle sees it.": "Это могут прочитать только {name} и небольшая молитвенная команда. Больше никто в круге этого не видит.",
+"Remnant": "Остаток",
+"Your Remnant prays for these with you": "Ваш Остаток молится об этом вместе с вами",
+"Add a Remnant": "Добавить Остаток",
+"A few seasoned believers you invite, who pray for these requests with you. The people who ask see how many prayed, never who.": "Несколько зрелых верующих, которых вы приглашаете молиться с вами об этих просьбах. Просящие видят, сколько человек помолилось, но не кто.",
+"It’s a small circle of its own. Invite people who have walked with God a while. Prayer requests sent from now on show there too.": "Это отдельный маленький круг. Пригласите тех, кто уже давно ходит с Богом. Молитвенные просьбы, отправленные с этого момента, появятся и там.",
+"Make the Remnant": "Создать Остаток",
+"Prayer requests from {circle}. The people who ask see how many prayed, never who.": "Молитвенные просьбы из «{circle}». Просящие видят, сколько человек помолилось, но не кто.",
+"No prayer requests yet. When someone in {circle} asks for prayer, it shows here.": "Пока нет молитвенных просьб. Когда кто-то в «{circle}» попросит молитвы, это появится здесь.",
+"Someone new": "Новый человек",
+"{n} person prayed": "{n} человек помолился",
+"{n} people prayed": {
+ "one": "{n} человек помолился",
+ "few": "{n} человека помолились",
+ "many": "{n} человек помолились",
+ "other": "{n} человека помолились"
+},
+"{n} person prayed for you": "{n} человек помолился за вас",
+"{n} people prayed for you": {
+ "one": "{n} человек помолился за вас",
+ "few": "{n} человека помолились за вас",
+ "many": "{n} человек помолились за вас",
+ "other": "{n} человека помолились за вас"
+},
+"This circle already has a Remnant.": "У этого круга уже есть Остаток."
 }

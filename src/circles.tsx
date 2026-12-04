@@ -7,6 +7,7 @@ import {
   accountKeyCode, amen, block, report, type Reply, dayAt, CircleInfo, createCircle, Feed, FeedItem, Invite, inviteLink, inviteMessage, joinCircle, keptCircles, keptFeed,
   leaveCircle, listCircles, renameCircle, type News, type Shared, openInvited, react, type Reaction, REACTS, makeCode, dropCode, doneWithCode, codeAsk, allowCode, typeCode, stopWaiting, joinWithCode, Typed, loadFeed, newsIn, parseInviteLink, prayerAudio, readInvite, removeReply, removeShared, reply, sharePrayer, shareStreak, shareVerse,
   type Sending, type Upload, askToLead, closeDoor, type Door, type DoorRequest, doorLink, keptLead, type Lead, leaderRequests, markPrayed, myRequests, openDoor, removeMember, removeRequest, sendRequest,
+  createRemnant, remnantRequests, remnantPrayed, type Remnant,
   askPrayer, askedOf, waitingFor, answeredAt, askerPrayedAt, earlierAsks, prayedBefore, editShared, withVerses, sharedVerses,
 } from './lib/circles'
 import { streaks } from './lib/streaks'
@@ -709,7 +710,7 @@ function CircleView({ id }: { id: string }) {
   // Let in with a code: look every few seconds (for two minutes at most)
   // until their phone finishes joining, so they show up here on their own.
   const [joining, setJoining] = useState<{ was: number; until: number }>()
-  const [page, setPage] = useState<'shared' | 'requests' | 'people'>()
+  const [page, setPage] = useState<'shared' | 'requests' | 'newcomers' | 'people'>()
   const [limit, setLimit] = useState(PAGE)
   // Days opened or folded by hand; the rest follow the rule (the latest open).
   const [dayOpen, setDayOpen] = useState<Record<number, boolean>>({})
@@ -864,11 +865,15 @@ function CircleView({ id }: { id: string }) {
         <div class="seg c-tabs" role="tablist">
           <button role="tab" aria-selected={tab === 'shared'} class={tab === 'shared' ? 'on' : ''} onClick={() => setPage('shared')}>{t('Shared')}</button>
           {leading && <button role="tab" aria-selected={tab === 'requests'} class={tab === 'requests' ? 'on' : ''} onClick={() => setPage('requests')}>{t('Requests')}</button>}
+          {feed.remnant && <button role="tab" aria-selected={tab === 'newcomers'} class={tab === 'newcomers' ? 'on' : ''} onClick={() => setPage('newcomers')}>{t('Newcomers')}</button>}
           <button role="tab" aria-selected={tab === 'people'} class={tab === 'people' ? 'on' : ''} onClick={() => setPage('people')}>{t('People')}</button>
         </div>
       )}
       {msg && <p class="note small">{msg}</p>}
-      {feed && leading && tab === 'requests' && <LeaderRequests circle={id} door={door!} nameOf={nameOf} />}
+      {feed && leading && tab === 'requests' && <>
+        <RemnantCard circle={id} door={door!} doorName={info?.name ?? ''} me={feed.members.find(m => m.mid === feed.me)?.name ?? ''} />
+        <LeaderRequests circle={id} door={door!} nameOf={nameOf} />
+      </>}
       {feed && leading && tab === 'people' && <>
         <DoorLink circle={id} door={door!} name={info?.name ?? ''} onChange={load} />
         <Notify circle={id} name={info?.name} />
@@ -907,6 +912,7 @@ function CircleView({ id }: { id: string }) {
             : <button class="link small" onClick={() => setLeaving(true)}>{t('Leave this circle')}</button>}
         </div>
       </>}
+      {feed?.remnant && tab === 'newcomers' && <NewcomerRequests circle={id} remnant={feed.remnant} />}
       {feed && tab === 'shared' && sharedList}
     </div>
   )
@@ -1957,7 +1963,7 @@ function LeaderRequests({ circle, door, nameOf }: { circle: string; door: Door; 
   if (needCode) return <CodeEntry busy={busy} onCode={c => load(c)} onCancel={() => setNeedCode(false)} onApproved={() => load()} />
   return (
     <div class="c-requests">
-      <p class="muted small">{t('Only you can read these. When you tap I prayed, they’re told.')}</p>
+      <p class="muted small">{door.remnant ? t('Only you and your Remnant can read these. When someone prays, the one who asked is told.') : t('Only you can read these. When you tap I prayed, they’re told.')}</p>
       {list && !list.length && <p class="muted c-empty">{t('No prayer requests yet. When someone here sends you one, it shows here.')}</p>}
       {!list && !msg && <p class="muted">{t('Opening…')}</p>}
       <ol class="c-feed">
@@ -1965,6 +1971,7 @@ function LeaderRequests({ circle, door, nameOf }: { circle: string; door: Door; 
           <li class="c-item c-request">
             <p class="c-item-by"><strong>{nameOf(r.by ?? '')}</strong> <span class="muted small">· {when(r.at, true)}</span></p>
             <p class="c-note c-note-main">{r.text}</p>
+            {door.remnant && (r.n ?? 0) > 0 && <p class="muted small c-prayed-n">🙏 {tn(r.n!, '{n} person prayed', '{n} people prayed')}</p>}
             {asking === r.id
               ? <SureCard title={t('Remove this prayer request?')} said={t('It’s gone for good, for you and for them.')} del={t('Remove')} keep={t('Keep')} busy={busy}
                 onDelete={act(() => removeRequest(circle, r.id))} onKeep={() => setAsking(undefined)} />
@@ -1995,7 +2002,12 @@ function AskPrayer({ circle, door, leader, feed }: { circle: string; door: Door;
   useEffect(() => { load() }, [circle, feed])
   const send = async () => {
     setBusy(true); setMsg('')
-    try { await sendRequest(circle, door.pub, said.trim()); setSaid(''); setOpen(false); setMsg(t('Sent. Only {name} can read it.', { name: leader })); load() }
+    // With a Remnant, the name you go by here goes along, so they know who they pray for.
+    const me = door.remnant ? feed.members.find(m => m.mid === feed.me)?.name ?? '' : ''
+    try {
+      await sendRequest(circle, door.pub, said.trim(), me); setSaid(''); setOpen(false)
+      setMsg(door.remnant ? t('Sent. {name} and a small prayer team will pray for you.', { name: leader }) : t('Sent. Only {name} can read it.', { name: leader })); load()
+    }
     catch (e) { setMsg(navigator.onLine === false ? t('You’re offline. Try again once you’re connected.') : message(e)) } finally { setBusy(false) }
   }
   const remove = async (id: string) => {
@@ -2007,7 +2019,7 @@ function AskPrayer({ circle, door, leader, feed }: { circle: string; door: Door;
       {open ? <>
         <label class="c-label">{t('What can {name} pray for?', { name: leader })}
           <textarea rows={3} maxLength={1000} value={said} autoFocus onInput={e => setSaid((e.target as HTMLTextAreaElement).value)} /></label>
-        <p class="muted small">{t('Only {name} can read this. Nobody else in the circle sees it.', { name: leader })}</p>
+        <p class="muted small">{door.remnant ? t('Only {name} and a small prayer team can read this. Nobody else in the circle sees it.', { name: leader }) : t('Only {name} can read this. Nobody else in the circle sees it.', { name: leader })}</p>
         <div class="c-row c-two">
           <button class="c-btn" onClick={() => { setOpen(false); setSaid('') }}>{t('Cancel')}</button>
           <button class="c-btn primary" disabled={busy || !said.trim()} onClick={send}>{busy ? t('Sending…') : t('Send to {name}', { name: leader })}</button>
@@ -2019,7 +2031,8 @@ function AskPrayer({ circle, door, leader, feed }: { circle: string; door: Door;
           {mine.map(r => (
             <li>
               {r.text ? <p class="c-note">{r.text}</p> : <p class="muted small">{t('A prayer request')}</p>}
-              <p class="small">{r.prayed ? <strong>🙏 {t('{name} prayed for this', { name: leader })}</strong> : <span class="muted">{t('Sent {when}', { when: when(r.at, true) })}</span>}
+              <p class="small">{(r.n ?? 0) > 1 || ((r.n ?? 0) === 1 && !r.prayed) ? <strong>🙏 {tn(r.n!, '{n} person prayed for you', '{n} people prayed for you')}</strong>
+                : r.prayed ? <strong>🙏 {t('{name} prayed for this', { name: leader })}</strong> : <span class="muted">{t('Sent {when}', { when: when(r.at, true) })}</span>}
                 {asking !== r.id && <button class="link small" onClick={() => setAsking(r.id)}>{t('Remove')}</button>}</p>
               {asking === r.id && <SureCard title={t('Remove this prayer request?')} said={t('It’s gone for good, for you and for {name}.', { name: leader })}
                 del={t('Remove')} keep={t('Keep')} busy={busy} onDelete={() => remove(r.id)} onKeep={() => setAsking(undefined)} />}
@@ -2027,6 +2040,94 @@ function AskPrayer({ circle, door, leader, feed }: { circle: string; door: Door;
           ))}
         </ul>
       )}
+    </div>
+  )
+}
+
+// ---- A Remnant ------------------------------------------------------------------
+// A few seasoned believers the leader invites into a small circle of their
+// own, to pray with the leader for what comes in through the door. Nobody is
+// labeled: the people who ask see only how many prayed.
+
+/** On the leader's Requests tab: make the Remnant, or open it. */
+function RemnantCard({ circle, door, doorName, me }: { circle: string; door: Door; doorName: string; me: string }) {
+  const nav = useNav()
+  const [open, setOpen] = useState(false)
+  const [name, setName] = useState(() => t('Remnant'))
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+  const [needCode, setNeedCode] = useState(false)
+  if (typeof door.remnant === 'string') {
+    const id = door.remnant
+    return (
+      <button class="c-btn c-remnant-open" onClick={() => keptCircles().then(cs => nav.open(cs.find(c => c.id === id) ?? { id, name: t('Remnant') }))}>{t('Your Remnant prays for these with you')} ›</button>
+    )
+  }
+  const make = async (code?: string) => {
+    setBusy(true); setMsg('')
+    try {
+      const id = await createRemnant(circle, door, doorName, name.trim(), me || 'Someone', code)
+      if (id === 'needCode') { setNeedCode(true); return }
+      nav.open({ id, name: name.trim() })
+    } catch (e) { setMsg(message(e)) } finally { setBusy(false) }
+  }
+  if (needCode) return <CodeEntry busy={busy} onCode={c => make(c)} onCancel={() => setNeedCode(false)} onApproved={() => make()} />
+  if (!open) return (
+    <button class="c-card c-remnant-add" onClick={() => setOpen(true)}>
+      <span class="c-remnant-plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg></span>
+      <span><strong class="c-card-title">{t('Add a Remnant')}</strong>
+        <span class="muted small">{t('A few seasoned believers you invite, who pray for these requests with you. The people who ask see how many prayed, never who.')}</span></span>
+    </button>
+  )
+  return (
+    <div class="c-card">
+      <p class="c-card-title">{t('Add a Remnant')}</p>
+      <p class="muted small">{t('It’s a small circle of its own. Invite people who have walked with God a while. Prayer requests sent from now on show there too.')}</p>
+      <label class="c-label">{t('Circle name')}<input value={name} maxLength={40} onInput={e => setName((e.target as HTMLInputElement).value)} /></label>
+      <div class="c-row c-two">
+        <button class="c-btn" onClick={() => setOpen(false)}>{t('Cancel')}</button>
+        <button class="c-btn primary" disabled={busy || !name.trim()} onClick={() => make()}>{busy ? t('Making…') : t('Make the Remnant')}</button>
+      </div>
+      {msg && <p class="note small">{msg}</p>}
+    </div>
+  )
+}
+
+/** In a Remnant: the prayer requests that came in through its Open door. */
+function NewcomerRequests({ circle, remnant }: { circle: string; remnant: Remnant }) {
+  const [list, setList] = useState<DoorRequest[]>()
+  const [door, setDoor] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+  const load = async () => {
+    try { const r = await remnantRequests(circle, remnant); setDoor(r.door); setList(r.list); setMsg('') } catch (e) { setMsg(message(e)) }
+  }
+  useEffect(() => { load() }, [circle, remnant.priv])
+  const prayed = async (id: string) => {
+    setBusy(true); setMsg('')
+    try { await remnantPrayed(circle, id); await load() } catch (e) { setMsg(message(e)) } finally { setBusy(false) }
+  }
+  const from = door || t('Open door')
+  return (
+    <div class="c-requests">
+      <p class="muted small">{t('Prayer requests from {circle}. The people who ask see how many prayed, never who.', { circle: from })}</p>
+      {list && !list.length && <p class="muted c-empty">{t('No prayer requests yet. When someone in {circle} asks for prayer, it shows here.', { circle: from })}</p>}
+      {!list && !msg && <p class="muted">{t('Opening…')}</p>}
+      <ol class="c-feed">
+        {list?.map(r => (
+          <li class={'c-item c-request' + (r.mine ? '' : ' c-waiting-one')}>
+            <p class="c-item-by"><strong>{r.name || t('Someone new')}</strong> <span class="muted small">· {when(r.at, true)}</span></p>
+            <p class="c-note c-note-main">{r.text}</p>
+            <div class="c-sure-row c-remnant-row">
+              <span class="muted small">{(r.n ?? 0) > 0 ? '🙏 ' + tn(r.n!, '{n} person prayed', '{n} people prayed') : ''}</span>
+              {r.mine
+                ? <span class="c-prayed">✓ {t('You prayed')}</span>
+                : <button class="c-btn primary c-keep" disabled={busy} onClick={() => prayed(r.id)}>🙏 {t('I prayed')}</button>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      {msg && <p class="note small">{msg}</p>}
     </div>
   )
 }

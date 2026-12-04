@@ -72,12 +72,15 @@ export const askerPrayedAt = (i: FeedItem) => i.body.k === 'ask' ? i.reacts?.[i.
 export const dayAt = (i: FeedItem) => i.body.k === 'prayer' && i.body.prayed ? Math.min(i.body.prayed, i.at) : i.at
 /** `name`: the circle's name as it is now, if someone renamed it.
  *  `blocked`: the members you blocked here; nothing of theirs is in `items`. */
-export interface Feed { me: string; name?: string; members: Member[]; items: FeedItem[]; blocked?: string[]; door?: Door }
+export interface Feed { me: string; name?: string; members: Member[]; items: FeedItem[]; blocked?: string[]; door?: Door; remnant?: Remnant }
 /** An Open door circle, as the feed tells it. `lead`: the leader's place in
  *  it. `prayed`: how many prayed with each thing shared. `pub`: the leader's
  *  key, which prayer requests are sealed to. Only the leader gets `id` and
  *  `link` (the open link, sealed) and `priv` (their key, locked). */
-export interface Door { lead: string; open: boolean; pub: string; prayed: Record<string, number>; id?: string | null; link?: string | null; priv?: string }
+export interface Door { lead: string; open: boolean; pub: string; prayed: Record<string, number>; id?: string | null; link?: string | null; priv?: string; remnant?: string | true }
+/** A Remnant: a small circle that prays for an Open door's prayer requests.
+ *  `of`: that Open door circle. `priv`: its key, sealed with this circle's. */
+export interface Remnant { of: string; priv: string; since: number }
 
 function token() {
   const a = loadAccount()
@@ -180,11 +183,19 @@ export async function listCircles(unlock = false, code?: string): Promise<{ circ
 }
 
 /** `door`: an Open door circle, led by you (see openDoor). */
-export async function createCircle(name: string, me: string, code?: string, door = false): Promise<string | 'needCode'> {
+export async function createCircle(name: string, me: string, code?: string, door = false, remnantOf?: { circle: string; door: Door; name: string }): Promise<string | 'needCode'> {
   const lock = await lockKey(code)
   if (lock === 'needCode') return lock
   const id = newId(), raw = crypto.getRandomValues(new Uint8Array(32))
   const key = await circleKey(id, raw)
+  // A Remnant: the door's key goes with it, sealed with the new circle's own
+  // key, so everyone in the Remnant (and nobody else) can open the requests.
+  let remnant: { of: string; priv: string } | undefined
+  if (remnantOf) {
+    if (!remnantOf.door.priv) throw new SyncError('Only the circle’s leader can do that here.')
+    const pkcs8 = await open(lock, b64url.decode(remnantOf.door.priv), `door/${remnantOf.circle}`)
+    remnant = { of: remnantOf.circle, priv: await sealJson(key, { k: b64url.encode(pkcs8), name: remnantOf.name }, `remnant/${id}`) }
+  }
   let doorKeys: { pub: string; priv: string } | undefined
   if (door) {
     // The leader's own key pair: prayer requests are sealed to it, so only
@@ -200,7 +211,7 @@ export async function createCircle(name: string, me: string, code?: string, door
   await api('/circles', {
     method: 'POST', token: token(), body: {
       id, name: await sealJson(key, name, `${id}/name`), me: await sealJson(key, me, `${id}/me`),
-      wrapped: b64url.encode(await seal(lock, raw, `circle/${id}`)), ...(doorKeys ? { door: doorKeys } : {}),
+      wrapped: b64url.encode(await seal(lock, raw, `circle/${id}`)), ...(doorKeys ? { door: doorKeys } : {}), ...(remnant ? { remnant } : {}),
     },
   })
   await meta.set('circle-keys', { ...(await rawKeys()), [id]: raw })
@@ -456,7 +467,7 @@ export async function loadFeed(circle: string): Promise<Feed> {
   const r = await api<{
     me: string; name?: string | null; members: { mid: string; name: string; streak?: string | null }[]; items: { id: string; mid: string; at: number; body: string; chunks: number }[]
     amens: { item: string; mid: string; at?: number }[]; replies?: { item: string; id: string; mid: string; at: number; body: string }[]
-    reacts?: { item: string; mid: string; at: number; body: string }[]; blocked?: string[]; door?: Door
+    reacts?: { item: string; mid: string; at: number; body: string }[]; blocked?: string[]; door?: Door; remnant?: Remnant
   }>(`/circles/${circle}`, { token: token() })
   // Someone you blocked: nothing they share, write, or react with shows here.
   const blocked = new Set(r.blocked ?? [])
@@ -494,7 +505,7 @@ export async function loadFeed(circle: string): Promise<Feed> {
   // Someone may have renamed it since the list was last fetched.
   const name = r.name ? text(await openJson(key, r.name, `${circle}/name`).catch(() => ''), 80) : ''
   if (name) await keepCircleName(circle, name)
-  const feed: Feed = { me: r.me, ...(name ? { name } : {}), members, items, ...(blocked.size ? { blocked: [...blocked] } : {}), ...(r.door ? { door: r.door } : {}) }
+  const feed: Feed = { me: r.me, ...(name ? { name } : {}), members, items, ...(blocked.size ? { blocked: [...blocked] } : {}), ...(r.door ? { door: r.door } : {}), ...(r.remnant ? { remnant: r.remnant } : {}) }
   await meta.set(`circle:${circle}`, feed)
   return feed
 }
@@ -871,18 +882,21 @@ export async function doorLink(circle: string, door: Door) {
 /** The leader takes someone out. The open link won't let them back in. */
 export const removeMember = (circle: string, mid: string) => api(`/circles/${circle}/members/${mid}`, { method: 'DELETE', token: token() })
 
-export interface DoorRequest { id: string; at: number; prayed?: number | null; text: string; by?: string }
+/** `n`: how many prayed for it (the leader, and anyone in its Remnant).
+ *  `name`: the name the one who asked goes by, sent with newer requests.
+ *  `mine`: you prayed for it (in a Remnant). */
+export interface DoorRequest { id: string; at: number; prayed?: number | null; text: string; by?: string; n?: number; name?: string; mine?: boolean }
 const askAad = (circle: string, id: string) => `${circle}/request/${id}`
 const ASKED = (circle: string) => `door-asks:${circle}`
 
 /** A prayer request to the leader, sealed to the leader's key: nobody else
  *  can read it, not even others in the circle. A copy stays on this device. */
-export async function sendRequest(circle: string, pub: string, said: string) {
+export async function sendRequest(circle: string, pub: string, said: string, name = '') {
   const { EC, shared } = await import('./approve')
   const id = newId()
   const pair = await crypto.subtle.generateKey(EC, false, ['deriveBits']) as CryptoKeyPair
   const epk = b64url.encode(new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey)))
-  const body = await sealJson(await shared(pair.privateKey, pub, `door ${circle}`), { text: said }, askAad(circle, id))
+  const body = await sealJson(await shared(pair.privateKey, pub, `door ${circle}`), { text: said, ...(name ? { name } : {}) }, askAad(circle, id))
   await api(`/circles/${circle}/requests/${id}`, { method: 'PUT', token: token(), body: { epk, body } })
   const kept = (await meta.get<Record<string, { text: string; at: number }>>(ASKED(circle))) ?? {}
   await meta.set(ASKED(circle), { ...kept, [id]: { text: said, at: Date.now() } })
@@ -891,8 +905,8 @@ export async function sendRequest(circle: string, pub: string, said: string) {
 /** Your own requests here, newest first, and whether the leader prayed. */
 export async function myRequests(circle: string): Promise<DoorRequest[]> {
   const kept = (await meta.get<Record<string, { text: string; at: number }>>(ASKED(circle))) ?? {}
-  const { requests } = await api<{ requests: { id: string; at: number; prayed: number | null }[] }>(`/circles/${circle}/requests`, { token: token() })
-  return requests.map(r => ({ id: r.id, at: r.at, prayed: r.prayed, text: kept[r.id]?.text ?? '' }))
+  const { requests } = await api<{ requests: { id: string; at: number; prayed: number | null; n?: number }[] }>(`/circles/${circle}/requests`, { token: token() })
+  return requests.map(r => ({ id: r.id, at: r.at, prayed: r.prayed, n: r.n ?? +!!r.prayed, text: kept[r.id]?.text ?? '' }))
 }
 
 /** All the requests, for the leader, opened with the leader's key. */
@@ -903,15 +917,43 @@ export async function leaderRequests(circle: string, door: Door, code?: string):
   const { EC, shared } = await import('./approve')
   const pkcs8 = await open(lock, b64url.decode(door.priv), `door/${circle}`)
   const priv = await crypto.subtle.importKey('pkcs8', pkcs8 as BufferSource, EC, false, ['deriveBits'])
-  const { requests } = await api<{ requests: { id: string; mid: string; at: number; epk: string; body: string; prayed: number | null }[] }>(`/circles/${circle}/requests`, { token: token() })
+  const { requests } = await api<{ requests: { id: string; mid: string; at: number; epk: string; body: string; prayed: number | null; n?: number }[] }>(`/circles/${circle}/requests`, { token: token() })
   const out: DoorRequest[] = []
   for (const r of requests) {
     const v = await openJson(await shared(priv, r.epk, `door ${circle}`), r.body, askAad(circle, r.id)).catch(() => undefined) as { text?: unknown } | undefined
     const said = text(v?.text, 2000)
-    if (said) out.push({ id: r.id, at: r.at, prayed: r.prayed, text: said, by: r.mid })
+    if (said) out.push({ id: r.id, at: r.at, prayed: r.prayed, n: r.n ?? +!!r.prayed, text: said, by: r.mid })
   }
   return out
 }
+
+// ---- A Remnant -------------------------------------------------------------------
+// A few seasoned believers an Open door's leader invites into a small circle
+// of their own, to pray with the leader for the requests that come in
+// through the door. The one who asked sees how many prayed, never who.
+
+/** Make the Remnant for the Open door circle you lead. */
+export const createRemnant = (circle: string, door: Door, doorName: string, name: string, me: string, code?: string) =>
+  createCircle(name, me, code, false, { circle, door, name: doorName })
+
+/** The door's requests, for someone in its Remnant, opened with the door's
+ *  key (which came sealed with the Remnant's own). `door`: its name. */
+export async function remnantRequests(circle: string, remnant: Remnant): Promise<{ door: string; list: DoorRequest[] }> {
+  const v = await openJson(await keyOf(circle), remnant.priv, `remnant/${circle}`) as { k?: string; name?: string }
+  if (!v?.k) return { door: '', list: [] }
+  const { EC, shared } = await import('./approve')
+  const priv = await crypto.subtle.importKey('pkcs8', b64url.decode(v.k) as BufferSource, EC, false, ['deriveBits'])
+  const { requests } = await api<{ requests: { id: string; at: number; epk: string; body: string; n: number; mine: number }[] }>(`/circles/${circle}/newcomers`, { token: token() })
+  const list: DoorRequest[] = []
+  for (const r of requests) {
+    const o = await openJson(await shared(priv, r.epk, `door ${remnant.of}`), r.body, askAad(remnant.of, r.id)).catch(() => undefined) as { text?: unknown; name?: unknown } | undefined
+    const said = text(o?.text, 2000)
+    if (said) list.push({ id: r.id, at: r.at, text: said, name: text(o?.name, 60), n: r.n, mine: !!r.mine })
+  }
+  return { door: text(v.name, 80), list }
+}
+/** Someone in the Remnant prayed for it. The one who asked is told, the first time. */
+export const remnantPrayed = (circle: string, id: string) => api(`/circles/${circle}/newcomers/${id}/prayed`, { method: 'PUT', token: token() })
 /** The leader prayed for it: the one who asked is told. */
 export const markPrayed = (circle: string, id: string) => api(`/circles/${circle}/requests/${id}/prayed`, { method: 'PUT', token: token() })
 export async function removeRequest(circle: string, id: string) {

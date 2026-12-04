@@ -769,6 +769,12 @@ const INVITE_DAYS = 7
  *  requests one person may send its leader in a day. */
 const DOOR_MAX = 300
 const ASKS_PER_DAY = 5
+/** How many prayed for the Open door prayer request `q` (its leader, and
+ *  anyone in its Remnant). Older ones, from before anyone but the leader
+ *  could, count the leader's mark. */
+const PRAYED_N = `((SELECT COUNT(*) FROM circle_request_prayers p WHERE p.circle_id = q.circle_id AND p.id = q.id)
+  + (CASE WHEN q.prayed IS NOT NULL AND NOT EXISTS (SELECT 1 FROM circle_request_prayers p JOIN circles d ON d.id = p.circle_id
+    WHERE p.circle_id = q.circle_id AND p.id = q.id AND p.user_id = d.leader) THEN 1 ELSE 0 END))`
 const sealedText = (v: unknown, max = SEALED_MAX) => typeof v === 'string' && v.length > 0 && v.length <= max && /^[\w-]+$/.test(v)
 
 /** The member's row in the circle, or 404 (not 403: a stranger can't tell
@@ -810,15 +816,21 @@ function leaveCircle(db: D1Database, circle: string, userId: string) {
     db.prepare(`DELETE FROM circle_replies WHERE circle_id = ?1 AND (user_id = ?2 OR item IN (${mine}))`).bind(circle, userId),
     db.prepare('DELETE FROM circle_items WHERE circle_id = ?1 AND user_id = ?2').bind(circle, userId),
     db.prepare('DELETE FROM circle_invites WHERE circle_id = ?1 AND user_id = ?2').bind(circle, userId),
+    db.prepare('DELETE FROM circle_request_prayers WHERE circle_id = ?1 AND id IN (SELECT id FROM circle_requests WHERE circle_id = ?1 AND user_id = ?2)').bind(circle, userId),
     db.prepare('DELETE FROM circle_requests WHERE circle_id = ?1 AND user_id = ?2').bind(circle, userId),
+    // The Open door's leader leaving its Remnant lets it go: it no longer
+    // reads the door's prayer requests, and the leader can make another.
+    db.prepare('UPDATE circles SET remnant_of = NULL, remnant_priv = NULL, remnant_since = NULL WHERE id = ?1 AND remnant_of IN (SELECT id FROM circles WHERE leader = ?2)').bind(circle, userId),
     db.prepare(`DELETE FROM circle_blocks WHERE circle_id = ?1 AND (user_id = ?2 OR mid IN (SELECT mid FROM circle_members WHERE circle_id = ?1 AND user_id = ?2))`).bind(circle, userId),
     db.prepare('DELETE FROM circle_members WHERE circle_id = ?1 AND user_id = ?2').bind(circle, userId),
     db.prepare('DELETE FROM push_circles WHERE circle_id = ?1 AND endpoint IN (SELECT endpoint FROM push_subs WHERE user_id = ?2)').bind(circle, userId),
     // The leader of an Open door circle leaving closes it, for everyone.
     db.prepare('DELETE FROM circle_members WHERE circle_id = ?1 AND EXISTS (SELECT 1 FROM circles WHERE id = ?1 AND leader = ?2)').bind(circle, userId),
-    ...['circle_chunks', 'circle_amens', 'circle_reacts', 'circle_replies', 'circle_items', 'circle_invites', 'circle_blocks', 'circle_requests', 'circle_door_bans', 'circle_codes', 'push_circles'].map(t =>
+    ...['circle_chunks', 'circle_amens', 'circle_reacts', 'circle_replies', 'circle_items', 'circle_invites', 'circle_blocks', 'circle_requests', 'circle_request_prayers', 'circle_door_bans', 'circle_codes', 'push_circles'].map(t =>
       db.prepare(`DELETE FROM ${t} WHERE circle_id = ?1 AND NOT EXISTS (SELECT 1 FROM circle_members WHERE circle_id = ?1)`).bind(circle)),
     db.prepare('DELETE FROM circles WHERE id = ?1 AND NOT EXISTS (SELECT 1 FROM circle_members WHERE circle_id = ?1)').bind(circle),
+    // An Open door that closed takes its Remnant's link to it along.
+    db.prepare('UPDATE circles SET remnant_of = NULL, remnant_priv = NULL, remnant_since = NULL WHERE remnant_of = ?1 AND NOT EXISTS (SELECT 1 FROM circles WHERE id = ?1)').bind(circle),
   ]
 }
 
@@ -943,16 +955,23 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
         COALESCE((SELECT MAX(x.at) FROM circle_reacts x JOIN circle_items i ON i.circle_id = x.circle_id AND i.id = x.item
           WHERE x.circle_id = c.id AND x.user_id != m.user_id AND i.user_id = m.user_id AND x.user_id NOT IN (${BLOCKED})), 0),
         COALESCE((SELECT MAX(q.at) FROM circle_requests q WHERE q.circle_id = c.id AND c.leader = m.user_id), 0),
-        COALESCE((SELECT MAX(q.prayed) FROM circle_requests q WHERE q.circle_id = c.id AND q.user_id = m.user_id), 0)) AS latest,
+        COALESCE((SELECT MAX(q.prayed) FROM circle_requests q WHERE q.circle_id = c.id AND q.user_id = m.user_id), 0),
+        COALESCE((SELECT MAX(p.at) FROM circle_request_prayers p JOIN circle_requests q ON q.circle_id = p.circle_id AND q.id = p.id
+          WHERE p.circle_id = c.id AND q.user_id = m.user_id AND p.user_id != m.user_id), 0),
+        COALESCE((SELECT MAX(q.at) FROM circle_requests q WHERE q.circle_id = c.remnant_of AND q.at >= c.remnant_since), 0)) AS latest,
       CASE WHEN c.leader IS NULL THEN NULL WHEN c.leader = m.user_id THEN 'lead' ELSE 'member' END AS door
       FROM circle_members m JOIN circles c ON c.id = m.circle_id WHERE m.user_id = ? ORDER BY m.joined`).bind(userId).all()
     const lead = await db.prepare('SELECT allowed, asked FROM door_leaders WHERE user_id = ?').bind(userId).first<{ allowed: number | null; asked: number }>()
     return json({ circles: rows.results, lead: lead ? (lead.allowed ? 'yes' : 'asked') : null })
   }
   if (req.method === 'POST' && !a) {
-    const { id, name, wrapped, me, door } = await readJson<{ id: string; name: string; wrapped: string; me: string; door?: { pub: string; priv: string } }>(req)
+    const { id, name, wrapped, me, door, remnant } = await readJson<{ id: string; name: string; wrapped: string; me: string; door?: { pub: string; priv: string }; remnant?: { of: string; priv: string } }>(req)
     if (typeof id !== 'string' || !CIRCLE_ID.test(id) || !sealedText(name, 2000) || !sealedText(wrapped, 500) || !sealedText(me, 2000)) throw new HttpError(400, 'Bad request')
     if (door && (!sealedText(door.pub, 200) || !sealedText(door.priv, 1000))) throw new HttpError(400, 'Bad request')
+    if (remnant && (door || typeof remnant.of !== 'string' || !CIRCLE_ID.test(remnant.of) || !sealedText(remnant.priv, 2000))) throw new HttpError(400, 'Bad request')
+    // A Remnant: made only by the Open door's leader, one for each door.
+    if (remnant && !(await db.prepare('SELECT 1 FROM circles WHERE id = ? AND leader = ?').bind(remnant.of, userId).first())) throw new HttpError(403, 'Only the circle’s leader can do that here.')
+    if (remnant && await db.prepare('SELECT 1 FROM circles WHERE remnant_of = ?').bind(remnant.of).first()) throw new HttpError(409, 'This circle already has a Remnant.')
     if (door && !(await db.prepare('SELECT 1 FROM door_leaders WHERE user_id = ? AND allowed IS NOT NULL').bind(userId).first())) throw new HttpError(403, 'Open door circles need a yes from My Quiet Bible first.')
     // One Open door circle each: the one link you share.
     if (door && await db.prepare('SELECT 1 FROM circles WHERE leader = ?').bind(userId).first()) throw new HttpError(409, 'You already lead an Open door circle.')
@@ -960,7 +979,8 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     if ((n?.n ?? 0) >= MAX_CIRCLES) throw new HttpError(413, `You can be in up to ${MAX_CIRCLES} circles`)
     if (await db.prepare('SELECT 1 FROM circles WHERE id = ?').bind(id).first()) throw new HttpError(409, 'Try again')
     await db.batch([
-      db.prepare('INSERT INTO circles (id, name, created, leader, door_pub, door_priv) VALUES (?, ?, ?, ?, ?, ?)').bind(id, name, now, door ? userId : null, door?.pub ?? null, door?.priv ?? null),
+      db.prepare('INSERT INTO circles (id, name, created, leader, door_pub, door_priv, remnant_of, remnant_priv, remnant_since) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(id, name, now, door ? userId : null, door?.pub ?? null, door?.priv ?? null, remnant?.of ?? null, remnant?.priv ?? null, remnant ? now : null),
       db.prepare('INSERT INTO circle_members (circle_id, user_id, mid, wrapped, name, joined) VALUES (?, ?, ?, ?, ?, ?)').bind(id, userId, random(9), wrapped, me, now),
     ])
     return json({ ok: true })
@@ -1102,8 +1122,9 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
   const circle = a
   const mid = await membership(db, circle, userId)
   // An Open door circle: only its leader shares, invites, or renames it.
-  const room = await db.prepare('SELECT leader, door_id, door_pub, door_priv, door_link FROM circles WHERE id = ?').bind(circle)
-    .first<{ leader: string | null; door_id: string | null; door_pub: string | null; door_priv: string | null; door_link: string | null }>()
+  const room = await db.prepare('SELECT leader, door_id, door_pub, door_priv, door_link, remnant_of, remnant_priv, remnant_since FROM circles WHERE id = ?').bind(circle)
+    .first<{ leader: string | null; door_id: string | null; door_pub: string | null; door_priv: string | null; door_link: string | null
+      remnant_of: string | null; remnant_priv: string | null; remnant_since: number | null }>()
   const door = !!room?.leader, leading = door && room!.leader === userId
   const leaderOnly = () => { if (door && !leading) throw new HttpError(403, 'Only the circle’s leader can do that here.') }
 
@@ -1126,16 +1147,20 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
       db.prepare('SELECT mid FROM circle_blocks WHERE circle_id = ? AND user_id = ?').bind(circle, userId).all<{ mid: string }>(),
     ])
     if (!door) return json({ me: mid, name: named?.name, members: members.results, items: items.results, amens: amens.results, replies: replies.results, reacts: reacts.results,
-      blocked: blocked.results.map(r => r.mid) })
+      blocked: blocked.results.map(r => r.mid), ...(room?.remnant_of ? { remnant: { of: room.remnant_of, priv: room.remnant_priv, since: room.remnant_since } } : {}) })
     // Open door: everyone sees how many prayed with each thing, and nobody
     // but the leader sees who. The others see only the leader and themselves.
     const lead = (await db.prepare('SELECT mid FROM circle_members WHERE circle_id = ? AND user_id = ?').bind(circle, room!.leader).first<{ mid: string }>())?.mid ?? ''
     const prayed: Record<string, number> = {}
     for (const x of amens.results) prayed[x.item] = (prayed[x.item] ?? 0) + 1
+    // Its Remnant, if it has one: the leader gets its id, to open it; the
+    // others learn only that a few more people read their requests.
+    const remnant = (await db.prepare('SELECT id FROM circles WHERE remnant_of = ?').bind(circle).first<{ id: string }>())?.id
     const seen = <T>(rows: T[]) => leading ? rows : rows.filter(r => { const m = (r as { mid: string }).mid; return m === lead || m === mid })
     return json({ me: mid, name: named?.name, members: seen(members.results), items: seen(items.results), amens: seen(amens.results), replies: seen(replies.results),
       reacts: seen(reacts.results), blocked: blocked.results.map(r => r.mid),
-      door: { lead, open: !!room!.door_id, pub: room!.door_pub, prayed, ...(leading ? { id: room!.door_id, link: room!.door_link, priv: room!.door_priv } : {}) } })
+      door: { lead, open: !!room!.door_id, pub: room!.door_pub, prayed, ...(remnant ? { remnant: leading ? remnant : true } : {}),
+        ...(leading ? { id: room!.door_id, link: room!.door_link, priv: room!.door_priv } : {}) } })
   }
   // Open door, the leader's side: open the link (or a new one in its place), or close it.
   if (b === 'door' && !c) {
@@ -1166,9 +1191,9 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
   if (b === 'requests' && door) {
     if (!c && req.method === 'GET') {
       const rows = leading
-        ? await db.prepare(`SELECT q.id, m.mid, q.at, q.epk, q.body, q.prayed FROM circle_requests q JOIN circle_members m ON m.circle_id = q.circle_id AND m.user_id = q.user_id
+        ? await db.prepare(`SELECT q.id, m.mid, q.at, q.epk, q.body, q.prayed, ${PRAYED_N} AS n FROM circle_requests q JOIN circle_members m ON m.circle_id = q.circle_id AND m.user_id = q.user_id
             WHERE q.circle_id = ? ORDER BY q.at DESC LIMIT 300`).bind(circle).all()
-        : await db.prepare('SELECT id, at, prayed FROM circle_requests WHERE circle_id = ? AND user_id = ? ORDER BY at DESC LIMIT 50').bind(circle, userId).all()
+        : await db.prepare(`SELECT q.id, q.at, q.prayed, ${PRAYED_N} AS n FROM circle_requests q WHERE q.circle_id = ? AND q.user_id = ? ORDER BY q.at DESC LIMIT 50`).bind(circle, userId).all()
       return json({ requests: rows.results })
     }
     if (!c || !CIRCLE_ID.test(c)) throw new HttpError(404, 'Not found')
@@ -1179,17 +1204,45 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
       const sent = await db.prepare('SELECT COUNT(*) AS n FROM circle_requests WHERE circle_id = ? AND user_id = ? AND at > ?').bind(circle, userId, now - DAY).first<{ n: number }>()
       if ((sent?.n ?? 0) >= ASKS_PER_DAY) throw new HttpError(429, 'That’s all the prayer requests for today. Try again tomorrow.')
       const res = await db.prepare('INSERT INTO circle_requests (circle_id, id, user_id, at, epk, body) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING').bind(circle, c, userId, now, epk, body).run()
-      if (res.meta.changes) ctx.waitUntil(Promise.all([countUp(db, 'door:ask'), notifyCircle(env, circle, userId, room!.leader!)]))
+      // The leader is told, and its Remnant, if it has one ("something new", as always).
+      const remnant = res.meta.changes ? (await db.prepare('SELECT id FROM circles WHERE remnant_of = ?').bind(circle).first<{ id: string }>())?.id : undefined
+      if (res.meta.changes) ctx.waitUntil(Promise.all([countUp(db, 'door:ask'), notifyCircle(env, circle, userId, room!.leader!), remnant ? notifyCircle(env, remnant, userId) : undefined]))
       return json({ ok: true })
     }
     if (d === 'prayed' && !e && req.method === 'PUT') {
       if (!leading) throw new HttpError(403, 'Only the circle’s leader can do that here.')
       const row = await db.prepare('UPDATE circle_requests SET prayed = ? WHERE circle_id = ? AND id = ? AND prayed IS NULL RETURNING user_id').bind(now, circle, c).first<{ user_id: string }>()
+      if (row) await db.prepare('INSERT INTO circle_request_prayers (circle_id, id, user_id, at) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING').bind(circle, c, userId, now).run()
       if (row) ctx.waitUntil(Promise.all([countUp(db, 'door:prayed'), notifyCircle(env, circle, userId, row.user_id)]))
       return json({ ok: true })
     }
     if (!d && req.method === 'DELETE') {
-      await db.prepare('DELETE FROM circle_requests WHERE circle_id = ? AND id = ? AND (user_id = ? OR ?)').bind(circle, c, userId, leading ? 1 : 0).run()
+      const gone = await db.prepare('DELETE FROM circle_requests WHERE circle_id = ? AND id = ? AND (user_id = ? OR ?) RETURNING id').bind(circle, c, userId, leading ? 1 : 0).first()
+      if (gone) await db.prepare('DELETE FROM circle_request_prayers WHERE circle_id = ? AND id = ?').bind(circle, c).run()
+      return json({ ok: true })
+    }
+  }
+  // A Remnant: the prayer requests that came in through its Open door since
+  // it was made, still sealed (its people open them with the door's key,
+  // which only they hold), and how many prayed for each.
+  if (b === 'newcomers' && room?.remnant_of) {
+    const of = room.remnant_of, since = room.remnant_since ?? now
+    const doorRow = await db.prepare('SELECT leader FROM circles WHERE id = ?').bind(of).first<{ leader: string | null }>()
+    if (!doorRow?.leader) throw new HttpError(404, 'Not found')
+    if (!c && req.method === 'GET') {
+      const rows = await db.prepare(`SELECT q.id, q.at, q.epk, q.body, ${PRAYED_N} AS n,
+          EXISTS (SELECT 1 FROM circle_request_prayers p WHERE p.circle_id = q.circle_id AND p.id = q.id AND p.user_id = ?3) AS mine
+        FROM circle_requests q WHERE q.circle_id = ?1 AND q.at >= ?2 ORDER BY q.at DESC LIMIT 300`).bind(of, since, userId).all()
+      return json({ requests: rows.results })
+    }
+    if (c && CIRCLE_ID.test(c) && d === 'prayed' && !e && req.method === 'PUT') {
+      const q = await db.prepare(`SELECT q.user_id, q.prayed, ${PRAYED_N} AS n FROM circle_requests q WHERE q.circle_id = ? AND q.id = ? AND q.at >= ?`).bind(of, c, since)
+        .first<{ user_id: string; prayed: number | null; n: number }>()
+      if (!q) throw new HttpError(404, 'Not found')
+      const res = await db.prepare('INSERT INTO circle_request_prayers (circle_id, id, user_id, at) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING').bind(of, c, userId, now).run()
+      if (userId === doorRow.leader && !q.prayed) await db.prepare('UPDATE circle_requests SET prayed = ? WHERE circle_id = ? AND id = ?').bind(now, of, c).run()
+      // Told once, at the first prayer: never a stream of pings.
+      if (res.meta.changes) ctx.waitUntil(Promise.all([countUp(db, 'door:prayed'), q.n ? Promise.resolve() : notifyCircle(env, of, userId, q.user_id)]))
       return json({ ok: true })
     }
   }
@@ -2417,7 +2470,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
       const circles = await env.DB.prepare('SELECT circle_id FROM circle_members WHERE user_id = ?').bind(userId).all<{ circle_id: string }>()
       for (const c of circles.results) await leave(env, c.circle_id, userId)
       await env.DB.prepare('DELETE FROM push_circles WHERE endpoint IN (SELECT endpoint FROM push_subs WHERE user_id = ?)').bind(userId).run()
-      await env.DB.batch(['circle_replies', 'circle_amens', 'circle_reacts', 'circle_invites', 'circle_blocks', 'circle_requests', 'door_leaders', 'prayer_chunks', 'prayer_parts', 'prayer_gone', 'study_pages', 'prayer_wraps', 'prayer_keys', 'data', 'emails', 'email_codes', 'nostr_keys', 'approvals', 'push_subs', 'sessions', 'credentials', 'challenges'].map(t =>
+      await env.DB.batch(['circle_replies', 'circle_amens', 'circle_reacts', 'circle_invites', 'circle_blocks', 'circle_requests', 'circle_request_prayers', 'door_leaders', 'prayer_chunks', 'prayer_parts', 'prayer_gone', 'study_pages', 'prayer_wraps', 'prayer_keys', 'data', 'emails', 'email_codes', 'nostr_keys', 'approvals', 'push_subs', 'sessions', 'credentials', 'challenges'].map(t =>
         env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(userId)).concat(
         env.DB.prepare('DELETE FROM users WHERE id = ?').bind(userId)))
       await dropAudio(env, prayerKey(userId, '').slice(0, -1))
