@@ -248,31 +248,39 @@ export const readySince = () => readyAt
 
 let applying = false
 /** Switch to the new version now (you come back on the same verse). The
- *  page fades out, and fades in again on the new version (index.html and
- *  the reader), so it doesn't blink. */
-export function applyUpdate() {
+ *  page goes under a plain sheet and comes back on the new version
+ *  (index.html and the reader), so it doesn't blink. `after`: wait this
+ *  long before the sheet comes down (the Update button filling up), while
+ *  the new version already takes over. */
+export function applyUpdate(after = 0) {
   if (applying) return
   applying = true
   // The address leads to the verse on top of the screen (the reader keeps
   // it saved), not to a verse you jumped to earlier.
   const hash = withoutVerse(location.hash)
   if (hash !== location.hash) history.replaceState(history.state, '', hash)
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.documentElement.classList.add('updating')
-    try { sessionStorage.setItem('plain-bible:arriving', '1') } catch { /* fades out only */ }
-  }
+  // A plain sheet in the page's own color comes down over everything first
+  // (styles.css), and the new version starts under it (index.html): no
+  // half-drawn page, no bars left showing, no blink.
+  const cover = () => document.documentElement.classList.add('updating')
+  if (after > 0) setTimeout(cover, after)
+  else cover()
+  try { sessionStorage.setItem('plain-bible:arriving', '1') } catch { /* it only comes down */ }
+  const covered = Date.now() + after + (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320)
+  // Never pull the page away before the sheet is all the way down.
+  const leave = (go: () => void) => setTimeout(go, Math.max(0, covered - Date.now()))
   const waiting = reg?.waiting
   if (waiting && navigator.serviceWorker) {
     // The waiting version takes over, then the page reloads onto it.
-    navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true })
+    navigator.serviceWorker.addEventListener('controllerchange', () => leave(() => location.reload()), { once: true })
     waiting.postMessage({ type: 'SKIP_WAITING' })
-    setTimeout(() => location.reload(), 3000)
+    setTimeout(() => location.reload(), 3000 + after)
   } else if (fresh) {
     // No service worker: an address no cache has seen brings the new page.
     const u = new URL(location.href)
     u.searchParams.set(V, fresh.replace(/\W+/g, ''))
-    location.replace(u.href)
-  } else location.reload()
+    leave(() => location.replace(u.href))
+  } else leave(() => location.reload())
 }
 
 /** Ask the site for a new version. If there is one, it is downloaded and the
