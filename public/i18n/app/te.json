@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "{n} వ్యక్తి మీ కోసం ప్రార్థించారు",
 "{n} people prayed for you": "{n} మంది మీ కోసం ప్రార్థించారు",
 "This circle already has a Remnant.": "ఈ వలయానికి ఇప్పటికే శేషము ఉంది.",
-"Update": "అప్‌డేట్"
+"Update": "అప్‌డేట్",
+"Passkey didn’t work?": "పాస్-కీ పని చేయలేదా?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "మీ ఫోన్ పాస్-కీలను తన పాస్‌వర్డ్ యాప్‌లో ఉంచుతుంది. అది ఆఫ్‌లో ఉన్నా లేదా తీసేసినా, పాస్-కీని తయారు చేయడం గానీ కనుగొనడం గానీ కుదరదు.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Settings → మీ పేరు → iCloud → Passwords: Sync ఆన్ చేయండి.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Settings → General → AutoFill & Passwords: AutoFill Passwords and Passkeys ఆన్ చేసి, Passwords టిక్ చేయండి.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Passwords యాప్ తీసేశారా? App Store నుండి ఉచితంగా మళ్లీ తీసుకోండి.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "System Settings → మీ పేరు → iCloud → Passwords: Sync ఆన్ చేయండి.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "System Settings → General → AutoFill & Passwords: AutoFill Passwords and Passkeys ఆన్ చేయండి.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "స్క్రీన్ లాక్ పెట్టండి: PIN, ప్యాటర్న్ లేదా వేలిముద్ర.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Settings → Passwords and accounts (లేదా Google → Autofill): Google Password Manager ఆన్ చేయండి.",
+"Update Google Play services and Chrome, then try again.": "Google Play services, Chrome అప్‌డేట్ చేసి, మళ్లీ ప్రయత్నించండి.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "బ్రౌజర్ పాస్‌వర్డ్ మేనేజర్ ఆన్ చేయండి, లేదా Safari లేదా Chrome ప్రయత్నించండి.",
+"Use my email instead": "బదులుగా నా ఈమెయిల్ వాడండి",
+"Try the passkey again": "పాస్-కీ మళ్లీ ప్రయత్నించు"
 }

@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "Ame {n} do gbe ɖa ɖe ta na wò",
 "{n} people prayed for you": "Ame {n} do gbe ɖa ɖe ta na wò",
 "This circle already has a Remnant.": "Ƒoƒoƒe sia kpɔ Susɔeawo xoxo.",
-"Update": "Wɔe yeye"
+"Update": "Wɔe yeye",
+"Passkey didn’t work?": "Safui ɣaɣla mewɔ dɔ o?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Wò fon dzraa safui ɣaɣlawo ɖo eƒe nyaɣaɣla app me. Ne wotsi eŋu alo ɖe ɖa la, womate ŋu awɔ alo akpɔ safui ɣaɣla aɖeke o.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Settings → wò ŋkɔ → iCloud → Passwords: ʋu Sync.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Settings → General → AutoFill & Passwords: ʋu AutoFill Passwords and Passkeys, eye nàde dzesi Passwords.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Èɖe Passwords app la ɖa? Gaxɔe femaxee tso App Store.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "System Settings → wò ŋkɔ → iCloud → Passwords: ʋu Sync.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "System Settings → General → AutoFill & Passwords: ʋu AutoFill Passwords and Passkeys.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Ðo nyatakakadzraɖoƒe ƒe safui: PIN, nɔnɔme alo asibidɛ dzesi.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Settings → Passwords and accounts (alo Google → Autofill): ʋu Google Password Manager.",
+"Update Google Play services and Chrome, then try again.": "Wɔ Google Play services kple Chrome yeye, eye nàgadze agbagba.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Ʋu wò browser ƒe nyaɣaɣla dzikpɔla, alo te Safari alo Chrome kpɔ.",
+"Use my email instead": "Zã nye email boŋ",
+"Try the passkey again": "Gate safui ɣaɣla kpɔ"
 }

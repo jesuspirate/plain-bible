@@ -1534,5 +1534,18 @@
  "other": "{n} особа се молило за вас"
 },
 "This circle already has a Remnant.": "Овај круг већ има Остатак.",
-"Update": "Ажурирај"
+"Update": "Ажурирај",
+"Passkey didn’t work?": "Приступни кључ није успео?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Телефон чува приступне кључеве у апликацији за лозинке. Ако је искључена или уклоњена, приступни кључ не може да се направи ни пронађе.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Подешавања → ваше име → iCloud → Лозинке: укључите синхронизацију.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Подешавања → Опште → Аутоматско попуњавање и лозинке: укључите аутоматско попуњавање лозинки и приступних кључева и означите Лозинке.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Уклонили сте апликацију Лозинке? Поново је бесплатно преузмите из App Store-а.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "Подешавања система → ваше име → iCloud → Лозинке: укључите синхронизацију.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "Подешавања система → Опште → Аутоматско попуњавање и лозинке: укључите аутоматско попуњавање лозинки и приступних кључева.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Подесите закључавање екрана: PIN, шаблон или отисак прста.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Подешавања → Лозинке и налози (или Google → Аутоматско попуњавање): укључите Google менаџер лозинки.",
+"Update Google Play services and Chrome, then try again.": "Ажурирајте Google Play услуге и Chrome, па покушајте поново.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Укључите менаџер лозинки у прегледачу или пробајте Safari или Chrome.",
+"Use my email instead": "Радије мој имејл",
+"Try the passkey again": "Поново пробај приступни кључ"
 }

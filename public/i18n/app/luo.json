@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "Ng’ato {n} olemoni",
 "{n} people prayed for you": "Ji {n} olemoni",
 "This circle already has a Remnant.": "Chokruok ni nigi Jodongi chon.",
-"Update": "Lok manyien"
+"Update": "Lok manyien",
+"Passkey didn’t work?": "Passkey ok otiyo?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Simbi kano passkey e app mare mar passwords. Ka oneg-gi kata oseganye, onge passkey ma nyalo losore kata yudore.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Settings → nyingi → iCloud → Passwords: chak Sync.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Settings → General → AutoFill & Passwords: chak AutoFill Passwords and Passkeys, kendo ket ranyisi e Passwords.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Ne igolo app mar Passwords? Gole kendo nono e App Store.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "System Settings → nyingi → iCloud → Passwords: chak Sync.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "System Settings → General → AutoFill & Passwords: chak AutoFill Passwords and Passkeys.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Ket lock mar skrin: PIN, pattern kata lith lwedo.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Settings → Passwords and accounts (kata Google → Autofill): chak Google Password Manager.",
+"Update Google Play services and Chrome, then try again.": "Lok Google Play services gi Chrome obed manyien, eka item kendo.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Chak jarit passwords mar browser mari, kata tem Safari kata Chrome.",
+"Use my email instead": "Ti gi email mara kar mano",
+"Try the passkey again": "Tem passkey kendo"
 }

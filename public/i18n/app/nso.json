@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "Motho o {n} o go rapeletše",
 "{n} people prayed for you": "Batho ba {n} ba go rapeletše",
 "This circle already has a Remnant.": "Sedikothala se se šetše se na le Mašaledi.",
-"Update": "Mpshafatša"
+"Update": "Mpshafatša",
+"Passkey didn’t work?": "Senotlelo sa go tsena ga se sa šoma?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Founu ya gago e boloka dinotlelo tša go tsena ka gare ga app ya yona ya diphasewete. Ge e timilwe goba e tlošitšwe, ga go senotlelo seo se ka dirwago goba sa hwetšwa.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Settings → leina la gago → iCloud → Passwords: bulela Sync.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Settings → General → AutoFill & Passwords: bulela AutoFill Passwords and Passkeys, gomme o swaye Passwords.",
+"Removed the Passwords app? Get it again for free from the App Store.": "O tlošitše app ya Passwords? E hwetše gape mahala go App Store.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "System Settings → leina la gago → iCloud → Passwords: bulela Sync.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "System Settings → General → AutoFill & Passwords: bulela AutoFill Passwords and Passkeys.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Bea senotlelo sa sekirini: PIN, paterone goba monwana.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Settings → Passwords and accounts (goba Google → Autofill): bulela Google Password Manager.",
+"Update Google Play services and Chrome, then try again.": "Mpshafatša Google Play services le Chrome, ke moka o leke gape.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Bulela molaodi wa diphasewete wa browser ya gago, goba o leke Safari goba Chrome.",
+"Use my email instead": "Šomiša imeile ya ka go e na le moo",
+"Try the passkey again": "Leka senotlelo sa go tsena gape"
 }

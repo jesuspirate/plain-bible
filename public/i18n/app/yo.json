@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "Ènìyàn {n} gbàdúrà fún ọ",
 "{n} people prayed for you": "Ènìyàn {n} gbàdúrà fún ọ",
 "This circle already has a Remnant.": "Àyíká yìí ti ní Ìyókù.",
-"Update": "Ṣe àfikún"
+"Update": "Ṣe àfikún",
+"Passkey didn’t work?": "Kọ́kọ́rọ́ ìwọlé kò ṣiṣẹ́?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Fóònù rẹ ń tọ́jú kọ́kọ́rọ́ ìwọlé sínú áàpù ọ̀rọ̀ aṣínà rẹ̀. Bí wọ́n bá pa á tàbí yọ ọ́ kúrò, a kò lè ṣe tàbí rí kọ́kọ́rọ́ ìwọlé kankan.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Settings → orúkọ rẹ → iCloud → Passwords: tan Sync.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Settings → General → AutoFill & Passwords: tan AutoFill Passwords and Passkeys, kí o sì sàmì sí Passwords.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Ṣé o yọ áàpù Passwords kúrò? Gbà á padà lọ́fẹ̀ẹ́ láti App Store.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "System Settings → orúkọ rẹ → iCloud → Passwords: tan Sync.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "System Settings → General → AutoFill & Passwords: tan AutoFill Passwords and Passkeys.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Ṣètò títì ojú-ìbòjú: PIN, àwòrán tàbí ìka.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Settings → Passwords and accounts (tàbí Google → Autofill): tan Google Password Manager.",
+"Update Google Play services and Chrome, then try again.": "Ṣe àtúnṣe Google Play services àti Chrome, lẹ́yìn náà gbìyànjú lẹ́ẹ̀kan sí i.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Tan olùṣàkóso ọ̀rọ̀ aṣínà aṣàwákiri rẹ, tàbí gbìyànjú Safari tàbí Chrome.",
+"Use my email instead": "Lo ímeèlì mi dípò rẹ̀",
+"Try the passkey again": "Tún gbìyànjú kọ́kọ́rọ́ ìwọlé"
 }

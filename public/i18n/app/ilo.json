@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "{n} a tao ti nagkararag para kenka",
 "{n} people prayed for you": "{n} a tao ti nagkararag para kenka",
 "This circle already has a Remnant.": "Addaanen daytoy a bilog iti Natda.",
-"Update": "I-update"
+"Update": "I-update",
+"Passkey didn’t work?": "Saan nga nagandar ti passkey?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Idulin ti teleponom dagiti passkey iti password app-na. No naiddep wenno naikkat daytoy, awan ti passkey a maaramid wenno masarakan.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Settings → naganmo → iCloud → Passwords: i-on ti Sync.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Settings → General → AutoFill & Passwords: i-on ti AutoFill Passwords and Passkeys, ken i-tick ti Passwords.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Inikkatmo ti Passwords app? Alaem manen nga awan bayadna iti App Store.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "System Settings → naganmo → iCloud → Passwords: i-on ti Sync.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "System Settings → General → AutoFill & Passwords: i-on ti AutoFill Passwords and Passkeys.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Mangikabil iti screen lock: PIN, pattern wenno fingerprint.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Settings → Passwords and accounts (wenno Google → Autofill): i-on ti Google Password Manager.",
+"Update Google Play services and Chrome, then try again.": "I-update ti Google Play services ken Chrome, sa padasen manen.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "I-on ti password manager ti browser-mo, wenno padasen ti Safari wenno Chrome.",
+"Use my email instead": "Ti email-ko laengen ti usarek",
+"Try the passkey again": "Padasen manen ti passkey"
 }

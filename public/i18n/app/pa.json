@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "{n} ਵਿਅਕਤੀ ਨੇ ਤੁਹਾਡੇ ਲਈ ਪ੍ਰਾਰਥਨਾ ਕੀਤੀ",
 "{n} people prayed for you": "{n} ਲੋਕਾਂ ਨੇ ਤੁਹਾਡੇ ਲਈ ਪ੍ਰਾਰਥਨਾ ਕੀਤੀ",
 "This circle already has a Remnant.": "ਇਸ ਘੇਰੇ ਕੋਲ ਪਹਿਲਾਂ ਹੀ ਬਕੀਆ ਹੈ।",
-"Update": "ਅੱਪਡੇਟ"
+"Update": "ਅੱਪਡੇਟ",
+"Passkey didn’t work?": "ਪਾਸਕੀ ਨੇ ਕੰਮ ਨਹੀਂ ਕੀਤਾ?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "ਤੁਹਾਡਾ ਫ਼ੋਨ ਪਾਸਕੀਆਂ ਨੂੰ ਆਪਣੀ ਪਾਸਵਰਡ ਐਪ ਵਿੱਚ ਰੱਖਦਾ ਹੈ। ਜੇ ਉਹ ਬੰਦ ਹੈ ਜਾਂ ਹਟਾਈ ਗਈ ਹੈ, ਤਾਂ ਕੋਈ ਪਾਸਕੀ ਨਾ ਬਣ ਸਕਦੀ ਹੈ ਨਾ ਲੱਭ ਸਕਦੀ ਹੈ।",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Settings → ਤੁਹਾਡਾ ਨਾਂ → iCloud → Passwords: Sync ਚਾਲੂ ਕਰੋ।",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Settings → General → AutoFill & Passwords: AutoFill Passwords and Passkeys ਚਾਲੂ ਕਰੋ, ਅਤੇ Passwords 'ਤੇ ਟਿੱਕ ਲਾਓ।",
+"Removed the Passwords app? Get it again for free from the App Store.": "Passwords ਐਪ ਹਟਾ ਦਿੱਤੀ? App Store ਤੋਂ ਮੁਫ਼ਤ ਫਿਰ ਲਓ।",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "System Settings → ਤੁਹਾਡਾ ਨਾਂ → iCloud → Passwords: Sync ਚਾਲੂ ਕਰੋ।",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "System Settings → General → AutoFill & Passwords: AutoFill Passwords and Passkeys ਚਾਲੂ ਕਰੋ।",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "ਸਕ੍ਰੀਨ ਲੌਕ ਲਾਓ: ਪਿੰਨ, ਪੈਟਰਨ ਜਾਂ ਉਂਗਲ ਦਾ ਨਿਸ਼ਾਨ।",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Settings → Passwords and accounts (ਜਾਂ Google → Autofill): Google Password Manager ਚਾਲੂ ਕਰੋ।",
+"Update Google Play services and Chrome, then try again.": "Google Play services ਅਤੇ Chrome ਅੱਪਡੇਟ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ ਦਾ ਪਾਸਵਰਡ ਮੈਨੇਜਰ ਚਾਲੂ ਕਰੋ, ਜਾਂ Safari ਜਾਂ Chrome ਵਰਤ ਕੇ ਦੇਖੋ।",
+"Use my email instead": "ਇਸ ਦੀ ਥਾਂ ਮੇਰੀ ਈਮੇਲ ਵਰਤੋ",
+"Try the passkey again": "ਪਾਸਕੀ ਦੁਬਾਰਾ ਅਜ਼ਮਾਓ"
 }

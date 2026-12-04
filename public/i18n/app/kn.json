@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "{n} ವ್ಯಕ್ತಿ ನಿಮಗಾಗಿ ಪ್ರಾರ್ಥಿಸಿದರು",
 "{n} people prayed for you": "{n} ಜನ ನಿಮಗಾಗಿ ಪ್ರಾರ್ಥಿಸಿದರು",
 "This circle already has a Remnant.": "ಈ ವಲಯಕ್ಕೆ ಈಗಾಗಲೇ ಶೇಷ ಇದೆ.",
-"Update": "ಅಪ್‌ಡೇಟ್"
+"Update": "ಅಪ್‌ಡೇಟ್",
+"Passkey didn’t work?": "ಪಾಸ್‌ಕೀ ಕೆಲಸ ಮಾಡಲಿಲ್ಲವೇ?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "ನಿಮ್ಮ ಫೋನ್ ಪಾಸ್‌ಕೀಗಳನ್ನು ತನ್ನ ಪಾಸ್‌ವರ್ಡ್ ಆ್ಯಪ್‌ನಲ್ಲಿ ಇಡುತ್ತದೆ. ಅದು ಆಫ್ ಆಗಿದ್ದರೆ ಅಥವಾ ತೆಗೆದುಹಾಕಿದ್ದರೆ, ಪಾಸ್‌ಕೀ ಮಾಡಲು ಅಥವಾ ಹುಡುಕಲು ಆಗುವುದಿಲ್ಲ.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Settings → ನಿಮ್ಮ ಹೆಸರು → iCloud → Passwords: Sync ಆನ್ ಮಾಡಿ.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Settings → General → AutoFill & Passwords: AutoFill Passwords and Passkeys ಆನ್ ಮಾಡಿ, Passwords ಟಿಕ್ ಮಾಡಿ.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Passwords ಆ್ಯಪ್ ತೆಗೆದುಹಾಕಿದ್ದೀರಾ? App Store ನಿಂದ ಉಚಿತವಾಗಿ ಮತ್ತೆ ಪಡೆಯಿರಿ.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "System Settings → ನಿಮ್ಮ ಹೆಸರು → iCloud → Passwords: Sync ಆನ್ ಮಾಡಿ.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "System Settings → General → AutoFill & Passwords: AutoFill Passwords and Passkeys ಆನ್ ಮಾಡಿ.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಹಾಕಿ: PIN, ಪ್ಯಾಟರ್ನ್ ಅಥವಾ ಬೆರಳಚ್ಚು.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Settings → Passwords and accounts (ಅಥವಾ Google → Autofill): Google Password Manager ಆನ್ ಮಾಡಿ.",
+"Update Google Play services and Chrome, then try again.": "Google Play services ಮತ್ತು Chrome ಅಪ್‌ಡೇಟ್ ಮಾಡಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "ಬ್ರೌಸರ್‌ನ ಪಾಸ್‌ವರ್ಡ್ ಮ್ಯಾನೇಜರ್ ಆನ್ ಮಾಡಿ, ಅಥವಾ Safari ಅಥವಾ Chrome ಪ್ರಯತ್ನಿಸಿ.",
+"Use my email instead": "ಬದಲಿಗೆ ನನ್ನ ಇಮೇಲ್ ಬಳಸಿ",
+"Try the passkey again": "ಪಾಸ್‌ಕೀ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
 }

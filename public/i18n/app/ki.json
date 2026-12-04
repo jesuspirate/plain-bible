@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "Mũndũ {n} nĩagũhoeire",
 "{n} people prayed for you": "Andũ {n} nĩmagũhoeire",
 "This circle already has a Remnant.": "Kĩrigiicũ gĩkĩ kĩrĩ na Matigari tayari.",
-"Update": "Ĩkĩra njerũ"
+"Update": "Ĩkĩra njerũ",
+"Passkey didn’t work?": "Passkey ndĩrarutire wĩra?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Thimũ yaku ĩigaga passkey thĩinĩ wa app yayo ya passwords. Ĩngĩkorwo nĩ ndĩmĩte kana ĩrutĩtwo, gũtirĩ passkey ĩngĩthondeka kana ĩonekane.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Settings → rĩĩtwa rĩaku → iCloud → Passwords: akia Sync.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Settings → General → AutoFill & Passwords: akia AutoFill Passwords and Passkeys, na ũmaake Passwords.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Nĩ ũrutĩte app ya Passwords? Ĩgĩe rĩngĩ tũhũ kuuma App Store.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "System Settings → rĩĩtwa rĩaku → iCloud → Passwords: akia Sync.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "System Settings → General → AutoFill & Passwords: akia AutoFill Passwords and Passkeys.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Ĩkĩra kĩhingo kĩa skrini: PIN, mũhianĩre kana kĩmenyo kĩa kĩara.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Settings → Passwords and accounts (kana Google → Autofill): akia Google Password Manager.",
+"Update Google Play services and Chrome, then try again.": "Ũrũmia Google Play services na Chrome, ũcooke ũgerie rĩngĩ.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Akia mũrũgamĩrĩri wa passwords wa browser yaku, kana ũgerie Safari kana Chrome.",
+"Use my email instead": "Hũthĩra email yakwa handũ ha ũguo",
+"Try the passkey again": "Geria passkey rĩngĩ"
 }

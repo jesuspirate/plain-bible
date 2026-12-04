@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "Aramas {n} kapakapkin komwi",
 "{n} people prayed for you": "Aramas {n} kapakapkin komwi",
 "This circle already has a Remnant.": "Pwihn wet ahneier Luhwe.",
-"Update": "Kapwala"
+"Update": "Kapwala",
+"Passkey didn’t work?": "Kih en pedolong sohte doadoahk?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Amw dehlpwohn kin nekidala kih en pedolong kan nan ah app en password. Ma e kamatalahr de kesehla, sohte kih en pedolong me kak wiawi de diarekla.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Settings → amw mware → iCloud → Passwords: kapwurala Sync.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Settings → General → AutoFill & Passwords: kapwurala AutoFill Passwords and Passkeys, oh kilele Passwords.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Ke kesehla app en Passwords? Ale pwurehng ni soh pweinei sang App Store.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "System Settings → amw mware → iCloud → Passwords: kapwurala Sync.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "System Settings → General → AutoFill & Passwords: kapwurala AutoFill Passwords and Passkeys.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Kihda loak en sukrihn: PIN, pattern de kilel en sentimwer.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Settings → Passwords and accounts (de Google → Autofill): kapwurala Google Password Manager.",
+"Update Google Play services and Chrome, then try again.": "Kapwurehda Google Play services oh Chrome, eri song pwurehng.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Kapwurala password manager en amw browser, de song Safari de Chrome.",
+"Use my email instead": "Doadoahngki ei imeil",
+"Try the passkey again": "Song pwurehng kih en pedolong"
 }

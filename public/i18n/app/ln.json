@@ -1438,5 +1438,18 @@
 "{n} person prayed for you": "Moto {n} abondelaki mpo na yo",
 "{n} people prayed for you": "Bato {n} babondelaki mpo na yo",
 "This circle already has a Remnant.": "Lisanga oyo ezali na Batikali kala.",
-"Update": "Bongola"
+"Update": "Bongola",
+"Passkey didn’t work?": "Passkey esalaki te?",
+"Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Telefone na yo ebombaka ba passkey na application na yango ya ba mot de passe. Soki ekufi to elongolami, passkey moko ekoki kosalema te to komonana te.",
+"Settings → your name → iCloud → Passwords: turn on Sync.": "Settings → nkombo na yo → iCloud → Passwords: pelisá Sync.",
+"Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys, and tick Passwords.": "Settings → General → AutoFill & Passwords: pelisá AutoFill Passwords and Passkeys, mpe tyá elembo na Passwords.",
+"Removed the Passwords app? Get it again for free from the App Store.": "Olongolaki application Passwords? Zwá yango lisusu ofele na App Store.",
+"System Settings → your name → iCloud → Passwords: turn on Sync.": "System Settings → nkombo na yo → iCloud → Passwords: pelisá Sync.",
+"System Settings → General → AutoFill & Passwords: turn on AutoFill Passwords and Passkeys.": "System Settings → General → AutoFill & Passwords: pelisá AutoFill Passwords and Passkeys.",
+"Set a screen lock: a PIN, a pattern or a fingerprint.": "Tyá kokanga ekrani: PIN, motindo to elembo ya mosapi.",
+"Settings → Passwords and accounts (or Google → Autofill): turn on Google Password Manager.": "Settings → Passwords and accounts (to Google → Autofill): pelisá Google Password Manager.",
+"Update Google Play services and Chrome, then try again.": "Bongisá Google Play services mpe Chrome, sima meka lisusu.",
+"Turn on your browser’s password manager, or try Safari or Chrome.": "Pelisá mobateli ya ba mot de passe ya navigateur na yo, to meká Safari to Chrome.",
+"Use my email instead": "Salelá email na ngai na esika na yango",
+"Try the passkey again": "Meká passkey lisusu"
 }
