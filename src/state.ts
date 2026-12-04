@@ -205,12 +205,15 @@ export const takeSettingsPage = () => { const p = settingsAt; settingsAt = undef
  *  inside the tap itself, so it's done here, before study mode loads. Not in
  *  the store apps, which already fill the screen. */
 export const STUDY_EVENT = 'plain-bible:study'
-/** Open study mode; with `page`, on that study page (from Saved). */
-export function openStudy(page?: string) {
+/** Verses taken from the Bible into study mode: they start a new page. */
+export interface StudyBring { book: string; chapter: number; verses: number[] }
+/** Open study mode; with `page`, on that study page (from Saved); with
+ *  verses (held Note, or Study these verses), on a new page holding them. */
+export function openStudy(page?: string | StudyBring) {
   const el = document.documentElement
   const computer = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 860px)').matches
   if (computer && !/QuietBibleApp\//.test(navigator.userAgent) && document.fullscreenEnabled && !document.fullscreenElement) el.requestFullscreen?.().catch(() => {})
-  window.dispatchEvent(new CustomEvent(STUDY_EVENT, { detail: typeof page === 'string' ? page : undefined }))
+  window.dispatchEvent(new CustomEvent(STUDY_EVENT, { detail: typeof page === 'string' || (page && typeof page === 'object' && page.verses?.length) ? page : undefined }))
 }
 
 /** Open search (the bar at the bottom, or the round button in its place)

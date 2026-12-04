@@ -88,7 +88,9 @@ function steps(): Step[] {
         // Listen lives in that verse's bar, where people miss it: a line like
         // the others, with its speaker. It reads on until you stop it.
         ...(hear ? [{ glyph: 'bar' } as Row] : []),
-      ], moves: [{ kind: 'tap', row: 0, at: onNumber }, { kind: fine ? 'triple' : 'double', row: 1, at: onNumber }] },
+      ], moves: [{ kind: 'tap', row: 0, at: onNumber }, { kind: fine ? 'triple' : 'double', row: 1, at: onNumber }],
+      // Held, Note takes the verses into Study mode, on a new page.
+      after: t('Hold Note in that bar to take the verses into Study mode.') },
     // The search bar is always there, so the tour points only to it; the
     // other ways in (the chapter title, /) are for people to
     // find, and are told under Settings → Font and layout → Search bar.

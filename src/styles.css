@@ -563,6 +563,11 @@ mark.hl-part { color: inherit; background: color-mix(in srgb, var(--hl) var(--hl
 .chip.on .bm-mark { color: inherit; }
 /* Note editor: the verses it is about, as a quiet quote above the note */
 .note-passage { margin: 0 0 14px; position: relative; }
+/* Under the verses of a note: take them into Study mode. */
+.note-study { display: flex; align-items: center; gap: 8px; min-height: 46px; margin: -8px 0 8px; padding: 0 4px; font-size: 16px; }
+.note-study svg { flex: none; }
+/* Note in the verse bar can be held (into Study mode): no callout or text pick. */
+.selbar .actions .note-btn { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .note-passage blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--bg);
   font-family: var(--reading); font-size: 17px; line-height: 1.55; max-height: 60vh; overflow: auto; transition: max-height .3s ease; }
 .note-passage.folded blockquote { max-height: 7.4em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
