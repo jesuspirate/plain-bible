@@ -5,7 +5,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import { Bible } from './lib/data'
 import { afterUsing, colorsByUse, compareKeys, hasContent, Mark, Marks, notesOf, PALETTE, parseKey, tidy } from './lib/marks'
 import { CheckMark, NotesSheet, NotesTarget, verseRanges } from './reader'
-import { BookmarkIcon, EditIcon, HighlightIcon, NoteIcon, StudyIcon, TrashIcon } from './icons'
+import { BookmarkIcon, EditIcon, HighlightIcon, NoteIcon, ShareIcon, StudyIcon, TrashIcon } from './icons'
+import { NoteShareCard, startNoteShare } from './noteshare'
 import { bookName } from './lib/books'
 import { plain } from './lib/text'
 import { inMacApp } from './lib/install'
@@ -70,6 +71,8 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
   // What was just removed, to put back.
   const [undo, setUndo] = useState<{ what: string; before: Marks }>()
   const [askBm, setAskBm] = useState<string>()
+  // The note being shared: asking where to (in a circle), or what happened.
+  const [shared, setShared] = useState<{ at: string; msg?: string }>()
   const version = settings.version
   const rtl = byId.get(version)?.rtl ? 'rtl' as const : 'ltr' as const
   useEffect(() => { document.title = t('Saved') + ' · My Quiet Bible'; setMissing(false); data.bible(version).then(setBible, () => setMissing(true)) }, [version])
@@ -411,13 +414,19 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
       <ol class="saved-list">
         {list.slice(0, lim).map(x => {
           const open = () => setEditing({ key: x.key, verses: x.verses, start: { key: x.key, id: x.id } })
+          const what = { book: x.book, chapter: x.chapter, verses: x.verses, version, bible }
+          const at = x.key + ' ' + x.id
           return (
             <li class="go" onClick={openCard}>
               <div class="saved-head">
                 <Ref {...x} />
                 <span class="spacer" />
+                <button class="saved-act" onClick={() => { setShared(undefined); startNoteShare(x.n, what, () => setShared({ at }), msg => setShared({ at, msg })) }}><ShareIcon size={20} />{t('Share')}</button>
                 <button class="saved-act" onClick={open}><EditIcon size={20} />{t('Edit')}</button>
               </div>
+              {active && shared?.at === at && (shared.msg
+                ? <p class="muted small" role="status">{shared.msg}</p>
+                : <NoteShareCard note={x.n} what={what} onClose={() => setShared(undefined)} />)}
               <Text {...x} />
               <p class="saved-note">{x.n}</p>
             </li>
@@ -506,7 +515,7 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
       </div>
       {editing && (() => {
         const r = parseKey(editing.key)
-        return <NotesSheet book={r.book} chapter={r.chapter} verses={editing.verses} start={editing.start} dir={rtl}
+        return <NotesSheet book={r.book} chapter={r.chapter} version={version} bible={bible} verses={editing.verses} start={editing.start} dir={rtl}
           text={v => plain(bible?.books[r.book]?.[r.chapter - 1]?.[v - 1] ?? '')} onClose={() => setEditing(undefined)} />
       })()}
     </div>

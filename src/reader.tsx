@@ -29,6 +29,7 @@ import { QUICK, draw, inkStrip, penAllowed, penDown, penHold, penOn, penUp, take
 import { addSpan, caretAt, coversAll, offsetIn, rangeOf, textNodes, toWords } from './lib/stroke'
 import { copyOf, firstVerseOn, Leaf, leaf, pageWidth, pullHalf, sheetOf, sheetsOf, useWide } from './lib/spread'
 import { tally } from './lib/tally'
+import { NoteShareCard, NoteToShare, startNoteShare } from './noteshare'
 import { useLeave } from './motion'
 import { MissingChapter, MissingVerse } from './missing'
 import { ChaptersRead, useCountChapter } from './chaptersread'
@@ -1516,7 +1517,7 @@ export function Reader({ route }: { route: Route }) {
         </div>
       )}
       {tied && <div class="pick-verse done" ref={tiedLeave} role="status">{tied}</div>}
-      {noteFor && <NotesSheet book={book} chapter={chapter} version={version} {...noteFor} dir={info?.rtl ? 'rtl' : 'ltr'} links={links} onGo={x => { setNoteFor(undefined); goNote(x) }}
+      {noteFor && <NotesSheet book={book} chapter={chapter} version={version} bible={primary} {...noteFor} dir={info?.rtl ? 'rtl' : 'ltr'} links={links} onGo={x => { setNoteFor(undefined); goNote(x) }}
         text={v => plain(primary?.books[book]?.[chapter - 1]?.[v - 1] ?? '')} onClose={() => setNoteFor(undefined)} />}
       {chapterSheet && (
         <Sheet title={`${t('Your notes')} · ${bookName(book)} ${chapter}`} onClose={() => setChapterSheet(false)}>
@@ -1945,14 +1946,13 @@ export interface NotesTarget {
  *  editor for one note. The verses are shown above as a reminder. Notes are
  *  saved as you type. A sheet opened straight to one note closes when you're
  *  done with it; opened on the list, it goes back to the list. */
-export function NotesSheet({ book, chapter, version, verses, start, text, dir, links, onGo, onClose }: NotesTarget & {
-  book: string; chapter: number; version?: string; text: (v: number) => string; dir?: 'rtl' | 'ltr'; links?: NoteLinks; onGo?: (x: LinkedNote) => void; onClose: () => void
+export function NotesSheet({ book, chapter, version, bible, verses, start, text, dir, links, onGo, onClose }: NotesTarget & {
+  book: string; chapter: number; version?: string; bible?: Bible; text: (v: number) => string; dir?: 'rtl' | 'ltr'; links?: NoteLinks; onGo?: (x: LinkedNote) => void; onClose: () => void
 }) {
   const { marks, settings } = useApp()
-  // A note can go to your circle as it is, with the verses it's on.
-  const share = inCircles() ? (note: string, vs: number[]) => {
-    shareWithCircle({ verse: { book, chapter, verses: vs }, version: version ?? settings.version, text: vs.map(v => text(v)).filter(Boolean).join(' '), note })
-  } : undefined
+  // A note goes out as it is, with the verses it's on: to other apps, or
+  // to your circle.
+  const share = (vs: number[]): NoteToShare => ({ book, chapter, verses: vs, version: version ?? settings.version, bible })
   const list = verses.length === 1
     ? notesCovering(marks, book, chapter, verses[0])
     : notesCovering(marks, book, chapter, verses[0]).filter(x => x.verses.join() === verses.join())
@@ -1967,7 +1967,7 @@ export function NotesSheet({ book, chapter, version, verses, start, text, dir, l
   const done = () => fromList.current ? setEditing(undefined) : onClose()
   return (
     <Sheet title={editing ? `${t('Note')} · ${ref(editing.verses)}` : `${list.length > 1 ? t('Notes') : t('Note')} · ${ref(verses)}`} onClose={onClose}>
-      {editing ? <NoteEditor key={editing.id} at={editing.key} id={editing.id} verses={editing.verses} passage={passage(editing.verses)} onDone={done} onShare={share} /> : <>
+      {editing ? <NoteEditor key={editing.id} at={editing.key} id={editing.id} verses={editing.verses} passage={passage(editing.verses)} onDone={done} share={share(editing.verses)} /> : <>
       {passage(verses)}
       <ul class="note-list">
         {list.map(x => (
@@ -2035,8 +2035,8 @@ function Passage({ verses, text, dir }: { verses: number[]; text: (v: number) =>
 }
 
 /** Write, edit or delete one note (on the mark `at`). */
-function NoteEditor({ at: markK, id, verses, passage, onDone, onShare }: {
-  at: string; id: string; verses: number[]; passage: ComponentChildren; onDone: () => void; onShare?: (note: string, verses: number[]) => void
+function NoteEditor({ at: markK, id, verses, passage, onDone, share }: {
+  at: string; id: string; verses: number[]; passage: ComponentChildren; onDone: () => void; share: NoteToShare
 }) {
   const { marks, setMarks } = useApp()
   const initial = marks[markK]?.ns?.[id]?.n ?? ''
@@ -2069,6 +2069,9 @@ function NoteEditor({ at: markK, id, verses, passage, onDone, onShare }: {
   // Switching away (or an app update reloading the page) mustn't lose the
   // last words typed.
   const [asking, setAsking] = useState(false)
+  // Share: where to (in a circle), and what happened (copied, with no share sheet).
+  const [sharing, setSharing] = useState(false)
+  const [shareMsg, setShareMsg] = useState('')
   const latest = useRef(draft)
   latest.current = draft
   useEffect(() => {
@@ -2094,11 +2097,12 @@ function NoteEditor({ at: markK, id, verses, passage, onDone, onShare }: {
             <button class="leave-confirm" onClick={() => { latest.current = ''; save('', true); onDone() }}>{t('Delete note')}</button>
             <button onClick={() => setAsking(false)}>{t('Cancel')}</button>
           </div>
-        </div> : <div class="row">
+        </div> : sharing ? <NoteShareCard note={draft} what={share} onClose={() => setSharing(false)} /> : <div class="row">
           <button class="primary" onClick={onDone}>{t('Done')}</button>
-          {onShare && draft.trim() && <button onClick={() => { save(draft); onShare(draft.trim(), verses) }}><CircleIcon size={18} /> {t('Share with circle')}</button>}
+          {draft.trim() && <button onClick={() => { save(draft); setShareMsg(''); startNoteShare(draft, share, () => setSharing(true), setShareMsg) }}><ShareIcon size={18} /> {t('Share')}</button>}
           {saved.current && <button onClick={() => setAsking(true)}>{t('Delete note')}</button>}
         </div>}
+        {shareMsg && !sharing && <p class="muted small" role="status">{shareMsg}</p>}
       </div>
     </>
   )
