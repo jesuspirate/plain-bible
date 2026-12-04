@@ -107,6 +107,9 @@
 "msStore": "{svg}<span><small>Télécharger dans le</small> Microsoft Store</span>",
 "orZap": "Ou depuis Zapstore, une boutique d’applications sans Google :",
 "zapStore": "{svg}<span><small>Disponible sur</small> Zapstore</span>",
+"orFire": "Sur une tablette Fire ou un téléphone Huawei :",
+"amazonStore": "{svg}<span><small>Disponible sur</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Disponible sur</small> AppGallery</span>",
 "continue": "Reprendre la lecture",
 "floatContinue": "{svg}Reprendre la lecture"
 }

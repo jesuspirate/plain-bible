@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Telechaje sou</small> Microsoft Store</span>",
 "orZap": "Oswa nan Zapstore, yon magazen aplikasyon san Google:",
 "zapStore": "{svg}<span><small>Telechaje sou</small> Zapstore</span>",
+"orFire": "Sou yon tablèt Fire oswa yon telefòn Huawei:",
+"amazonStore": "{svg}<span><small>Telechaje sou</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Telechaje sou</small> AppGallery</span>",
 "continue": "Kontinye li",
 "floatContinue": "{svg}Kontinye li"
 }

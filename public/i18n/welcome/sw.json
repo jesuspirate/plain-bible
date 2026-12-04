@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Pakua kwenye</small> Microsoft Store</span>",
 "orZap": "Au kutoka Zapstore, duka la programu lisilo na Google:",
 "zapStore": "{svg}<span><small>Pakua kwenye</small> Zapstore</span>",
+"orFire": "Kwenye kishikwambi cha Fire au simu ya Huawei:",
+"amazonStore": "{svg}<span><small>Pakua kwenye</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Pakua kwenye</small> AppGallery</span>",
 "continue": "Endelea kusoma",
 "floatContinue": "{svg}Endelea kusoma"
 }

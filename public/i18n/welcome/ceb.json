@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Kuhaa sa</small> Microsoft Store</span>",
 "orZap": "O gikan sa Zapstore, usa ka app store nga walay Google:",
 "zapStore": "{svg}<span><small>Kuhaa sa</small> Zapstore</span>",
+"orFire": "Sa Fire tablet o Huawei nga telepono:",
+"amazonStore": "{svg}<span><small>Kuhaa sa</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Kuhaa sa</small> AppGallery</span>",
 "continue": "Padayon sa pagbasa",
 "floatContinue": "{svg}Padayon sa pagbasa"
 }

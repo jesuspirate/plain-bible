@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Letöltés a</small> Microsoft Store-ból</span>",
 "orZap": "Vagy a Zapstore-ból, a Google nélküli alkalmazásboltból:",
 "zapStore": "{svg}<span><small>Letöltés a</small> Zapstore</span>",
+"orFire": "Fire táblagépen vagy Huawei telefonon:",
+"amazonStore": "{svg}<span><small>Letöltés a</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Letöltés a</small> AppGallery</span>",
 "continue": "Olvasás folytatása",
 "floatContinue": "{svg}Olvasás folytatása"
 }

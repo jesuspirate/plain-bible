@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Dawuniloda ku</small> Microsoft Store</span>",
 "orZap": "Kumbe kuZapstore, isitolo sama-app esingelaGoogle:",
 "zapStore": "{svg}<span><small>Dawuniloda ku</small> Zapstore</span>",
+"orFire": "KuFire tablet loba ifoni yeHuawei:",
+"amazonStore": "{svg}<span><small>Dawuniloda ku</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Dawuniloda ku</small> AppGallery</span>",
 "continue": "Qhubeka ubala",
 "floatContinue": "{svg}Qhubeka ubala"
 }

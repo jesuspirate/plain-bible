@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>இதில் பெறவும்</small> Microsoft Store</span>",
 "orZap": "அல்லது Google இல்லாத செயலி அங்காடி Zapstore-இலிருந்து:",
 "zapStore": "{svg}<span><small>இதில் பெறவும்</small> Zapstore</span>",
+"orFire": "Fire டேப்லெட் அல்லது Huawei தொலைபேசியில்:",
+"amazonStore": "{svg}<span><small>இதில் பெறவும்</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>இதில் பெறவும்</small> AppGallery</span>",
 "continue": "தொடர்ந்து படிக்க",
 "floatContinue": "{svg}தொடர்ந்து படிக்க"
 }

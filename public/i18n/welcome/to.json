@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
 "orZap": "Pe mei he Zapstore, ko ha falekoloa ʻapi ʻoku ʻikai ha Google ai:",
 "zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>",
+"orFire": "ʻI ha Fire tablet pe telefoni Huawei:",
+"amazonStore": "{svg}<span><small>Get it from</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Get it from</small> AppGallery</span>",
 "continue": "Hokohoko atu e lau",
 "floatContinue": "{svg}Hokohoko atu e lau"
 }

@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Gbà á láti</small> Microsoft Store</span>",
 "orZap": "Tàbí láti Zapstore, ilé ìtajà áàpù tí kò ní Google:",
 "zapStore": "{svg}<span><small>Gbà á láti</small> Zapstore</span>",
+"orFire": "Lórí tablet Fire tàbí fóònù Huawei:",
+"amazonStore": "{svg}<span><small>Gbà á láti</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Gbà á láti</small> AppGallery</span>",
 "continue": "Ẹ máa kà á lọ",
 "floatContinue": "{svg}Ẹ máa kà á lọ"
 }

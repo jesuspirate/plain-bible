@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>وەریبگرە لە</small> Microsoft Store</span>",
 "orZap": "یان لە Zapstore، فرۆشگایەکی ئەپ بێ Google:",
 "zapStore": "{svg}<span><small>وەریبگرە لە</small> Zapstore</span>",
+"orFire": "لەسەر تابلێتی Fire یان مۆبایلی Huawei:",
+"amazonStore": "{svg}<span><small>وەریبگرە لە</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>وەریبگرە لە</small> AppGallery</span>",
 "continue": "خوێندنەوە بەردەوام بکە",
 "floatContinue": "{svg}خوێندنەوە بەردەوام بکە"
 }

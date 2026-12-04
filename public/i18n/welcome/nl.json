@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Download in de</small> Microsoft Store</span>",
 "orZap": "Of via Zapstore, een appwinkel zonder Google:",
 "zapStore": "{svg}<span><small>Download in de</small> Zapstore</span>",
+"orFire": "Op een Fire-tablet of een Huawei-telefoon:",
+"amazonStore": "{svg}<span><small>Download in de</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Download in de</small> AppGallery</span>",
 "continue": "Verder lezen",
 "floatContinue": "{svg}Verder lezen"
 }

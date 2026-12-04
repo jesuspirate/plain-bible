@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>获取自</small> Microsoft Store</span>",
 "orZap": "或从 Zapstore（不依赖 Google 的应用商店）获取：",
 "zapStore": "{svg}<span><small>获取自</small> Zapstore</span>",
+"orFire": "在 Fire 平板或华为手机上：",
+"amazonStore": "{svg}<span><small>获取自</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>获取自</small> AppGallery</span>",
 "continue": "继续阅读",
 "floatContinue": "{svg}继续阅读"
 }

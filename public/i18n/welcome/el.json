@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Λήψη από το</small> Microsoft Store</span>",
 "orZap": "Ή από το Zapstore, ένα κατάστημα εφαρμογών χωρίς Google:",
 "zapStore": "{svg}<span><small>Λήψη από το</small> Zapstore</span>",
+"orFire": "Σε tablet Fire ή κινητό Huawei:",
+"amazonStore": "{svg}<span><small>Λήψη από το</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Λήψη από το</small> AppGallery</span>",
 "continue": "Συνέχισε την ανάγνωση",
 "floatContinue": "{svg}Συνέχισε την ανάγνωση"
 }

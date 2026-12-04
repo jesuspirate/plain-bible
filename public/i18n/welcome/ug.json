@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>چۈشۈرۈش:</small> Microsoft Store</span>",
 "orZap": "ياكى Google سىز ئەپ دۇكىنى Zapstore دىن:",
 "zapStore": "{svg}<span><small>چۈشۈرۈش:</small> Zapstore</span>",
+"orFire": "Fire تاختا كومپيۇتېرى ياكى Huawei تېلېفونىدا:",
+"amazonStore": "{svg}<span><small>چۈشۈرۈش:</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>چۈشۈرۈش:</small> AppGallery</span>",
 "continue": "داۋاملىق ئوقۇش",
 "floatContinue": "{svg}داۋاملىق ئوقۇش"
 }

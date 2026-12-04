@@ -267,6 +267,7 @@ svg.inline { width: 1.2em; height: 1.2em; vertical-align: -.25em; margin: 0 1px 
 .store-badge span { display: flex; flex-direction: column; gap: 2px; }
 .store-badge small { font-size: 13px; font-weight: 500; letter-spacing: 0; }
 .store-badge:active { transform: scale(.97); }
+.badges { display: flex; flex-wrap: wrap; gap: 0 12px; }
 .or { margin: 0 0 18px; font-size: 19px; color: var(--soft); }
 .install-now { margin: 0 0 26px; }
 .installed { font-weight: 700; margin: 0 0 22px; }

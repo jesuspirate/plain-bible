@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Alaivo ao amin’ny</small> Microsoft Store</span>",
 "orZap": "Na avy amin’ny Zapstore, fivarotana app tsy misy Google:",
 "zapStore": "{svg}<span><small>Alaivo ao amin’ny</small> Zapstore</span>",
+"orFire": "Amin’ny tablette Fire na finday Huawei:",
+"amazonStore": "{svg}<span><small>Alaivo ao amin’ny</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Alaivo ao amin’ny</small> AppGallery</span>",
 "continue": "Tohizo ny famakiana",
 "floatContinue": "{svg}Tohizo ny famakiana"
 }

@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Herunterladen im</small> Microsoft Store</span>",
 "orZap": "Oder aus dem Zapstore, einem App-Store ohne Google:",
 "zapStore": "{svg}<span><small>Herunterladen im</small> Zapstore</span>",
+"orFire": "Auf einem Fire-Tablet oder einem Huawei-Handy:",
+"amazonStore": "{svg}<span><small>Herunterladen im</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Herunterladen im</small> AppGallery</span>",
 "continue": "Weiterlesen",
 "floatContinue": "{svg}Weiterlesen"
 }

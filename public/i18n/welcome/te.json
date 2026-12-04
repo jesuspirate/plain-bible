@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>ఇక్కడ పొందండి</small> Microsoft Store</span>",
 "orZap": "లేదా Google లేని యాప్ స్టోర్ Zapstore నుండి:",
 "zapStore": "{svg}<span><small>ఇక్కడ పొందండి</small> Zapstore</span>",
+"orFire": "Fire టాబ్లెట్ లేదా Huawei ఫోన్‌లో:",
+"amazonStore": "{svg}<span><small>ఇక్కడ పొందండి</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>ఇక్కడ పొందండి</small> AppGallery</span>",
 "continue": "చదవడం కొనసాగించండి",
 "floatContinue": "{svg}చదవడం కొనసాగించండి"
 }

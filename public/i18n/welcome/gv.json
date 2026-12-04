@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Lhieggal neose veih’n</small> Microsoft Store</span>",
 "orZap": "Ny veih Zapstore, shapp app gyn Google:",
 "zapStore": "{svg}<span><small>Lhieggal neose veih’n</small> Zapstore</span>",
+"orFire": "Er tablet Fire ny fone Huawei:",
+"amazonStore": "{svg}<span><small>Lhieggal neose veih’n</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Lhieggal neose veih’n</small> AppGallery</span>",
 "continue": "Tannaghtyn lhaih",
 "floatContinue": "{svg}Tannaghtyn lhaih"
 }

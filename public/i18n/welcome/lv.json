@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Iegūstiet no</small> Microsoft Store</span>",
 "orZap": "Vai no Zapstore, lietotņu veikala bez Google:",
 "zapStore": "{svg}<span><small>Iegūstiet no</small> Zapstore</span>",
+"orFire": "Fire planšetdatorā vai Huawei tālrunī:",
+"amazonStore": "{svg}<span><small>Iegūstiet no</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Iegūstiet no</small> AppGallery</span>",
 "continue": "Lasīt tālāk",
 "floatContinue": "{svg}Lasīt tālāk"
 }

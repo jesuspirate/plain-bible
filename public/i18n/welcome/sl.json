@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Prenesite iz</small> Microsoft Store</span>",
 "orZap": "Ali iz trgovine Zapstore, trgovine z aplikacijami brez Googla:",
 "zapStore": "{svg}<span><small>Prenesite iz</small> Zapstore</span>",
+"orFire": "Na tablici Fire ali telefonu Huawei:",
+"amazonStore": "{svg}<span><small>Prenesite iz</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Prenesite iz</small> AppGallery</span>",
 "continue": "Beri naprej",
 "floatContinue": "{svg}Beri naprej"
 }

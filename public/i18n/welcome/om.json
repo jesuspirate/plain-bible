@@ -94,6 +94,9 @@
 "msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
 "orZap": "Ykn Zapstore irraa, suuqii appii Google hin qabne:",
 "zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>",
+"orFire": "Taabileetii Fire ykn bilbila Huawei irratti:",
+"amazonStore": "{svg}<span><small>Get it from</small> Amazon Appstore</span>",
+"huaweiStore": "{svg}<span><small>Get it from</small> AppGallery</span>",
 "continue": "Dubbisuu itti fufi",
 "floatContinue": "{svg}Dubbisuu itti fufi"
 }
