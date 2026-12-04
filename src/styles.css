@@ -1790,3 +1790,7 @@ dialog.sheet[open]::backdrop { animation: sb-fade .22s ease-out; }
 .study-name { font: 600 18px var(--serif); }
 .study-when { margin: 2px 0 0; font-size: 14px; }
 .study-first { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* Sharing a note: the choice (a circle or other apps) in place of the buttons. */
+.note-share .confirm-buttons button { display: inline-flex; align-items: center; gap: 6px; }
+.note-actions .note-share { margin: 0; }
+.note-actions .row button { display: inline-flex; align-items: center; gap: 6px; }
