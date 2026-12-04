@@ -1275,7 +1275,7 @@ body.following .speaking { background: color-mix(in srgb, var(--accent) 4%, tran
 .follow-band.lead.rtl { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - .6em), transparent); mask-image: linear-gradient(to left, #000 calc(100% - .6em), transparent); }
 body.following .chapter .vt, body.following .chapter .vn { position: relative; z-index: 1; }
 /* Read along over a highlighted verse (Settings → Audio → Over highlights).
-   Soft (the default) leaves the wash as it was. Deeper lays the highlight's own
+   Soft leaves the wash as it was. Deeper (the default) lays the highlight's own
    color over the words with multiply, so the letters stay dark and only the
    color deepens a shade (screen on dark pages, so it brightens instead). */
 :root[data-over='deeper'] .follow-band.on-hl { z-index: 2; mix-blend-mode: multiply; background: color-mix(in srgb, var(--hl) 34%, transparent); }
