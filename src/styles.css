@@ -1029,32 +1029,40 @@ button, a.brand, header.top nav a, .sb-chip, .vm-row { -webkit-user-select: none
 @media (hover: none) {
   /* Not the verse numbers, Strong's words or study mode's verses: they sit under your finger as you scroll.
      Not 🙏 either: it's held while you pick a skin tone, and it shrinks instead. */
-  :where(button, a, [role='button']):active:not(:disabled, .vn, .w, .sb-pray, .sb-circles, .st-v, .st-vbtn) { opacity: .6; }
+  :where(button, a, [role='button']):active:not(:disabled, .vn, .w, .sb-pray, .sb-circles, .st-v, .st-vbtn, .update-btn) { opacity: .6; }
 }
 
 /* ---- new version ---- */
-/* A round button in the top bar, only while a new version is waiting. */
-.update-btn { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border-radius: 50%; border: none; background: var(--accent); color: var(--accent-ink); -webkit-tap-highlight-color: transparent; animation: update-in .25s ease-out; }
-.update-btn:active { transform: scale(.94); }
+/* A pill in the top bar that says Update, only while a new version is
+   waiting. A soft fill runs across it for the minute before it updates by
+   itself (drawn from the clock in app.tsx); a tap fills it the rest of the
+   way, smoothly, and then the app updates. */
+.update-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; height: 46px; min-width: 46px; padding: 0 18px; border-radius: 23px; border: none; background: var(--accent); color: var(--accent-ink); font: 700 17px var(--sans); white-space: nowrap; -webkit-tap-highlight-color: transparent; isolation: isolate; animation: update-in .3s cubic-bezier(.2,.8,.2,1); }
+.update-btn:active { transform: scale(.96); }
+.update-fill { position: absolute; inset: 0; z-index: -1; background: var(--accent-ink); opacity: .22; transform: scaleX(0); transform-origin: left center; will-change: transform; pointer-events: none; }
+:root[dir='rtl'] .update-fill { transform-origin: right center; }
+@keyframes update-in { from { opacity: 0; transform: scale(.85); } }
+/* On a phone the title gently gives way to the pill for that minute (it's
+   back with the new version), so Update never pushes your buttons off. */
+.brand { transition: opacity .25s ease; }
+@media (max-width: 480px) {
+  header.top:has(.update-btn) .brand { position: absolute; opacity: 0; pointer-events: none; }
+  .update-btn { max-width: calc(100vw - 160px); overflow: hidden; text-overflow: ellipsis; }
+}
 /* The spinner turns on the graphics chip, round its own centre, at an even
    speed: a true circle (SpinnerIcon), so nothing wobbles as it goes round. */
 .spin { display: block; flex: none; transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden; animation: update-spin .9s linear infinite; }
-@keyframes update-in { from { transform: scale(.6); opacity: 0; } }
 @keyframes update-spin { from { transform: rotate(0deg) translateZ(0); } to { transform: rotate(360deg) translateZ(0); } }
-/* The minute before it updates by itself, running down around the button. */
-.update-btn { position: relative; }
-.update-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none; }
-.update-ring circle { fill: none; stroke: var(--accent-ink); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; opacity: .85; }
-.update-btn.busy .update-ring { display: none; }
-/* Updating by itself: the page fades to its own color instead of blinking. */
-html.updating body { opacity: 0; transition: opacity .35s ease; }
-/* …and back on the new version, it fades in once the chapter is in place. */
-html.arriving body { opacity: 0; }
-body { transition: opacity .35s ease; }
+/* Switching to the new version: one plain sheet in the page's own color
+   comes down over everything (top bar and search bar included, which a
+   faded page let show through on iPhone), the new version loads behind it,
+   and it lifts once the chapter is in place (index.html, reader.tsx). */
+html::after { content: ''; position: fixed; inset: -100px 0; z-index: 2147483647; background: var(--bg); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s ease, visibility 0s .35s; }
+html.updating::after, html.arriving::after { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .3s ease, visibility 0s; }
 /* "Loading…" only if it takes a while: a quick start shows nothing. */
 .wait { animation: wait-in .3s .8s ease both; }
 @keyframes wait-in { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .update-btn, .spin { animation: none; } .update-ring { display: none; } }
+@media (prefers-reduced-motion: reduce) { .update-btn, .spin { animation: none; } html::after, html.updating::after, html.arriving::after { transition: none; } }
 /* The version: one quiet line at the foot of Settings, tap to update. */
 .version-line { display: flex; flex-direction: column; align-items: center; margin: 28px 0 0; color: var(--muted); font-size: 13px; }
 .version-line button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 40px; min-width: 200px; padding: 0 12px; border: none; background: none; color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }

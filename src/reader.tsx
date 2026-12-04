@@ -368,8 +368,8 @@ export function Reader({ route }: { route: Route }) {
     })
   }, [book, chapter, version, target, resumeAt, goneN, loaded, versions.join(), settings.layout, settings.fontSize, settings.font, spread])
 
-  // Back from an update: the page faded out before the reload; it fades in
-  // again once the chapter is in its place (index.html hid it).
+  // Back from an update: the plain sheet that came down before the reload
+  // lifts once the chapter is in its place (index.html put it up).
   useEffect(() => {
     if (loaded) requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('arriving')))
   }, [loaded])

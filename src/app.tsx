@@ -7,7 +7,7 @@ import { Versions } from './versions'
 import { SearchBar } from './searchbar'
 import { followSettings, ListenPlayer } from './listen'
 import { Saved } from './saved'
-import { HistoryIcon, RefreshIcon, SpinnerIcon } from './icons'
+import { HistoryIcon } from './icons'
 import { applyUpdate, COUNTDOWN, readySince, useUpdate } from './lib/update'
 import { loadTrail, onTrail, previous, Trail, visit, Visit } from './lib/history'
 import { formatRef } from './lib/refs'
@@ -693,35 +693,52 @@ function HistoryButton({ route }: { route: Route }) {
   )
 }
 
-// Shows only when a new version of the app is in: one tap switches to it,
-// back on the same verse. A ring around it runs down for a minute; then the
-// app updates by itself at the first quiet moment (src/lib/update.ts).
+// Shows only when a new version of the app is in: a pill that says Update.
+// A soft fill runs across it for a minute; then the app updates by itself
+// at the first quiet moment (src/lib/update.ts). A tap fills it the rest of
+// the way, smoothly, and then switches, back on the same verse.
 function UpdateButton() {
   const state = useUpdate()
   const [busy, setBusy] = useState(false)
-  const ring = useRef<SVGCircleElement>(null)
-  // The ring is drawn from the clock on every screen frame. As a CSS
-  // animation, an iPhone ran it slower than the clock and every redraw of
-  // the button snapped it forward: it shrank in little jumps.
+  const fill = useRef<HTMLSpanElement>(null)
+  const shown = useRef(0)
+  // Drawn from the clock on every screen frame (a CSS animation ran slower
+  // than the clock on iPhone, and every redraw of the button snapped it).
   useEffect(() => {
     if (state !== 'ready' || busy) return
     let frame = 0
     const draw = () => {
-      const left = 1 - Math.min(1, (Date.now() - readySince()) / COUNTDOWN)
-      ring.current?.style.setProperty('stroke-dashoffset', String(100 * (1 - left)))
-      if (left > 0) frame = requestAnimationFrame(draw)
+      shown.current = Math.min(1, (Date.now() - readySince()) / COUNTDOWN)
+      fill.current?.style.setProperty('transform', `scaleX(${shown.current})`)
+      if (shown.current < 1) frame = requestAnimationFrame(draw)
     }
     draw()
     return () => cancelAnimationFrame(frame)
   }, [state, busy])
   if (state !== 'ready') return null
+  const tap = () => {
+    if (busy) return
+    setBusy(true)
+    const from = shown.current
+    const quick = matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (quick || from >= 1) return applyUpdate()
+    // The rest of the way in under half a second, easing out, while the
+    // new version already takes over behind it.
+    const start = performance.now(), length = 420
+    applyUpdate(length)
+    const step = (now: number) => {
+      const p = Math.min(1, (now - start) / length)
+      const v = from + (1 - from) * (1 - Math.pow(1 - p, 3))
+      fill.current?.style.setProperty('transform', `scaleX(${v})`)
+      if (p < 1) requestAnimationFrame(step)
+    }
+    requestAnimationFrame(step)
+  }
   return (
     <button class={'update-btn' + (busy ? ' busy' : '')} aria-label={t('New version ready. Tap to update now, or it updates by itself in a minute')} title={t('New version ready: tap to update now, or it updates by itself in a minute')}
-      onClick={() => { setBusy(true); applyUpdate() }}>
-      <svg class="update-ring" viewBox="0 0 46 46" aria-hidden="true">
-        <circle ref={ring} cx="23" cy="23" r="19" pathLength="100" />
-      </svg>
-      {busy ? <SpinnerIcon size={24} class="spin" /> : <RefreshIcon size={24} />}
+      onClick={tap}>
+      <span ref={fill} class="update-fill" aria-hidden="true" />
+      {t('Update')}
     </button>
   )
 }
