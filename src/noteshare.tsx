@@ -1,4 +1,4 @@
-// Sharing a note you wrote, with the verses it's on: the note, then the
+// Sharing a note you wrote (or a bookmark, with no note), with the verses it's on: the note, then the
 // verses, where they're from and a link that opens them in the reader's own
 // Bible. Out to any app (the phone's share sheet), or copied where there's
 // no share sheet, or with a circle when you're in one.
@@ -33,21 +33,28 @@ export function noteShareText(note: string, n: NoteToShare) {
   const link = shareLink(`#/${sharedPath(n.version, std.book, std.chapter, Math.min(...std.verses), Math.max(...std.verses))}`)
   const words = verseWords(n)
   const ref = `${bookName(n.book)} ${n.chapter}:${verseRanges(n.verses)} (${n.version})`
-  return `${note.trim()}\n\n${words ? `${words}\n` : ''}${ref}\n${link}`
+  return `${note.trim() ? `${note.trim()}\n\n` : ''}${words ? `${words}\n` : ''}${ref}\n${link}`
 }
 
 /** Out of the app: the share sheet, or the clipboard where there's none.
  *  Must run straight from a tap (a share sheet opens only then). */
 export async function sendNoteOut(note: string, n: NoteToShare): Promise<'shared' | 'copied' | 'failed'> {
-  const text = noteShareText(note, n)
+  return sendTextOut(noteShareText(note, n))
+}
+
+/** Any text out of the app (a study page, say): the share sheet, or copied. */
+export async function sendTextOut(text: string): Promise<'shared' | 'copied' | 'failed'> {
   tally('sh')
   if (canShare) { await share({ text }); return 'shared' }
   try { await copyText(text); return 'copied' } catch { return 'failed' }
 }
 
+/** What to say after: nothing once shared, else copied or not. */
+export const afterOut = (r: 'shared' | 'copied' | 'failed') => r === 'shared' ? '' : r === 'copied' ? t('Copied') : t('Copy failed')
+
 export function sendNoteToCircle(note: string, n: NoteToShare) {
   const text = n.verses.map(v => plain(n.bible?.books[n.book]?.[n.chapter - 1]?.[v - 1] ?? '')).filter(Boolean).join(' ')
-  shareWithCircle({ verse: { book: n.book, chapter: n.chapter, verses: n.verses }, version: n.version, text, note: note.trim() })
+  shareWithCircle({ verse: { book: n.book, chapter: n.chapter, verses: n.verses }, version: n.version, text, ...(note.trim() ? { note: note.trim() } : {}) })
 }
 
 /** Share a note: with a circle or out to other apps. Not in a circle,

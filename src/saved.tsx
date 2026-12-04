@@ -6,7 +6,7 @@ import { Bible } from './lib/data'
 import { afterUsing, colorsByUse, compareKeys, hasContent, Mark, Marks, notesOf, PALETTE, parseKey, tidy } from './lib/marks'
 import { CheckMark, NotesSheet, NotesTarget, verseRanges } from './reader'
 import { BookmarkIcon, EditIcon, HighlightIcon, NoteIcon, ShareIcon, StudyIcon, TrashIcon } from './icons'
-import { NoteShareCard, startNoteShare } from './noteshare'
+import { afterOut, NoteShareCard, sendTextOut, startNoteShare } from './noteshare'
 import { bookName } from './lib/books'
 import { plain } from './lib/text'
 import { inMacApp } from './lib/install'
@@ -448,8 +448,16 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
               <div class="saved-head">
                 <strong class="study-name">{lib.pageName(p, studies, locale())}</strong>
                 <span class="spacer" />
+                <button class="saved-act" onClick={e => {
+                  e.stopPropagation(); setShared(undefined)
+                  // The page as it is: its name, then what's written (the verses quoted in it too).
+                  const at = 'st ' + p.id
+                  sendTextOut(`${p.title.trim() || lib.pageName(p, studies, locale())}\n\n${p.text.trim()}`.trim())
+                    .then(r => { const msg = afterOut(r); if (msg) setShared({ at, msg }) })
+                }}><ShareIcon size={20} />{t('Share')}</button>
                 <button class="saved-act" onClick={e => { e.stopPropagation(); openStudy(p.id) }}><EditIcon size={20} />{t('Edit')}</button>
               </div>
+              {active && shared?.at === 'st ' + p.id && shared.msg && <p class="muted small" role="status">{shared.msg}</p>}
               {p.title.trim() && <p class="muted study-when">{lib.pageDay(p.c, locale())} · {lib.pageTime(p.c, locale())}</p>}
               {p.text.trim() && <p class="saved-note study-first">{p.text.trim().split('\n').slice(0, 3).join('\n').slice(0, 280)}</p>}
             </li>
@@ -468,13 +476,16 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
       <ol class="saved-list">
         {list.slice(0, lim).map(b => {
           const id = b.keys[0]
+          const what = { book: b.book, chapter: b.chapter, verses: b.verses, version, bible }
+          const at = 'bm ' + id
           return (
             <li class="go" onClick={openCard}>
               <div class="saved-head">
                 <span class="bm-mark" aria-hidden="true"><BookmarkIcon /></span>
                 <Ref {...b} />
                 <span class="spacer" />
-                <button class="saved-act" onClick={() => setAskBm(id)}>
+                <button class="saved-act" onClick={() => { setAskBm(undefined); setShared(undefined); startNoteShare('', what, () => setShared({ at }), msg => setShared({ at, msg })) }}><ShareIcon size={20} />{t('Share')}</button>
+                <button class="saved-act" onClick={() => { setShared(undefined); setAskBm(id) }}>
                   <TrashIcon size={20} />{t('Remove')}
                 </button>
               </div>
@@ -485,6 +496,9 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
                   <button onClick={() => setAskBm(undefined)}>{t('Cancel')}</button>
                 </div>
               </div>}
+              {active && shared?.at === at && (shared.msg
+                ? <p class="muted small" role="status">{shared.msg}</p>
+                : <NoteShareCard note="" what={what} onClose={() => setShared(undefined)} />)}
               <Text {...b} />
             </li>
           )
