@@ -1474,8 +1474,17 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
       const replaced = await db.prepare(`UPDATE circle_chunks SET data = ?4, size = ?7 WHERE circle_id = ?1 AND item = ?2 AND n = ?3 AND ${fits}`)
         .bind(circle, item, n, row, data.byteLength, it.size, size).run()
       if (!replaced.meta.changes) {
-        // Too big for what it said: if no row holds this piece, its R2 copy goes.
-        if (r2 && !(await db.prepare('SELECT 1 FROM circle_chunks WHERE circle_id = ? AND item = ? AND n = ?').bind(circle, item, n).first())) await env.AUDIO!.delete(circleKey(circle, item, n))
+        // Too big for what it said. Its bytes already went over this piece's
+        // R2 copy, so they must not stay there: a row counting the smaller
+        // piece would otherwise stand for them, and the circle's limit (the
+        // sizes declared) could be passed without end. The piece goes, row
+        // and copy, and is whole again once sent at its right size. A row
+        // still holding its bytes in the database keeps them (they are what
+        // is heard), and only the R2 copy goes.
+        if (r2) {
+          await db.prepare('DELETE FROM circle_chunks WHERE circle_id = ? AND item = ? AND n = ? AND size IS NOT NULL').bind(circle, item, n).run()
+          await env.AUDIO!.delete(circleKey(circle, item, n))
+        }
         throw new HttpError(413, 'This prayer is larger than it said it would be')
       }
     }
