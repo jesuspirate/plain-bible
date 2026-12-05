@@ -1,0 +1,137 @@
+// A circle prayer's audio may not grow past the size it declared: the
+// circle's limit counts declared sizes. With the audio kept in R2, a piece
+// sent too big must not stay there behind a row that counts a smaller one.
+import { beforeEach, describe, expect, it } from 'vitest'
+import worker, { type Env } from './index'
+
+// Node's own modules, loaded by name so the worker's typecheck stays on
+// Workers types alone (Node's types would let index.ts use Node globals).
+interface Sqlite {
+  exec(sql: string): void
+  prepare(sql: string): { get(...a: unknown[]): unknown; all(...a: unknown[]): unknown[]; run(...a: unknown[]): { changes: number | bigint } }
+}
+const node = (name: string) => import(name)
+const { DatabaseSync } = await node('node:sqlite') as { DatabaseSync: new (path: string, o: { enableForeignKeyConstraints: boolean }) => Sqlite }
+const { readdirSync, readFileSync } = await node('node:fs') as { readdirSync(d: URL): string[]; readFileSync(f: URL, e: 'utf8'): string }
+const here = (import.meta as unknown as { url: string }).url
+const sha256 = async (s: string) => btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))))
+  .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+
+type Value = string | number | bigint | null | Uint8Array
+// node:sqlite binds an empty blob as NULL, where D1 keeps it empty: an empty
+// text stands in for it (LENGTH 0, and no bytes when read back).
+const value = (v: unknown): Value =>
+  v instanceof ArrayBuffer ? (v.byteLength ? new Uint8Array(v.slice(0)) : '') : typeof v === 'boolean' ? (v ? 1 : 0) : v === undefined ? null : v as Value
+
+/** Enough of D1 over node:sqlite to run the circle routes. */
+function d1(sql: Sqlite) {
+  const statement = (query: string, args: Value[] = []) => ({
+    bind: (...a: unknown[]) => statement(query, a.map(value)),
+    first: async () => (sql.prepare(query).get(...args) as Record<string, unknown> | undefined) ?? null,
+    all: async () => ({ results: sql.prepare(query).all(...args) }),
+    run: async () => ({ meta: { changes: Number(sql.prepare(query).run(...args).changes) } }),
+  })
+  return {
+    prepare: (query: string) => statement(query),
+    batch: async (list: ReturnType<typeof statement>[]) => {
+      sql.exec('BEGIN')
+      try { const out = []; for (const s of list) out.push(await s.run()); sql.exec('COMMIT'); return out } catch (e) { sql.exec('ROLLBACK'); throw e }
+    },
+  }
+}
+
+/** Enough of an R2 bucket. */
+function r2() {
+  const objects = new Map<string, Uint8Array>()
+  return {
+    objects,
+    put: async (key: string, data: ArrayBuffer) => { objects.set(key, new Uint8Array(data.slice(0))) },
+    get: async (key: string) => {
+      const b = objects.get(key)
+      return b ? { arrayBuffer: async () => b.slice().buffer } : null
+    },
+    delete: async (keys: string | string[]) => { for (const k of [keys].flat()) objects.delete(k) },
+    list: async ({ prefix }: { prefix: string }) => ({ objects: [...objects.keys()].filter(k => k.startsWith(prefix)).map(key => ({ key })), truncated: false }),
+  }
+}
+
+const CIRCLE = 'circle-test-1', ITEM = 'item-test-01', TOKEN = 'token-of-member-one'
+let sql: Sqlite, bucket: ReturnType<typeof r2>, env: Env, waits: Promise<unknown>[]
+
+async function call(method: string, path: string, body?: BodyInit) {
+  const ctx = { waitUntil: (p: Promise<unknown>) => { waits.push(p) }, passThroughOnException() {} }
+  const res = await worker.fetch(new Request(`https://sync.test${path}`, { method, body, headers: { Authorization: `Bearer ${TOKEN}` } }), env, ctx as unknown as ExecutionContext)
+  await Promise.all(waits.splice(0))
+  return res
+}
+const chunk = (n: number, size: number) => call('PUT', `/circles/${CIRCLE}/items/${ITEM}/${n}`, new Uint8Array(size).fill(7))
+const row = (n: number) => sql.prepare('SELECT size, LENGTH(data) AS len FROM circle_chunks WHERE circle_id = ? AND item = ? AND n = ?').get(CIRCLE, ITEM, n)
+const key = (n: number) => `circle-audio/${CIRCLE}/${ITEM}/${n}`
+
+beforeEach(async () => {
+  sql = new DatabaseSync(':memory:', { enableForeignKeyConstraints: false })
+  const dir = new URL('../migrations/', here)
+  for (const f of readdirSync(dir).filter(f => f.endsWith('.sql')).sort()) sql.exec(readFileSync(new URL(f, dir), 'utf8'))
+  bucket = r2()
+  waits = []
+  env = { DB: d1(sql), AUDIO: bucket, ORIGINS: '', RP_ID: 'sync.test', RP_NAME: 'test', EMAIL_FROM: '' } as unknown as Env
+  const now = Date.now()
+  sql.prepare('INSERT INTO users (id, created) VALUES (?, ?)').run('u1', now)
+  sql.prepare('INSERT INTO sessions (token_hash, user_id, created, expires) VALUES (?, ?, ?, ?)')
+    .run(await sha256(TOKEN), 'u1', now, now + 86_400_000)
+  sql.prepare('INSERT INTO circles (id, name, created) VALUES (?, ?, ?)').run(CIRCLE, 'sealed-name', now)
+  sql.prepare('INSERT INTO circle_members (circle_id, user_id, mid, wrapped, name, joined) VALUES (?, ?, ?, ?, ?, ?)').run(CIRCLE, 'u1', 'mid1', 'wrapped', 'me', now)
+  // A prayer of two pieces that says it is 20 bytes in all.
+  const made = await call('PUT', `/circles/${CIRCLE}/items/${ITEM}`, JSON.stringify({ body: 'sealed-body', chunks: 2, size: 20 }))
+  expect(made.status).toBe(200)
+})
+
+describe('circle prayer audio in R2', () => {
+  it('keeps a piece that fits, in R2, with its size on the row', async () => {
+    expect((await chunk(0, 10)).status).toBe(200)
+    expect(row(0)).toEqual({ size: 10, len: 0 })
+    expect(bucket.objects.get(key(0))?.byteLength).toBe(10)
+    const heard = await call('GET', `/circles/${CIRCLE}/items/${ITEM}/0`)
+    expect((await heard.arrayBuffer()).byteLength).toBe(10)
+  })
+
+  it('a replacement too big for the declared size leaves nothing of itself in R2', async () => {
+    expect((await chunk(0, 10)).status).toBe(200)
+    expect((await chunk(0, 5000)).status).toBe(413)
+    // Neither the oversized bytes nor a row standing for them stay.
+    expect(bucket.objects.has(key(0))).toBe(false)
+    expect(row(0)).toBeUndefined()
+    expect((await call('GET', `/circles/${CIRCLE}/items/${ITEM}/0`)).status).toBe(404)
+    // Sent again at its right size, the piece is whole again.
+    expect((await chunk(0, 10)).status).toBe(200)
+    expect(bucket.objects.get(key(0))?.byteLength).toBe(10)
+    expect(row(0)).toEqual({ size: 10, len: 0 })
+  })
+
+  it('total R2 bytes never pass the declared size, however often too-big pieces are sent', async () => {
+    expect((await chunk(0, 10)).status).toBe(200)
+    expect((await chunk(1, 10)).status).toBe(200)
+    for (let i = 0; i < 5; i++) {
+      expect((await chunk(0, 1_000_000)).status).toBe(413)
+      expect((await chunk(1, 1_000_000)).status).toBe(413)
+      expect((await chunk(0, 10)).status).toBe(200)
+    }
+    const stored = [...bucket.objects.values()].reduce((s, b) => s + b.byteLength, 0)
+    expect(stored).toBeLessThanOrEqual(20)
+  })
+
+  it('a too-big first piece is not kept either', async () => {
+    expect((await chunk(0, 5000)).status).toBe(413)
+    expect(bucket.objects.size).toBe(0)
+    expect(row(0)).toBeUndefined()
+  })
+
+  it('a piece still held in the database keeps its bytes when a too-big one is refused', async () => {
+    sql.prepare('INSERT INTO circle_chunks (circle_id, item, n, data, size) VALUES (?, ?, ?, ?, NULL)').run(CIRCLE, ITEM, 0, new Uint8Array(10).fill(3))
+    expect((await chunk(0, 5000)).status).toBe(413)
+    expect(bucket.objects.has(key(0))).toBe(false)
+    const heard = new Uint8Array(await (await call('GET', `/circles/${CIRCLE}/items/${ITEM}/0`)).arrayBuffer())
+    expect(heard.byteLength).toBe(10)
+    expect(heard[0]).toBe(3)
+  })
+})
