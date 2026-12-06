@@ -37,6 +37,14 @@ export function useUpdate() {
 }
 
 const controlled = () => !!navigator.serviceWorker?.controller
+// The version this page was started by. Right after an update the page can
+// be told, a moment late, that this very version has finished starting up
+// (Safari does that), which reads like news of another new version: the app
+// would switch a second time, to the version it already runs.
+const startedBy = typeof navigator !== 'undefined' ? navigator.serviceWorker?.controller ?? null : null
+/** Whether a version that just started up is newer than this page: one is
+ *  waiting, or it took over from the one that started this page. */
+const newerThanPage = () => !reg || !!reg.waiting || !startedBy || navigator.serviceWorker?.controller !== startedBy
 
 /** Called once the service worker is registered: notice a new version
  *  waiting now or arriving later. (On the very first visit there is nothing
@@ -224,6 +232,7 @@ export function busy(now = Date.now(), d: Pick<Document, 'querySelector' | 'acti
  *  shows for a minute first, and then it waits for a quiet moment. */
 export function newVersionReady() {
   if (state === 'ready') return
+  if (!fresh && !newerThanPage()) return
   // You just asked for it: switch now.
   if (state === 'checking') { set('ready'); return applyUpdate() }
   readyAt = Date.now()
@@ -265,16 +274,24 @@ export function applyUpdate(after = 0) {
   const cover = () => document.documentElement.classList.add('updating')
   if (after > 0) setTimeout(cover, after)
   else cover()
-  try { sessionStorage.setItem('plain-bible:arriving', '1') } catch { /* it only comes down */ }
+  try {
+    sessionStorage.setItem('plain-bible:arriving', '1')
+    // The page that comes back is just opened too: it mustn't switch again.
+    sessionStorage.setItem(TRIED, String(Date.now()))
+  } catch { /* it only comes down */ }
   const covered = Date.now() + after + (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320)
   // Never pull the page away before the sheet is all the way down.
   const leave = (go: () => void) => setTimeout(go, Math.max(0, covered - Date.now()))
   const waiting = reg?.waiting
   if (waiting && navigator.serviceWorker) {
     // The waiting version takes over, then the page reloads onto it.
-    navigator.serviceWorker.addEventListener('controllerchange', () => leave(() => location.reload()), { once: true })
+    // Only one reload: once the new version has taken over, the page waits
+    // for it to finish starting up (that can take a few seconds on a phone),
+    // and reloading again then would start the whole wait over.
+    let tookOver = false
+    navigator.serviceWorker.addEventListener('controllerchange', () => { tookOver = true; leave(() => location.reload()) }, { once: true })
     waiting.postMessage({ type: 'SKIP_WAITING' })
-    setTimeout(() => location.reload(), 3000 + after)
+    setTimeout(() => { if (!tookOver) location.reload() }, 3000 + after)
   } else if (fresh) {
     // No service worker: an address no cache has seen brings the new page.
     const u = new URL(location.href)
