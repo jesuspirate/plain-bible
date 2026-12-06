@@ -291,8 +291,17 @@ export function Study({ start, pageId, bring: brought, onClose }: {
   const topVerse = () => {
     const box = versesBox.current
     if (!box) return
-    const top = box.getBoundingClientRect().top
-    for (const el of box.querySelectorAll<HTMLElement>('[data-v]')) if (el.getBoundingClientRect().bottom > top + 4) return +el.dataset.v!
+    // The first verse that starts on screen; a verse whose end peeks in at
+    // the top doesn't count, unless the next one starts too far down.
+    const r = box.getBoundingClientRect()
+    let seen: number | undefined
+    for (const el of box.querySelectorAll<HTMLElement>('[data-v]')) {
+      const e = el.getBoundingClientRect()
+      if (e.bottom <= r.top + 4) continue
+      if (e.top >= r.top - 10) return e.top > r.top + r.height / 2 && seen ? seen : +el.dataset.v!
+      seen = +el.dataset.v!
+    }
+    return seen
   }
   /** `glow` false: just go there (back through the history), nothing lit. */
   const setPlace = (p: Place, verse?: number, upTo?: number, glow = true) => {
