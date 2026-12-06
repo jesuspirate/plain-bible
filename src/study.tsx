@@ -17,7 +17,8 @@ import {
 } from './lib/study'
 import { syncStudy } from './lib/studySync'
 import { hlVars, markKey } from './lib/marks'
-import { CheckIcon, CloseIcon, SearchIcon, TrashIcon } from './icons'
+import { CheckIcon, CloseIcon, HistoryIcon, SearchIcon, TrashIcon } from './icons'
+import { loadTrail, previous, STUDY_TRAIL, touch, Trail, visit, Visit } from './lib/history'
 import { recentVersions, rememberVersion, VerseText, VersionPicker } from './ui'
 import { call, searchText } from './searchClient'
 import type { PageResponse, PageVerse, SearchResponse } from './search.worker'
@@ -284,10 +285,26 @@ export function Study({ start, pageId, bring: brought, onClose }: {
   const scrollTo = useRef<number>()
   const [moved, setMoved] = useState(0)
   useEffect(() => { data.bible(version).then(setBible).catch(() => {}) }, [version])
-  const setPlace = (p: Place, verse?: number, upTo?: number) => {
+  /** Study mode's own reading history: where you are and the places you jumped from. */
+  const [trail, setTrail] = useState<Trail>(() => visit({ ...place, verse: 1 }, loadTrail(STUDY_TRAIL), Date.now(), STUDY_TRAIL))
+  /** The first verse still showing at the top of the Bible side. */
+  const topVerse = () => {
+    const box = versesBox.current
+    if (!box) return
+    const top = box.getBoundingClientRect().top
+    for (const el of box.querySelectorAll<HTMLElement>('[data-v]')) if (el.getBoundingClientRect().bottom > top + 4) return +el.dataset.v!
+  }
+  /** `glow` false: just go there (back through the history), nothing lit. */
+  const setPlace = (p: Place, verse?: number, upTo?: number, glow = true) => {
+    if (p.book !== place.book || p.chapter !== place.chapter) {
+      let tr = loadTrail(STUDY_TRAIL)
+      const v = topVerse()
+      if (v) tr = touch({ ...place, verse: v }, tr, STUDY_TRAIL)
+      setTrail(visit({ ...p, verse: verse ?? 1 }, tr, Date.now(), STUDY_TRAIL))
+    }
     scrollTo.current = verse
     setMoved(m => m + 1)
-    setLit(verse ? Array.from({ length: Math.max(1, (upTo ?? verse) - verse + 1) }, (_, i) => verse + i) : [])
+    setLit(verse && glow ? Array.from({ length: Math.max(1, (upTo ?? verse) - verse + 1) }, (_, i) => verse + i) : [])
     setPicked([])
     setPlaceState(p)
     if (cur.current && cur.current.at !== placeKey(p) && !isEmpty(cur.current)) change({ at: placeKey(p) })
@@ -645,6 +662,16 @@ export function Study({ start, pageId, bring: brought, onClose }: {
         : <Switch key="switch" version={version} place={place} />}
     </div>
   )
+  /** Back to where you were before the last jump; hold for the last 3 places. */
+  const historyBtn = (
+    <StudyHistory places={previous(trail).filter(p => p.book !== place.book || p.chapter !== place.chapter)} bible={bible}
+      onGo={p => {
+        if (found) leaveSearch()
+        setBrowse(false); setGoing(false); setPicked([])
+        if (!wide) setMode('bible')
+        setPlace({ book: p.book, chapter: p.chapter }, p.verse, undefined, false)
+      }} />
+  )
   const undoBtn = (
     <button class="st-round soft" disabled={!canUndo || listing} onMouseDown={e => e.preventDefault()} onClick={undo} aria-label={t('Undo')} title={t('Undo')}><UndoIcon /></button>
   )
@@ -745,6 +772,7 @@ export function Study({ start, pageId, bring: brought, onClose }: {
           aria-label={t('Your pages')} title={t('Your pages')}><PagesIcon /></button>
         {wide && <div class="st-edit" role="toolbar" aria-label={t('Notes')}>{undoBtn}{editTools}</div>}
         {searchBox}
+        {historyBtn}
         {wide && <span class="st-saved" aria-live="polite">{saved ? <><CheckIcon size={18} /> {t('Saved')}</> : ' '}</span>}
         {canFull && wide && <button class="st-round soft" onClick={toggleFull} aria-label={full ? t('Leave full screen') : t('Full screen')} title={full ? t('Leave full screen') : t('Full screen')}>
           <FullIcon out={full} /></button>}
@@ -825,6 +853,61 @@ function Switch({ version, place }: { version: string; place: Place }) {
       </div>}
       {all && <VersionPicker title={t('Bible versions')} selected={[version]} startAll onClose={() => setAllOpen(false)}
         onChange={ids => { if (ids[0]) choose(ids[0]); setAllOpen(false) }} />}
+    </div>
+  )
+}
+
+const placeName = (p: Visit) => formatRef({ book: p.book, chapter: p.chapter, verse: p.verse > 1 ? p.verse : undefined })
+
+/** Study mode's history button, the same as the reader's: one tap goes back
+ *  to the place before the last jump (a second tap comes back again), a hold
+ *  or right-click shows the last 3 places with a line of each. */
+function StudyHistory({ places, bible, onGo }: { places: Visit[]; bible?: Bible; onGo: (p: Visit) => void }) {
+  const [peek, setPeek] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  const hold = useRef<{ timer: number; fired: boolean }>()
+  const first = places[0]
+  const line = (p: Visit) => { const raw = bible?.books[p.book]?.[p.chapter - 1]?.[p.verse - 1]; return raw ? plain(raw) : '' }
+  const goTo = (p: Visit) => { setPeek(false); onGo(p) }
+  useEffect(() => {
+    if (!peek) return
+    const away = (e: Event) => {
+      if (box.current?.contains(e.target as Node)) return
+      setPeek(false)
+      const stop = (c: Event) => { c.stopPropagation(); c.preventDefault() }
+      addEventListener('click', stop, { capture: true, once: true })
+      setTimeout(() => removeEventListener('click', stop, { capture: true }), 600)
+    }
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setPeek(false) } }
+    const timer = setTimeout(() => setPeek(false), 8000)
+    addEventListener('pointerdown', away); addEventListener('keydown', esc, true)
+    return () => { clearTimeout(timer); removeEventListener('pointerdown', away); removeEventListener('keydown', esc, true) }
+  }, [peek])
+  return (
+    <div class="history st-history" ref={box}>
+      <button class={'st-round soft' + (peek ? ' on' : '') + (first ? '' : ' idle')} aria-expanded={peek}
+        aria-label={first ? t('Back to {place}. Hold for recent places', { place: placeName(first) }) : t('Reading history')}
+        title={first ? t('Back to {place} · hold for more', { place: placeName(first) }) : t('Reading history')}
+        onPointerDown={() => { hold.current = { fired: false, timer: window.setTimeout(() => { hold.current!.fired = true; setPeek(true) }, 450) } }}
+        onPointerUp={() => clearTimeout(hold.current?.timer)} onPointerLeave={() => clearTimeout(hold.current?.timer)} onPointerCancel={() => clearTimeout(hold.current?.timer)}
+        onContextMenu={e => { e.preventDefault(); clearTimeout(hold.current?.timer); setPeek(true) }}
+        onClick={() => { const held = hold.current?.fired; hold.current = undefined; if (held) return; if (first && !peek) goTo(first); else setPeek(p => !p) }}>
+        <HistoryIcon size={24} />
+      </button>
+      {peek && <div class="peek" role="dialog" aria-label={t('Go back')}>
+        {!first ? <p class="peek-empty">{t('When you jump to another passage, the place you left shows here so you can come back with one tap.')}</p> : <>
+          <button class="peek-main" onClick={() => goTo(first)}>
+            <span class="peek-kicker">{t('Back to')}</span>
+            <strong>{placeName(first)}</strong>
+            {line(first) && <span class="peek-line">{line(first)}</span>}
+          </button>
+          {places.slice(1, 3).map(p => (
+            <button class="peek-row" onClick={() => goTo(p)}>
+              <strong>{placeName(p)}</strong>{line(p) && <span class="peek-line one">{line(p)}</span>}
+            </button>
+          ))}
+        </>}
+      </div>}
     </div>
   )
 }

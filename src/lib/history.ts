@@ -14,9 +14,9 @@ const KEY = 'plain-bible:history'
 /** Where you are and the 3 places before it. More than that is clutter. */
 const MAX = 4
 
-export function loadTrail(): Trail {
+export function loadTrail(key = KEY): Trail {
   try {
-    const v = JSON.parse(localStorage.getItem(KEY) || 'null')
+    const v = JSON.parse(localStorage.getItem(key) || 'null')
     // Older versions kept a cursor `i` into a longer list; the place you
     // were on goes last.
     if (v && Array.isArray(v.items) && v.items.length) {
@@ -27,9 +27,9 @@ export function loadTrail(): Trail {
   } catch { /* fall through */ }
   return { items: [] }
 }
-function saveTrail(t: Trail) {
-  try { localStorage.setItem(KEY, JSON.stringify(t)) } catch { /* private mode */ }
-  listeners.forEach(f => f(t))
+function saveTrail(t: Trail, key: string) {
+  try { localStorage.setItem(key, JSON.stringify(t)) } catch { /* private mode */ }
+  if (key === KEY) listeners.forEach(f => f(t))
 }
 
 const listeners = new Set<(t: Trail) => void>()
@@ -45,26 +45,26 @@ export function adjacent(a: Place, b: Place) {
 }
 
 /** Record arriving at a chapter. */
-export function visit(p: Place, trail = loadTrail(), now = Date.now()): Trail {
+export function visit(p: Place, trail = loadTrail(), now = Date.now(), key = KEY): Trail {
   const items = trail.items.slice()
   const cur = items[items.length - 1]
   if (cur && same(cur, p)) return trail
   if (cur && adjacent(cur, p)) {
     items[items.length - 1] = { ...p, t: now }
-    return store({ items })
+    return store({ items }, key)
   }
   // A jump: the place goes last (moved there if it was already listed).
   const next = items.filter(x => !same(x, p))
   next.push({ ...p, t: now })
-  return store({ items: next.slice(-MAX) })
+  return store({ items: next.slice(-MAX) }, key)
 }
 
 /** Keep the verse you're on in the current place up to date. */
-export function touch(p: Place, trail = loadTrail()): Trail {
+export function touch(p: Place, trail = loadTrail(), key = KEY): Trail {
   const items = trail.items.slice(), cur = items[items.length - 1]
   if (!cur || !same(cur, p) || cur.verse === p.verse) return trail
   items[items.length - 1] = { ...cur, verse: p.verse }
-  return store({ items })
+  return store({ items }, key)
 }
 
 /** The places you can go back to, most recent first. */
@@ -72,4 +72,8 @@ export function previous(trail: Trail): Visit[] {
   return trail.items.slice(0, -1).reverse()
 }
 
-function store(t: Trail) { saveTrail(t); return t }
+function store(t: Trail, key: string) { saveTrail(t, key); return t }
+
+/** Study mode keeps its own trail, so jumping around there leaves the
+ *  reader's history button as it was. */
+export const STUDY_TRAIL = 'plain-bible:study-history'

@@ -169,3 +169,7 @@ button.st-quiet-del { color: #b3261e; }
 .st-edit.row { flex: none; padding: 6px 12px; border-bottom: 1px solid var(--line); }
 :root[data-hl='block'] .st-para .st-v.hl, :root[data-hl='block'] .st-v.hl .st-vbtn { background: color-mix(in srgb, var(--hl) var(--hl-mix), transparent); }
 .st-v .vn { display: inline-block; } /* the picked verse's underline stays under its words */
+/* The history button: the reader's clock, round like the other study buttons. */
+.st-history { flex: none; }
+.st-history .st-round.idle { color: var(--muted); }
+.st-history .peek { top: calc(env(safe-area-inset-top) + 66px); z-index: 60; }
