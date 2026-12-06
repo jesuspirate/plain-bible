@@ -772,7 +772,7 @@ export function Study({ start, pageId, bring: brought, onClose }: {
           aria-label={t('Your pages')} title={t('Your pages')}><PagesIcon /></button>
         {wide && <div class="st-edit" role="toolbar" aria-label={t('Notes')}>{undoBtn}{editTools}</div>}
         {searchBox}
-        {historyBtn}
+        {wide && historyBtn}
         {wide && <span class="st-saved" aria-live="polite">{saved ? <><CheckIcon size={18} /> {t('Saved')}</> : ' '}</span>}
         {canFull && wide && <button class="st-round soft" onClick={toggleFull} aria-label={full ? t('Leave full screen') : t('Full screen')} title={full ? t('Leave full screen') : t('Full screen')}>
           <FullIcon out={full} /></button>}
@@ -784,7 +784,8 @@ export function Study({ start, pageId, bring: brought, onClose }: {
           {([['bible', t('Bible')], ['notes', t('Notes')]] as [Mode, string][]).map(([m, label]) =>
             <button role="tab" aria-selected={mode === m} class={mode === m ? 'on' : ''} onClick={() => m === 'notes' ? toNotes() : setMode(m)}>{label}</button>)}
         </div>
-        <span class="st-gap" />
+        {/* On a phone the top bar is full: the history button sits across from Bible | Notes. */}
+        {historyBtn}
       </div>}
       {!wide && mode === 'notes' && !listing && <div class="st-edit row" role="toolbar" aria-label={t('Notes')}>{undoBtn}{editTools}</div>}
       {wide

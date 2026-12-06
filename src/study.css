@@ -173,3 +173,4 @@ button.st-quiet-del { color: #b3261e; }
 .st-history { flex: none; }
 .st-history .st-round.idle { color: var(--muted); }
 .st-history .peek { top: calc(env(safe-area-inset-top) + 66px); z-index: 60; }
+.st-sub .st-history .peek { top: calc(env(safe-area-inset-top) + 124px); }
