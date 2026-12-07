@@ -38,6 +38,31 @@ export function useSelectedWord(within: () => HTMLElement | null | undefined): {
 /** The big glass button offered over the page while one word is selected. */
 export function DefinePill({ word, onDefine }: { word: string; onDefine: () => void }) {
   const leave = useLeave()
+  // Letting the word go. Esc does it, and so does a click anywhere else. A
+  // browser drops a selection only on a click over words that can be
+  // selected: the margins of the open book, the bars and the space around
+  // them can't be, so there Safari (and Chrome) kept the word and its
+  // button, with no way out but a click on other words.
+  useEffect(() => {
+    const drop = () => getSelection()?.removeAllRanges()
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return
+      e.stopPropagation(); drop()
+    }
+    const down = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return
+      const el = e.target as Element | null
+      if (!el?.closest || el.closest('.define-pill')) return
+      // Over words that can be selected (the chosen word too) the browser
+      // decides by itself.
+      const cs = getComputedStyle(el) as CSSStyleDeclaration & { webkitUserSelect?: string }
+      if ((cs.webkitUserSelect || cs.userSelect) !== 'none') return
+      drop()
+    }
+    document.addEventListener('keydown', key, true)
+    document.addEventListener('pointerdown', down, true)
+    return () => { document.removeEventListener('keydown', key, true); document.removeEventListener('pointerdown', down, true) }
+  }, [])
   return (
     <button ref={leave} class="define-pill" onClick={onDefine}
       // Keep the word selected while the button is pressed.
