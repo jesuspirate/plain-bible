@@ -168,9 +168,21 @@ export const useApp = () => useContext(AppContext)
 /** Open the prayer overlay over whatever is on screen: to pray, or on
  *  Circles (and one circle), which have their own button but open there. */
 export const PRAY_EVENT = 'plain-bible:pray'
-export type PrayAt = { circles: true; circle?: { id: string; name: string } }
+export type PrayAt = { circles?: true; circle?: { id: string; name: string }
+  /** Your prayers, as they were left (back from picking a prayer's verses). */
+  list?: PrayersSpot }
+/** Where Your prayers were when a prayer's verses were picked on the page:
+ *  the same list, folded the same way, with that prayer open. */
+export type PrayersSpot = { prayer: string; view: 'all' | 'fav' | 'topics'; topic?: string; find: string; dayOpen: Record<string, boolean>; unfolded: string[] }
 export const openPrayer = (at?: PrayAt) => window.dispatchEvent(new CustomEvent(PRAY_EVENT, { detail: at }))
 export const openCircles = (circle?: { id: string; name: string }) => openPrayer({ circles: true, circle })
+/** Back to one post in a circle after picking its verses on the page: it
+ *  comes into view, with its edit open again if it was being edited. */
+export type CircleSpot = { circle: string; item: string; edit?: { note: string; verses: PrayerVerse[] } }
+let circleBack: CircleSpot | undefined
+export const backToCircle = (c: { id: string; name: string }, spot: Omit<CircleSpot, 'circle'>) => { circleBack = { ...spot, circle: c.id }; openCircles(c) }
+/** Asked once by the circle as it opens. */
+export const takeCircleBack = (id: string) => { const b = circleBack?.circle === id ? circleBack : undefined; circleBack = undefined; return b }
 /** The 🙏 on the iPhone Home Screen widget (#/pray): the prayer screen opens
  *  already listening, with no second tap. */
 let listenNow = false
@@ -310,7 +322,12 @@ export type VersePick = { prayer?: string; verses: PrayerVerse[]; from: PrayerVe
   /** something you shared in a circle (a request or a prayer): Done changes
    *  its verses there (`body`: what it holds now, maybe with new words) and
    *  goes back to the circle */
-  circle?: { id: string; name: string; item: string; body: unknown }
+  circle?: { id: string; name: string; item: string; body: unknown
+    /** from its open edit (a request): Done goes back to the edit, with
+     *  these verses and the words typed so far, still to be saved */
+    edit?: string }
+  /** from Your prayers: Done or Cancel opens them again, as they were */
+  back?: PrayersSpot
   /** started from the share card: Done or Cancel opens it again for this prayer */
   share?: boolean }
 let picking: VersePick | undefined

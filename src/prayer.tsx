@@ -13,7 +13,7 @@ import { plain } from './lib/text'
 import { lengthMs, playable } from './lib/mp4'
 import { audioUrl, dropAudioUrl } from './lib/audioUrl'
 import { Circle, circlesWithAll, loadShared, SHARED_EVENT, SharedIn } from './lib/prayerShared'
-import { go, canShareInCircles as inCircles, openCircles, openSettings, parseHash, pickVerses, PrayAt, PRAY_EVENT, readPath, prayHere, MARK_HERE, shareWithCircle, takePrayNow, useApp, verseToPrayOver, takePrayFor, type PrayFor, ASK_PRAYED, setPrayedNow, setPrayingOver } from './state'
+import { go, canShareInCircles as inCircles, openCircles, openSettings, parseHash, pickVerses, PrayAt, type PrayersSpot, PRAY_EVENT, readPath, prayHere, MARK_HERE, shareWithCircle, takePrayNow, useApp, verseToPrayOver, takePrayFor, type PrayFor, ASK_PRAYED, setPrayedNow, setPrayingOver } from './state'
 import { pauseListening, readingAt } from './listen'
 import { BackIcon, CircleIcon, CloseIcon, PauseIcon } from './icons'
 import { allSpots, keepSpot, playParts, spotOf, tapPlayer, type PartsPlayer } from './lib/parts'
@@ -50,7 +50,7 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
   // Why the last pause happened.
   const [pausedBy, setPausedBy] = useState<Cut>('lock')
   // Praying, Your prayers, or Circles (opened from its own button beside 🙏).
-  const [view, setView] = useState<'pray' | 'list' | 'circles' | 'world'>(at ? 'circles' : 'pray')
+  const [view, setView] = useState<'pray' | 'list' | 'circles' | 'world'>(at?.list ? 'list' : at ? 'circles' : 'pray')
   // Prayers around the world (src/world.tsx): the lit countries, kept on this
   // device, and the map's code, loaded only when there's a country to show.
   const [lit, setLit] = useState(() => savedWorld()?.c ?? [])
@@ -62,7 +62,7 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
       import('./world').then(m => alive.current && setWorld(() => m), () => {})
     })
   }, [])
-  useEffect(() => { if (at) setView('circles') }, [at])
+  useEffect(() => { if (at) setView(at.list ? 'list' : 'circles') }, [at])
   const [note, setNote] = useState('')
   // The microphone was refused: in some phones' own browsers it never can be.
   const [chrome, setChrome] = useState<string>()
@@ -341,7 +341,7 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
   const read = (v: PrayerVerse) => { onClose(); go(readPath(version, v.book, v.chapter, v.verses[0])) }
   // Add a verse: the prayer steps aside, and the verses you tap on the page,
   // in any chapter or book, are added to it, until Done.
-  const pickFor = (verses: PrayerVerse[], prayer?: string) => { pickVerses({ prayer, verses, from: verses }); onClose() }
+  const pickFor = (verses: PrayerVerse[], prayer?: string, back?: PrayersSpot) => { pickVerses({ prayer, verses, from: verses, back }); onClose() }
   const busy = phase === 'recording' || phase === 'paused' || phase === 'asking'
   // Never update the app by itself in the middle of a prayer.
   useEffect(() => { holdUpdate('prayer', busy); return () => holdUpdate('prayer', false) }, [busy])
@@ -497,7 +497,7 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
           </div>
         </div>
       ) : view === 'world' && world ? <world.WorldCard lit={lit} onBack={() => setView('pray')} />
-        : view === 'list' ? <PrayerList list={list} onChange={refresh} onClose={onClose} onRead={read} onPick={pickFor} />
+        : view === 'list' ? <PrayerList list={list} onChange={refresh} onClose={onClose} onRead={read} onPick={pickFor} back={at?.list} />
         : <CirclesCard at={at} onClose={onClose} />}
       <div class="pray-foot">
         {view === 'list'
@@ -557,8 +557,10 @@ function CirclesCard({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
   )
 }
 
-function PrayerList({ list, onChange, onClose, onRead, onPick }: {
-  list?: PrayerInfo[]; onChange: () => void; onClose: () => void; onRead: (v: PrayerVerse) => void; onPick: (verses: PrayerVerse[], prayer: string) => void
+function PrayerList({ list, onChange, onClose, onRead, onPick, back }: {
+  list?: PrayerInfo[]; onChange: () => void; onClose: () => void; onRead: (v: PrayerVerse) => void; onPick: (verses: PrayerVerse[], prayer: string, back: PrayersSpot) => void
+  /** Back from picking a prayer's verses on the page: as they were, on that prayer. */
+  back?: PrayersSpot
 }) {
   const [playing, setPlaying] = useState<string>()
   // Play all: the prayers shown, one after the other.
@@ -689,13 +691,27 @@ function PrayerList({ list, onChange, onClose, onRead, onPick }: {
   // Recent: this month by day, earlier months folded. Favorites, or anything
   // typed in the find box: one plain list, each prayer with its date.
   // Topics: each topic in use as one row, and the answered prayers; a tap opens it.
-  const [view, setView] = useState<'all' | 'fav' | 'topics'>('all')
-  const [topic, setTopic] = useState<string>()
-  const [find, setFind] = useState('')
-  const [open, setOpen] = useState<string>()
-  const [unfolded, setUnfolded] = useState<string[]>([])
+  const [view, setView] = useState<'all' | 'fav' | 'topics'>(back?.view ?? 'all')
+  const [topic, setTopic] = useState<string | undefined>(back?.topic)
+  const [find, setFind] = useState(back?.find ?? '')
+  const [open, setOpen] = useState<string | undefined>(back?.prayer)
+  const [unfolded, setUnfolded] = useState<string[]>(back?.unfolded ?? [])
   // Days opened or folded by hand; the rest follow the rule (the latest open).
-  const [dayOpen, setDayOpen] = useState<Record<string, boolean>>({})
+  const [dayOpen, setDayOpen] = useState<Record<string, boolean>>(back?.dayOpen ?? {})
+  // Back from picking its verses: that prayer comes into view, lit a moment.
+  const [lit, setLit] = useState(back?.prayer)
+  useEffect(() => {
+    if (!lit || !list) return
+    // The card scrolls, never the page behind it.
+    const row = document.getElementById(`pray-${lit}`), el = box.current
+    if (row && el) {
+      // Below the card's own title bar, which stays on top.
+      const r = row.getBoundingClientRect(), b = el.getBoundingClientRect(), head = el.querySelector('.pray-head')?.getBoundingClientRect().height ?? 0
+      el.scrollTop += r.top - b.top - head - Math.max(16, (b.height - head - r.height) / 2)
+    }
+    const timer = setTimeout(() => setLit(undefined), 2400)
+    return () => clearTimeout(timer)
+  }, [!!list])
   // Naming a prayer, or choosing its topic, inside its open row.
   // `topics`: the prayer's topics as tapped, shown at once while they're saved.
   const [edit, setEdit] = useState<{ id: string; what: 'name' | 'topic'; text: string; topics?: string[] }>()
@@ -765,7 +781,7 @@ function PrayerList({ list, onChange, onClose, onRead, onPick }: {
   const glide = useRef(() => audio.current?.ctl?.at() ?? 0).current
   const total = (ps: PrayerInfo[]) => longDuration(ps.reduce((n, p) => n + p.ms, 0))
   const row = (p: PrayerInfo, dated = flat) => (
-    <li id={`pray-${p.id}`} class={'pray-row' + (playing === p.id ? ' on' : '') + (open === p.id ? ' open' : '')}>
+    <li id={`pray-${p.id}`} class={'pray-row' + (playing === p.id ? ' on' : '') + (open === p.id ? ' open' : '') + (lit === p.id ? ' back-lit' : '')}>
       <button class="pray-play" aria-label={playing === p.id && !paused ? t('Pause') : t('Play prayer from {when}', { when: when(p.at) })} onClick={() => play(p)}>
         {playing === p.id && !paused ? <PauseIcon size={24} /> : <PlayIcon />}
       </button>
@@ -837,7 +853,7 @@ function PrayerList({ list, onChange, onClose, onRead, onPick }: {
           <span>{p.answered ? t('Answered') : t('Mark answered')}</span>
         </button>
         {/* Thought of a verse later, or tapped the wrong one? Tap verses on the page to add or take them off. */}
-        <button class="pray-act" onClick={() => { release(); onPick(versesOf(p), p.id) }}>
+        <button class="pray-act" onClick={() => { release(); onPick(versesOf(p), p.id, { prayer: p.id, view, topic, find, dayOpen, unfolded }) }}>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
           <span>{versesOf(p).length ? t('Change verses') : t('Add a verse')}</span>
         </button>

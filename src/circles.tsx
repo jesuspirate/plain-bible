@@ -27,7 +27,7 @@ import { AskApproval } from './approve'
 import { startOver } from './lib/prayerSync'
 import { markKey, newNoteId, notesCovering, setNote, tidy } from './lib/marks'
 import { canShare, copyText } from './lib/native'
-import { ASK_PRAYED, go, openCircles, openSettings, pickVerses, prayFor, prayedNowFor, readPath, Route, ShareRequest, useApp } from './state'
+import { ASK_PRAYED, go, openCircles, openSettings, pickVerses, prayFor, takeCircleBack, type CircleSpot, prayedNowFor, readPath, Route, ShareRequest, useApp } from './state'
 import { hasNews, leadNews, leadSeen, markSeen, seenAt, useCircleNews } from './lib/circleNews'
 import { byDay, dayOf } from './lib/circleDays'
 import { BackIcon, BellIcon, BookIcon, BookmarkIcon, CircleIcon, CloseIcon, NoteIcon, PauseIcon, PlayIcon, ReturnIcon } from './icons'
@@ -709,6 +709,8 @@ function Join({ id, secret, door = false }: { id: string; secret: string; door?:
 // What each circle held when last seen, so one opens with it already in place
 // (see warmFeed) instead of as a bare title that fills in a moment later.
 const lastFeed = new Map<string, Feed>()
+/** How many days each circle showed, for coming back to a post further down. */
+const lastLimit = new Map<string, number>()
 export const warmFeed = (id: string) => lastFeed.has(id) ? Promise.resolve() : keptFeed(id).then(f => { if (f) lastFeed.set(id, f) })
 
 function CircleView({ id }: { id: string }) {
@@ -726,8 +728,11 @@ function CircleView({ id }: { id: string }) {
   // Let in with a code: look every few seconds (for two minutes at most)
   // until their phone finishes joining, so they show up here on their own.
   const [joining, setJoining] = useState<{ was: number; until: number }>()
-  const [page, setPage] = useState<'shared' | 'requests' | 'newcomers' | 'people'>()
-  const [limit, setLimit] = useState(PAGE)
+  // Back from picking a post's verses on the page: that post, in view.
+  const [back] = useState(() => takeCircleBack(id))
+  const [page, setPage] = useState<'shared' | 'requests' | 'newcomers' | 'people' | undefined>(back ? 'shared' : undefined)
+  const [limit, setShowing] = useState(() => back ? lastLimit.get(id) ?? PAGE : PAGE)
+  const setLimit = (f: (n: number) => number) => setShowing(n => { const m = f(n); lastLimit.set(id, m); return m })
   // Days opened or folded by hand; the rest follow the rule (the latest open).
   const [dayOpen, setDayOpen] = useState<Record<number, boolean>>({})
   // What came in since you last looked shows first, marked, until you next
@@ -814,7 +819,7 @@ function CircleView({ id }: { id: string }) {
     {waiting.length > 0 && (
       <section class="c-day c-day-new c-waiting">
         <h3 class="c-day-name">{t('Ready for your prayer')}</h3>
-        <ol class="c-feed">{waiting.map(item => <Item circle={id} item={item} mine={false} me={feed.me} nameOf={nameOf} fav={fav} onChange={load} news={news!.get(item.id)} others={askedOf(feed, item).others} earlier={earlierAsks(feed, item)} circleName={info?.name} />)}</ol>
+        <ol class="c-feed">{waiting.map(item => <Item circle={id} item={item} mine={false} me={feed.me} nameOf={nameOf} fav={fav} onChange={load} news={news!.get(item.id)} others={askedOf(feed, item).others} earlier={earlierAsks(feed, item)} circleName={info?.name} back={back?.item === item.id ? back : undefined} />)}</ol>
       </section>
     )}
     {!feed.items.length && <p class="muted c-empty">{guest ? t('Nothing shared yet. When {name} shares a verse or a prayer, it shows here.', { name: leader })
@@ -822,7 +827,7 @@ function CircleView({ id }: { id: string }) {
     {/* Each day is one row, as in Your prayers, and a tap opens or folds
         it. What's new is always open; with nothing new, the latest day is. */}
     {days.map((d, i) => {
-      const isOpen = d.day === 'new' || (dayOpen[d.day] ?? (i === 0))
+      const isOpen = d.day === 'new' || (dayOpen[d.day] ?? (i === 0 || (!!back && d.items.some(x => x.id === back.item))))
       const by = [...new Set(d.items.map(x => x.by))].map(nameOf).join(', ')
       return (
         <section class={'c-day' + (d.day === 'new' ? ' c-day-new' : '')}>
@@ -835,7 +840,7 @@ function CircleView({ id }: { id: string }) {
           )}
           {isOpen && (
             <ol class="c-feed">
-              {d.items.map(item => <Item circle={id} item={item} mine={item.by === feed.me} me={feed.me} nameOf={nameOf} fav={fav} onChange={load} news={news!.get(item.id)} door={door} others={item.body.k === 'ask' ? askedOf(feed, item).others : undefined} earlier={earlierAsks(feed, item)} circleName={info?.name} />)}
+              {d.items.map(item => <Item circle={id} item={item} mine={item.by === feed.me} me={feed.me} nameOf={nameOf} fav={fav} onChange={load} news={news!.get(item.id)} door={door} others={item.body.k === 'ask' ? askedOf(feed, item).others : undefined} earlier={earlierAsks(feed, item)} circleName={info?.name} back={back?.item === item.id ? back : undefined} />)}
             </ol>
           )}
         </section>
@@ -1077,7 +1082,7 @@ function StreakBoard({ circle, name, feed, onChange }: { circle: string; name?: 
   )
 }
 
-function Item({ circle, item, mine, me, nameOf, fav, onChange, news, door, others, circleName, earlier = [] }: {
+function Item({ circle, item, mine, me, nameOf, fav, onChange, news, door, others, circleName, earlier = [], back }: {
   circle: string; item: FeedItem; mine: boolean; me: string; nameOf: (mid: string) => string; fav: string; onChange: () => void
   /** a prayer request: everyone it waits on (all but the one who asked) */
   others?: string[]
@@ -1088,8 +1093,26 @@ function Item({ circle, item, mine, me, nameOf, fav, onChange, news, door, other
   news?: News
   /** an Open door circle: 🙏 shows as a count, and only its leader writes back */
   door?: Door
+  /** back from picking its verses on the page: it comes into view, lit a moment */
+  back?: CircleSpot
 }) {
   const { marks, setMarks, settings } = useApp()
+  const here = useRef<HTMLLIElement>(null)
+  const [lit, setLit] = useState(!!back)
+  useEffect(() => {
+    if (!back) return
+    // Once the circle card has opened; the card scrolls, never the page behind it.
+    const go = setTimeout(() => {
+      const el = here.current, box = el?.closest('.pray-list')
+      if (!el) return
+      if (!box) return el.scrollIntoView({ block: 'center' })
+      // Below the card's own title bar, which stays on top.
+      const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(), head = box.querySelector('.pray-head')?.getBoundingClientRect().height ?? 0
+      box.scrollTop += r.top - b.top - head - Math.max(16, (b.height - head - r.height) / 2)
+    }, 350)
+    const off = setTimeout(() => setLit(false), 2800)
+    return () => { clearTimeout(go); clearTimeout(off) }
+  }, [])
   const b = item.body
   // Your own 🙏 and reactions show the moment you tap; the circle catches up.
   const [tapped, setTapped] = useState<{ prayed?: boolean; reacts?: Reaction[]; answered?: number }>({})
@@ -1195,9 +1218,10 @@ function Item({ circle, item, mine, me, nameOf, fav, onChange, news, door, other
   const isNew = (m: string) => !!(news?.amens.has(m) || news?.reacts.has(m))
   // Your own request or prayer: its words (a request) and verses can change.
   // Verses are picked on the page, as for Your prayers, then back here.
-  const [editing, setEditing] = useState<{ note: string; verses: PrayerVerse[] }>()
-  const pickFor = (body: Shared, verses: PrayerVerse[]) => {
-    pickVerses({ verses, from: verses, circle: { id: circle, name: circleName ?? '', item: item.id, body } })
+  // Back from picking them: the edit is open again, as it was, with the verses picked.
+  const [editing, setEditing] = useState<{ note: string; verses: PrayerVerse[] } | undefined>(back?.edit)
+  const pickFor = (body: Shared, verses: PrayerVerse[], edit?: string) => {
+    pickVerses({ verses, from: verses, circle: { id: circle, name: circleName ?? '', item: item.id, body, edit } })
     nav.away()
   }
   const saveEdit = () => editing && act(async () => {
@@ -1209,7 +1233,7 @@ function Item({ circle, item, mine, me, nameOf, fav, onChange, news, door, other
   const praying = door ? (door.prayed[item.id] ?? 0) - +item.amens.includes(me) + +prayed : 0
   const guest = !!door && door.lead !== me
   return (
-    <li class={'c-item c-kind-' + b.k + (news ? ' c-new' : '') + ((door ? praying : who.length) ? ' c-reacted' : '')}>
+    <li ref={here} class={'c-item c-kind-' + b.k + (news ? ' c-new' : '') + ((door ? praying : who.length) ? ' c-reacted' : '') + (lit ? ' back-lit' : '')}>
       {door && praying > 0 && (
         <ul class="c-on-top" aria-label={t('Reactions')}>
           <li class={'c-pill' + (news?.amens.size ? ' new' : '')} aria-label={tn(praying, '{n} praying', '{n} praying')}>
@@ -1250,7 +1274,7 @@ function Item({ circle, item, mine, me, nameOf, fav, onChange, news, door, other
           {/* The verses as chips, and + Add a verse right after them on the same line. */}
           <ul class="c-edit-verses">{editing.verses.map(v => (
             <li><span>{verseLabel(v)}</span><button class="c-edit-x" aria-label={t('Remove')} onClick={() => setEditing({ ...editing, verses: editing.verses.filter(x => x !== v) })}><CloseIcon size={18} /></button></li>
-          ))}<li class="c-edit-add-at"><button class="c-btn c-edit-add" onClick={() => pickFor({ ...b, note: editing.note.trim() || b.note }, editing.verses)}>+ {t('Add a verse')}</button></li></ul>
+          ))}<li class="c-edit-add-at"><button class="c-btn c-edit-add" onClick={() => pickFor({ ...b, note: editing.note.trim() || b.note }, editing.verses, editing.note)}>+ {t('Add a verse')}</button></li></ul>
           <div class="c-row c-two">
             <button class="c-btn" onClick={() => setEditing(undefined)}>{t('Cancel')}</button>
             <button class="c-btn primary" disabled={busy || !editing.note.trim()} onClick={saveEdit}>{busy ? t('Sending…') : t('Save')}</button>
