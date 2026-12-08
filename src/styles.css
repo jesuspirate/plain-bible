@@ -38,6 +38,11 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(
 html, body, header.top, main, .sb { -webkit-user-select: none; user-select: none; cursor: default; }
 :where(main > *, #app > :not(header, main, .sb)) { -webkit-user-select: text; user-select: text; cursor: auto; }
 :where(input, textarea, [contenteditable]) { -webkit-user-select: text; user-select: text; }
+/* Layers that cover the whole screen (prayer, tour, Home Screen card, scrims)
+   are frame too: as #app children the rule above made them text, so the iPad
+   app on a Mac found "words" anywhere over them and the pointer flicked to the
+   text cursor (prayer screen, 12-07). Their own fields and links stay as set. */
+.pray, .tour, .hs, .hold-catch, .sb-scrim, .settings-scrim, .move-ask, .ghost-dim { -webkit-user-select: none; user-select: none; cursor: default; }
 a { color: var(--accent); }
 button, select, input { font: inherit; color: inherit; }
 button, select {
