@@ -1652,16 +1652,16 @@ function SelectionBar({ book, chapter, verses, versions, bibles, onClose, onNote
   // Mac share sheet's Copy pasted the text and the link as two pieces, and
   // showed only the reference and the site, as if one verse went out.
   // With the verse picture sent (below), the share link, whose card shows it.
-  // On a phone, Other apps sends the verse as a picture too (Instagram,
-  // Messages, Save Image…), through the phone's share sheet.
+  // On a phone, Other apps sends the verse as a picture (Instagram,
+  // Messages, Save Image…), through the phone's share sheet: the picture
+  // ALONE. With the link added, Messages sent two bubbles, the link's card
+  // and the picture, the same verse twice (12-07); the picture already says
+  // myquietbible.com. Facebook, X and WhatsApp still get the link with its
+  // verse-picture card (above them in the Share card).
   const shareOut = () => {
     const to = cardPicture ? cardTo : link
     tally('sh')
-    if (picture) {
-      let o: ShareData = { files: [picture.file], text: `${ref} (${version})\n${to}` }
-      try { if (!navigator.canShare?.(o)) o = { files: [picture.file] } } catch { o = { files: [picture.file] } }
-      return navigator.share(o).catch(() => {})
-    }
+    if (picture) return navigator.share({ files: [picture.file] }).catch(() => {})
     return canShare ? share({ text: `${quote}\n${to}` }) : copy(to)
   }
 
