@@ -89,6 +89,9 @@ async function run(): Promise<boolean> {
       // Someone saved it again meanwhile: keep both, send once more.
       const theirs = await fetchPage(page.id)
       if (theirs) { page = bothChanged(page, { ...theirs, t: Math.max(theirs.t, sent) }); changed = true }
+      // Deleted elsewhere while words were still waiting here to be sent:
+      // the writing wins, as it does the other way round.
+      else if (r?.gone) { page = { ...page, t: Math.max(Date.now(), sent + 1) }; await studyPages.put(page, true) }
       sent = await send(page)
     }
     if (sent !== 'ok') {
@@ -100,7 +103,7 @@ async function run(): Promise<boolean> {
     // Typed on while it was being sent: send the rest next time.
     const now = await studyPages.get(page.id)
     if (page.gone) { if (now?.gone) await studyPages.forget(page.id) }
-    else if (!now || now.t === here.t) await studyPages.put({ ...page, st: page.t }, page === here)
+    else if (!now || now.t === here.t || now.t === page.t) await studyPages.put({ ...page, st: page.t }, page === here)
     // Typed on while it was being sent: the account has what was sent, and
     // the next sync puts that together with what was typed since.
   }

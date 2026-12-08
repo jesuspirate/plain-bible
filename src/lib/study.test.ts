@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bothChanged, carryNotes, fromSealed, insertAt, isEmpty, matches, newPage, newWords, pageFor, passageKey, passageTitle, quote, toSealed, StudyPage } from './study'
+import { bothChanged, carryNotes, deleted, fromSealed, insertAt, isEmpty, matches, newPage, newWords, pageFor, passageKey, passageTitle, quote, toSealed, StudyPage } from './study'
 
 const page = (o: Partial<StudyPage>): StudyPage => ({ id: 'abc123', title: '', text: '', c: 1, t: 1, ...o })
 
@@ -23,6 +23,17 @@ describe('study pages', () => {
     expect(matches(p, 'ne nouveau')).toBe(true)
     expect(matches(p, 'nicodeme jour')).toBe(false)
     expect(matches(p, '  ')).toBe(true)
+  })
+
+  it('never writes back a page that was deleted while it was open', () => {
+    // Deleted here: the device holds the deletion mark.
+    expect(deleted(page({ st: 5 }), page({ gone: true, t: 9 }))).toBe(true)
+    expect(deleted(page({}), page({ gone: true, t: 9 }))).toBe(true)
+    // The deletion was sent and the mark dropped: a page that had synced and is no longer kept.
+    expect(deleted(page({ st: 5 }), undefined)).toBe(true)
+    // A new page not saved yet, and a page still kept, are written as usual.
+    expect(deleted(page({}), undefined)).toBe(false)
+    expect(deleted(page({ st: 5 }), page({ t: 5, st: 5 }))).toBe(false)
   })
 
   it('knows an empty page', () => {

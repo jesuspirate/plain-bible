@@ -12,7 +12,7 @@ import { formatRef, parseRef } from './lib/refs'
 import { plain } from './lib/text'
 import { findMentions, Mention } from './lib/notelinks'
 import {
-  dropDraft, insertAt, isEmpty, keepDraft, linesOf, ListKind, matches, newPage, nextMark, quote, recoverDraft, STUDY_EVENT, StudyPage, studyPages,
+  deleted, dropDraft, insertAt, isEmpty, keepDraft, linesOf, ListKind, matches, newPage, nextMark, quote, recoverDraft, STUDY_EVENT, StudyPage, studyPages,
   toggleList, pageName, pageTime, passageKey, pageFor, carryNotes, runsOf, passageTitle,
 } from './lib/study'
 import { syncStudy } from './lib/studySync'
@@ -94,6 +94,8 @@ export function Study({ start, pageId, bring: brought, onClose }: {
     if (!p) return
     const kept = await studyPages.get(p.id).catch(() => undefined)
     if (isEmpty(p) && !kept) { setSaved(true); return }
+    // Deleted meanwhile: never write it back (that brought it back to life).
+    if (deleted(p, kept)) { dropDraft(p.id); setSaved(true); return }
     if (!kept || kept.t !== p.t || kept.title !== p.title || kept.text !== p.text || kept.at !== p.at) {
       await studyPages.put({ ...kept, ...p, st: kept?.st, earlier: kept?.earlier ?? p.earlier }, true)
     }
