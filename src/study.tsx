@@ -13,7 +13,7 @@ import { plain } from './lib/text'
 import { findMentions, Mention } from './lib/notelinks'
 import {
   dropDraft, insertAt, isEmpty, keepDraft, linesOf, ListKind, matches, newPage, nextMark, quote, recoverDraft, STUDY_EVENT, StudyPage, studyPages,
-  toggleList, pageName, pageTime,
+  toggleList, pageName, pageTime, passageKey, pageFor, newWords, runsOf, passageTitle,
 } from './lib/study'
 import { syncStudy } from './lib/studySync'
 import { hlVars, markKey } from './lib/marks'
@@ -54,12 +54,6 @@ function useWide() {
   return wide
 }
 
-/** Verses as runs of neighbours: [[3,4,5],[8]]. */
-const runsOf = (vs: number[]) => [...vs].sort((a, b) => a - b).reduce<number[][]>((out, v) => {
-  const last = out[out.length - 1]
-  if (last && v === last[last.length - 1] + 1) last.push(v); else if (!last || v !== last[last.length - 1]) out.push([v])
-  return out
-}, [])
 const runRef = (p: Place, r: number[]) => formatRef({ book: p.book, chapter: p.chapter, verse: r[0], ...(r.length > 1 ? { verseEnd: r[r.length - 1] } : {}) })
 /** Verses as they go into a page: each run of neighbours one quote, with where it's from. */
 const quotesOf = (p: Place, vs: number[], verses: string[], lang?: string) =>
@@ -67,8 +61,10 @@ const quotesOf = (p: Place, vs: number[], verses: string[], lang?: string) =>
 
 export function Study({ start, pageId, bring: brought, onClose }: {
   start?: Place; pageId?: string
-  /** Verses picked in the Bible (held Note, or Study these verses): they start a new page. */
-  bring?: { verses: number[] }
+  /** Verses picked in the Bible (held Note, or Open in Study mode), with the
+   *  words of their quick notes: they reopen the page they started before,
+   *  or start a new one. */
+  bring?: { verses: number[]; notes?: string[] }
   onClose: () => void
 }) {
   const { settings, data, byId, marks } = useApp()
@@ -174,6 +170,38 @@ export function Study({ start, pageId, bring: brought, onClose }: {
   const loadAll = () => { studyPages.list().then(setAll).catch(() => {}) }
   useEffect(() => { addEventListener(STUDY_EVENT, loadAll); return () => removeEventListener(STUDY_EVENT, loadAll) }, [])
 
+  /** A new page's words: the verses, then the quick notes, then room to write. */
+  const fresh = (at: Place, sorted: number[], vs: string[], notes: string[]) =>
+    quotesOf(at, sorted, vs, info?.lang) + '\n' + (notes.length ? '\n' + notes.join('\n\n') + '\n' : '')
+  /** Verses sent again reopened their page: it says so, with a way to start
+   *  a new page instead, until you write in it. */
+  const [again, setAgain] = useState<{ before: StudyPage }>()
+  const bringing = useRef<{ start: Place; verses: number[]; text: string[]; notes: string[] }>()
+  const startOver = async () => {
+    const b = bringing.current, a = again
+    setAgain(undefined)
+    if (!b || !a) return
+    // The old page goes back to how it was before the notes were added.
+    const now = cur.current
+    if (now && now.id === a.before.id && now.text !== a.before.text) {
+      await within(studyPages.put({ ...a.before, t: Math.max(Date.now(), now.t + 1) }, true)).catch(() => {})
+      dropDraft(now.id)
+    }
+    const title = passageTitle(b.start.book, b.start.chapter, b.verses)
+    const p: StudyPage = { ...newPage(placeKey(b.start)), title, v: passageKey(b.start.book, b.start.chapter, b.verses), text: fresh(b.start, b.verses, b.text, b.notes), ...(b.notes.length ? { nn: b.notes } : {}) }
+    // Sending these verses again opens the newest of their pages: this one.
+    cur.current = p
+    setPage(p)
+    caret.current = p.text.length
+    hist.current = { id: p.id, past: [], at: 0 }
+    setCanUndo(false)
+    keepDraft(p)
+    await within(studyPages.put(p, true)).then(() => dropDraft(p.id)).catch(() => {})
+    setSaved(true)
+    soonSync()
+    loadAll()
+  }
+
   // Open: put back anything only the safety copy had, then your pages first
   // (a page opened from Saved opens straight away; with no pages yet, a new one).
   useEffect(() => {
@@ -184,28 +212,44 @@ export function Study({ start, pageId, bring: brought, onClose }: {
       if (!live) return
       setAll(list)
       const chosen = pageId ? list.find(p => p.id === pageId) : undefined
-      // Verses brought from the Bible: a new page with them in it, named
-      // after them and kept at once, the cursor under them, ready to write.
+      // Verses brought from the Bible: the page they started before, the
+      // new words of their quick notes added at its end; or a new page with
+      // the verses and notes in it, named after them. Kept at once, the
+      // cursor at the end, ready to write.
       const from = brought?.verses.length && start ? await data.bible(version).catch(() => undefined) : undefined
       const vs = from && start ? from.books[start.book]?.[start.chapter - 1] : undefined
       if (!live) return
       if (vs && start && brought) {
-        const fresh = newPage(placeKey(start))
-        const text = quotesOf(start, brought.verses, vs, info?.lang) + '\n'
-        const title = runsOf(brought.verses).map(r => runRef(start, r)).join(', ')
-        const p = { ...fresh, title, text }
+        const sorted = [...brought.verses].sort((a, b) => a - b)
+        const notes = (brought.notes ?? []).map(n => n.trim()).filter(Boolean)
+        const key = passageKey(start.book, start.chapter, sorted)
+        const title = passageTitle(start.book, start.chapter, sorted)
+        const old = pageFor(list, key, title, placeKey(start))
+        let p: StudyPage
+        if (old) {
+          const add = notes.map(n => newWords(n, old)).filter(Boolean)
+          const text = add.length ? old.text.replace(/\s*$/, '') + '\n\n' + add.join('\n\n') + '\n' : old.text
+          const changed = add.length > 0 || old.v !== key || (notes.length > 0 && notes.join('\n') !== (old.nn ?? []).join('\n'))
+          p = changed ? { ...old, text, v: key, ...(notes.length ? { nn: notes } : {}), t: Math.max(Date.now(), old.t + 1) } : old
+          setAgain({ before: old })
+        } else {
+          p = { ...newPage(placeKey(start)), title, v: key, text: fresh(start, sorted, vs, notes), ...(notes.length ? { nn: notes } : {}) }
+          setAgain(undefined)
+        }
         cur.current = p
         setPage(p)
-        setAll([...list, p])
-        caret.current = text.length
+        setAll([...list.filter(x => x.id !== p.id), p])
+        caret.current = p.text.length
         hist.current = { id: p.id, past: [], at: 0 }
         setCanUndo(false)
-        keepDraft(p)
-        await within(studyPages.put(p, true)).then(() => dropDraft(p.id)).catch(() => {})
-        if (!live) return
+        if (p !== old) {
+          keepDraft(p)
+          await within(studyPages.put(p, true)).then(() => dropDraft(p.id)).catch(() => {})
+          if (!live) return
+          soonSync()
+        }
         setSaved(true)
-        soonSync()
-        const sorted = [...brought.verses].sort((a, b) => a - b)
+        bringing.current = { start, verses: sorted, text: vs, notes }
         scrollTo.current = sorted[0]
         setMoved(m => m + 1)
         setLit(sorted)
@@ -757,12 +801,16 @@ export function Study({ start, pageId, bring: brought, onClose }: {
             const e = page.earlier!
             change({ title: e.title, text: e.text, earlier: { title: page.title, text: page.text, t: page.t } })
           }} onDrop={() => change({ earlier: undefined })} />}
+          {again && again.before.id === page.id && <div class="st-again" role="status">
+            <span>{t('Your page from {day}', { day: day(page.c) })}</span>
+            <button class="link" onClick={startOver}>{t('Start a new page instead')}</button>
+          </div>}
           <input class="st-title" value={page.title} placeholder={name} enterKeyHint="next"
             onInput={e => change({ title: (e.target as HTMLInputElement).value })}
             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); area.current?.focus() } }} />
           <p class="st-meta">{page.title ? `${day(page.c)} · ${pageTime(page.c, locale())}` : ' '}</p>
           <AutoArea ref={area} value={page.text} placeholder={t('Write here. Tap a verse to bring it in.')}
-            onInput={v => change({ text: v })} onCaret={c => { caret.current = c }} onFocus={on => { typing.current = on }} onSel={onSel} />
+            onInput={v => { setAgain(undefined); change({ text: v }) }} onCaret={c => { caret.current = c }} onFocus={on => { typing.current = on }} onSel={onSel} />
           {mentions.length > 0 && <div class="st-links">
             <p class="st-kicker">{t('Passages in this page')}</p>
             <div class="st-chips">
