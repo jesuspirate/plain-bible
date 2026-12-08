@@ -103,6 +103,21 @@ export function newWords(note: string, page: Pick<StudyPage, 'text' | 'nn'>): st
   return n
 }
 
+/** A page carried into before, with the quick notes' new words at its end.
+ *  A note that only grew, and still ends the page, just goes on there, so a
+ *  sentence finished in the note is finished in the page too. */
+export function carryNotes(page: Pick<StudyPage, 'text' | 'nn'>, notes: string[]): string {
+  let text = page.text
+  for (const note of notes) {
+    const n = note.trim(), body = text.replace(/\s*$/, '')
+    const grew = (page.nn ?? []).map(w => w.trim()).find(w => w && n !== w && n.startsWith(w) && body.endsWith(w))
+    if (grew) { text = body + n.slice(grew.length).replace(/\s*$/, '') + '\n'; continue }
+    const add = newWords(n, { text, nn: page.nn })
+    if (add) text = body + '\n\n' + add + '\n'
+  }
+  return text
+}
+
 /** The same page met on two devices: `mine` changed here and `theirs` was
  *  changed elsewhere since this device last synced it. Nothing is lost:
  *  the newer one stays, and the other is kept as `earlier`. */

@@ -13,7 +13,7 @@ import { plain } from './lib/text'
 import { findMentions, Mention } from './lib/notelinks'
 import {
   dropDraft, insertAt, isEmpty, keepDraft, linesOf, ListKind, matches, newPage, nextMark, quote, recoverDraft, STUDY_EVENT, StudyPage, studyPages,
-  toggleList, pageName, pageTime, passageKey, pageFor, newWords, runsOf, passageTitle,
+  toggleList, pageName, pageTime, passageKey, pageFor, carryNotes, runsOf, passageTitle,
 } from './lib/study'
 import { syncStudy } from './lib/studySync'
 import { hlVars, markKey } from './lib/marks'
@@ -227,9 +227,8 @@ export function Study({ start, pageId, bring: brought, onClose }: {
         const old = pageFor(list, key, title, placeKey(start))
         let p: StudyPage
         if (old) {
-          const add = notes.map(n => newWords(n, old)).filter(Boolean)
-          const text = add.length ? old.text.replace(/\s*$/, '') + '\n\n' + add.join('\n\n') + '\n' : old.text
-          const changed = add.length > 0 || old.v !== key || (notes.length > 0 && notes.join('\n') !== (old.nn ?? []).join('\n'))
+          const text = carryNotes(old, notes)
+          const changed = text !== old.text || old.v !== key || (notes.length > 0 && notes.join('\n') !== (old.nn ?? []).join('\n'))
           p = changed ? { ...old, text, v: key, ...(notes.length ? { nn: notes } : {}), t: Math.max(Date.now(), old.t + 1) } : old
           setAgain({ before: old })
         } else {

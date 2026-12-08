@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bothChanged, fromSealed, insertAt, isEmpty, matches, newPage, newWords, pageFor, passageKey, passageTitle, quote, toSealed, StudyPage } from './study'
+import { bothChanged, carryNotes, fromSealed, insertAt, isEmpty, matches, newPage, newWords, pageFor, passageKey, passageTitle, quote, toSealed, StudyPage } from './study'
 
 const page = (o: Partial<StudyPage>): StudyPage => ({ id: 'abc123', title: '', text: '', c: 1, t: 1, ...o })
 
@@ -116,6 +116,12 @@ describe('pages started from verses', () => {
     expect(newWords('Bad things', page({ text: 'I erased it', nn: ['Bad things'] }))).toBe('')
     expect(newWords('Something else', page({ text: 'old', nn: ['Bad things'] }))).toBe('Something else')
     expect(newWords('  ', page({}))).toBe('')
+  })
+  it('a note that grew goes on where it ended the page', () => {
+    expect(carryNotes(page({ text: 'q\n\nIt seems\n', nn: ['It seems'] }), ['It seems jealousy grows.'])).toBe('q\n\nIt seems jealousy grows.\n')
+    expect(carryNotes(page({ text: 'q\n\nIt seems\nmine', nn: ['It seems'] }), ['It seems jealousy grows.'])).toBe('q\n\nIt seems\nmine\n\njealousy grows.\n')
+    expect(carryNotes(page({ text: 'q\n', nn: [] }), ['a', 'b'])).toBe('q\n\na\n\nb\n')
+    expect(carryNotes(page({ text: 'q\n\na\n', nn: ['a'] }), ['a'])).toBe('q\n\na\n')
   })
   it('the verses travel with the page', () => {
     const p = page({ t: 4, v: 'Gen.37:3,4', nn: ['hi'] })
