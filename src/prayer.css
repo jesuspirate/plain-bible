@@ -256,3 +256,9 @@ button.pray-btn.danger-quiet { background: var(--surface); border: 1.5px solid #
 .world-note { margin: 0 6px 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 15px; line-height: 1.5; }
 .world-tick { display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 0 8px; font-size: 17px; }
 .world-tick input { width: 26px; height: 26px; flex: none; accent-color: var(--accent); }
+
+/* Back from picking verses on the page: the prayer or post you were changing
+   glows a moment, so your eyes land on it. */
+.pray-list li.back-lit { animation: back-lit 2.4s ease-out; }
+@keyframes back-lit { 0%, 35% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 3px transparent; } }
+@media (prefers-reduced-motion: reduce) { .pray-list li.back-lit { animation: none; box-shadow: 0 0 0 3px var(--accent); } }

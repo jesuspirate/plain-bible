@@ -9,7 +9,7 @@ import { touch as touchTrail } from './lib/history'
 import { chapterNotes, LinkedNote, linkNotes, NoteLinks, related } from './lib/notelinks'
 import { plain } from './lib/text'
 import { canShare, copyText, holdTap, share, shareLink } from './lib/native'
-import { go, parseHash, prayHere, MARK_HERE, setPrayHere, canShareInCircles as inCircles, openCircles, openSearch, PICK_EVENT, pickVerses, READ_HERE_EVENT, VERSE_BAR_EVENT, prayOver, versePick, readPath, Route, sharedPath, shareWithCircle, useApp, versesPicked, versesUnpicked, prayingOver, PRAYING_EVENT, openStudy } from './state'
+import { go, parseHash, prayHere, MARK_HERE, setPrayHere, canShareInCircles as inCircles, openPrayer, backToCircle, openSearch, PICK_EVENT, pickVerses, READ_HERE_EVENT, VERSE_BAR_EVENT, prayOver, versePick, readPath, Route, sharedPath, shareWithCircle, useApp, versesPicked, versesUnpicked, prayingOver, PRAYING_EVENT, openStudy } from './state'
 import { TURN_EVENT, watchReading } from './lib/streaks'
 import { toggleVerse, verseLabel } from './lib/prayerVerses'
 import { LexiconSheet, Sheet, VerseText } from './ui'
@@ -505,10 +505,12 @@ export function Reader({ route }: { route: Route }) {
     // Shared in a circle: changed there, for everyone, then back to it.
     if (p.circle) {
       const c = p.circle
+      // From its open edit: back to it, to be saved there.
+      if (c.edit !== undefined) return backToCircle(c, { item: c.item, edit: { note: c.edit, verses: p.verses } })
       const m = await import('./lib/circles')
       const body = m.cleanShared(c.body)
       if (body) await m.editShared(c.id, c.item, m.withVerses(body, p.verses)).catch(e => setTied((e as Error).message))
-      return openCircles({ id: c.id, name: c.name })
+      return backToCircle(c, { item: c.item })
     }
     // The prayer about to be prayed opens again, with them.
     if (!p.prayer) return prayOver(...p.verses)
@@ -518,6 +520,8 @@ export function Reader({ route }: { route: Route }) {
     prayers.tie(prayer, p.verses).then(() => {
       // From the share card: back to it, now with these verses (it shows them itself).
       if (p.share) shareWithCircle({ prayer })
+      // From Your prayers: back to them, as they were, on this prayer.
+      else if (p.back) openPrayer({ list: p.back })
       else setTied(p.verses.length ? t('Your prayer is tied to {verse}.', { verse: p.verses.map(verseLabel).join(', ') }) : t('Your prayer has no verses now.'))
       import('./lib/prayerSync').then(m => m.syncPrayers()).catch(() => {})
       // Already shared in circles: copies that still had the verses of
@@ -533,8 +537,9 @@ export function Reader({ route }: { route: Route }) {
   const pickCancel = () => {
     const p = picking
     pickVerses(undefined)
-    if (p?.circle) openCircles({ id: p.circle.id, name: p.circle.name })
+    if (p?.circle) backToCircle(p.circle, { item: p.circle.item, edit: p.circle.edit !== undefined ? { note: p.circle.edit, verses: p.from } : undefined })
     else if (p?.share && p.prayer) shareWithCircle({ prayer: p.prayer })
+    else if (p?.back) openPrayer({ list: p.back })
     else if (p && !p.prayer) prayOver(...p.from)
   }
 
