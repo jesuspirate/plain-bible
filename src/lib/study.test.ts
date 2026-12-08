@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bothChanged, fromSealed, insertAt, isEmpty, matches, newPage, quote, toSealed, StudyPage } from './study'
+import { bothChanged, carryNotes, fromSealed, insertAt, isEmpty, matches, newPage, newWords, pageFor, passageKey, passageTitle, quote, toSealed, StudyPage } from './study'
 
 const page = (o: Partial<StudyPage>): StudyPage => ({ id: 'abc123', title: '', text: '', c: 1, t: 1, ...o })
 
@@ -94,5 +94,38 @@ describe('page names', () => {
     expect(pageName(a, [a, c], 'en-US')).toBe('Monday, November 30')
     expect(pageName(a, [a, b, c], 'en-US')).toBe('Monday, November 30 · 9:05 AM')
     expect(pageName(a, [a, { ...b, gone: true as const }], 'en-US')).toBe('Monday, November 30')
+  })
+})
+
+describe('pages started from verses', () => {
+  it('knows the verses, in any order', () => {
+    expect(passageKey('Gen', 37, [4, 3])).toBe('Gen.37:3,4')
+    expect(passageTitle('Gen', 37, [6, 3, 4])).toBe(passageTitle('Gen', 37, [3, 4]) + ', ' + passageTitle('Gen', 37, [6]))
+  })
+  it('reopens the newest page for the verses, and old pages by their name', () => {
+    const a = page({ id: 'a', v: 'Gen.37:3,4', t: 5 }), b = page({ id: 'b', v: 'Gen.37:3,4', t: 9 }), gone = page({ id: 'g', v: 'Gen.37:3,4', t: 20, gone: true })
+    expect(pageFor([a, b, gone], 'Gen.37:3,4', 'x', 'Gen.37')?.id).toBe('b')
+    expect(pageFor([a], 'Gen.37:5', 'x', 'Gen.37')).toBeUndefined()
+    const legacy = page({ id: 'l', title: 'Genesis 37:3–4', at: 'Gen.37', t: 3 })
+    expect(pageFor([legacy], 'Gen.37:3,4', 'Genesis 37:3–4', 'Gen.37')?.id).toBe('l')
+    expect(pageFor([legacy, a], 'Gen.37:3,4', 'Genesis 37:3–4', 'Gen.37')?.id).toBe('a')
+  })
+  it('adds only what is new in a quick note', () => {
+    expect(newWords('Bad things happen', page({ text: '« v »\n\nBad things happen\n' }))).toBe('')
+    expect(newWords('Bad things happen. It seems so.', page({ text: '« v »\n\nBad things happen\nmore', nn: ['Bad things happen'] }))).toBe('. It seems so.')
+    expect(newWords('Bad things', page({ text: 'I erased it', nn: ['Bad things'] }))).toBe('')
+    expect(newWords('Something else', page({ text: 'old', nn: ['Bad things'] }))).toBe('Something else')
+    expect(newWords('  ', page({}))).toBe('')
+  })
+  it('a note that grew goes on where it ended the page', () => {
+    expect(carryNotes(page({ text: 'q\n\nIt seems\n', nn: ['It seems'] }), ['It seems jealousy grows.'])).toBe('q\n\nIt seems jealousy grows.\n')
+    expect(carryNotes(page({ text: 'q\n\nIt seems\nmine', nn: ['It seems'] }), ['It seems jealousy grows.'])).toBe('q\n\nIt seems\nmine\n\njealousy grows.\n')
+    expect(carryNotes(page({ text: 'q\n', nn: [] }), ['a', 'b'])).toBe('q\n\na\n\nb\n')
+    expect(carryNotes(page({ text: 'q\n\na\n', nn: ['a'] }), ['a'])).toBe('q\n\na\n')
+  })
+  it('the verses travel with the page', () => {
+    const p = page({ t: 4, v: 'Gen.37:3,4', nn: ['hi'] })
+    expect(fromSealed('abc123', JSON.parse(JSON.stringify(toSealed(p))))).toMatchObject({ v: 'Gen.37:3,4', nn: ['hi'] })
+    expect(fromSealed('abc123', { t: 4, title: '', text: '', v: 'bad key', nn: [1] })?.v).toBeUndefined()
   })
 })

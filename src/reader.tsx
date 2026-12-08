@@ -4,7 +4,7 @@ import { BOOKS, BOOK_INDEX, bookName } from './lib/books'
 import { Bible } from './lib/data'
 import { formatRef, verseRanges } from './lib/refs'
 import { loadPlace, savePlace, savePlaceHere, withoutVerse } from './lib/place'
-import { afterUsing, colorsByUse, FoundNote, hlVars, lastColor, markKey, newNoteId, notesCovering, notesOf, setNote, tidy } from './lib/marks'
+import { afterUsing, colorsByUse, FoundNote, hlVars, Marks, lastColor, markKey, newNoteId, notesCovering, notesOf, setNote, tidy } from './lib/marks'
 import { touch as touchTrail } from './lib/history'
 import { chapterNotes, LinkedNote, linkNotes, NoteLinks, related } from './lib/notelinks'
 import { plain } from './lib/text'
@@ -1504,7 +1504,7 @@ export function Reader({ route }: { route: Route }) {
       {lex && <LexiconSheet num={lex} onClose={() => setLex(undefined)} onSearch={n => { setLex(undefined); go(`search?q=${n}&v=${versions.filter(v => byId.get(v)?.strongs).join(',') || 'KJV'}`) }} />}
       {selected.length > 0 && <SelectionBar book={book} chapter={chapter} verses={selected} versions={versions} bibles={bibles} onClose={() => setSelected([])}
         onNote={vs => { barHeld.current = false; setSelected([]); openNote(vs) }}
-        onStudy={vs => { barHeld.current = false; setSelected([]); openStudy({ book, chapter, verses: vs }) }} onPray={vs => { barHeld.current = false; setSelected([]); prayOver({ book, chapter, verses: vs }) }} />}
+        onStudy={vs => { barHeld.current = false; setSelected([]); openStudy({ book, chapter, verses: vs, notes: exactNotes(marks, book, chapter, vs) }) }} onPray={vs => { barHeld.current = false; setSelected([]); prayOver({ book, chapter, verses: vs }) }} />}
       {picking && (
         <div class="pick-verse" ref={pickLeave} role="region" aria-label={t('Verses for your prayer')}>
           <p class="pick-head"><span aria-hidden="true">{'🙏' + settings.prayTone} </span>{(picking.circle?.body as { k?: string } | undefined)?.k === 'ask' ? t('Tap verses for your prayer request') : t('Tap verses for your prayer')}</p>
@@ -1959,6 +1959,30 @@ function SelectionBar({ book, chapter, verses, versions, bibles, onClose, onNote
   )
 }
 
+/** The words of the notes written on exactly these verses, oldest first:
+ *  what goes with them into Study mode. */
+function exactNotes(marks: Marks, book: string, chapter: number, vs: number[]): string[] {
+  const want = [...vs].sort((a, b) => a - b).join()
+  return vs.length ? notesCovering(marks, book, chapter, Math.min(...vs)).filter(x => [...x.verses].sort((a, b) => a - b).join() === want).map(x => x.n).filter(n => n?.trim()) : []
+}
+
+/** Whether a study page was started from these verses ("Continue in Study
+ *  mode"). Study pages load only to answer it, after the sheet is up. */
+function useStudyPageFor(book: string, chapter: number, vs: number[]) {
+  const [has, setHas] = useState(false)
+  const key = vs.join()
+  useEffect(() => {
+    let live = true
+    import('./lib/study').then(async m => {
+      const sorted = [...vs].sort((a, b) => a - b)
+      const list = await m.studyPages.list()
+      if (live) setHas(!!m.pageFor(list, m.passageKey(book, chapter, sorted), m.passageTitle(book, chapter, sorted), `${book}.${chapter}`))
+    }).catch(() => {})
+    return () => { live = false }
+  }, [book, chapter, key])
+  return has
+}
+
 export interface NotesTarget {
   /** the verses the sheet is about; a new note covers these */
   verses: number[]
@@ -1987,16 +2011,22 @@ export function NotesSheet({ book, chapter, version, bible, verses, start, text,
   })
   const fromList = useRef(!editing)
   const ref = (vs: number[]) => `${bookName(book)} ${chapter}:${verseRanges(vs)}`
-  // Under the verses: take them into Study mode, on a new page of their own.
-  const passage = (vs: number[]) => <>
+  // Under the verses: take them, with the note's words, into Study mode:
+  // on the page they started before, or a new page of their own.
+  const shownVerses = editing?.verses ?? verses
+  const hasPage = useStudyPageFor(book, chapter, shownVerses)
+  const passage = (vs: number[]) => (draft?: string) => <>
     <Passage verses={vs} text={text} dir={dir} />
-    <button class="link note-study" onClick={() => { onClose(); openStudy({ book, chapter, verses: vs }) }}><StudyIcon size={20} /><span>{t('Open in Study mode')}</span></button>
+    <button class="link note-study" onClick={() => {
+      const notes = draft !== undefined ? [draft] : exactNotes(marks, book, chapter, vs)
+      onClose(); openStudy({ book, chapter, verses: vs, notes })
+    }}><StudyIcon size={20} /><span>{hasPage ? t('Continue in Study mode') : t('Open in Study mode')}</span></button>
   </>
   const done = () => fromList.current ? setEditing(undefined) : onClose()
   return (
     <Sheet title={editing ? `${t('Note')} · ${ref(editing.verses)}` : `${list.length > 1 ? t('Notes') : t('Note')} · ${ref(verses)}`} onClose={onClose}>
       {editing ? <NoteEditor key={editing.id} at={editing.key} id={editing.id} verses={editing.verses} passage={passage(editing.verses)} onDone={done} share={share(editing.verses)} /> : <>
-      {passage(verses)}
+      {passage(verses)()}
       <ul class="note-list">
         {list.map(x => (
           <li><button class="note-card" onClick={() => setEditing(x)}>
@@ -2064,7 +2094,10 @@ function Passage({ verses, text, dir }: { verses: number[]; text: (v: number) =>
 
 /** Write, edit or delete one note (on the mark `at`). */
 function NoteEditor({ at: markK, id, verses, passage, onDone, share }: {
-  at: string; id: string; verses: number[]; passage: ComponentChildren; onDone: () => void; share: NoteToShare
+  at: string; id: string; verses: number[]
+  /** The verses, and the way into Study mode taking the words being written. */
+  passage: (draft: string) => ComponentChildren
+  onDone: () => void; share: NoteToShare
 }) {
   const { marks, setMarks } = useApp()
   const initial = marks[markK]?.ns?.[id]?.n ?? ''
@@ -2114,7 +2147,7 @@ function NoteEditor({ at: markK, id, verses, passage, onDone, share }: {
   }, [])
   return (
     <>
-      {passage}
+      {passage(draft)}
       <textarea ref={area} class="note-text" rows={6} placeholder={verses.length > 1 ? t('Write a note on these verses…') : t('Write a note on this verse…')} value={draft}
         onInput={e => setDraft((e.target as HTMLTextAreaElement).value)} />
       <div class="note-actions">

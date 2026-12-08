@@ -220,10 +220,12 @@ export const takeSettingsPage = () => { const p = settingsAt; settingsAt = undef
  *  inside the tap itself, so it's done here, before study mode loads. Not in
  *  the store apps, which already fill the screen. */
 export const STUDY_EVENT = 'plain-bible:study'
-/** Verses taken from the Bible into study mode: they start a new page. */
-export interface StudyBring { book: string; chapter: number; verses: number[] }
+/** Verses taken from the Bible into study mode: they start a new page, or
+ *  reopen the page they started before. `notes`: the quick notes' words on
+ *  those verses, carried into the page. */
+export interface StudyBring { book: string; chapter: number; verses: number[]; notes?: string[] }
 /** Open study mode; with `page`, on that study page (from Saved); with
- *  verses (held Note, or Study these verses), on a new page holding them. */
+ *  verses (held Note, or Open in Study mode), on the page for them. */
 export function openStudy(page?: string | StudyBring) {
   const el = document.documentElement
   const computer = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 860px)').matches

@@ -3,6 +3,7 @@
 // database, apart from highlights and settings, and sync on their own,
 // sealed with the account's prayer key (see studySync). Loaded only when
 // study mode opens, so reading never pays for it.
+import { formatRef } from './refs'
 
 /** One study page. `t` is when it last changed here; `st` is the `t` the
  *  account holds, so a page whose `t` differs still has to be sent. A
@@ -22,10 +23,16 @@ export interface StudyPage {
   gone?: true
   /** the other version, when the page was changed on two devices at once */
   earlier?: { title: string; text: string; t: number }
+  /** The verses the page was started from (Note or picked verses in the
+   *  reader): "Gen.37:3,4". Sending the same verses again reopens it. */
+  v?: string
+  /** The quick notes' words already carried into the page, so sending the
+   *  verses again only adds what's new in them. */
+  nn?: string[]
 }
 
 /** What travels, sealed: the page without its sync state. */
-export type SealedPage = Pick<StudyPage, 'title' | 'text' | 'c' | 't' | 'at'> & { earlier?: StudyPage['earlier'] }
+export type SealedPage = Pick<StudyPage, 'title' | 'text' | 'c' | 't' | 'at' | 'v' | 'nn'> & { earlier?: StudyPage['earlier'] }
 
 export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8)
 
@@ -38,7 +45,7 @@ export const isEmpty = (p: Pick<StudyPage, 'title' | 'text'>) => !p.title.trim()
 
 /** The page as it is sent. */
 export const toSealed = (p: StudyPage): SealedPage =>
-  ({ title: p.title, text: p.text, c: p.c, t: p.t, ...(p.at ? { at: p.at } : {}), ...(p.earlier ? { earlier: p.earlier } : {}) })
+  ({ title: p.title, text: p.text, c: p.c, t: p.t, ...(p.at ? { at: p.at } : {}), ...(p.v ? { v: p.v } : {}), ...(p.nn?.length ? { nn: p.nn } : {}), ...(p.earlier ? { earlier: p.earlier } : {}) })
 
 /** A sealed page as it came back, checked: anything odd in it is dropped. */
 export function fromSealed(id: string, v: unknown): StudyPage | undefined {
@@ -50,9 +57,65 @@ export function fromSealed(id: string, v: unknown): StudyPage | undefined {
   if (!t) return
   const page: StudyPage = { id, title: str(o.title, 300), text: str(o.text, 500_000), c: num(o.c) || t, t }
   if (typeof o.at === 'string' && /^[\w]+\.\d{1,3}$/.test(o.at)) page.at = o.at
+  if (typeof o.v === 'string' && /^\w+\.\d{1,3}:\d{1,3}(,\d{1,3}){0,199}$/.test(o.v)) page.v = o.v
+  if (Array.isArray(o.nn)) { const nn = o.nn.filter((x): x is string => typeof x === 'string').slice(0, 50).map(x => x.slice(0, 50_000)); if (nn.length) page.nn = nn }
   const e = o.earlier as Record<string, unknown> | undefined
   if (e && typeof e === 'object' && num(e.t)) page.earlier = { title: str(e.title, 300), text: str(e.text, 500_000), t: num(e.t) }
   return page
+}
+
+/** The name a page started from verses is given: "Genesis 37:3–4, 6". */
+export const passageTitle = (book: string, chapter: number, verses: number[]) =>
+  runsOf(verses).map(r => formatRef({ book, chapter, verse: r[0], ...(r.length > 1 ? { verseEnd: r[r.length - 1] } : {}) })).join(', ')
+
+/** Verses as runs of neighbours: [[3,4,5],[8]]. */
+export const runsOf = (vs: number[]) => [...vs].sort((a, b) => a - b).reduce<number[][]>((out, v) => {
+  const last = out[out.length - 1]
+  if (last && v === last[last.length - 1] + 1) last.push(v); else if (!last || v !== last[last.length - 1]) out.push([v])
+  return out
+}, [])
+
+/** Verses as a page remembers where it came from: "Gen.37:3,4". */
+export const passageKey = (book: string, chapter: number, verses: number[]) =>
+  `${book}.${chapter}:${[...new Set(verses)].sort((a, b) => a - b).join(',')}`
+
+/** The page already started from these verses, if any: the one changed last.
+ *  Pages from before pages remembered their verses are known by their name
+ *  (the reference, as it was given them) and the chapter they were on. */
+export function pageFor(pages: StudyPage[], key: string, title: string, at: string): StudyPage | undefined {
+  const live = pages.filter(p => !p.gone)
+  const found = live.filter(p => p.v === key)
+  const old = found.length ? found : live.filter(p => !p.v && p.at === at && p.title.trim() === title)
+  return old.sort((a, b) => b.t - a.t)[0]
+}
+
+/** What a quick note adds to a page it was carried into before: nothing when
+ *  its words are already there; only the new end when words were added to
+ *  the note since; else the whole note. */
+export function newWords(note: string, page: Pick<StudyPage, 'text' | 'nn'>): string {
+  const n = note.trim()
+  if (!n || page.text.includes(n)) return ''
+  for (const was of page.nn ?? []) {
+    const w = was.trim()
+    if (w && n === w) return ''
+    if (w && n.startsWith(w) && page.text.includes(w)) return n.slice(w.length).trim()
+  }
+  return n
+}
+
+/** A page carried into before, with the quick notes' new words at its end.
+ *  A note that only grew, and still ends the page, just goes on there, so a
+ *  sentence finished in the note is finished in the page too. */
+export function carryNotes(page: Pick<StudyPage, 'text' | 'nn'>, notes: string[]): string {
+  let text = page.text
+  for (const note of notes) {
+    const n = note.trim(), body = text.replace(/\s*$/, '')
+    const grew = (page.nn ?? []).map(w => w.trim()).find(w => w && n !== w && n.startsWith(w) && body.endsWith(w))
+    if (grew) { text = body + n.slice(grew.length).replace(/\s*$/, '') + '\n'; continue }
+    const add = newWords(n, { text, nn: page.nn })
+    if (add) text = body + '\n\n' + add + '\n'
+  }
+  return text
 }
 
 /** The same page met on two devices: `mine` changed here and `theirs` was
