@@ -233,6 +233,24 @@ export function openStudy(page?: string | StudyBring) {
   window.dispatchEvent(new CustomEvent(STUDY_EVENT, { detail: typeof page === 'string' || (page && typeof page === 'object' && page.verses?.length) ? page : undefined }))
 }
 
+/** From a study page back to the quick note on the verses it started from:
+ *  the reader goes to them and opens their note (the one there is, or a new
+ *  one). Study mode closes itself first. */
+export const QUICK_NOTE_EVENT = 'plain-bible:quick-note'
+let quickNote: StudyBring | undefined
+export function openQuickNote(at: StudyBring & { version: string }) {
+  quickNote = { book: at.book, chapter: at.chapter, verses: at.verses }
+  go(readPath(at.version, at.book, at.chapter, Math.min(...at.verses)))
+  window.dispatchEvent(new Event(QUICK_NOTE_EVENT))
+}
+/** Asked by the reader on the chapter it shows: the verses whose note to open. */
+export function takeQuickNote(book: string, chapter: number): number[] | undefined {
+  const q = quickNote
+  if (!q || q.book !== book || q.chapter !== chapter) return
+  quickNote = undefined
+  return q.verses
+}
+
 /** Open search (the bar at the bottom, or the round button in its place)
  *  with the keyboard up, as a tap on it does: from a tap on the chapter's
  *  title, or a pull down from the top of the chapter. Call it inside the

@@ -114,6 +114,7 @@ html.studying, html.studying body { overflow: hidden; }
   border-radius: 12px; background: var(--chip, rgba(0,0,0,.05)); color: var(--muted); font: 500 15px var(--sans);
 }
 .st-again .link { min-height: 46px; padding: 0 4px; font: 600 15px var(--sans); }
+.st-quick { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; margin: -6px 0 6px; padding: 0 2px; font: 600 16px var(--sans); }
 .st-meta { margin: 4px 0 14px; color: var(--muted); font: 500 15px var(--sans); min-height: 1em; }
 .st-text {
   all: unset; display: block; width: 100%; box-sizing: border-box; min-height: 40vh; white-space: pre-wrap; overflow-wrap: anywhere;
