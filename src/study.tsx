@@ -4,7 +4,7 @@
 // written in the page open on the Bible side. Loaded only when opened.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { forwardRef } from 'preact/compat'
-import { go as goTo, readPath, useApp, useRoute } from './state'
+import { go as goTo, openQuickNote, readPath, useApp, useRoute } from './state'
 import { t, tn, locale } from './i18n'
 import { Bible } from './lib/data'
 import { BOOKS, bookAbbr, bookName } from './lib/books'
@@ -16,8 +16,8 @@ import {
   toggleList, pageName, pageTime, passageKey, pageFor, carryNotes, runsOf, passageTitle,
 } from './lib/study'
 import { syncStudy } from './lib/studySync'
-import { hlVars, markKey } from './lib/marks'
-import { CheckIcon, CloseIcon, HistoryIcon, SearchIcon, TrashIcon } from './icons'
+import { hlVars, markKey, notesCovering } from './lib/marks'
+import { CheckIcon, CloseIcon, HistoryIcon, NoteIcon, SearchIcon, TrashIcon } from './icons'
 import { loadTrail, previous, STUDY_TRAIL, touch, Trail, visit, Visit } from './lib/history'
 import { recentVersions, rememberVersion, VerseText, VersionPicker } from './ui'
 import { call, searchText } from './searchClient'
@@ -791,6 +791,13 @@ export function Study({ start, pageId, bring: brought, onClose }: {
       aria-label={t('Drag to make either side wider')} onPointerDown={drag as never} onKeyDown={nudge as never}><i /></div>
   )
 
+  // The bridge back: a page started from verses opens their quick note
+  // (or starts one), in the reader, where quick notes live.
+  const from = page?.v?.match(/^(\w+)\.(\d+):([\d,]+)$/)
+  const fromAt = from ? { book: from[1], chapter: +from[2], verses: from[3].split(',').map(Number) } : undefined
+  const hasNote = !!fromAt && notesCovering(marks, fromAt.book, fromAt.chapter, fromAt.verses[0])
+    .some(x => [...x.verses].sort((a, b) => a - b).join() === fromAt.verses.join() && x.n?.trim())
+  const toQuickNote = async () => { if (!fromAt) return; await close(); openQuickNote({ ...fromAt, version }) }
   const name = page ? pageName(page, all.some(p => p.id === page.id) ? all : [...all, page], locale()) : ''
   const pagePane = (
     <section class="st-side" ref={side} dir={wide ? undefined : uiDir} aria-label={t('Notes')} aria-hidden={!wide && mode !== 'notes'} inert={!wide && mode !== 'notes'}>
@@ -804,6 +811,7 @@ export function Study({ start, pageId, bring: brought, onClose }: {
             <span>{t('Your page from {day}', { day: day(page.c) })}</span>
             <button class="link" onClick={startOver}>{t('Start a new page instead')}</button>
           </div>}
+          {fromAt && <button class="link st-quick" onClick={toQuickNote}><NoteIcon size={20} /><span>{hasNote ? t('Open the quick note') : t('Write a quick note')}</span></button>}
           <input class="st-title" value={page.title} placeholder={name} enterKeyHint="next"
             onInput={e => change({ title: (e.target as HTMLInputElement).value })}
             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); area.current?.focus() } }} />

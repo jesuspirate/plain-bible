@@ -9,7 +9,7 @@ import { touch as touchTrail } from './lib/history'
 import { chapterNotes, LinkedNote, linkNotes, NoteLinks, related } from './lib/notelinks'
 import { plain } from './lib/text'
 import { canShare, copyText, holdTap, share, shareLink } from './lib/native'
-import { go, parseHash, prayHere, MARK_HERE, setPrayHere, canShareInCircles as inCircles, openPrayer, backToCircle, openSearch, PICK_EVENT, pickVerses, READ_HERE_EVENT, VERSE_BAR_EVENT, prayOver, versePick, readPath, Route, sharedPath, shareWithCircle, useApp, versesPicked, versesUnpicked, prayingOver, PRAYING_EVENT, openStudy } from './state'
+import { go, parseHash, prayHere, MARK_HERE, setPrayHere, canShareInCircles as inCircles, openPrayer, backToCircle, openSearch, PICK_EVENT, pickVerses, READ_HERE_EVENT, VERSE_BAR_EVENT, prayOver, versePick, readPath, Route, sharedPath, shareWithCircle, useApp, versesPicked, versesUnpicked, prayingOver, PRAYING_EVENT, openStudy, QUICK_NOTE_EVENT, takeQuickNote } from './state'
 import { TURN_EVENT, watchReading } from './lib/streaks'
 import { toggleVerse, verseLabel } from './lib/prayerVerses'
 import { LexiconSheet, Sheet, VerseText } from './ui'
@@ -757,6 +757,19 @@ export function Reader({ route }: { route: Route }) {
     const same = fromIcon && all.length > 0 && all.every(x => x.verses.join() === all[0].verses.join())
     setNoteFor({ verses: same ? all[0].verses : vs, start: mine.length ? undefined : 'new' })
   }
+  // From a study page: its quick note, straight in when there's just one.
+  useEffect(() => {
+    const check = () => {
+      const vs = takeQuickNote(book, chapter)
+      if (!vs?.length) return
+      const want = [...vs].sort((a, b) => a - b).join()
+      const mine = notesCovering(marks, book, chapter, Math.min(...vs)).filter(x => [...x.verses].sort((a, b) => a - b).join() === want)
+      setNoteFor({ verses: vs, start: mine.length === 1 ? { key: mine[0].key, id: mine[0].id } : mine.length ? undefined : 'new' })
+    }
+    check()
+    addEventListener(QUICK_NOTE_EVENT, check)
+    return () => removeEventListener(QUICK_NOTE_EVENT, check)
+  }, [book, chapter, marks])
   // One tap selects a verse; a quick second tap on it instead highlights it
   // in the color you used last, or takes its highlight off.
   const lastTap = useRef<{ v: number; t: number; before: number[] }>()
