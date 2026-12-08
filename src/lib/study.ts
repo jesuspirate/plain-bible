@@ -43,6 +43,13 @@ export function newPage(at?: string, now = Date.now()): StudyPage {
 /** A page that has nothing in it, which isn't kept. */
 export const isEmpty = (p: Pick<StudyPage, 'title' | 'text'>) => !p.title.trim() && !p.text.trim()
 
+/** The open page was deleted (here, or on another device by sync) and must
+ *  not be written back: the device keeps its deletion mark, or the mark was
+ *  already sent and dropped (the page had synced, `st`, and is no longer
+ *  kept). Writing it again would bring the page back from the dead. */
+export const deleted = (p: Pick<StudyPage, 'st'>, kept: Pick<StudyPage, 'gone'> | undefined) =>
+  !!kept?.gone || (!kept && p.st !== undefined)
+
 /** The page as it is sent. */
 export const toSealed = (p: StudyPage): SealedPage =>
   ({ title: p.title, text: p.text, c: p.c, t: p.t, ...(p.at ? { at: p.at } : {}), ...(p.v ? { v: p.v } : {}), ...(p.nn?.length ? { nn: p.nn } : {}), ...(p.earlier ? { earlier: p.earlier } : {}) })
@@ -255,6 +262,7 @@ export const studyPages = {
   /** Deleted here: kept as a mark, so the deletion reaches your other devices. */
   remove: async (id: string, now = Date.now()) => {
     const p = await studyPages.get(id)
+    dropDraft(id)
     if (!p) return
     await studyPages.put({ id, title: '', text: '', c: p.c, t: Math.max(now, p.t + 1), gone: true, ...(p.st ? { st: p.st } : {}) })
   },
