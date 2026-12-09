@@ -102,14 +102,20 @@ export function exactBook(input: string): string | undefined {
 
 /** Resolve a book name or abbreviation ("1 cor", "Jn", "song of songs") to a book id. */
 export function findBook(input: string): string | undefined {
+  const hits = findBooks(input)
+  return hits.length === 1 ? hits[0] : undefined
+}
+
+/** Every book a name could mean: the exact one, or all whose names start
+ *  with it ("phi" → Philippians and Philemon), in Bible order. */
+export function findBooks(input: string): string[] {
   const k = normName(input)
-  if (!k) return undefined
+  if (!k) return []
   const exact = NAME_MAP.get(k) ?? NAME_MAP.get(k.replace(/ /g, ''))
-  if (exact) return exact
+  if (exact) return [exact]
   // Unambiguous prefix of a full name ("revel", "phili" is ambiguous).
   const compact = k.replace(/ /g, '')
-  if (compact.length < 2) return undefined
+  if (compact.length < 2) return []
   const flat = (n: string) => normName(n).replace(/ /g, '')
-  const hits = BOOKS.filter(b => flat(b.name).startsWith(compact) || flat(bookName(b.id)).startsWith(compact))
-  return hits.length === 1 ? hits[0].id : undefined
+  return BOOKS.filter(b => flat(b.name).startsWith(compact) || flat(bookName(b.id)).startsWith(compact)).map(b => b.id)
 }

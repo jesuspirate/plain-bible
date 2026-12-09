@@ -8,14 +8,15 @@
 import type { ComponentChildren } from 'preact'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { BOOKS, bookAbbr, bookName } from './lib/books'
-import { parseRef, formatRef, Ref, spoken } from './lib/refs'
+import { parseRef, formatRef, Ref, refChoices, spoken } from './lib/refs'
+import { clearRecent, loadRecent, rememberSearch } from './lib/recentSearch'
 import { plain } from './lib/text'
 import { call } from './searchClient'
 import type { PageResponse, PageVerse, SearchResponse } from './search.worker'
 import { go, inCircles, openCircles, openPrayer, readHere, readPath, SEARCH_EVENT, TONES, trips, useApp } from './state'
 import { circlesWithNews, useCircleNews } from './lib/circleNews'
 import { SYNC_URL } from './lib/sync'
-import { CircleIcon, CloseIcon, ReadIcon } from './icons'
+import { CircleIcon, CloseIcon, HistoryIcon, ReadIcon } from './icons'
 import { VerseText, VersionPicker } from './ui'
 import type { Translation } from './lib/data'
 import { useHoldPick } from './hold'
@@ -96,8 +97,6 @@ function fitPlace(el: HTMLInputElement | null, width: number, book: string, rest
 
 // This page came from a reload (an update, a sign-in), not from opening the app.
 const reloaded = () => { try { return (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'reload' } catch { return false } }
-const RECENT = 'plain-bible:recent'
-const loadRecent = (): string[] => { try { return JSON.parse(localStorage.getItem(RECENT) || '[]') } catch { return [] } }
 // The search you're stepping through, kept so it is all still there when you
 // come back from a verse you opened, even after the phone reloads the app:
 // the words, the versions, which result you're on, and where the list was
@@ -120,10 +119,6 @@ const loadLeft = (): Left | undefined => {
     const x = JSON.parse(localStorage.getItem(LEFT) || 'null')
     return x && typeof x.q === 'string' && typeof x.at === 'number' && Array.isArray(x.ref) && typeof x.ver === 'string' && Date.now() - x.t < LEFT_DAYS * 864e5 ? x : undefined
   } catch { return undefined }
-}
-export function rememberSearch(q: string) {
-  const list = [q, ...loadRecent().filter(x => x !== q)].slice(0, 8)
-  try { localStorage.setItem(RECENT, JSON.stringify(list)) } catch { /* ignore */ }
 }
 
 // With `mini`, the closed bar shrinks to a small round button in the corner;
@@ -336,7 +331,12 @@ export function SearchBar({ here, mini, above }: {
   }, [])
 
   const trimmed = q.trim()
-  const ref = useMemo(() => /\d/.test(spoken(trimmed)) ? parseRef(trimmed) : undefined, [trimmed])
+  // A short name that fits several books ("Phi 4:7") means the one this
+  // Bible has that chapter in; still several ("Jo 3:16"): offer each.
+  const has = (b: string, ch: number) => (lens[b] ?? 0) >= ch
+  const lensKey = Object.keys(lens).length
+  const ref = useMemo(() => /\d/.test(spoken(trimmed)) ? parseRef(trimmed, lensKey ? has : undefined) : undefined, [trimmed, lensKey, version])
+  const choices = useMemo(() => !ref && /\d/.test(spoken(trimmed)) ? refChoices(trimmed, lensKey ? has : undefined).slice(0, 6) : [], [trimmed, !!ref, lensKey, version])
   const books = useMemo(() => {
     if (!trimmed || ref) return []
     const k = trimmed.toLowerCase()
@@ -663,9 +663,10 @@ export function SearchBar({ here, mini, above }: {
   // Search (the keyboard's button) puts the keyboard away to show the results.
   const submit = (e: Event) => {
     e.preventDefault()
-    if (ref) return finish(readPath(version, ref.book, ref.chapter, ref.verse, [], ref.verseEnd))
+    if (ref) { rememberSearch(trimmed); return finish(readPath(version, ref.book, ref.chapter, ref.verse, [], ref.verseEnd)) }
     if (!trimmed) return
-    rememberSearch(trimmed); setRecent(loadRecent())
+    // Only searches that found something are kept.
+    if (liveOk && live!.total) { rememberSearch(trimmed); setRecent(loadRecent()) }
     input.current?.blur()
   }
   const liveOk = !!live && live.q === trimmed && live.key === key
@@ -790,13 +791,18 @@ export function SearchBar({ here, mini, above }: {
               </button>
             )}
             {preview && (
-              <button class="sb-item sb-ref" onClick={() => finish(readPath(version, preview.ref.book, preview.ref.chapter, preview.ref.verse, [], preview.ref.verseEnd))}>
+              <button class="sb-item sb-ref" onClick={() => { rememberSearch(trimmed); finish(readPath(version, preview.ref.book, preview.ref.chapter, preview.ref.verse, [], preview.ref.verseEnd)) }}>
                 <span class="sb-kicker">{t('Go to')} · {version}</span>
                 <span class="sb-title">{formatRef(preview.ref)}</span>
                 <span class="sb-verse" dir={info?.rtl ? 'rtl' : 'ltr'}>
                   {preview.lines.map(([n, s]) => <><sup>{n}</sup>{s} </>)}
                 </span>
               </button>
+            )}
+            {choices.length > 1 && (
+              <div class="sb-books">
+                {choices.map(r => <button class="sb-chip" onClick={() => { rememberSearch(formatRef(r)); finish(readPath(version, r.book, r.chapter, r.verse, [], r.verseEnd)) }}>{formatRef(r)}</button>)}
+              </div>
             )}
             {books.length > 0 && (
               <div class="sb-books">
@@ -831,6 +837,8 @@ export function SearchBar({ here, mini, above }: {
             )}
             {!trimmed && (
               <>
+                {/* Your last searches that found something, one tap away. */}
+                {recent.length > 0 && <RecentRow list={recent} onPick={setQ} />}
                 {groups.length > 0 && (
                   <div class="sb-allbooks">
                     {/* The chapters come right after their book; the grid's dense
@@ -863,7 +871,7 @@ export function SearchBar({ here, mini, above }: {
                       <button type="button" class="sb-fold" aria-expanded={showRecent} onClick={() => setShowRecent(x => !x)}>
                         {t('Recent searches ({n})', { n: recent.length })} <span aria-hidden="true">{showRecent ? '▾' : '▸'}</span>
                       </button>
-                      {showRecent && <button class="link small" onClick={() => { localStorage.removeItem(RECENT); setRecent([]) }}>{t('Clear')}</button>}
+                      {showRecent && <button class="link small" onClick={() => { clearRecent(); setRecent([]) }}>{t('Clear')}</button>}
                     </div>
                     {showRecent && recent.map(r => <button class="sb-row" onClick={() => setQ(r)}><Glass small />{r}</button>)}
                   </div>
@@ -1024,7 +1032,7 @@ function rememberKeyboard(key: string, kb: number) {
 const FIRST = 12, MORE = 20
 /** The other Bibles in the same language as yours that can be searched
  *  now: all of them online, only those already on the phone offline. */
-async function sameLanguage(all: Translation[], url: (path: string) => string, info: Translation, version: string, yours: string): Promise<string[]> {
+export async function sameLanguage(all: Translation[], url: (path: string) => string, info: Translation, version: string, yours: string): Promise<string[]> {
   // Your own Bible first, then the best-known ones (the list's order); two
   // at most, so a miss never downloads a pile of Bibles.
   const ids = all.filter(x => x.lang === info.lang && x.id !== version).map(x => x.id).sort((a, b) => +(b === yours) - +(a === yours))
@@ -1046,6 +1054,16 @@ const voiceOff = () => { try { return localStorage.getItem(VOICE_OFF) === '1' } 
 const speechRecognition = (): any => voiceOff() ? undefined : (window as any).SpeechRecognition ?? (window as any).webkitSpeechRecognition
 
 const speechLang = (code = '') => ({ en: 'en-US', fr: 'fr-FR', es: 'es-ES', de: 'de-DE', pt: 'pt-BR', it: 'it-IT', ru: 'ru-RU', he: 'he-IL', el: 'el-GR', zh: 'zh-CN', ar: 'ar-SA' } as Record<string, string>)[code] ?? (navigator.language || 'en-US')
+
+/** One quiet line of your last searches (those that found something). */
+export function RecentRow({ list, onPick }: { list: string[]; onPick: (q: string) => void }) {
+  return (
+    <div class="sb-lately" role="group" aria-label={t('Recent searches ({n})', { n: list.length })}>
+      <HistoryIcon size={18} />
+      {list.slice(0, 4).map(r => <button type="button" class="sb-late" onClick={() => onPick(r)}>{r}</button>)}
+    </div>
+  )
+}
 
 function Chevron({ back }: { back?: boolean }) {
   return (

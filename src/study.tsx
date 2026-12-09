@@ -8,7 +8,9 @@ import { go as goTo, openQuickNote, readPath, useApp, useRoute } from './state'
 import { t, tn, locale } from './i18n'
 import { Bible } from './lib/data'
 import { BOOKS, bookAbbr, bookName } from './lib/books'
-import { formatRef, parseRef } from './lib/refs'
+import { formatRef, parseRef, refChoices, Ref, spoken } from './lib/refs'
+import { loadRecent, rememberSearch } from './lib/recentSearch'
+import { RecentRow, sameLanguage } from './searchbar'
 import { plain } from './lib/text'
 import { findMentions, Mention } from './lib/notelinks'
 import {
@@ -385,45 +387,89 @@ export function Study({ start, pageId, bring: brought, onClose }: {
   const openBrowse = () => { setBrowse(true); if (!wide) setMode('bible') }
   const [goText, setGoText] = useState('')
   const [goBad, setGoBad] = useState(false)
+  /** Is that chapter in this Bible? A short name that fits several books
+   *  ("Phi 4:7") means the one that has it, as in the reader's search. */
+  const has = (b: string, ch: number) => !!bible?.books[b]?.[ch - 1]
+  const typed = goText.trim()
+  const typedRef = useMemo(() => /\d/.test(spoken(typed)) ? parseRef(typed, bible ? has : undefined) : undefined, [typed, bible])
+  const choices = useMemo(() => !typedRef && /\d/.test(spoken(typed)) ? refChoices(typed, bible ? has : undefined).slice(0, 6) : [], [typed, !!typedRef, bible])
+  /** Book names that start with what you typed ("phi": Philippians, Philemon). */
+  const bookHits = useMemo(() => {
+    if (!typed || /\d/.test(typed) || !bible) return []
+    const k = typed.toLowerCase()
+    return BOOKS.filter(b => bible.books[b.id]?.length && (b.name.toLowerCase().startsWith(k) || b.abbr.toLowerCase() === k
+      || bookName(b.id).toLowerCase().startsWith(k) || bookAbbr(b.id).toLowerCase() === k)).slice(0, 6).map(b => b.id)
+  }, [typed, bible])
+  const [recent, setRecent] = useState<string[]>(loadRecent)
+  const keepSearch = (q: string) => { rememberSearch(q); setRecent(loadRecent()) }
+  const goRef = (r: Ref, said = typed) => {
+    if (said) keepSearch(said)
+    setBrowse(false); if (!wide) setMode('bible')
+    searchSeq.current++
+    setPlace({ book: r.book, chapter: r.chapter }, r.verse, r.verseEnd)
+    setGoing(false); setGoText(''); setGoBad(false); setFound(undefined)
+  }
   /** The box at the top: a passage goes there, words are searched for. */
   const go = (text = goText) => {
     const q = text.trim()
     if (!q) return
     setBrowse(false)
-    const r = /\d/.test(q) ? parseRef(q) : undefined
+    const r = /\d/.test(spoken(q)) ? parseRef(q, bible ? has : undefined) : undefined
     if (!wide) setMode('bible')
-    if (r && bible?.books[r.book]?.[r.chapter - 1]) {
-      setPlace({ book: r.book, chapter: r.chapter }, r.verse, r.verseEnd)
-      setGoing(false); setGoText(''); setGoBad(false); setFound(undefined)
-      return
-    }
-    search(q)
+    if (r && bible?.books[r.book]?.[r.chapter - 1]) return goRef(r, q)
+    // Already found while typing: just put the keyboard away.
+    if (found?.q === q && !found.busy) { if (found.hits?.length) keepSearch(q); setGoing(false); return }
+    search(q, true)
   }
+  // Results while typing, as in the reader's search.
+  useEffect(() => {
+    if (!going) return
+    if (typed.length < 2 || typedRef || choices.length > 1) { if (found && !found.done) { searchSeq.current++; setFound(undefined) } return }
+    if (found?.q === typed) return
+    const timer = setTimeout(() => search(typed), 250)
+    return () => clearTimeout(timer)
+  }, [typed, !!typedRef, choices.length > 1, going])
 
   // ---- searching this Bible ----------------------------------------------------
-  const [found, setFound] = useState<{ q: string; hits?: number[]; shown: PageVerse[]; busy?: string; error?: string }>()
+  // `also`: not worded so in this Bible, found in these others of its language.
+  // `done`: searched with Enter (or the words you picked), not just typed.
+  const [found, setFound] = useState<{ q: string; hits?: number[]; shown: PageVerse[]; busy?: string; error?: string; also?: string[]; done?: boolean }>()
   const searchSeq = useRef(0)
   const PAGE = 40
-  const search = (q: string) => {
+  const search = (q: string, done = false) => {
     const n = ++searchSeq.current
-    setGoing(false); setGoBad(false)
-    setFound({ q, shown: [], busy: t('Searching…') })
-    const base = data.url(''), opts = settings.searchOptions, langs = [info?.lang ?? '']
-    call<SearchResponse>({ type: 'search', base, query: q, versions: [version], langs, options: opts }, m => { if (n === searchSeq.current) setFound(f => f && { ...f, busy: searchText(m) }) })
-      .then(res => {
+    if (done) setGoing(false)
+    setGoBad(false)
+    setFound(f => ({ q, shown: f?.q === q ? f.shown : [], hits: f?.q === q ? f.hits : undefined, busy: t('Searching…'), done }))
+    const base = data.url(''), opts = settings.searchOptions, lang = info?.lang ?? ''
+    call<SearchResponse>({ type: 'search', base, query: q, versions: [version], langs: [lang], options: opts }, m => { if (n === searchSeq.current) setFound(f => f && { ...f, busy: searchText(m) }) })
+      .then(async res => {
         if (n !== searchSeq.current) return
-        setFound({ q, hits: res.hits, shown: [], ...(res.hits.length ? {} : { error: t('Nothing found.') }) })
-        more(q, res.hits, 0, n)
+        let hits = res.hits, also: string[] | undefined
+        // Nothing in this Bible: look in the others of its language (wordings differ).
+        if (!hits.length && info) {
+          const others = await sameLanguage([...byId.values()], (path: string) => data.url(path), info, version, settings.version).catch(() => [] as string[])
+          if (n !== searchSeq.current) return
+          if (others.length) {
+            const r2 = await call<SearchResponse>({ type: 'search', base, query: q, versions: others, langs: others.map(() => lang), options: opts }).catch(() => undefined)
+            if (n !== searchSeq.current) return
+            if (r2?.hits.length) { hits = r2.hits; also = others }
+          }
+        }
+        if (done && hits.length) keepSearch(q)
+        setFound({ q, hits, shown: [], also, done, ...(hits.length ? {} : { error: t('Nothing found.') }) })
+        more(q, hits, 0, n, also)
       })
-      .catch(e => { if (n === searchSeq.current) setFound({ q, shown: [], error: searchText(e.message) }) })
+      .catch(e => { if (n === searchSeq.current) setFound({ q, shown: [], error: searchText(e.message), done }) })
   }
   /** The next verses of what was found, with their words. */
-  const more = (q: string, hits: number[], from: number, n = searchSeq.current) => {
+  const more = (q: string, hits: number[], from: number, n = searchSeq.current, also = found?.also) => {
     const total = hits.length / 4, to = Math.min(total, from + PAGE)
     if (from >= to) return
     const refs: [string, number, number, number][] = []
     for (let i = from; i < to; i++) refs.push([BOOKS[hits[i * 4]].id, hits[i * 4 + 1], hits[i * 4 + 2], hits[i * 4 + 3]])
-    call<PageResponse>({ type: 'page', base: data.url(''), query: q, versions: [version], langs: [info?.lang ?? ''], options: settings.searchOptions, refs })
+    const vs = also ?? [version]
+    call<PageResponse>({ type: 'page', base: data.url(''), query: q, versions: vs, langs: vs.map(() => info?.lang ?? ''), options: settings.searchOptions, refs })
       .then(res => { if (n === searchSeq.current) setFound(f => f && { ...f, shown: [...f.shown, ...res.verses] }) })
       .catch(() => {})
   }
@@ -431,7 +477,11 @@ export function Study({ start, pageId, bring: brought, onClose }: {
   const lastFound = useRef<typeof found>()
   const leaveSearch = () => { searchSeq.current++; if (found?.hits?.length) lastFound.current = found; setFound(undefined); setGoText('') }
   /** Out of the search box: nothing typed is kept, the Bible shows again. */
-  const cancelGo = () => { setGoing(false); setGoBad(false); setBrowse(false); setGoText('') }
+  const cancelGo = () => {
+    // Results only typed, never searched with Enter, go with the words.
+    if (found && !found.done) { searchSeq.current++; setFound(undefined) }
+    setGoing(false); setGoBad(false); setBrowse(false); setGoText('')
+  }
 
   /** A verse tapped: picked, or not any more. */
   const pick = (v: number) => setPicked(p => p.includes(v) ? p.filter(x => x !== v) : [...p, v].sort((a, b) => a - b))
@@ -739,6 +789,17 @@ export function Study({ start, pageId, bring: brought, onClose }: {
   </>
 
   const showBooks = browse && !goText.trim()
+  /** Typing a passage or a book's name: where it goes shows under the box. */
+  const typingAt = going && !!typed && (!!typedRef || choices.length > 1 || bookHits.length > 0)
+  /** The first verses of a passage typed, to see it's the right one. */
+  const previewOf = (r: Ref): [number, string][] => {
+    const ch = bible?.books[r.book]?.[r.chapter - 1]
+    if (!ch) return []
+    const from = r.verse ?? 1, to = Math.min(r.verseEnd ?? r.verse ?? 3, from + 5, ch.length)
+    const out: [number, string][] = []
+    for (let v = from; v <= to; v++) if (ch[v - 1]) out.push([v, plain(ch[v - 1])])
+    return out
+  }
   const biblePane = (
     <section class="st-bible" style={wide ? { flexBasis: `${split * 100}%` } : undefined} dir={wide ? undefined : uiDir} aria-label={t('Bible')} aria-hidden={!wide && mode !== 'bible'} inert={!wide && mode !== 'bible'}>
       {wide && !found && <div class="st-nav">
@@ -746,24 +807,41 @@ export function Study({ start, pageId, bring: brought, onClose }: {
       </div>}
       {showBooks && lastFound.current && !found && <button class="st-backres" onClick={() => { setFound(lastFound.current); lastFound.current = undefined; setBrowse(false); setGoing(false) }}>
         <SearchIcon size={20} /><span>{t('Back to the results')}</span><small>“{lastFound.current.q}”</small></button>}
+      {showBooks && recent.length > 0 && <RecentRow list={recent} onPick={q => { setGoText(q); setGoing(true) }} />}
       {showBooks && bible && <BookPicker bible={bible} place={place} onPick={p => { setPlace(p); setBrowse(false); setGoing(false); setGoText('') }} />}
-      {found && !showBooks && <div class="st-verses st-found" dir={dir} lang={info?.lang}>
-        {found.busy && <p class="muted center">{found.busy}</p>}
-        {found.error && <p class="muted center">{found.error}</p>}
-        {found.hits && found.hits.length > 0 && <p class="st-count"><strong>{(found.hits.length / 4).toLocaleString(locale())}</strong> {tn(found.hits.length / 4, 'verse', 'verses')}</p>}
-        {found.shown.map(v => {
-          const x = v.texts[0]
-          return (
-            <button class="st-hit" onClick={() => { setPlace({ book: v.book, chapter: v.chapter }, v.verse); leaveSearch() }}>
-              <strong>{formatRef(v)}</strong>
-              <span><VerseText raw={x?.text ?? ''} ranges={x?.ranges} /></span>
-            </button>
-          )
-        })}
-        {found.hits && found.shown.length > 0 && found.shown.length < found.hits.length / 4 &&
-          <button class="more" onClick={() => more(found.q, found.hits!, found.shown.length)}>{t('Show more ({n} left)', { n: found.hits.length / 4 - found.shown.length })}</button>}
+      {(found || typingAt) && !showBooks && <div class="st-verses st-found" dir={dir} lang={info?.lang}>
+        {/* A passage typed: the verse itself, one tap (or Enter) away. */}
+        {typingAt && typedRef && bible?.books[typedRef.book]?.[typedRef.chapter - 1] && (
+          <button class="st-hit st-goto" onClick={() => goRef(typedRef)}>
+            <small class="st-kicker">{t('Go to')} · {version}</small>
+            <strong>{formatRef(typedRef)}</strong>
+            <span>{previewOf(typedRef).map(([n, x]) => <><sup>{n}</sup>{x} </>)}</span>
+          </button>
+        )}
+        {typingAt && (choices.length > 1 || bookHits.length > 0) && <div class="st-chips">
+          {choices.length > 1 && choices.map(r => <button class="sb-chip" onClick={() => goRef(r, formatRef(r))}>{formatRef(r)}</button>)}
+          {bookHits.map(id => <button class="sb-chip" onClick={() => goRef({ book: id, chapter: 1 }, '')}>{bookName(id)}</button>)}
+        </div>}
+        {found && <>
+          {found.busy && !found.shown.length && <p class="muted center">{found.busy}</p>}
+          {found.error && !(typingAt && (typedRef || bookHits.length)) && <p class="muted center">{found.error}</p>}
+          {found.hits && found.hits.length > 0 && <p class="st-count">{found.also
+            ? t('Not worded so in {version}. Found in {others}:', { version, others: found.also.join(', ') })
+            : <><strong>{(found.hits.length / 4).toLocaleString(locale())}</strong> {tn(found.hits.length / 4, 'verse', 'verses')}</>}</p>}
+          {found.shown.map(v => {
+            const x = v.texts.find(y => y.matched) ?? v.texts[0]
+            return (
+              <button class="st-hit" onClick={() => { keepSearch(found.q); setPlace({ book: v.book, chapter: v.chapter }, v.verse); setGoing(false); setGoText(''); leaveSearch() }}>
+                <strong>{formatRef(v)}{found.also && x && <span class="sb-vtag">{x.version}</span>}</strong>
+                <span><VerseText raw={x?.text ?? ''} ranges={x?.ranges} /></span>
+              </button>
+            )
+          })}
+          {found.hits && found.shown.length > 0 && found.shown.length < found.hits.length / 4 &&
+            <button class="more" onClick={() => more(found.q, found.hits!, found.shown.length)}>{t('Show more ({n} left)', { n: found.hits.length / 4 - found.shown.length })}</button>}
+        </>}
       </div>}
-      <div class={'st-verses' + (wide ? '' : ' flow')} ref={versesBox} dir={dir} lang={info?.lang} hidden={!!found || showBooks}>
+      <div class={'st-verses' + (wide ? '' : ' flow')} ref={versesBox} dir={dir} lang={info?.lang} hidden={!!found || showBooks || typingAt}>
         {!verses ? <p class="muted center">{t('Loading…')}</p> : wide
           // A big screen: one verse a line.
           ? verses.map((v, i) => v && (

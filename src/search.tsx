@@ -9,7 +9,7 @@ import { go, readPath, Route, useApp } from './state'
 import { LexiconSheet, VerseText, VersionPicker } from './ui'
 import type { PageResponse, PageVerse, SearchResponse } from './search.worker'
 import { call, searchText } from './searchClient'
-import { rememberSearch } from './searchbar'
+import { rememberSearch } from './lib/recentSearch'
 import { locale, t, tn } from './i18n'
 
 const PAGE = 40
@@ -72,14 +72,13 @@ export function Search({ route, onGo }: { route: Route; onGo?: (path: string, re
     if (!q.trim() || !versions.length) return
     document.title = `${q} · ${t('Search')} · My Quiet Bible`
     if (versions.join() !== settings.searchVersions.join()) update({ searchVersions: versions })
-    rememberSearch(q.trim())
     if (counted.current !== q.trim()) { counted.current = q.trim(); tally('se') }
     let books = scopeBooks()
     if (bookFilter) books = [bookFilter]
     setBusy(t('Searching…'))
     let stale = false
     call<SearchResponse>({ type: 'search', base: data.url(''), query: q, versions, langs, options: opts, books, strongs: tagged }, m => !stale && setBusy(searchText(m)))
-      .then(r => { if (!stale) { setResult(r); setBusy('') } })
+      .then(r => { if (!stale) { setResult(r); setBusy(''); if (r.hits.length) rememberSearch(q) } })
       .catch(e => { if (!stale) { setError(searchText(e.message)); setBusy('') } })
     return () => { stale = true }
   }, [q, versions.join(), scope, bookFilter, JSON.stringify(opts), tagged.join()])
