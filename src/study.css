@@ -186,3 +186,7 @@ button.st-quiet-del { color: #b3261e; }
 .st-history .st-round.idle { color: var(--muted); }
 .st-history .peek { top: calc(env(safe-area-inset-top) + 66px); z-index: 60; }
 .st-sub .st-history .peek { top: calc(env(safe-area-inset-top) + 124px); }
+/* iPhone/iPad: the page is kept a pixel from its top so a tap on the clock
+   reaches study mode (src/lib/tapTop.ts); the reader underneath stays put. */
+html.studying.tap-top { overflow-y: auto; height: calc(100% + 1px); }
+html.studying.tap-top body { overflow: visible; position: fixed; left: 0; right: 0; }
