@@ -8,7 +8,7 @@ import {
   noteOwner, removeEmail, saveAccount, prepareSignIn, sendEmailCode, signIn, signOut, SYNC_URL, SyncDoc, SyncError, syncNow, takeSwitched,
   verifyEmailCode, isPasskeyFail,
 } from './lib/sync'
-import { Settings, useApp } from './state'
+import { go, Settings, useApp } from './state'
 import { addDays, DAYS_EVENT, loadDays } from './lib/streaks'
 import { addRead, loadRead, READ_EVENT } from './lib/readChapters'
 import { latestPlace, ownPlace, PLACE_EVENT, takePlace } from './lib/place'
@@ -20,7 +20,7 @@ import { KeyBackup } from './approve'
 import { DownloadEverything } from './exporter'
 import { inFedi, nostrPubkey, nostrSignIn } from './lib/nostr'
 import { CheckIcon, KeyIcon, MailIcon, RefreshIcon, SignOutIcon, TrashIcon } from './icons'
-import { locale, t, tj, tn } from './i18n'
+import { locale, pickLang, t, tj, tn } from './i18n'
 import { useLeave } from './motion'
 
 export interface SyncApi {
@@ -51,6 +51,17 @@ export function touchSettings(keys: string[]) {
   if (keys.length) saveSettingsT({ ...loadSettingsT(), ...Object.fromEntries(keys.map(k => [k, Date.now()])) })
 }
 
+/** The page open in Bible `from` (read/KJV/John/3?v=16) opens in `to`. A
+ *  page open in another Bible (a link, a search result) stays as it is. */
+export function toYourBible(from: string, to: string) {
+  const h = location.hash.replace(/^#\/?/, '')
+  const m = /^read\/([^/?]+)(.*)$/.exec(h)
+  if (m && decodeURIComponent(m[1]) === from) go('read/' + encodeURIComponent(to) + m[2], true)
+}
+
+/** How long to wait before each try again after a sync that failed. */
+const RETRY_WAITS = [5_000, 15_000, 45_000, 120_000, 300_000]
+
 /** The sync engine: syncs on start, when the app comes back to the
  *  foreground, and a moment after any change. */
 export function useSync(marks: Marks, setMarksState: (fn: (m: Marks) => Marks) => void,
@@ -62,9 +73,10 @@ export function useSync(marks: Marks, setMarksState: (fn: (m: Marks) => Marks) =
   const latest = useRef({ marks, settings })
   latest.current = { marks, settings }
   const running = useRef(false), again = useRef(false)
+  const retries = useRef(0), retryTimer = useRef(0)
   const setAccount = (a: Account | null) => { saveAccount(a); setAccountState(a) }
   const localDoc = (): SyncDoc | null => latest.current.settings
-    ? { v: 1, marks: latest.current.marks, settings: latest.current.settings as unknown as Record<string, unknown>, settingsT: loadSettingsT(), days: loadDays(), ...(Object.keys(loadRead()).length ? { read: loadRead() } : {}), ...(latestPlace() ? { place: latestPlace() } : {}) }
+    ? { v: 1, marks: latest.current.marks, settings: latest.current.settings as unknown as Record<string, unknown>, settingsT: loadSettingsT(), days: loadDays(), ...(Object.keys(loadRead()).length ? { read: loadRead() } : {}), ...(latestPlace() ? { place: latestPlace() } : {}), lang: pickLang(latest.current.settings.language) }
     : null
 
   // What this device last sent: if, after a sync, what's here still doesn't
@@ -85,6 +97,7 @@ export function useSync(marks: Marks, setMarksState: (fn: (m: Marks) => Marks) =
     if (running.current) { again.current = true; return }
     running.current = true; setBusy(true); holdUpdate('sync', true)
     tried.current = docKey(local)
+    const joining = !acct.rev && !acct.synced
     try {
       const { doc, account: next } = await syncNow(acct, local)
       // Merge again with the current state, in case something changed while syncing.
@@ -100,20 +113,32 @@ export function useSync(marks: Marks, setMarksState: (fn: (m: Marks) => Marks) =
       for (const k of changedHere) delete remote[k]
       // Retired; a device not yet updated may still send it.
       delete remote.favorite
+      const ok = (id: unknown) => typeof id === 'string' && validVersion(id)
       if (JSON.stringify(doc.settings) !== JSON.stringify(local.settings)) {
-        const ok = (id: unknown) => typeof id === 'string' && validVersion(id)
         setSettings(s => s && ({
           ...s, ...remote,
           version: ok(remote.version) ? remote.version! : s.version,
         }))
       }
+      // Signed in on a new device: the page open in the Bible it started
+      // with turns to your Bible, at the same place.
+      const mine = local.settings.version as string
+      if (joining && ok(remote.version) && remote.version !== mine) toYourBible(mine, remote.version as string)
       saveSettingsT({ ...doc.settingsT as Record<string, number>, ...Object.fromEntries(changedHere.map(k => [k, nowT[k]])) })
       setAccount(next); setError('')
+      retries.current = 0
       // Prayers sync too where turned on; that code loads only then.
       try { if (localStorage.getItem('plain-bible:prayer-sync')) import('./lib/prayerSync').then(m => m.syncPrayers()).catch(() => {}) } catch { /* ignore */ }
     } catch (e) {
       if (e instanceof SyncError && e.status === 401) { setAccount(null); setError(t('You were signed out. Sign in again to keep syncing.')) }
-      else setError((e as Error).message)
+      else {
+        setError((e as Error).message)
+        // A weak connection (far from the router, say) drops a sync now and
+        // then: try again by itself a few times, waiting longer each time,
+        // so a new device still gets your things without anything tapped.
+        const wait = RETRY_WAITS[retries.current++]
+        if (wait) { clearTimeout(retryTimer.current); retryTimer.current = window.setTimeout(auto, wait) }
+      }
       tried.current = '' // not sent: the next change, or coming back, tries again
     } finally {
       running.current = false; setBusy(false); holdUpdate('sync', false)
@@ -172,7 +197,7 @@ export function useSync(marks: Marks, setMarksState: (fn: (m: Marks) => Marks) =
   return {
     enabled: !!SYNC_URL, account, busy, error, run: () => { run() },
     signedIn: token => {
-      setAccount({ token, rev: 0 }); setError('')
+      setAccount({ token, rev: 0 }); setError(''); retries.current = 0
       // Another account's things were just cleared from here: start afresh,
       // so none of them is still on screen to sync into this one.
       if (takeSwitched()) location.reload()
