@@ -24,6 +24,9 @@ export interface SyncDoc {
   read?: ReadChapters
   /** where you last read, on whichever device read last (see place.ts) */
   place?: SyncedPlace
+  /** The app language the sending device shows. With the language left on
+   *  Automatic, it is how a new device knows to speak French too. */
+  lang?: string
 }
 export type SettingsT = Record<string, number> | number
 
@@ -40,8 +43,14 @@ const RETIRED = ['favorite']
 
 /** Merge two documents: each verse keeps its newest mark (removals included)
  *  and each of its notes keeps its newest version, each setting keeps its
- *  newest value, and a day read or prayed on either side stays done. */
-export function mergeDocs(a: SyncDoc, b: SyncDoc | null | undefined): SyncDoc {
+ *  newest value, and a day read or prayed on either side stays done.
+ *  `joining`: `a` is a device signing in to the account `b` for the first
+ *  time. A setting never changed here (still as the app first started:
+ *  English and the KJV on an English phone) then takes the account's value,
+ *  so the new device gets your Bible, language and settings. Otherwise a tie
+ *  keeps `a`: two devices that each kept their own first settings don't take
+ *  each other's back and forth. */
+export function mergeDocs(a: SyncDoc, b: SyncDoc | null | undefined, joining = false): SyncDoc {
   if (!b) return a
   const marks: Marks = { ...a.marks }
   for (const [k, m] of Object.entries(b.marks ?? {})) {
@@ -51,13 +60,25 @@ export function mergeDocs(a: SyncDoc, b: SyncDoc | null | undefined): SyncDoc {
   for (const k of new Set([...Object.keys(a.settings ?? {}), ...Object.keys(b.settings ?? {})])) {
     if (RETIRED.includes(k)) continue
     const ta = changedAt(a.settingsT, k), tb = changedAt(b.settingsT, k)
-    const useB = k in (b.settings ?? {}) && (!(k in (a.settings ?? {})) || tb > ta)
+    const useB = k in (b.settings ?? {}) && (!(k in (a.settings ?? {})) || tb > ta || (joining && tb === ta))
     settings[k] = useB ? b.settings[k] : a.settings[k]
     settingsT[k] = useB ? tb : ta
   }
   const place = newerPlace(parseSynced(a.place), parseSynced(b.place))
   const read = mergeRead(a.read, b.read)
-  return { v: 1, marks, settings, settingsT, days: mergeDays(a.days, b.days), ...(Object.keys(read).length ? { read } : {}), ...(place ? { place } : {}) }
+  const lang = a.lang ?? b.lang
+  return { v: 1, marks, settings, settingsT, days: mergeDays(a.days, b.days), ...(Object.keys(read).length ? { read } : {}), ...(place ? { place } : {}), ...(lang ? { lang } : {}) }
+}
+
+/** A device joining the account, with its language never changed: when the
+ *  account's language is Automatic too, it speaks the one your other device
+ *  showed (French on a French iPhone), picked from now on. */
+export function joinLanguage(doc: SyncDoc, local: SyncDoc, remote: SyncDoc | null | undefined, now = Date.now()): SyncDoc {
+  const shown = remote?.lang
+  if (!shown || changedAt(local.settingsT, 'language') > 0) return doc
+  if (doc.settings.language !== 'auto' || shown === local.lang) return doc
+  const settingsT = { ...(typeof doc.settingsT === 'number' ? { '*': doc.settingsT } : doc.settingsT), language: now }
+  return { ...doc, settings: { ...doc.settings, language: shown }, settingsT, lang: shown }
 }
 
 /** Stable text for comparing documents without caring about key order. */
@@ -107,19 +128,22 @@ const passkeyFailed = (e: unknown) => {
 export const isPasskeyFail = (e: unknown) => e instanceof SyncError && e.passkey
 
 const TIMEOUT_MS = 15000
+/** Your highlights and notes can be a big document: on weak Wi-Fi far from
+ *  the router it can take longer than 15 s to come down. */
+const DATA_TIMEOUT_MS = 60000
 const offline = () => navigator.onLine === false
 const unreachable = () => new SyncError(offline()
   ? t("You're offline. Connect to the internet to sign in or sync.")
   : t("Couldn't reach the sync server. Your highlights and settings are safe on this device. Try again in a minute."))
 
-export async function api<T>(path: string, init: { method?: string; token?: string; body?: unknown } = {}): Promise<T> {
+export async function api<T>(path: string, init: { method?: string; token?: string; body?: unknown; timeout?: number } = {}): Promise<T> {
   const headers: Record<string, string> = {}
   if (init.token) headers.Authorization = `Bearer ${init.token}`
   if (init.body !== undefined) headers['Content-Type'] = 'application/json'
   const req = () => fetch(SYNC_URL + path, {
     method: init.method ?? 'GET', headers, body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
     // A stalled request would otherwise leave "Waiting for passkey…" up for minutes.
-    signal: AbortSignal.timeout?.(TIMEOUT_MS),
+    signal: AbortSignal.timeout?.(init.timeout ?? TIMEOUT_MS),
   })
   let res: Response
   try {
@@ -301,15 +325,18 @@ interface Remote { rev: number; updated: number | null; body: SyncDoc | null }
 /** Pull, merge with local, push if anything changed. Returns the merged
  *  document and the new account state. */
 export async function syncNow(account: Account, local: SyncDoc): Promise<{ doc: SyncDoc; account: Account }> {
-  let remote = await api<Remote>('/data', { token: account.token })
+  // Signed in here, never synced yet: this device is joining the account.
+  const joining = !account.rev && !account.synced
+  let remote = await api<Remote>('/data', { token: account.token, timeout: DATA_TIMEOUT_MS })
   for (let attempt = 0; attempt < 4; attempt++) {
-    const doc = mergeDocs(local, remote.body)
+    let doc = mergeDocs(local, remote.body, joining)
+    if (joining) doc = joinLanguage(doc, local, remote.body)
     const key = docKey(doc)
     if (remote.body && key === docKey(remote.body)) {
       return { doc, account: { ...account, rev: remote.rev, lastSync: Date.now(), synced: key } }
     }
     try {
-      const r = await api<{ rev: number }>('/data', { method: 'PUT', token: account.token, body: { rev: remote.rev, body: doc } })
+      const r = await api<{ rev: number }>('/data', { method: 'PUT', token: account.token, body: { rev: remote.rev, body: doc }, timeout: DATA_TIMEOUT_MS })
       return { doc, account: { ...account, rev: r.rev, lastSync: Date.now(), synced: key } }
     } catch (e) {
       if (e instanceof SyncError && e.status === 409) { remote = e.body as Remote; local = doc; continue }
