@@ -1,4 +1,4 @@
-import { findBook, bookAbbr, bookName } from './books'
+import { findBooks, bookAbbr, bookName } from './books'
 
 export interface Ref { book: string; chapter: number; verse?: number; verseEnd?: number }
 
@@ -51,22 +51,38 @@ export function spoken(input: string): string {
     .replace(/(\d+) (\d+)$/, '$1:$2') // "john 3 16" 
 }
 
+/** Is there such a chapter (and verse) in the Bible you read? */
+export type Has = (book: string, chapter: number, verse?: number) => boolean
+
 /** Parse "John 3:16", "jn 3", "1 Cor 13:4-7", "Psalm 23", "Jude 3" into a
- *  reference; spoken forms like "John chapter three verse sixteen" too. */
-export function parseRef(input: string): Ref | undefined {
-  return parseWritten(input) ?? parseWritten(spoken(input))
+ *  reference; spoken forms like "John chapter three verse sixteen" too.
+ *  With `has`, a short name that fits several books ("Phi 4:7") means the
+ *  one that has that chapter: Philippians, as Philemon has only one. */
+export function parseRef(input: string, has?: Has): Ref | undefined {
+  const all = refChoices(input, has)
+  return all.length === 1 ? all[0] : undefined
 }
 
-function parseWritten(input: string): Ref | undefined {
+/** Every reference the words could mean ("Jo 3:16": John, Job, Joel, …),
+ *  only those your Bible has when `has` is given. */
+export function refChoices(input: string, has?: Has): Ref[] {
+  const a = parseWritten(input, has)
+  return a.length ? a : parseWritten(spoken(input), has)
+}
+
+function parseWritten(input: string, has?: Has): Ref[] {
   const m = input.trim().match(/^((?:[1-4]|i{1,3}|iv)?\s*[\p{L}][\p{L}. ]*?)\s*(\d+)?(?:\s*[:.]\s*(\d+)(?:\s*[-–]\s*(\d+))?)?$/iu)
-  if (!m) return undefined
-  const book = findBook(m[1])
-  if (!book) return undefined
-  if (!m[2]) return { book, chapter: 1 }
-  const ref: Ref = { book, chapter: +m[2] }
-  if (m[3]) ref.verse = +m[3]
-  if (m[4]) ref.verseEnd = +m[4]
-  return ref
+  if (!m) return []
+  const books = findBooks(m[1])
+  const refs = books.map(book => {
+    if (!m[2]) return { book, chapter: 1 }
+    const ref: Ref = { book, chapter: +m[2] }
+    if (m[3]) ref.verse = +m[3]
+    if (m[4]) ref.verseEnd = +m[4]
+    return ref
+  })
+  if (refs.length < 2 || !has) return refs
+  return refs.filter(r => has(r.book, r.chapter, r.verse))
 }
 
 export function formatRef(r: Ref, short = false): string {
