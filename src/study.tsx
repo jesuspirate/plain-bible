@@ -746,6 +746,58 @@ export function Study({ start, pageId, bring: brought, onClose }: {
     }
   }, [])
 
+  // On a phone, writing: the two top rows (search, Bible | Notes) slide away
+  // once you've written a little or scroll down your page, so the page gets
+  // the room. They come back when you scroll up, pull down at the top, or put
+  // the keyboard away.
+  const head = useRef<HTMLDivElement>(null)
+  const [tucked, setTucked] = useState(false)
+  const [headH, setHeadH] = useState(0)
+  const tuck = tucked && !wide && mode === 'notes' && !listing && !going && !browse
+  useEffect(() => { setTucked(false) }, [mode, wide, listing])
+  useEffect(() => {
+    const el = root.current
+    if (!el || wide || mode !== 'notes') return
+    let last = 0, run = 0, still = 0, y0: number | undefined
+    const set = (on: boolean) => {
+      if (on) setHeadH(head.current?.offsetHeight ?? 0)
+      setTucked(was => { if (was !== on) { still = Date.now() + 450; run = 0 } return on })
+    }
+    const paperOf = (e: Event) => (e.target as Element | null)?.closest?.('.st-paper') as HTMLElement | null
+    const onScroll = (e: Event) => {
+      const p = e.target as HTMLElement
+      if (!p.classList?.contains('st-paper')) return
+      const y = p.scrollTop, dy = y - last
+      last = y
+      // The rows coming or going resize the page: that scrolling isn't yours.
+      if (Date.now() < still) { run = 0; return }
+      if (y <= 0) { set(false); return }
+      run = Math.sign(dy) === Math.sign(run) ? run + dy : dy
+      if (run > 36 && y > 48) set(true)
+      else if (run < -36) set(false)
+    }
+    const onInput = (e: Event) => {
+      const a = e.target as HTMLTextAreaElement
+      if (a.tagName === 'TEXTAREA' && paperOf(e) && a.value.trim().length > 30) set(true)
+    }
+    // A page too short to scroll: pulling it down brings the rows back.
+    const start = (e: TouchEvent) => { const p = paperOf(e); y0 = p && p.scrollTop <= 0 && e.touches.length === 1 ? e.touches[0].clientY : undefined }
+    const move = (e: TouchEvent) => { if (y0 !== undefined && e.touches[0].clientY - y0 > 40) { y0 = undefined; set(false) } }
+    const out = (e: FocusEvent) => { if ((e.target as Element).tagName === 'TEXTAREA') setTimeout(() => { if (!el.querySelector('.st-paper textarea:focus, .st-paper input:focus')) set(false) }, 0) }
+    el.addEventListener('scroll', onScroll, { capture: true, passive: true })
+    el.addEventListener('input', onInput)
+    el.addEventListener('touchstart', start, { passive: true })
+    el.addEventListener('touchmove', move, { passive: true })
+    el.addEventListener('focusout', out)
+    return () => {
+      el.removeEventListener('scroll', onScroll, { capture: true })
+      el.removeEventListener('input', onInput)
+      el.removeEventListener('touchstart', start)
+      el.removeEventListener('touchmove', move)
+      el.removeEventListener('focusout', out)
+    }
+  }, [wide, mode])
+
   // iPhone/iPad: a tap on the clock at the top goes up, as it does in the reader.
   useEffect(() => {
     if (!isIOS) return
@@ -955,6 +1007,7 @@ export function Study({ start, pageId, bring: brought, onClose }: {
 
   return (
     <div class="study" ref={root} role="dialog" aria-modal="true" aria-label={t('Study mode')}>
+      <div class={'st-head' + (tuck ? ' tucked' : '')} ref={head} style={tuck ? { marginTop: `-${headH}px` } : undefined} inert={tuck} aria-hidden={tuck}>
       <div class="st-top">
         {/* One job: your pages. Leave the list by opening a page, New page, or the Bible. */}
         <button class="st-round soft" onClick={() => { setListing(true); if (!wide) setMode('notes'); within(flush()).catch(() => {}).then(loadAll) }}
@@ -976,6 +1029,7 @@ export function Study({ start, pageId, bring: brought, onClose }: {
         {/* On a phone the top bar is full: the history button sits across from Bible | Notes. */}
         {historyBtn}
       </div>}
+      </div>
       {!wide && mode === 'notes' && !listing && <div class="st-edit row" role="toolbar" aria-label={t('Notes')}>{undoBtn}{editTools}</div>}
       {wide
         ? <div class="st-body wide" ref={body}>{biblePane}{handle}{pagePane}</div>
