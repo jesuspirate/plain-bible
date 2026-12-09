@@ -23,6 +23,8 @@ import { recentVersions, rememberVersion, VerseText, VersionPicker } from './ui'
 import { call, searchText } from './searchClient'
 import type { PageResponse, PageVerse, SearchResponse } from './search.worker'
 import './study.css'
+import { holdForTapTop, scrollShownToTop } from './lib/tapTop'
+import { isIOS } from './lib/native'
 
 type Place = { book: string; chapter: number }
 /** On a phone: one side at a time, the whole screen, swiped between. */
@@ -659,6 +661,15 @@ export function Study({ start, pageId, bring: brought, onClose }: {
       vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit)
       el.removeEventListener('focusin', fit); el.removeEventListener('focusout', later)
     }
+  }, [])
+
+  // iPhone/iPad: a tap on the clock at the top goes up, as it does in the reader.
+  useEffect(() => {
+    if (!isIOS) return
+    return holdForTapTop(() => {
+      const el = root.current
+      if (el && !document.querySelector('dialog[open]')) scrollShownToTop(el, '.st-verses, .st-paper, .st-list, .st-books')
+    })
   }, [])
 
   // Escape leaves the list of pages, or the box for a passage.
