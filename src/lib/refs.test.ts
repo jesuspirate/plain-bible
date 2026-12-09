@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseRef, spoken } from './refs'
+import { parseRef, refChoices, spoken } from './refs'
 
 describe('spoken references', () => {
   it.each([
@@ -22,5 +22,19 @@ describe('spoken references', () => {
   it('leaves ordinary words alone', () => {
     expect(parseRef('love one another')).toBeUndefined()
     expect(spoken('aucune arme')).toBe('aucune arme')
+  })
+})
+
+describe('a short name that fits several books', () => {
+  // Philemon has one chapter, Philippians four.
+  const has = (b: string, ch: number) => (({ Phil: 4, Phlm: 1, John: 21, Job: 42, Joel: 3, Jonah: 4, Josh: 24 } as Record<string, number>)[b] ?? 0) >= ch
+  it('means the book that has that chapter', () => {
+    expect(parseRef('Phi 4:7', has)).toEqual({ book: 'Phil', chapter: 4, verse: 7 })
+    expect(parseRef('Phi 1:7', has)).toBeUndefined()
+  })
+  it('stays unsure without the Bible', () => expect(parseRef('Phi 4:7')).toBeUndefined())
+  it('offers each book that fits', () => {
+    expect(refChoices('Phi 1:7', has).map(r => r.book)).toEqual(['Phil', 'Phlm'])
+    expect(refChoices('Phi 4:7', has).map(r => r.book)).toEqual(['Phil'])
   })
 })

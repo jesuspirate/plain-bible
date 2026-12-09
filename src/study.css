@@ -91,6 +91,12 @@ html.studying, html.studying body { overflow: hidden; }
 }
 .st-hit strong { display: block; font: 650 15px var(--sans); color: var(--accent); margin-bottom: 2px; }
 .st-hit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.st-goto { border-color: var(--accent); }
+.st-goto .st-kicker { display: block; font: 600 12px var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.st-goto sup { font: 600 .65em var(--sans); color: var(--muted); margin-right: 2px; }
+.st-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.st-chips .sb-chip { min-height: 40px; font-size: 15px; padding: 0 14px; }
+.st-bible > .sb-lately { padding: 8px 10px 0; }
 .st-found .more { display: block; width: 100%; min-height: 46px; border-radius: 23px; margin-top: 6px; }
 .st-vbtn {
   all: unset; cursor: pointer; display: block; font: 400 calc(var(--font-size) * .95)/1.8 var(--reading); padding: 4px 8px; margin: 0 -8px;

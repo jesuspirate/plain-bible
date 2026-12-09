@@ -78,7 +78,7 @@ export function DefinePill({ word, onDefine }: { word: string; onDefine: () => v
   )
 }
 
-function BookIcon() {
+export function BookIcon() {
   return <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" /><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" /><path d="M9 8h7M9 11.5h5" />
   </svg>
@@ -91,7 +91,18 @@ type State =
 
 /** The meaning of one word, from the dictionary in `lang`. The dictionary
  *  downloads the first time it's needed and is kept for offline use. */
-export function DefineSheet({ word, lang, version, onClose }: { word: string; lang: DictLang; version?: string; onClose: () => void }) {
+/** A quiet line atop search results when one word is typed: its meaning, one tap away. */
+export function DefineLine({ word, onDefine }: { word: string; onDefine: () => void }) {
+  return (
+    <button type="button" class="define-line" onClick={onDefine}>
+      <BookIcon />
+      <span>{t('Define “{word}”', { word: cleanWord(word) })}</span>
+    </button>
+  )
+}
+
+/** `inSearch`: opened from search, where the word's verses already show. */
+export function DefineSheet({ word, lang, version, onClose, inSearch }: { word: string; lang: DictLang; version?: string; onClose: () => void; inSearch?: boolean }) {
   const [state, setState] = useState<State>({ at: 'loading', first: false })
   const [retry, setRetry] = useState(0)
   useEffect(() => {
@@ -117,7 +128,7 @@ export function DefineSheet({ word, lang, version, onClose }: { word: string; la
           <button class="define-big" onClick={() => setRetry(n => n + 1)}>{t('Try again')}</button>
         </>}
         {state.at === 'done' && (state.def ? <Meaning def={state.def} /> : <p>{t('No definition found for “{word}”.', { word })}</p>)}
-        {state.at !== 'offline' && <button class="define-big" onClick={search}>{t('Find “{word}” in the Bible', { word })}</button>}
+        {state.at !== 'offline' && !inSearch && <button class="define-big" onClick={search}>{t('Find “{word}” in the Bible', { word })}</button>}
         <p class="muted small define-credit">{t('Definitions from Wiktionary (CC BY-SA).')}</p>
       </div>
     </Sheet>
