@@ -11,6 +11,8 @@ import { BOOKS, bookAbbr, bookName } from './lib/books'
 import { formatRef, parseRef, refChoices, Ref, spoken } from './lib/refs'
 import { loadRecent, rememberSearch } from './lib/recentSearch'
 import { RecentRow, sameLanguage } from './searchbar'
+import { DefineLine, DefineSheet, dictLangFor } from './define'
+import { cleanWord, isWord } from './lib/dict'
 import { plain } from './lib/text'
 import { findMentions, Mention } from './lib/notelinks'
 import {
@@ -401,6 +403,8 @@ export function Study({ start, pageId, bring: brought, onClose }: {
       || bookName(b.id).toLowerCase().startsWith(k) || bookAbbr(b.id).toLowerCase() === k)).slice(0, 6).map(b => b.id)
   }, [typed, bible])
   const [recent, setRecent] = useState<string[]>(loadRecent)
+  /** A word whose meaning is showing (the Define line atop the results). */
+  const [defining, setDefining] = useState<string>()
   const keepSearch = (q: string) => { rememberSearch(q); setRecent(loadRecent()) }
   const goRef = (r: Ref, said = typed) => {
     if (said) keepSearch(said)
@@ -822,6 +826,7 @@ export function Study({ start, pageId, bring: brought, onClose }: {
           {choices.length > 1 && choices.map(r => <button class="sb-chip" onClick={() => goRef(r, formatRef(r))}>{formatRef(r)}</button>)}
           {bookHits.map(id => <button class="sb-chip" onClick={() => goRef({ book: id, chapter: 1 }, '')}>{bookName(id)}</button>)}
         </div>}
+        {found && isWord(found.q) && <DefineLine word={found.q} onDefine={() => setDefining(cleanWord(found.q))} />}
         {found && <>
           {found.busy && !found.shown.length && <p class="muted center">{found.busy}</p>}
           {found.error && !(typingAt && (typedRef || bookHits.length)) && <p class="muted center">{found.error}</p>}
@@ -937,6 +942,7 @@ export function Study({ start, pageId, bring: brought, onClose }: {
         : <div class="st-body one" ref={body}>
             <div class={'st-track' + (mode === 'notes' ? ' at-notes' : '')} ref={track}>{biblePane}{pagePane}</div>
           </div>}
+      {defining && <DefineSheet word={defining} lang={dictLangFor(info?.lang)} version={version} inSearch onClose={() => setDefining(undefined)} />}
     </div>
   )
 

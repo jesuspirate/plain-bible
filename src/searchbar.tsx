@@ -26,6 +26,8 @@ import { locale, N_, t, tn } from './i18n'
 import { SEARCH_TRAIL, SEARCH_TRAIL_EVENT } from './lib/place'
 import { useRecording } from './lib/recordMode'
 import { VersionSwitch } from './versionswitch'
+import { DefineLine, DefineSheet, dictLangFor } from './define'
+import { cleanWord, isWord } from './lib/dict'
 
 const TONE_NAMES = [N_('Yellow'), N_('Light skin tone'), N_('Medium-light skin tone'), N_('Medium skin tone'), N_('Medium-dark skin tone'), N_('Dark skin tone')]
 
@@ -149,6 +151,8 @@ export function SearchBar({ here, mini, above }: {
   const [picked, setPicked] = useState<string[] | undefined>(() => trail?.picked)
   const [pickIn, setPickIn] = useState(false)
   const [preview, setPreview] = useState<{ ref: Ref; lines: [number, string][] }>()
+  /** A word whose meaning is showing (the Define line atop the results). */
+  const [defining, setDefining] = useState<string>()
   const input = useRef<HTMLInputElement>(null)
   // The field's width, followed so the place shown fits it (see fitPlace).
   const [fieldW, setFieldW] = useState(0)
@@ -809,6 +813,7 @@ export function SearchBar({ here, mini, above }: {
                 {books.map(b => <button class="sb-chip" onClick={() => finish(readPath(version, b.id, 1))}>{bookName(b.id)}</button>)}
               </div>
             )}
+            {trimmed.length >= 2 && !ref && isWord(trimmed) && <DefineLine word={trimmed} onDefine={() => setDefining(cleanWord(trimmed))} />}
             {trimmed.length >= 2 && !ref && (
               <div class="sb-live">
                 <div class="sb-kicker">
@@ -937,6 +942,7 @@ export function SearchBar({ here, mini, above }: {
       {onHit && <style>{`#v${trail!.ref![2]}:not(.hl):not(.hlp) { animation: none; border-radius: 4px; background: color-mix(in srgb, var(--mark) 55%, transparent); } #v${trail!.ref![2]} .vn { background: var(--accent); color: var(--surface); border-radius: .5em; padding: 0 .4em; }`}</style>}
       {pickIn && <VersionPicker title={t('Search in')} multi selected={inV} onClose={() => setPickIn(false)}
         onChange={ids => ids.length && setPicked(ids)} />}
+      {defining && <DefineSheet word={defining} lang={dictLangFor(sInfo?.lang)} version={sv} inSearch onClose={() => setDefining(undefined)} />}
     </>
   )
 }
