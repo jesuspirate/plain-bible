@@ -16,8 +16,9 @@ import {
   toggleList, pageName, pageTime, passageKey, pageFor, carryNotes, runsOf, passageTitle,
 } from './lib/study'
 import { syncStudy } from './lib/studySync'
-import { hlVars, markKey, notesCovering } from './lib/marks'
-import { CheckIcon, CloseIcon, HistoryIcon, NoteIcon, SearchIcon, TrashIcon } from './icons'
+import { hlVars, markKey, notesCovering, tidy } from './lib/marks'
+import { tally } from './lib/tally'
+import { BookmarkIcon, CheckIcon, CloseIcon, HistoryIcon, NoteIcon, SearchIcon, TrashIcon } from './icons'
 import { loadTrail, previous, STUDY_TRAIL, touch, Trail, visit, Visit } from './lib/history'
 import { recentVersions, rememberVersion, VerseText, VersionPicker } from './ui'
 import { call, searchText } from './searchClient'
@@ -67,7 +68,7 @@ export function Study({ start, pageId, bring: brought, onClose }: {
   bring?: { verses: number[]; notes?: string[] }
   onClose: () => void
 }) {
-  const { settings, data, byId, marks } = useApp()
+  const { settings, data, byId, marks, setMarks } = useApp()
   const version = settings.version
   const info = byId.get(version)
   const wide = useWide()
@@ -434,7 +435,35 @@ export function Study({ start, pageId, bring: brought, onClose }: {
   const cancelGo = () => { setGoing(false); setGoBad(false); setBrowse(false); setGoText('') }
 
   /** A verse tapped: picked, or not any more. */
-  const pick = (v: number) => setPicked(p => p.includes(v) ? p.filter(x => x !== v) : [...p, v].sort((a, b) => a - b))
+  const pickNow = (v: number) => setPicked(p => p.includes(v) ? p.filter(x => x !== v) : [...p, v].sort((a, b) => a - b))
+  // As in the reader: the verse NUMBER held still for half a second
+  // bookmarks the verse (or takes its bookmark off); a tap still picks it.
+  const hold = useRef<{ timer: number; x: number; y: number }>(), held = useRef(false)
+  const holdStart = (e: PointerEvent, v: number) => {
+    held.current = false
+    if (e.button > 0 || !(e.target as Element).closest?.('.vn')) return
+    clearTimeout(hold.current?.timer)
+    hold.current = { x: e.clientX, y: e.clientY, timer: window.setTimeout(() => {
+      hold.current = undefined
+      held.current = true
+      navigator.vibrate?.(15)
+      const key = markKey(place.book, place.chapter, v), had = marks[key]?.b
+      setMarks(all => {
+        const next = { ...all[key], t: Date.now() } as Record<string, unknown>
+        if (had) delete next.b; else next.b = 1
+        return { ...all, [key]: tidy(next as never) }
+      })
+      if (!had) tally('bm')
+    }, 500) }
+  }
+  const holdMove = (e: PointerEvent) => {
+    const h = hold.current
+    if (h && Math.hypot(e.clientX - h.x, e.clientY - h.y) > 10) { clearTimeout(h.timer); hold.current = undefined }
+  }
+  const holdEnd = () => { if (hold.current) { clearTimeout(hold.current.timer); hold.current = undefined } }
+  useEffect(() => () => clearTimeout(hold.current?.timer), [])
+  const pick = (v: number) => { if (held.current) { held.current = false; return } pickNow(v) }
+  const holdOn = (v: number) => ({ onPointerDown: (e: PointerEvent) => holdStart(e, v), onPointerMove: holdMove, onPointerUp: holdEnd, onPointerCancel: holdEnd })
   /** The picked verses as runs of neighbours: [[3,4,5],[8]]. */
   const runs = useMemo(() => runsOf(picked), [picked])
   const pickedRef = runs.map(r => runRef(place, r)).join(', ')
@@ -768,15 +797,15 @@ export function Study({ start, pageId, bring: brought, onClose }: {
           // A big screen: one verse a line.
           ? verses.map((v, i) => v && (
               <p key={i} data-v={i + 1} class={verseClass(i + 1)} style={hlOf(i + 1)}>
-                <button class="st-vbtn" aria-pressed={picked.includes(i + 1)} onMouseDown={e => { if (typing.current) e.preventDefault() }} onClick={() => pick(i + 1)}>
-                  <span class="vn">{i + 1}</span>{words(i + 1, v)}
+                <button class="st-vbtn" aria-pressed={picked.includes(i + 1)} onMouseDown={e => { if (typing.current) e.preventDefault() }} onClick={() => pick(i + 1)} {...holdOn(i + 1)}>
+                  <span class="vn">{i + 1}</span>{ribbon(i + 1)}{words(i + 1, v)}
                 </button>
               </p>))
           // A phone: the chapter flows as in the reader.
           : <p class="st-para">{verses.map((v, i) => v && (
               <span key={i} data-v={i + 1} class={verseClass(i + 1)} style={hlOf(i + 1)} role="button" tabIndex={0} aria-pressed={picked.includes(i + 1)}
-                onClick={() => pick(i + 1)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i + 1) } }}>
-                <span class="vn">{i + 1}</span>{words(i + 1, v)}{' '}
+                onClick={() => pick(i + 1)} {...holdOn(i + 1)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickNow(i + 1) } }}>
+                <span class="vn">{i + 1}</span>{ribbon(i + 1)}{words(i + 1, v)}{' '}
               </span>))}</p>}
       </div>
       {picked.length > 0 && !found && !showBooks && <div class="st-pickbar">
@@ -869,6 +898,8 @@ export function Study({ start, pageId, bring: brought, onClose }: {
   }
   /** The reader's highlight on this verse, in the same colour and style. */
   function mark(v: number) { return marks[markKey(place.book, place.chapter, v)] }
+  /** The reader's ribbon after the number of a bookmarked verse. */
+  function ribbon(v: number) { return mark(v)?.b ? <BookmarkIcon class="bm-mark" /> : null }
   function hlOf(v: number) { const c = mark(v)?.c; return c ? hlVars(c) : undefined }
   function words(v: number, raw: string) {
     const m = mark(v)
