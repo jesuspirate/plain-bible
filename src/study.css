@@ -190,3 +190,9 @@ button.st-quiet-del { color: #b3261e; }
    reaches study mode (src/lib/tapTop.ts); the reader underneath stays put. */
 html.studying.tap-top { overflow-y: auto; height: calc(100% + 1px); }
 html.studying.tap-top body { overflow: visible; position: fixed; left: 0; right: 0; }
+/* On a phone, writing: the search row and Bible | Notes slide up out of the
+   way (study.tsx, `tuck`). The strip keeps them from showing under the clock. */
+.st-head { flex: none; position: relative; z-index: 2; transition: margin-top .22s cubic-bezier(.2,.8,.2,1), opacity .18s; }
+.st-head.tucked { opacity: 0; pointer-events: none; }
+.study::before { content: ''; position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: env(safe-area-inset-top); background: var(--bg); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .st-head { transition: none; } }
