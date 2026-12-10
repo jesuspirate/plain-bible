@@ -29,6 +29,11 @@ describe('forgiving search', () => {
     expect(looseWords('love -hate')).toBeUndefined()
     expect(looseWords('lov*')).toBeUndefined()
     expect(looseWords('H430')).toBeUndefined()
+    // Non-spaced scripts fall back to exact substring search instead of whole-word index.
+    expect(looseWords('神愛世人')).toBeUndefined()
+    expect(looseWords('永生')).toBeUndefined()
+    expect(looseWords('愛')).toBeUndefined()
+    expect(looseWords('พระเจ้า')).toBeUndefined()
   })
   it('finds a verse from rough wording, best first', () => {
     expect(run('No weapons formed against me')[0]).toBe(0)
