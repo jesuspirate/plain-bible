@@ -37,14 +37,13 @@ export async function refreshSaved(base: string, now = Date.now()) {
     const old = await c.match(req)
     const tag = old?.headers.get('etag')
     if (!old || !tag) continue
-    // The saved copy steps aside, so the request reaches the site.
-    await c.delete(req)
+    // `?refresh=1` bypasses the CacheFirst service-worker rule (vite.config.ts)
+    // without removing the saved offline copy while the network check runs.
+    const checkUrl = req.url + (req.url.includes('?') ? '&' : '?') + 'refresh=1'
     try {
-      const res = await fetch(req.url, { cache: 'no-store', headers: { 'If-None-Match': tag } })
-      await c.put(req.url, res.status === 200 ? res : old)
-    } catch {
-      await c.put(req.url, old)
-    }
+      const res = await fetch(checkUrl, { cache: 'no-store', headers: { 'If-None-Match': tag } })
+      if (res.status === 200) await c.put(req.url, res)
+    } catch { /* keep the saved copy */ }
   }
 }
 
@@ -53,7 +52,19 @@ export class DataSource {
   /** The Bibles already loaded, to hand over at once (no empty frame). */
   private ready = new Map<string, Bible>()
   private lex = new Map<string, Promise<Record<string, LexEntry>>>()
-  constructor(private base: string) {}
+  constructor(private base: string, private maxBibles = 0) {}
+
+  private keepBible(key: string, p: Promise<Bible>) {
+    this.bibles.delete(key)
+    this.bibles.set(key, p)
+    if (this.maxBibles > 0) {
+      while (this.bibles.size > this.maxBibles) {
+        const oldest = this.bibles.keys().next().value!
+        this.bibles.delete(oldest)
+        this.ready.delete(oldest)
+      }
+    }
+  }
 
   url(path: string) { return new URL(path, this.base).href }
 
@@ -104,16 +115,16 @@ export class DataSource {
           books: Object.fromEntries(Object.entries(b.books).map(([book, chs]) =>
             [book, chs.map((vs, c) => vs.map((v, i) => withTags(v, s.books[book]?.[c]?.[i] ?? '')))])),
         }))
-        p.then(b => this.ready.set(key, b), () => this.bibles.delete(key))
-        this.bibles.set(key, p)
+        p.then(b => { if (this.bibles.get(key) === p) this.ready.set(key, b) }, () => { if (this.bibles.get(key) === p) this.bibles.delete(key) })
+        this.keepBible(key, p)
       }
       return p.catch(() => this.bible(id))
     }
     let p = this.bibles.get(id)
     if (!p) {
       p = this.json<Bible>(`bibles/${id}.json`)
-      p.then(b => this.ready.set(id, b), () => this.bibles.delete(id))
-      this.bibles.set(id, p)
+      p.then(b => { if (this.bibles.get(id) === p) this.ready.set(id, b) }, () => { if (this.bibles.get(id) === p) this.bibles.delete(id) })
+      this.keepBible(id, p)
     }
     return p
   }

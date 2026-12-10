@@ -9,7 +9,7 @@
 // close together, comes first. "Quotes" or any operator gives the exact
 // search instead.
 import { lex } from './query'
-import { stripAccents } from './text'
+import { NO_SPACE_SCRIPT, stripAccents } from './text'
 
 export interface LooseWord { word: string; key: string; content: boolean }
 export interface LooseQuery { words: LooseWord[]; stems: string[]; need: number }
@@ -20,7 +20,7 @@ export function looseWords(q: string): string[] | undefined {
   const words: string[] = []
   for (const t of toks) {
     if (t.k === 'in') continue
-    if (t.k !== 'word' || /[*?]/.test(t.v) || /^(?:strong:)?[HGhg]0*\d{1,5}[a-z]?$/.test(t.v)) return undefined
+    if (t.k !== 'word' || /[*?]/.test(t.v) || /^(?:strong:)?[HGhg]0*\d{1,5}[a-z]?$/.test(t.v) || NO_SPACE_SCRIPT.test(t.v)) return undefined
     for (const w of t.v.match(/[\p{L}\p{M}\p{N}]+/gu) || []) words.push(w)
   }
   return words.length ? words : undefined

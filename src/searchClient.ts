@@ -9,8 +9,16 @@ const pending = new Map<number, { resolve: (r: any) => void; reject: (e: Error) 
 /** Starts the worker (ahead of the first search, or for it). */
 export function warmSearch() {
   if (!worker) {
-    worker = new SearchWorker()
-    worker.onmessage = e => {
+    const w = new SearchWorker()
+    worker = w
+    const fail = (msg: string) => {
+      if (worker === w) worker = undefined
+      w.terminate()
+      const err = new Error(msg)
+      for (const p of pending.values()) p.reject(err)
+      pending.clear()
+    }
+    w.onmessage = e => {
       const r = e.data, p = pending.get(r.seq)
       if (!p) return
       if (r.type === 'progress') return p.progress?.(r.message)
@@ -18,6 +26,8 @@ export function warmSearch() {
       if (r.type === 'error') p.reject(new Error(r.message))
       else p.resolve(r)
     }
+    w.onerror = e => fail(e.message || 'Search worker failed')
+    w.onmessageerror = () => fail('Search worker message error')
   }
 }
 

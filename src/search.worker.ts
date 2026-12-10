@@ -48,8 +48,8 @@ class Ctx implements VerseCtx {
   get strongs() { return this._strongs ??= this.raw.indexOf('{') < 0 ? [] : segments(this.raw).flatMap(s => s.strongs ?? []) }
 }
 
-function contexts(bible: Bible, o: SearchOptions): VerseCtx[][][] {
-  const key = `${bible.id}|${+o.caseSensitive}${+o.accentSensitive}`
+export function contexts(bible: Bible, o: SearchOptions, withStrongs = false): VerseCtx[][][] {
+  const key = `${bible.id}|${+withStrongs}|${+o.caseSensitive}${+o.accentSensitive}`
   let c = ctxCache.get(key)
   if (c) return c
   c = []
@@ -72,6 +72,9 @@ const FORGIVE: SearchOptions = { caseSensitive: false, accentSensitive: false, p
 const forgiving = (q: string) => looseWords(q)
 
 const looseCache = new Map<string, LooseIndex>()
+// For searches across more than 30 versions (which don't fit in a 32-bit mask),
+// remember which higher-index versions matched each verse for the follow-up page().
+let extraMatches = new Map<number, Set<number>>()
 
 // Well-loved verses get a lift, so the verse you half remember beats a
 // stray verse sharing more of its words.
@@ -81,11 +84,11 @@ const famous = new Set([...FAMOUS].map(k => {
 }))
 const lift = (ref: number) => famous.has(ref) ? 2.5 : 0
 
-function looseIndex(bible: Bible, code: string | undefined): LooseIndex {
+function looseIndex(bible: Bible, code: string | undefined, withStrongs = false): LooseIndex {
   const key = `${bible.id}|${code ?? ''}`
   let idx = looseCache.get(key)
   if (idx) return idx
-  const ctx = contexts(bible, { caseSensitive: false, accentSensitive: false, partialWords: false })
+  const ctx = contexts(bible, { caseSensitive: false, accentSensitive: false, partialWords: false }, withStrongs)
   idx = buildIndex((function* () {
     for (let bi = 0; bi < ctx.length; bi++)
       for (let ci = 0; ci < ctx[bi].length; ci++)
@@ -109,24 +112,36 @@ async function search(req: SearchRequest): Promise<SearchResponse> {
     const ui = new Set(req.books)
     allowed = allowed ? new Set([...allowed].filter(b => ui.has(b))) : ui
   }
-  data ??= new DataSource(req.base)
+  data ??= new DataSource(req.base, 12)
   const masks = new Map<number, number>() // key = book<<20 | ch<<10 | v
+  const extra = new Map<number, Set<number>>()
+  const markHit = (key: number, vi: number) => {
+    if (vi < 30) {
+      masks.set(key, (masks.get(key) ?? 0) | (1 << vi))
+    } else {
+      masks.set(key, (masks.get(key) ?? 0) | (1 << 30))
+      let s = extra.get(key)
+      if (!s) { s = new Set(); extra.set(key, s) }
+      s.add(vi)
+    }
+  }
   const scores = new Map<number, number>()
   const perVersion = req.versions.map(() => 0)
   for (let vi = 0; vi < req.versions.length; vi++) {
     post({ type: 'progress', seq: req.seq, message: `Searching ${req.versions[vi]}…` })
-    const bible = await data.bible(req.versions[vi], !!req.strongs?.includes(req.versions[vi]))
+    const withStrongs = !!req.strongs?.includes(req.versions[vi])
+    const bible = await data.bible(req.versions[vi], withStrongs)
     if (loose) {
-      const idx = looseIndex(bible, req.langs?.[vi])
+      const idx = looseIndex(bible, req.langs?.[vi], withStrongs)
       const allow = allowed && ((ref: number) => allowed!.has(BOOKS[ref >> 20].id))
       for (const h of looseSearch(idx, looseQuery(loose, idx.lang), allow, lift)) {
-        masks.set(h.ref, (masks.get(h.ref) ?? 0) | (1 << vi))
+        markHit(h.ref, vi)
         scores.set(h.ref, Math.max(scores.get(h.ref) ?? -Infinity, h.score))
         perVersion[vi]++
       }
       continue
     }
-    const ctx = contexts(bible, req.options)
+    const ctx = contexts(bible, req.options, withStrongs)
     for (let bi = 0; bi < ctx.length; bi++) {
       if (allowed && !allowed.has(BOOKS[bi].id)) continue
       const chapters = ctx[bi]
@@ -135,13 +150,14 @@ async function search(req: SearchRequest): Promise<SearchResponse> {
         for (let v = 0; v < verses.length; v++) {
           if (verses[v].normText.length > 1 && match!(verses[v])) {
             const key = (bi << 20) | ((ci + 1) << 10) | (v + 1)
-            masks.set(key, (masks.get(key) ?? 0) | (1 << vi))
+            markHit(key, vi)
             perVersion[vi]++
           }
         }
       }
     }
   }
+  extraMatches = extra
   // One word keeps Bible order; more words put the best matches first.
   const ranked = !!loose && loose.length > 1
   const keys = [...masks.keys()].sort(ranked ? (a, b) => scores.get(b)! - scores.get(a)! || a - b : (a, b) => a - b)
@@ -159,21 +175,24 @@ async function page(req: PageRequest): Promise<PageResponse> {
   const parsed = parseQuery(req.query)
   req.options = FORGIVE
   const loose = forgiving(req.query)
-  data ??= new DataSource(req.base)
+  data ??= new DataSource(req.base, 12)
   const bibles = await Promise.all(req.versions.map(v => data!.bible(v, !!req.strongs?.includes(v))))
-  const verses: PageVerse[] = req.refs.map(([book, chapter, verse, mask]) => ({
-    book, chapter, verse,
-    texts: bibles.flatMap((b, vi) => {
-      const raw = b.books[book]?.[chapter - 1]?.[verse - 1]
-      if (!raw) return []
-      const text = plain(raw)
-      const matched = !!(mask & (1 << vi))
-      const ranges = !matched ? []
-        : loose ? looseText(b, req.langs?.[vi], text, loose)
-        : parsed.node ? highlight(parsed.node, raw, text, req.options) : []
-      return [{ version: b.id, text: raw, matched, ranges }]
-    }),
-  }))
+  const verses: PageVerse[] = req.refs.map(([book, chapter, verse, mask]) => {
+    const key = ((BOOK_INDEX[book] ?? 0) << 20) | (chapter << 10) | verse
+    return {
+      book, chapter, verse,
+      texts: bibles.flatMap((b, vi) => {
+        const raw = b.books[book]?.[chapter - 1]?.[verse - 1]
+        if (!raw) return []
+        const text = plain(raw)
+        const matched = vi < 30 ? !!(mask & (1 << vi)) : !!extraMatches.get(key)?.has(vi)
+        const ranges = !matched ? []
+          : loose ? looseText(b, req.langs?.[vi], text, loose)
+          : parsed.node ? highlight(parsed.node, raw, text, req.options) : []
+        return [{ version: b.id, text: raw, matched, ranges }]
+      }),
+    }
+  })
   return { type: 'page', seq: req.seq, verses }
 }
 
@@ -184,7 +203,7 @@ function looseText(b: Bible, code: string | undefined, text: string, words: stri
 
 function post(msg: SearchResponse | PageResponse | ProgressResponse | ErrorResponse) { (self as unknown as Worker).postMessage(msg) }
 
-self.onmessage = async (e: MessageEvent<SearchRequest | PageRequest>) => {
+if (typeof self !== 'undefined') self.onmessage = async (e: MessageEvent<SearchRequest | PageRequest>) => {
   const req = e.data
   try {
     post(req.type === 'search' ? await search(req) : await page(req))

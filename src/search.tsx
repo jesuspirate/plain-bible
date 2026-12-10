@@ -34,7 +34,7 @@ export function Search({ route, onGo }: { route: Route; onGo?: (path: string, re
   const [shown, setShown] = useState<PageVerse[]>([])
   const [limit, setLimit] = useState(PAGE)
   const [picker, setPicker] = useState(false)
-  const [help, setHelp] = useState(false)
+  const [copied, setCopied] = useState(false)
   const [lex, setLex] = useState<string>()
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -46,7 +46,10 @@ export function Search({ route, onGo }: { route: Route; onGo?: (path: string, re
     if (scope.startsWith('range:')) {
       const [a, b] = scope.slice(6).split('-')
       const i = BOOKS.findIndex(x => x.id === a), j = BOOKS.findIndex(x => x.id === b)
-      if (i >= 0 && j >= i) return BOOKS.slice(i, j + 1).map(x => x.id)
+      if (i >= 0 && j >= 0) {
+        const [from, to] = i <= j ? [i, j] : [j, i]
+        return BOOKS.slice(from, to + 1).map(x => x.id)
+      }
     }
     return SCOPES[scope]?.books
   }
@@ -95,6 +98,7 @@ export function Search({ route, onGo }: { route: Route; onGo?: (path: string, re
     let stale = false
     call<PageResponse>({ type: 'page', base: data.url(''), query: q, versions, langs, options: opts, refs, strongs: tagged })
       .then(r => { if (!stale) setShown(s => [...s, ...r.verses]) })
+      .catch(e => { if (!stale) { setError(searchText(e.message)); setLimit(from) } })
     return () => { stale = true }
   }, [result, limit])
 
@@ -109,11 +113,14 @@ export function Search({ route, onGo }: { route: Route; onGo?: (path: string, re
     if (r) return go(readPath(versions[0] ?? settings.version, r.book, r.chapter, r.verse, [], r.verseEnd))
     setParams({ q: input.trim(), b: undefined })
   }
-  const setOpt = (k: keyof SearchOptions, v: boolean) => update({ searchOptions: { ...opts, [k]: v } })
 
   const copyAll = async () => {
     const lines = shown.map(v => `${formatRef(v)} ${v.texts.map(x => `(${x.version}) ${plain(x.text)}`).join(' ')}`)
-    try { await copyText(lines.join('\n')) } catch { /* ignore */ }
+    try {
+      await copyText(lines.join('\n'))
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1800)
+    } catch { /* ignore */ }
   }
 
   return (
@@ -138,8 +145,6 @@ export function Search({ route, onGo }: { route: Route; onGo?: (path: string, re
         {scope.startsWith('range:') && <RangePicker value={scope.slice(6)} onChange={r => setParams({ s: 'range:' + r, b: undefined })} />}
       </div>
 
-      {help && <SearchHelp onPick={onGo && (x => setParams({ q: x, b: undefined }))} />}
-
       {ref && (
         <button class="goto" onClick={() => go(readPath(versions[0] ?? settings.version, ref.book, ref.chapter, ref.verse, [], ref.verseEnd))}>
           {t('Go to {ref}', { ref: formatRef(ref) })} →
@@ -147,7 +152,7 @@ export function Search({ route, onGo }: { route: Route; onGo?: (path: string, re
       )}
 
       {parsed.errors.length > 0 && q && <p class="warn">{parsed.errors.map(searchText).join('. ')}</p>}
-      {error && <p class="error">{error}</p>}
+      {error && <p class="error" role="alert">{error}</p>}
       {busy && <p class="muted">{busy}</p>}
 
       {result && !(ref && total === 0) && (
@@ -158,13 +163,13 @@ export function Search({ route, onGo }: { route: Route; onGo?: (path: string, re
             <span class="muted small"> · {result.ms} ms</span>
             {result.loose && total > 0 && <span class="muted small"> · {q.trim().split(/\s+/).length > 1 ? t('best matches first, close wording included') : t('all forms of the word')}</span>}
             {bookFilter && <button class="chip" onClick={() => setParams({ b: undefined })}>{bookName(bookFilter)} ✕</button>}
-            {total > 0 && <button class="link small" onClick={copyAll} title={t('Copy the results shown below')}>{t('Copy shown')}</button>}
+            {total > 0 && <button class="link small" onClick={copyAll} title={t('Copy the results shown below')}>{copied ? t('Copied') : t('Copy shown')}</button>}
           </div>
 
           {total > 0 && !bookFilter && Object.keys(result.perBook).length > 1 && (
-            <div class="dist" role="list" aria-label={t('Results by book')}>
+            <div class="dist" role="group" aria-label={t('Results by book')}>
               {BOOKS.filter(b => result.perBook[b.id]).map(b => (
-                <button role="listitem" class="bar" title={`${bookName(b.id)}: ${result.perBook[b.id]}`} onClick={() => setParams({ b: b.id })}>
+                <button class="bar" title={`${bookName(b.id)}: ${result.perBook[b.id]}`} onClick={() => setParams({ b: b.id })}>
                   <span class="bar-label">{bookAbbr(b.id)}</span>
                   <span class="bar-fill" style={{ width: `${(result.perBook[b.id] / maxCount) * 100}%` }} />
                   <span class="bar-n">{result.perBook[b.id]}</span>
@@ -174,9 +179,11 @@ export function Search({ route, onGo }: { route: Route; onGo?: (path: string, re
           )}
 
           <ol class="results">
-            {shown.map(v => (
+            {shown.map(v => {
+              const target = v.texts.find(x => x.matched)?.version ?? versions[0]
+              return (
               <li>
-                <a class="ref" href={'#/' + readPath(versions[0], v.book, v.chapter, v.verse)}>{formatRef(v)}</a>
+                <a class="ref" href={'#/' + readPath(target, v.book, v.chapter, v.verse)}>{formatRef(v)}</a>
                 {v.texts.map(x => {
                   const tv = byId.get(x.version)
                   return (
@@ -187,7 +194,8 @@ export function Search({ route, onGo }: { route: Route; onGo?: (path: string, re
                   )
                 })}
               </li>
-            ))}
+              )
+            })}
           </ol>
           {shown.length < total && shown.length >= limit - 0 && (
             <button class="more" onClick={() => setLimit(l => l + PAGE)}>{t('Show more ({n} left)', { n: total - shown.length })}</button>
@@ -195,7 +203,7 @@ export function Search({ route, onGo }: { route: Route; onGo?: (path: string, re
         </>
       )}
 
-      {!q && !help && <SearchHelp onPick={onGo && (x => setParams({ q: x, b: undefined }))} />}
+      {!q && <SearchHelp onPick={onGo && (x => setParams({ q: x, b: undefined }))} />}
 
       {picker && <VersionPicker title={t('Search in')} multi selected={versions} onClose={() => setPicker(false)}
         onChange={ids => ids.length && setParams({ v: ids.join(',') })} />}
@@ -206,13 +214,17 @@ export function Search({ route, onGo }: { route: Route; onGo?: (path: string, re
 
 function RangePicker({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const [a, b] = value.split('-')
+  const pick = (from: string, to: string) => {
+    const i = BOOKS.findIndex(x => x.id === from), j = BOOKS.findIndex(x => x.id === to)
+    onChange(i >= 0 && j >= 0 && i > j ? `${to}-${from}` : `${from}-${to}`)
+  }
   return (
     <span class="range">
-      <select value={a} aria-label={t('From book')} onChange={e => onChange(`${(e.target as HTMLSelectElement).value}-${b}`)}>
+      <select value={a} aria-label={t('From book')} onChange={e => pick((e.target as HTMLSelectElement).value, b)}>
         {BOOKS.map(x => <option value={x.id}>{bookName(x.id)}</option>)}
       </select>
       –
-      <select value={b} aria-label={t('To book')} onChange={e => onChange(`${a}-${(e.target as HTMLSelectElement).value}`)}>
+      <select value={b} aria-label={t('To book')} onChange={e => pick(a, (e.target as HTMLSelectElement).value)}>
         {BOOKS.map(x => <option value={x.id}>{bookName(x.id)}</option>)}
       </select>
     </span>

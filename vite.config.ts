@@ -141,9 +141,16 @@ export default defineConfig({
           {
             // Bibles you open, or save from the Versions page, stay available offline,
             // and so does a word dictionary once you've looked up a word (src/define.tsx).
-            urlPattern: ({ url }) => /\/data\/(bibles\/|strongs-)|\/dict\/\w+\.json$/.test(url.pathname),
+            // `?refresh=1` lets refreshSaved() check the network without deleting the cache first.
+            urlPattern: ({ url }) => !url.searchParams.has('refresh') && /\/data\/(bibles\/|strongs-)|\/dict\/\w+\.json$/.test(url.pathname),
             handler: 'CacheFirst',
             options: { cacheName: 'bible-data', cacheableResponse: { statuses: [0, 200] } },
+          },
+          {
+            // Word-alignment timings for narrated chapters (public/audio-times/).
+            urlPattern: ({ url }) => /\/audio-times\/[\w-]+\/[\w-]+\.json$/.test(url.pathname),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'audio-times', cacheableResponse: { statuses: [200] } },
           },
           {
             // A language's words (src/i18n.ts): kept once fetched, so the app
