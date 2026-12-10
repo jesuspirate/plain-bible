@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Oboke mari mar {day}",
 "Start a new page instead": "Chak oboke manyien kar mano",
 "Open the quick note": "Yaw ndiko machuok",
-"Write a quick note": "Ndik ndiko machuok"
+"Write a quick note": "Ndik ndiko machuok",
+"Sleep timer": "Saa mar nindo",
+"End of chapter": "Giko mar sula",
+"{n} min": "dakika {n}",
+"Sign out other devices": "Wuogi e gik moko",
+"This device stays signed in. Other devices will need to sign in again.": "Gir ni biro dong’ modonjo. Gik moko biro dwaro donjo kendo.",
+"Other devices were signed out.": "Owuogi e gik moko.",
+"No other devices were signed in.": "Ne onge gir machielo modonjo."
 }

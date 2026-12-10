@@ -1864,3 +1864,9 @@ dialog.sheet[open]::backdrop { animation: sb-fade .22s ease-out; }
 .note-share .confirm-buttons button { display: inline-flex; align-items: center; gap: 6px; }
 .note-actions .note-share { margin: 0; }
 .note-actions .row button { display: inline-flex; align-items: center; gap: 6px; }
+/* Sleep timer inside the Voice sheet */
+.sleep-block { margin: 16px 0 6px; }
+.sleep-label { margin: 0 0 8px; }
+.sleep-seg { display: flex; width: 100%; border-radius: 12px; }
+.sleep-seg button { flex: 1 1 auto; min-height: 44px; padding: 8px 6px; font-size: 14px; }
+

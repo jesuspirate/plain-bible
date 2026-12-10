@@ -1461,5 +1461,12 @@
 "Your page from {day}": "{day} నాటి మీ పేజీ",
 "Start a new page instead": "బదులుగా కొత్త పేజీ ప్రారంభించండి",
 "Open the quick note": "త్వరిత గమనికను తెరవండి",
-"Write a quick note": "త్వరిత గమనిక రాయండి"
+"Write a quick note": "త్వరిత గమనిక రాయండి",
+"Sleep timer": "స్లీప్ టైమర్",
+"End of chapter": "అధ్యాయం చివర",
+"{n} min": "{n} నిమి",
+"Sign out other devices": "ఇతర పరికరాల నుండి సైన్ అవుట్ చేయండి",
+"This device stays signed in. Other devices will need to sign in again.": "ఈ పరికరం సైన్ ఇన్‌లోనే ఉంటుంది. ఇతర పరికరాలు మళ్లీ సైన్ ఇన్ చేయాలి.",
+"Other devices were signed out.": "ఇతర పరికరాలు సైన్ అవుట్ చేయబడ్డాయి.",
+"No other devices were signed in.": "ఇతర పరికరాలేవీ సైన్ ఇన్ అయి లేవు."
 }

@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Ho peesi mei he {day}",
 "Start a new page instead": "Kamata ha peesi foʻou ka ko ia",
 "Open the quick note": "Fakaava ʻa e fakamatala nounou",
-"Write a quick note": "Tohi ha fakamatala nounou"
+"Write a quick note": "Tohi ha fakamatala nounou",
+"Sleep timer": "Taimi mohe",
+"End of chapter": "Ngataʻanga ʻo e vahé",
+"{n} min": "miniti ʻe {n}",
+"Sign out other devices": "Mavahe mei he ngaahi meʻangāue kehé",
+"This device stays signed in. Other devices will need to sign in again.": "ʻE kei hū ai pē ʻa e meʻangāue ko ʻení. ʻE fiemaʻu ke toe hū ki loto ʻa e ngaahi meʻangāue kehé.",
+"Other devices were signed out.": "Kuo mavahe ʻa e ngaahi meʻangāue kehé.",
+"No other devices were signed in.": "Naʻe ʻikai ha ngaahi meʻangāue kehe naʻe hū ki loto."
 }

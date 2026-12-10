@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Je pagina van {day}",
 "Start a new page instead": "Toch een nieuwe pagina beginnen",
 "Open the quick note": "Snelle notitie openen",
-"Write a quick note": "Snelle notitie schrijven"
+"Write a quick note": "Snelle notitie schrijven",
+"Sleep timer": "Slaaptimer",
+"End of chapter": "Einde hoofdstuk",
+"{n} min": "{n} min",
+"Sign out other devices": "Andere apparaten uitloggen",
+"This device stays signed in. Other devices will need to sign in again.": "Dit apparaat blijft ingelogd. Andere apparaten moeten opnieuw inloggen.",
+"Other devices were signed out.": "Andere apparaten zijn uitgelogd.",
+"No other devices were signed in.": "Er waren geen andere apparaten ingelogd."
 }

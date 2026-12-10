@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Yn duillag ayd veih {day}",
 "Start a new page instead": "Toshee duillag noa ayns ynnyd jeh",
 "Open the quick note": "Fosley yn noteyn tappee",
-"Write a quick note": "Scrieu noteyn tappee"
+"Write a quick note": "Scrieu noteyn tappee",
+"Sleep timer": "Clag cadlee",
+"End of chapter": "Jerrey yn chaibil",
+"{n} min": "{n} min",
+"Sign out other devices": "Gow magh ass greieyn elley",
+"This device stays signed in. Other devices will need to sign in again.": "Nee yn ghreie shoh tannaghtyn stiagh. Bee er greieyn elley goll stiagh reesht.",
+"Other devices were signed out.": "Hie greieyn elley magh.",
+"No other devices were signed in.": "Cha row greieyn elley stiagh."
 }

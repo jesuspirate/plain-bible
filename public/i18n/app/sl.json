@@ -1581,5 +1581,12 @@
 "Your page from {day}": "Vaša stran z dne {day}",
 "Start a new page instead": "Raje začni novo stran",
 "Open the quick note": "Odpri hitro opombo",
-"Write a quick note": "Napiši hitro opombo"
+"Write a quick note": "Napiši hitro opombo",
+"Sleep timer": "Časovnik spanja",
+"End of chapter": "Konec poglavja",
+"{n} min": "{n} min",
+"Sign out other devices": "Odjavi druge naprave",
+"This device stays signed in. Other devices will need to sign in again.": "Ta naprava ostane prijavljena. Druge naprave se bodo morale znova prijaviti.",
+"Other devices were signed out.": "Druge naprave so bile odjavljene.",
+"No other devices were signed in.": "Nobena druga naprava ni bila prijavljena."
 }

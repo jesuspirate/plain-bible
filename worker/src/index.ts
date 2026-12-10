@@ -2466,6 +2466,17 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
       return json({ ok: true })
     }
 
+    case 'POST /auth/logout/others': {
+      const userId = await session(req, env)
+      const curHash = await sha256(bearer(req)!)
+      const res = await env.DB.prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash != ?').bind(userId, curHash).run()
+      await env.DB.batch([
+        env.DB.prepare('DELETE FROM approvals WHERE user_id = ?').bind(userId),
+        env.DB.prepare('DELETE FROM device_codes WHERE user_id = ?').bind(userId),
+      ])
+      return json({ ok: true, count: res.meta.changes ?? 0 })
+    }
+
     case 'GET /account': {
       const userId = await session(req, env)
       const [user, keys, data, email, mine, nostr] = await Promise.all([

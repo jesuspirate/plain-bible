@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Olupapula lwo olwa {day}",
 "Start a new page instead": "Tandika olupapula olupya mu kifo ky'ekyo",
 "Open the quick note": "Ggulawo ekiwandiiko ekimpi",
-"Write a quick note": "Wandiika ekiwandiiko ekimpi"
+"Write a quick note": "Wandiika ekiwandiiko ekimpi",
+"Sleep timer": "Essaawa y’otulo",
+"End of chapter": "Enkomerero y’essuula",
+"{n} min": "ddakiika {n}",
+"Sign out other devices": "Fuluma ku byuma ebirala",
+"This device stays signed in. Other devices will need to sign in again.": "Ekyuma kino kisigala kiyingidde. Ebyuma ebirala bijja kwetaaga okuddamu okuyingira.",
+"Other devices were signed out.": "Ebyuma ebirala bifulumiziddwa.",
+"No other devices were signed in.": "Tewaali byuma birala biyingidde."
 }

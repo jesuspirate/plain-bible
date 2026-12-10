@@ -1461,5 +1461,12 @@
 "Your page from {day}": "{day} ର ଆପଣଙ୍କ ପୃଷ୍ଠା",
 "Start a new page instead": "ଏହା ବଦଳରେ ନୂଆ ପୃଷ୍ଠା ଆରମ୍ଭ କରନ୍ତୁ",
 "Open the quick note": "ଶୀଘ୍ର ନୋଟ୍ ଖୋଲନ୍ତୁ",
-"Write a quick note": "ଶୀଘ୍ର ନୋଟ୍ ଲେଖନ୍ତୁ"
+"Write a quick note": "ଶୀଘ୍ର ନୋଟ୍ ଲେଖନ୍ତୁ",
+"Sleep timer": "ସ୍ଲିପ୍ ଟାଇମର୍",
+"End of chapter": "ଅଧ୍ୟାୟର ଶେଷ",
+"{n} min": "{n} ମିନିଟ୍",
+"Sign out other devices": "ଅନ୍ୟ ଡିଭାଇସ୍‌ରୁ ସାଇନ୍ ଆଉଟ୍ କରନ୍ତୁ",
+"This device stays signed in. Other devices will need to sign in again.": "ଏହି ଡିଭାଇସ୍ ସାଇନ୍ ଇନ୍ ରହିବ। ଅନ୍ୟ ଡିଭାଇସ୍‌ଗୁଡ଼ିକୁ ପୁଣି ସାଇନ୍ ଇନ୍ କରିବାକୁ ପଡ଼ିବ।",
+"Other devices were signed out.": "ଅନ୍ୟ ଡିଭାଇସ୍‌ଗୁଡ଼ିକ ସାଇନ୍ ଆଉଟ୍ ହୋଇଗଲା।",
+"No other devices were signed in.": "ଅନ୍ୟ କୌଣସି ଡିଭାଇସ୍ ସାଇନ୍ ଇନ୍ ନଥିଲା।"
 }

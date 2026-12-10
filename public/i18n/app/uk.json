@@ -1581,5 +1581,12 @@
 "Your page from {day}": "Ваша сторінка від {day}",
 "Start a new page instead": "Почати натомість нову сторінку",
 "Open the quick note": "Відкрити швидку нотатку",
-"Write a quick note": "Написати швидку нотатку"
+"Write a quick note": "Написати швидку нотатку",
+"Sleep timer": "Таймер сну",
+"End of chapter": "Кінець розділу",
+"{n} min": "{n} хв",
+"Sign out other devices": "Вийти на інших пристроях",
+"This device stays signed in. Other devices will need to sign in again.": "Цей пристрій залишиться в акаунті. На інших потрібно буде увійти знову.",
+"Other devices were signed out.": "Вихід на інших пристроях виконано.",
+"No other devices were signed in.": "Інших підключених пристроїв не було."
 }

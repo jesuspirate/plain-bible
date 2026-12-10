@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Lokasa na yo ya {day}",
 "Start a new page instead": "Banda lokasa ya sika na esika na yango",
 "Open the quick note": "Fungola makomi ya mokuse",
-"Write a quick note": "Koma makomi ya mokuse"
+"Write a quick note": "Koma makomi ya mokuse",
+"Sleep timer": "Ntango ya mpɔngi",
+"End of chapter": "Suka ya mokapo",
+"{n} min": "miniti {n}",
+"Sign out other devices": "Bima na bisaleli mosusu",
+"This device stays signed in. Other devices will need to sign in again.": "Esaleli oyo ekotikala kokɔta. Bisaleli mosusu ekosɛnga kokɔta lisusu.",
+"Other devices were signed out.": "Bisaleli mosusu ebimaki.",
+"No other devices were signed in.": "Esaleli mosusu te ekɔtaki."
 }

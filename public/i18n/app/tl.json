@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Ang pahina mo mula {day}",
 "Start a new page instead": "Magsimula na lang ng bagong pahina",
 "Open the quick note": "Buksan ang mabilis na tala",
-"Write a quick note": "Sumulat ng mabilis na tala"
+"Write a quick note": "Sumulat ng mabilis na tala",
+"Sleep timer": "Sleep timer",
+"End of chapter": "Katapusan ng kabanata",
+"{n} min": "{n} min",
+"Sign out other devices": "I-sign out ang ibang mga device",
+"This device stays signed in. Other devices will need to sign in again.": "Mananatiling naka-sign in ang device na ito. Kakailanganing mag-sign in muli ng ibang mga device.",
+"Other devices were signed out.": "Na-sign out na ang ibang mga device.",
+"No other devices were signed in.": "Walang ibang device na naka-sign in."
 }

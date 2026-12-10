@@ -5,7 +5,7 @@ import { holdUpdate } from './lib/update'
 import { Marks, saveMarks } from './lib/marks'
 import {
   Account, accountInfo, changedAt, checkPasskey, stopPasskey, PasskeyInfo, NostrKeyInfo, removePasskey, removeNostrKey, renamePasskey, checkEmailSignIn, deleteAccount, docKey, emailSignInOn, loadAccount, mergeDocs, register,
-  noteOwner, removeEmail, saveAccount, prepareSignIn, sendEmailCode, signIn, signOut, SYNC_URL, SyncDoc, SyncError, syncNow, takeSwitched,
+  noteOwner, removeEmail, saveAccount, prepareSignIn, sendEmailCode, signIn, signOut, signOutOthers, SYNC_URL, SyncDoc, SyncError, syncNow, takeSwitched,
   verifyEmailCode, isPasskeyFail,
 } from './lib/sync'
 import { go, Settings, useApp } from './state'
@@ -593,6 +593,13 @@ export function AccountSection() {
     setAskDrop(false)
     await removeEmail(acct!.token); setMsg(t('Email removed.'))
   })
+  const [askOthers, setAskOthers] = useState(false)
+  const logoutOthers = act('others', async () => {
+    try {
+      const r = await signOutOthers(acct!.token)
+      setMsg(r.count ? t('Other devices were signed out.') : t('No other devices were signed in.'))
+    } finally { setAskOthers(false) }
+  })
   // What's on this device stays: the account it synced with is gone.
   const remove = act('delete', async () => {
     const s = await check()
@@ -794,9 +801,19 @@ export function AccountSection() {
           )}
           <KeepACopy />
         </div>
+      ) : askOthers ? (
+        <div class="confirm-card" role="alertdialog" aria-labelledby="others-title">
+          <p id="others-title"><strong>{t('Sign out other devices')}</strong></p>
+          <p>{t('This device stays signed in. Other devices will need to sign in again.')}</p>
+          <div class="confirm-buttons">
+            <button class="primary" disabled={!!working} onClick={logoutOthers}>{working === 'others' ? t('Signing out…') : t('Sign out')}</button>
+            <button disabled={!!working} onClick={() => setAskOthers(false)}>{t('Cancel')}</button>
+          </div>
+        </div>
       ) : (
         <div class="set-list">
           <button class="set-row" onClick={() => ask('out')} disabled={!!working}><span class="set-icon" aria-hidden="true"><SignOutIcon size={24} /></span><span class="set-label">{t('Sign out')}</span></button>
+          <button class="set-row" onClick={() => { setMsg(''); setAskOthers(true) }} disabled={!!working}><span class="set-icon" aria-hidden="true"><SignOutIcon size={24} /></span><span class="set-label">{t('Sign out other devices')}</span></button>
           <button class="set-row danger" onClick={() => ask('delete')} disabled={!!working}><span class="set-icon" aria-hidden="true"><TrashIcon size={24} /></span><span class="set-label">{t('Delete account')}</span></button>
         </div>
       )}

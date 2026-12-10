@@ -1461,5 +1461,12 @@
 "Your page from {day}": "{day}ৰ আপোনাৰ পৃষ্ঠা",
 "Start a new page instead": "ইয়াৰ সলনি নতুন পৃষ্ঠা আৰম্ভ কৰক",
 "Open the quick note": "দ্ৰুত টোকাটো খোলক",
-"Write a quick note": "এটা দ্ৰুত টোকা লিখক"
+"Write a quick note": "এটা দ্ৰুত টোকা লিখক",
+"Sleep timer": "নিদ্ৰা টাইমাৰ",
+"End of chapter": "অধ্যায়ৰ শেষ",
+"{n} min": "{n} মিনিট",
+"Sign out other devices": "অন্যান্য ডিভাইচৰ পৰা ছাইন আউট কৰক",
+"This device stays signed in. Other devices will need to sign in again.": "এই ডিভাইচটো ছাইন ইন হৈ থাকিব। অন্যান্য ডিভাইচত পুনৰ ছাইন ইন কৰিব লাগিব।",
+"Other devices were signed out.": "অন্যান্য ডিভাইচসমূহ ছাইন আউট কৰা হ’ল।",
+"No other devices were signed in.": "আন কোনো ডিভাইচ ছাইন ইন হৈ থকা নাছিল।"
 }

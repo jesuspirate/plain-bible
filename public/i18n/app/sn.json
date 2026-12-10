@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Peji yako ye{day}",
 "Start a new page instead": "Tanga peji itsva pachinzvimbo",
 "Open the quick note": "Vhura chinyorwa chipfupi",
-"Write a quick note": "Nyora chinyorwa chipfupi"
+"Write a quick note": "Nyora chinyorwa chipfupi",
+"Sleep timer": "Nguva yekurara",
+"End of chapter": "Kupera kwechitsauko",
+"{n} min": "maminitsi {n}",
+"Sign out other devices": "Buda mune mimwe midziyo",
+"This device stays signed in. Other devices will need to sign in again.": "Mudziyo uyu unoramba wakapinda. Mimwe midziyo ichada kupinda zvakare.",
+"Other devices were signed out.": "Mimwe midziyo yabudiswa.",
+"No other devices were signed in.": "Pakange pasina mimwe midziyo yakapinda."
 }

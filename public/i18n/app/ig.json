@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Peeji gị site na {day}",
 "Start a new page instead": "Malite peeji ọhụrụ kama",
 "Open the quick note": "Mepee ndetu ngwa ngwa ahụ",
-"Write a quick note": "Dee ndetu ngwa ngwa"
+"Write a quick note": "Dee ndetu ngwa ngwa",
+"Sleep timer": "Oge ụra",
+"End of chapter": "Ọgwụgwụ isi",
+"{n} min": "nkeji {n}",
+"Sign out other devices": "Pụọ na ngwaọrụ ndị ọzọ",
+"This device stays signed in. Other devices will need to sign in again.": "Ngwaọrụ a ga-anọgide na-abanye. Ngwaọrụ ndị ọzọ ga-abanyekwa ọzọ.",
+"Other devices were signed out.": "Apụọla na ngwaọrụ ndị ọzọ.",
+"No other devices were signed in.": "Enweghị ngwaọrụ ọzọ banyere."
 }

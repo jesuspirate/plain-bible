@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Oldalad ekkorról: {day}",
 "Start a new page instead": "Inkább új oldal kezdése",
 "Open the quick note": "Gyors jegyzet megnyitása",
-"Write a quick note": "Gyors jegyzet írása"
+"Write a quick note": "Gyors jegyzet írása",
+"Sleep timer": "Elalvásidőzítő",
+"End of chapter": "Fejezet vége",
+"{n} min": "{n} perc",
+"Sign out other devices": "Más eszközök kijelentkeztetése",
+"This device stays signed in. Other devices will need to sign in again.": "Ez az eszköz bejelentkezve marad. A többi eszközön újra be kell jelentkezni.",
+"Other devices were signed out.": "A többi eszköz ki lett jelentkeztetve.",
+"No other devices were signed in.": "Nem volt más bejelentkezett eszköz."
 }

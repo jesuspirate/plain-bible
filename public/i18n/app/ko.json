@@ -1461,5 +1461,12 @@
 "Your page from {day}": "{day}의 페이지",
 "Start a new page instead": "대신 새 페이지 시작하기",
 "Open the quick note": "빠른 메모 열기",
-"Write a quick note": "빠른 메모 쓰기"
+"Write a quick note": "빠른 메모 쓰기",
+"Sleep timer": "취침 타이머",
+"End of chapter": "장 끝",
+"{n} min": "{n}분",
+"Sign out other devices": "다른 기기에서 로그아웃",
+"This device stays signed in. Other devices will need to sign in again.": "이 기기는 로그인 상태로 유지됩니다. 다른 기기에서는 다시 로그인해야 합니다.",
+"Other devices were signed out.": "다른 기기에서 로그아웃되었습니다.",
+"No other devices were signed in.": "로그인된 다른 기기가 없었습니다."
 }

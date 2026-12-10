@@ -1581,5 +1581,12 @@
 "Your page from {day}": "Twoja strona z {day}",
 "Start a new page instead": "Zamiast tego zacznij nową stronę",
 "Open the quick note": "Otwórz szybką notatkę",
-"Write a quick note": "Napisz szybką notatkę"
+"Write a quick note": "Napisz szybką notatkę",
+"Sleep timer": "Wyłącznik czasowy",
+"End of chapter": "Koniec rozdziału",
+"{n} min": "{n} min",
+"Sign out other devices": "Wyloguj inne urządzenia",
+"This device stays signed in. Other devices will need to sign in again.": "To urządzenie pozostanie zalogowane. Inne urządzenia będą musiały zalogować się ponownie.",
+"Other devices were signed out.": "Inne urządzenia zostały wylogowane.",
+"No other devices were signed in.": "Żadne inne urządzenia nie były zalogowane."
 }
