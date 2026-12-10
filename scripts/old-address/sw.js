@@ -7,6 +7,7 @@ self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     for (const k of await caches.keys()) await caches.delete(k)
     await self.registration.unregister()
-    for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate(c.url).catch(() => {})
+    const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+    await Promise.all(clients.map(c => c.navigate(c.url).catch(() => {})))
   })())
 })

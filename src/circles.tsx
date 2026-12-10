@@ -1603,13 +1603,14 @@ function PrayerPlayer({ circle, item, onError }: { circle: string; item: FeedIte
   const [state, setState] = useState<'idle' | 'loading' | 'playing' | 'paused'>('idle')
   const [pos, setPos] = useState(0)
   const audio = useRef<{ el: HTMLAudioElement; urls: string[]; ctl: PartsPlayer }>()
+  const mounted = useRef(true)
   const spot = `c:${circle}:${item.id}`
   const release = () => {
     const a = audio.current
     if (a) { a.ctl ? a.ctl.stop() : a.el.pause(); a.urls.forEach(dropAudioUrl); audio.current = undefined }
-    setState('idle'); setPos(0)
+    if (mounted.current) { setState('idle'); setPos(0) }
   }
-  useEffect(() => release, [])
+  useEffect(() => () => { mounted.current = false; release() }, [])
   const play = async () => {
     // Playing: a tap pauses, the next carries on from there.
     const ctl = audio.current?.ctl
@@ -1619,13 +1620,14 @@ function PrayerPlayer({ circle, item, onError }: { circle: string; item: FeedIte
     // Made on the tap: the first time, the prayer is fetched before it plays.
     const el = tapPlayer()
     let parts
-    try { parts = await prayerAudio(circle, item) } catch (e) { el.pause(); setState('idle'); onError(message(e)); return }
+    try { parts = await prayerAudio(circle, item) } catch (e) { el.pause(); if (mounted.current) { setState('idle'); onError(message(e)) } return }
+    if (!mounted.current) { el.pause(); return }
     const ms = item.body.k === 'prayer' ? item.body.parts.map(p => p.ms) : []
     // One plain file per part: an iPhone stops a fragmented recording early.
     const urls = parts.map(p => audioUrl(playable(p.audio, p.type), p.type))
     nowPlaying(t('Prayer'))
     setState('playing')
-    const player = playParts(el, urls, urls.map((_, i) => ms[i] ?? 0), { time: setPos, playing: on => setState(on ? 'playing' : 'paused'), end: release, fail: release },
+    const player = playParts(el, urls, urls.map((_, i) => ms[i] ?? 0), { time: setPos, playing: on => { if (mounted.current) setState(on ? 'playing' : 'paused') }, end: release, fail: release },
       { spot, from: spotOf(spot) })
     audio.current = { el, urls, ctl: player }
   }

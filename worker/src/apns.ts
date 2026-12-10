@@ -37,7 +37,12 @@ function pkcs8(pem: string) {
  *  refuses one older than an hour, so each is kept for 40 minutes. */
 export async function apnsJwt(a: Apns, now = Date.now()) {
   if (jwt && jwt.id === a.keyId && now - jwt.at < 40 * 60_000) return jwt.value
-  if (signer?.id !== a.keyId) signer = { id: a.keyId, key: crypto.subtle.importKey('pkcs8', pkcs8(a.p8), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']) }
+  if (signer?.id !== a.keyId) {
+    const key = crypto.subtle.importKey('pkcs8', pkcs8(a.p8), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign'])
+    const entry = { id: a.keyId, key }
+    key.catch(() => { if (signer === entry) signer = undefined })
+    signer = entry
+  }
   const head = b64(enc.encode(JSON.stringify({ alg: 'ES256', kid: a.keyId })))
   const claims = b64(enc.encode(JSON.stringify({ iss: a.teamId, iat: Math.floor(now / 1000) })))
   const sig = new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, await signer.key, enc.encode(`${head}.${claims}`)))
@@ -66,6 +71,7 @@ export async function sendApns(token: string, env: ApnsEnv, circle: string, a: A
   if (!APNS_TOKEN.test(token)) return false
   const res = await fetch(`${HOSTS[env]}/3/device/${token}`, {
     method: 'POST',
+    redirect: 'error',
     headers: {
       authorization: `bearer ${await apnsJwt(a)}`,
       'apns-topic': a.topic,

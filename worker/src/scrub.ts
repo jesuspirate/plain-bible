@@ -32,9 +32,11 @@ export function screenOf(hash: string): string {
 /** Any line of a report (a step, an error): addresses cleaned, long keys hidden. */
 export function scrub(s: string): string {
   return s
-    // A web address keeps its site and path, never its query or what follows #.
+    // A web address keeps its site and path (with secret-length path segments hidden), never its query or what follows #.
     .replace(/\bhttps?:\/\/[^\s?#"'<>]*([?#][^\s"'<>]*)?/gi, (all, rest: string | undefined) => {
-      const base = all.slice(0, all.length - (rest?.length ?? 0))
+      const rawBase = all.slice(0, all.length - (rest?.length ?? 0))
+      const base = rawBase.replace(/^(\w+:\/\/[^/]+)(.*)$/, (_, host: string, path: string) =>
+        host + path.split('/').map(p => TOKEN.test(p) ? '…' : p).join('/'))
       if (!rest) return base
       const hash = rest.indexOf('#/')
       return base + (rest.startsWith('?') ? '?…' : '') + (hash >= 0 ? screenOf(rest.slice(hash)) : rest.includes('#') ? '#…' : '')
