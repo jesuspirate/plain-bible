@@ -41,6 +41,8 @@ beforeEach(async () => {
     CREATE TABLE nostr_keys (pubkey TEXT PRIMARY KEY, user_id TEXT NOT NULL, created INTEGER NOT NULL, last_used INTEGER);
     CREATE TABLE approvals (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, pub TEXT NOT NULL, label TEXT NOT NULL, epk TEXT, sealed TEXT, created INTEGER NOT NULL, expires INTEGER NOT NULL);
     CREATE TABLE device_codes (code TEXT PRIMARY KEY, user_id TEXT NOT NULL, pub TEXT, label TEXT, epk TEXT, sealed TEXT, created INTEGER NOT NULL, expires INTEGER NOT NULL);
+    CREATE TABLE push_subs (endpoint TEXT PRIMARY KEY, user_id TEXT NOT NULL, p256dh TEXT NOT NULL, auth TEXT NOT NULL, created INTEGER NOT NULL);
+    CREATE TABLE push_circles (endpoint TEXT NOT NULL, circle_id TEXT NOT NULL, sent INTEGER, PRIMARY KEY (endpoint, circle_id));
   `)
   env = { DB: d1(sql), RP_ID: 'example.com', RP_NAME: 'Test', ORIGINS: 'https://example.com', EMAIL_FROM: 'test@example.com' }
   const now = Date.now(), exp = now + 86_400_000
@@ -50,6 +52,10 @@ beforeEach(async () => {
   }
   sql.prepare('INSERT INTO approvals (id, user_id, pub, label, created, expires) VALUES (?, ?, ?, ?, ?, ?)').run('a1', 'u1', 'pub', 'iPad', now, exp)
   sql.prepare('INSERT INTO device_codes (code, user_id, created, expires) VALUES (?, ?, ?, ?)').run('123456', 'u1', now, exp)
+  for (const [ep, uid] of [['https://push.example/mine', 'u1'], ['apns:lost-phone', 'u1'], ['https://push.example/u2', 'u2']]) {
+    sql.prepare('INSERT INTO push_subs (endpoint, user_id, p256dh, auth, created) VALUES (?, ?, ?, ?, ?)').run(ep, uid, 'k', 'a', now)
+    sql.prepare('INSERT INTO push_circles (endpoint, circle_id) VALUES (?, ?)').run(ep, 'c1')
+  }
 })
 
 describe('POST /auth/logout/others', () => {
@@ -70,8 +76,22 @@ describe('POST /auth/logout/others', () => {
     expect(sql.prepare('SELECT COUNT(*) AS n FROM approvals WHERE user_id = ?').get('u1')).toEqual({ n: 0 })
     expect(sql.prepare('SELECT COUNT(*) AS n FROM device_codes WHERE user_id = ?').get('u1')).toEqual({ n: 0 })
 
+    // With no address sent, no device of this account keeps notifications.
+    expect(sql.prepare('SELECT COUNT(*) AS n FROM push_subs WHERE user_id = ?').get('u1')).toEqual({ n: 0 })
+    expect(sql.prepare('SELECT COUNT(*) AS n FROM push_subs WHERE user_id = ?').get('u2')).toEqual({ n: 1 })
+
     // Running again reports 0 other devices.
     const again = await call('POST', '/auth/logout/others', 'cur-tok')
     expect(await again.json()).toEqual({ ok: true, count: 0 })
+  })
+
+  it("keeps this device's notifications and stops the other devices' ones", async () => {
+    const res = await worker.fetch(new Request('https://sync.example/auth/logout/others', {
+      method: 'POST', headers: { Authorization: 'Bearer cur-tok', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ keep: 'https://push.example/mine' }),
+    }), env, { waitUntil() {} } as unknown as ExecutionContext)
+    expect(res.status).toBe(200)
+    expect(sql.prepare('SELECT endpoint FROM push_subs ORDER BY endpoint').all()).toEqual([{ endpoint: 'https://push.example/mine' }, { endpoint: 'https://push.example/u2' }])
+    expect(sql.prepare('SELECT endpoint FROM push_circles ORDER BY endpoint').all()).toEqual([{ endpoint: 'https://push.example/mine' }, { endpoint: 'https://push.example/u2' }])
   })
 })

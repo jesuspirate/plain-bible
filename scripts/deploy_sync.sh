@@ -55,6 +55,11 @@ secrets_ok=0
 if secrets=$(npx wrangler secret list 2>/dev/null) && echo "$secrets" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{process.exit(Array.isArray(JSON.parse(s))?0:1)})' 2>/dev/null; then
   secrets_ok=1
 fi
+# The real service always has secrets, so an empty list there means the list
+# went wrong, never "make new keys" (a new key locks everyone out of email
+# sign-in and turns off every phone's notifications). Only a brand-new test
+# service may start from none (losing one there costs only test accounts).
+if [ "$DB" = plain-bible-sync ] && ! echo "$secrets" | grep -q '"name"'; then secrets_ok=0; fi
 if [ -n "${RESEND_API_KEY:-}" ]; then
   printf '%s' "$RESEND_API_KEY" | npx wrangler secret put RESEND_API_KEY >&2
   if [ "$secrets_ok" = 1 ]; then

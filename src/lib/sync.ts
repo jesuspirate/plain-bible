@@ -270,7 +270,12 @@ export async function signOut(token: string) {
   } catch { /* ignore */ }
   return api('/auth/logout', { method: 'POST', token }).catch(() => {})
 }
-export const signOutOthers = (token: string) => api<{ ok: boolean; count: number }>('/auth/logout/others', { method: 'POST', token })
+/** Signs every other device out of the account, and stops their circle
+ *  notifications; this one stays signed in, its notifications on. */
+export async function signOutOthers(token: string) {
+  const keep = await import('./push').then(m => m.pushAddress(), () => undefined)
+  return api<{ ok: boolean; count: number }>('/auth/logout/others', { method: 'POST', token, body: { keep: keep ?? '' } })
+}
 export const deleteAccount = (token: string) => api('/account', { method: 'DELETE', token })
 /** A passkey on the account. `current` marks the one this device signed in
  *  with; `site` is the address it belongs to, once known. */

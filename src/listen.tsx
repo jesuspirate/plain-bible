@@ -686,6 +686,9 @@ function jump(verse: number): number {
 
 /** The recording moved on: which verse and word it's at, shown on the page. */
 function track() {
+  // The sleep timer's time came while the screen was off (the page's own
+  // timers can sleep then, the recording's ticks go on).
+  if (now?.playing && sleep.check()) return
   const n = now, a = player, h = held
   if (!n?.playing || !a || !h?.times) return
   // The voice has plainly gone on for a while (seconds of it) without the
@@ -781,6 +784,8 @@ function heardOnReturn() {
 function next(my: number) {
   const n = now
   if (!n || my !== run) return
+  // The phone's own voice, verse by verse: the sleep timer is checked here too.
+  if (sleep.check()) return
   // Listen: the verses picked, and that's all; any left out in between are skipped.
   if (n.only) {
     const v = n.only.find(x => x >= n.verse)
@@ -964,9 +969,7 @@ export function ListenPlayer({ floating = false }: { floating?: boolean }) {
       if (!el) return
       el.classList.add('speaking')
       const box = el.getBoundingClientRect()
-      if (!document.body.classList.contains('spread-on') && (box.top < 90 || box.bottom > innerHeight - 170)) {
-        scrollTo({ top: scrollY + box.top - innerHeight / 3, behavior: 'smooth' })
-      }
+      if (box.top < 90 || box.bottom > innerHeight - 170) scrollTo({ top: scrollY + box.top - innerHeight / 3, behavior: 'smooth' })
     }, 120)
     return () => clearTimeout(timer)
   // (Again when it plays on: the page redrawn under an open verse bar loses the mark.)
@@ -1072,7 +1075,7 @@ function VoiceSheet({ version, lang, silent, sleepChoice, onClose, onPick, onSle
     pauseListening()
     const u = new SpeechSynthesisUtterance(SAMPLE[code] ?? SAMPLE.en)
     u.lang = speechTag(lang); u.rate = rate()
-    setTimeout(() => synth?.speak(u), 60)
+    synth?.speak(u)
   }
   const sleepLabel = (c: SleepChoice) => c === 'off' ? t('Off') : c === 'chapter' ? t('End of chapter') : t('{n} min', { n: c })
   return (

@@ -36,7 +36,7 @@ case "${1:-}" in
       sub=$(cf "" | field subdomain)
     fi
     [ -n "$sub" ] || { echo "No Pages project $PROJECT." >&2; exit 1; }
-    SYNC_NAME=plain-bible-sync-test SYNC_AUDIO=plain-bible-audio-test SYNC_ORIGINS="https://*.$sub" bash "$ROOT/scripts/deploy_sync.sh"
+    SYNC_NAME=plain-bible-sync-test SYNC_ORIGINS="https://*.$sub" bash "$ROOT/scripts/deploy_sync.sh"
     echo "VITE_TEST_SITE=1"
     echo "TEST_SITE_DOMAIN=$sub"
     ;;

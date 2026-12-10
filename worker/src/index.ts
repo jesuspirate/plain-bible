@@ -2598,10 +2598,16 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     case 'POST /auth/logout/others': {
       const userId = await session(req, env)
       const curHash = await sha256(bearer(req)!)
+      // This device's own notification address, if it has one: the others'
+      // stop too, or a lost phone would still hear about the circles.
+      const sent = req.headers.get('Content-Type')?.includes('json') ? await readJson<{ keep?: unknown }>(req) : {}
+      const keep = typeof sent.keep === 'string' && sent.keep.length <= 1000 ? sent.keep : ''
       const res = await env.DB.prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash != ?').bind(userId, curHash).run()
       await env.DB.batch([
         env.DB.prepare('DELETE FROM approvals WHERE user_id = ?').bind(userId),
         env.DB.prepare('DELETE FROM device_codes WHERE user_id = ?').bind(userId),
+        env.DB.prepare('DELETE FROM push_circles WHERE endpoint IN (SELECT endpoint FROM push_subs WHERE user_id = ?1 AND endpoint != ?2)').bind(userId, keep),
+        env.DB.prepare('DELETE FROM push_subs WHERE user_id = ? AND endpoint != ?').bind(userId, keep),
       ])
       return json({ ok: true, count: res.meta.changes ?? 0 })
     }

@@ -9,7 +9,7 @@
   --reading: var(--serif);
   color-scheme: light;
 }
-:root[data-theme='sepia'] { --bg: #f4ecd8; --surface: #fbf5e6; --text: #3b2f22; --muted: #5f513f; --line: #e0d3b6; --chip: #ebe0c6; --mark: #f2d88b; }
+:root[data-theme='sepia'] { --bg: #f4ecd8; --surface: #fbf5e6; --text: #3b2f22; --muted: #7a6a55; --line: #e0d3b6; --chip: #ebe0c6; --mark: #f2d88b; }
 :root[data-theme='dark'] { --bg: #16161a; --surface: #1f1f24; --text: #e6e3dc; --muted: #9a958b; --line: #2f2f36; --accent: #e0a96d; --accent-ink: #16161a; --mark: #5a4a1a; --mark-ink: #fff3cf; --chip: #2a2a31; --ribbon: #ff8a7a; color-scheme: dark; }
 @media (prefers-color-scheme: dark) {
   :root[data-theme='system'] { --bg: #16161a; --surface: #1f1f24; --text: #e6e3dc; --muted: #9a958b; --line: #2f2f36; --accent: #e0a96d; --accent-ink: #16161a; --mark: #5a4a1a; --mark-ink: #fff3cf; --chip: #2a2a31; --ribbon: #ff8a7a; color-scheme: dark; }
@@ -278,7 +278,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .vinfo { flex: 1; min-width: 0; }
 .vinfo a { text-decoration: none; color: var(--text); }
 .vinfo .muted a { color: var(--muted); text-decoration: underline; }
-.star { background: none; border: none; font-size: 20px; color: color-mix(in srgb, var(--muted) 72%, var(--bg)); padding: 2px 6px; }
+.star { background: none; border: none; font-size: 20px; color: var(--line); padding: 2px 6px; }
 .star.on { color: #d4a017; }
 .field { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .field > span { min-width: 140px; font-weight: 500; }
@@ -1870,5 +1870,6 @@ dialog.sheet[open]::backdrop { animation: sb-fade .22s ease-out; }
 .sleep-block { margin: 16px 0 6px; }
 .sleep-label { margin: 0 0 8px; }
 .sleep-seg { display: flex; width: 100%; border-radius: 12px; }
-.sleep-seg button { flex: 1 1 auto; min-height: 44px; padding: 8px 6px; font-size: 14px; }
+/* Big enough to read and tap; "End of chapter" may take a row of its own. */
+.sleep-seg button { flex: 1 1 auto; min-height: 46px; padding: 8px 10px; font-size: 17px; }
 
