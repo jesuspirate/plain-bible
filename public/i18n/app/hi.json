@@ -1461,5 +1461,12 @@
 "Your page from {day}": "{day} का आपका पेज",
 "Start a new page instead": "इसके बजाय नया पेज शुरू करें",
 "Open the quick note": "झटपट नोट खोलें",
-"Write a quick note": "झटपट नोट लिखें"
+"Write a quick note": "झटपट नोट लिखें",
+"Sleep timer": "स्लीप टाइमर",
+"End of chapter": "अध्याय के अंत में",
+"{n} min": "{n} मिनट",
+"Sign out other devices": "अन्य उपकरणों से साइन आउट करें",
+"This device stays signed in. Other devices will need to sign in again.": "यह उपकरण साइन इन रहेगा। अन्य उपकरणों को फिर से साइन इन करना होगा।",
+"Other devices were signed out.": "अन्य उपकरण साइन आउट कर दिए गए।",
+"No other devices were signed in.": "कोई अन्य उपकरण साइन इन नहीं था।"
 }

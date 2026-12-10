@@ -270,6 +270,7 @@ export async function signOut(token: string) {
   } catch { /* ignore */ }
   return api('/auth/logout', { method: 'POST', token }).catch(() => {})
 }
+export const signOutOthers = (token: string) => api<{ ok: boolean; count: number }>('/auth/logout/others', { method: 'POST', token })
 export const deleteAccount = (token: string) => api('/account', { method: 'DELETE', token })
 /** A passkey on the account. `current` marks the one this device signed in
  *  with; `site` is the address it belongs to, once known. */

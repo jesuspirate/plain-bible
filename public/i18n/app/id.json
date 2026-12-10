@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Halaman Anda dari {day}",
 "Start a new page instead": "Mulai halaman baru saja",
 "Open the quick note": "Buka catatan singkat",
-"Write a quick note": "Tulis catatan singkat"
+"Write a quick note": "Tulis catatan singkat",
+"Sleep timer": "Pengatur waktu tidur",
+"End of chapter": "Akhir pasal",
+"{n} min": "{n} mnt",
+"Sign out other devices": "Keluar dari perangkat lain",
+"This device stays signed in. Other devices will need to sign in again.": "Perangkat ini tetap masuk. Perangkat lain perlu masuk lagi.",
+"Other devices were signed out.": "Perangkat lain telah dikeluarkan.",
+"No other devices were signed in.": "Tidak ada perangkat lain yang sedang masuk."
 }

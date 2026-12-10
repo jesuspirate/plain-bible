@@ -1464,5 +1464,12 @@
 "Your page from {day}": "Η σελίδα σας από {day}",
 "Start a new page instead": "Έναρξη νέας σελίδας αντί γι' αυτό",
 "Open the quick note": "Άνοιγμα της γρήγορης σημείωσης",
-"Write a quick note": "Γράψτε μια γρήγορη σημείωση"
+"Write a quick note": "Γράψτε μια γρήγορη σημείωση",
+"Sleep timer": "Χρονοδιακόπτης ύπνου",
+"End of chapter": "Τέλος κεφαλαίου",
+"{n} min": "{n} λεπ.",
+"Sign out other devices": "Αποσύνδεση άλλων συσκευών",
+"This device stays signed in. Other devices will need to sign in again.": "Αυτή η συσκευή παραμένει συνδεδεμένη. Οι άλλες συσκευές θα χρειαστεί να συνδεθούν ξανά.",
+"Other devices were signed out.": "Οι άλλες συσκευές αποσυνδέθηκαν.",
+"No other devices were signed in.": "Δεν υπήρχαν άλλες συνδεδεμένες συσκευές."
 }

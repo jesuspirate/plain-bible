@@ -1464,5 +1464,12 @@
 "Your page from {day}": "Ձեր էջը՝ {day}",
 "Start a new page instead": "Փոխարենը սկսել նոր էջ",
 "Open the quick note": "Բացել արագ նշումը",
-"Write a quick note": "Գրել արագ նշում"
+"Write a quick note": "Գրել արագ նշում",
+"Sleep timer": "Քնի ժամաչափ",
+"End of chapter": "Գլխի վերջում",
+"{n} min": "{n} ր",
+"Sign out other devices": "Դուրս գալ այլ սարքերից",
+"This device stays signed in. Other devices will need to sign in again.": "Այս սարքը կմնա մուտք գործած։ Այլ սարքերը պետք է կրկին մուտք գործեն։",
+"Other devices were signed out.": "Այլ սարքերից դուրս եկավ։",
+"No other devices were signed in.": "Այլ մուտք գործած սարքեր չկային։"
 }

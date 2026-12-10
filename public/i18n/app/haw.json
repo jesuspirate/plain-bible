@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Kou ʻaoʻao mai {day}",
 "Start a new page instead": "E hoʻomaka i ʻaoʻao hou ma kahi o ia",
 "Open the quick note": "Wehe i ka palapala pōkole",
-"Write a quick note": "Kākau i palapala pōkole"
+"Write a quick note": "Kākau i palapala pōkole",
+"Sleep timer": "Manawa moe",
+"End of chapter": "Hopena o ka mokuna",
+"{n} min": "{n} min",
+"Sign out other devices": "Puka i waho ma nā mīkini ʻē aʻe",
+"This device stays signed in. Other devices will need to sign in again.": "E noho komo ana kēia mīkini. Pono nā mīkini ʻē aʻe e komo hou.",
+"Other devices were signed out.": "Ua puka i waho nā mīkini ʻē aʻe.",
+"No other devices were signed in.": "ʻAʻohe mīkini ʻē aʻe i komo."
 }

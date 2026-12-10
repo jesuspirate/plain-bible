@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Din side fra {day}",
 "Start a new page instead": "Start en ny side i stedet",
 "Open the quick note": "Åbn den hurtige note",
-"Write a quick note": "Skriv en hurtig note"
+"Write a quick note": "Skriv en hurtig note",
+"Sleep timer": "Sleep-timer",
+"End of chapter": "Kapitlets slutning",
+"{n} min": "{n} min",
+"Sign out other devices": "Log ud på andre enheder",
+"This device stays signed in. Other devices will need to sign in again.": "Denne enhed forbliver logget ind. Andre enheder skal logge ind igen.",
+"Other devices were signed out.": "Andre enheder blev logget ud.",
+"No other devices were signed in.": "Ingen andre enheder var logget ind."
 }

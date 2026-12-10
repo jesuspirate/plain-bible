@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Fuula kee kan {day}",
 "Start a new page instead": "Kanaa mannaa fuula haaraa jalqabi",
 "Open the quick note": "Yaadannoo gabaabaa bani",
-"Write a quick note": "Yaadannoo gabaabaa barreessi"
+"Write a quick note": "Yaadannoo gabaabaa barreessi",
+"Sleep timer": "Yeroo hirribaa",
+"End of chapter": "Xumura boqonnaa",
+"{n} min": "daqiiqaa {n}",
+"Sign out other devices": "Meeshaalee biroo keessaa ba'i",
+"This device stays signed in. Other devices will need to sign in again.": "Meeshaan kun seenamee tura. Meeshaaleen biroon irra deebi'anii seenuu qabu.",
+"Other devices were signed out.": "Meeshaaleen biroon baafamaniiru.",
+"No other devices were signed in.": "Meeshaan biroo seene hin turre."
 }

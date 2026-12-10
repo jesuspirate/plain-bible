@@ -1622,5 +1622,12 @@
 "Your page from {day}": "صفحتك من {day}",
 "Start a new page instead": "ابدأ صفحة جديدة بدلًا منها",
 "Open the quick note": "افتح الملاحظة السريعة",
-"Write a quick note": "اكتب ملاحظة سريعة"
+"Write a quick note": "اكتب ملاحظة سريعة",
+"Sleep timer": "مؤقت النوم",
+"End of chapter": "نهاية الإصحاح",
+"{n} min": "{n} د",
+"Sign out other devices": "تسجيل الخروج من الأجهزة الأخرى",
+"This device stays signed in. Other devices will need to sign in again.": "سيبقى هذا الجهاز مسجلاً دخوله. ستحتاج الأجهزة الأخرى إلى تسجيل الدخول مجدداً.",
+"Other devices were signed out.": "تم تسجيل الخروج من الأجهزة الأخرى.",
+"No other devices were signed in.": "لم تكن هناك أجهزة أخرى مسجلة الدخول."
 }

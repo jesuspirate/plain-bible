@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Wò axa tso {day}",
 "Start a new page instead": "Dze axa yeye gɔme le esia teƒe",
 "Open the quick note": "Ʋu nuŋɔŋlɔ kpui la",
-"Write a quick note": "Ŋlɔ nuŋɔŋlɔ kpui aɖe"
+"Write a quick note": "Ŋlɔ nuŋɔŋlɔ kpui aɖe",
+"Sleep timer": "Alɔ̃dɔdɔ ƒe game",
+"End of chapter": "Ta la ƒe nuwuwu",
+"{n} min": "miniti {n}",
+"Sign out other devices": "Do go le dɔwɔnu bubuwo dzi",
+"This device stays signed in. Other devices will need to sign in again.": "Dɔwɔnu sia akpɔtɔ anɔ eme. Ele be dɔwɔnu bubuwo nage ɖe eme ake.",
+"Other devices were signed out.": "Wodo go le dɔwɔnu bubuwo dzi.",
+"No other devices were signed in.": "Dɔwɔnu bubu aɖeke menɔ eme o."
 }

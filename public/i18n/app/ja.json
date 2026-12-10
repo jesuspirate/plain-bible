@@ -1461,5 +1461,12 @@
 "Your page from {day}": "{day}のページ",
 "Start a new page instead": "代わりに新しいページを始める",
 "Open the quick note": "クイックメモを開く",
-"Write a quick note": "クイックメモを書く"
+"Write a quick note": "クイックメモを書く",
+"Sleep timer": "スリープタイマー",
+"End of chapter": "章の終わり",
+"{n} min": "{n}分",
+"Sign out other devices": "他のデバイスからサインアウト",
+"This device stays signed in. Other devices will need to sign in again.": "このデバイスはサインインしたままです。他のデバイスは再度サインインが必要になります。",
+"Other devices were signed out.": "他のデバイスからサインアウトしました。",
+"No other devices were signed in.": "他にサインインしているデバイスはありませんでした。"
 }

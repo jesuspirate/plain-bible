@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Ikhasi lakho lango {day}",
 "Start a new page instead": "Qala ikhasi elitsha esikhundleni salokho",
 "Open the quick note": "Vula inothi esheshayo",
-"Write a quick note": "Bhala inothi esheshayo"
+"Write a quick note": "Bhala inothi esheshayo",
+"Sleep timer": "Iwotshi yokulala",
+"End of chapter": "Ukuphela kwesahluko",
+"{n} min": "imizuzu engu-{n}",
+"Sign out other devices": "Phuma kwamanye amadivayisi",
+"This device stays signed in. Other devices will need to sign in again.": "Le divayisi izahlala ingenile. Amanye amadivayisi azadinga ukungena futhi.",
+"Other devices were signed out.": "Amanye amadivayisi akhutshiwe.",
+"No other devices were signed in.": "Akukho amanye amadivayisi abengenile."
 }

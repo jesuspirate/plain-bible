@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Omw pali en {day}",
 "Start a new page instead": "Tepiada pali wei kapw",
 "Open the quick note": "Ritingada kisin likou mwadang",
-"Write a quick note": "Ntingihdi kisin likou mwadang"
+"Write a quick note": "Ntingihdi kisin likou mwadang",
+"Sleep timer": "Kuluk en meir",
+"End of chapter": "Imwin irelaud",
+"{n} min": "minit {n}",
+"Sign out other devices": "Pedoisang sang dipwisou teio",
+"This device stays signed in. Other devices will need to sign in again.": "Dipwisou wet pahn mihmi loale. Dipwisou teio pahn anahne pedolong pulei.",
+"Other devices were signed out.": "Dipwisou teio pedoisangehr.",
+"No other devices were signed in.": "Sohte dipwisou teio me pedolong."
 }

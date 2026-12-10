@@ -1557,5 +1557,12 @@
 "Your page from {day}": "Vaša stranica od {day}",
 "Start a new page instead": "Umjesto toga započni novu stranicu",
 "Open the quick note": "Otvori brzu bilješku",
-"Write a quick note": "Napiši brzu bilješku"
+"Write a quick note": "Napiši brzu bilješku",
+"Sleep timer": "Mjerač vremena za spavanje",
+"End of chapter": "Kraj poglavlja",
+"{n} min": "{n} min",
+"Sign out other devices": "Odjavi druge uređaje",
+"This device stays signed in. Other devices will need to sign in again.": "Ovaj uređaj ostaje prijavljen. Drugi uređaji morat će se ponovno prijaviti.",
+"Other devices were signed out.": "Drugi uređaji su odjavljeni.",
+"No other devices were signed in.": "Nijedan drugi uređaj nije bio prijavljen."
 }

@@ -1461,5 +1461,12 @@
 "Your page from {day}": "你在{day}的页面",
 "Start a new page instead": "改为新建一页",
 "Open the quick note": "打开快速笔记",
-"Write a quick note": "写快速笔记"
+"Write a quick note": "写快速笔记",
+"Sleep timer": "定时关闭",
+"End of chapter": "本章结束",
+"{n} min": "{n} 分钟",
+"Sign out other devices": "退出其他设备",
+"This device stays signed in. Other devices will need to sign in again.": "此设备会保持登录。其他设备需要重新登录。",
+"Other devices were signed out.": "已退出其他设备。",
+"No other devices were signed in.": "没有其他已登录的设备。"
 }
