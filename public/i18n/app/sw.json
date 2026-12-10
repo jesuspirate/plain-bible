@@ -63,7 +63,6 @@
 "Back to": "Rudi kwenye",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Toleo jipya liko tayari. Gusa ili kusasisha sasa, au litajisasisha lenyewe baada ya dakika moja",
 "New version ready: tap to update now, or it updates by itself in a minute": "Toleo jipya liko tayari: gusa ili kusasisha sasa, au litajisasisha lenyewe baada ya dakika moja",
-"Open My Quiet Bible on your other phone": "Fungua My Quiet Bible kwenye simu yako nyingine",
 "Allow": "Ruhusu",
 "Waiting… this unlocks here by itself.": "Inasubiri… hii itafunguka hapa yenyewe.",
 "Asking…": "Inaomba…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Shikilia ili kufuta",
 "Deleting…": "Inafuta…",
 "Press and hold the red button until it fills.": "Bonyeza na ushikilie kitufe chekundu hadi kijae.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (au kompyuta) ambapo maombi yako tayari yanafunguka, na uandike tarakimu hizi 4 huko:",
 "Type the 4 digits your {device} shows:": "Andika tarakimu 4 zinazoonyeshwa na {device} yako:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Tarakimu hizo hazilingani. Angalia {device} yako tena. Ikiwa haionyeshi tarakimu zozote, gusa Si mimi.",
 "Shared": "Vilivyoshirikiwa",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "Ukurasa wako wa {day}",
 "Start a new page instead": "Anza ukurasa mpya badala yake",
 "Open the quick note": "Fungua dokezo fupi",
-"Write a quick note": "Andika dokezo fupi"
+"Write a quick note": "Andika dokezo fupi",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} mahali ambapo maombi na vikundi vyako tayari vinafunguka: simu nyingine, kompyuta, au kivinjari kwenye simu hii. Kadi huko itaomba tarakimu hizi 4:",
+"Open My Quiet Bible": "Fungua My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Hakuna kadi huko? Pakia upya ukurasa, au funga programu kisha uifungue tena.",
+"Type my key instead": "Andika ufunguo wangu badala yake",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Tarakimu hizi 4 zinaandikwa kwenye kifaa chako kingine, si hapa. Fungua My Quiet Bible huko: kadi itaziomba."
 }

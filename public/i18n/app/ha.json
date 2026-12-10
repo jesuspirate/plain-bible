@@ -63,7 +63,6 @@
 "Back to": "Koma zuwa",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Sabon sigar ya shirya. Taɓa don sabuntawa yanzu, ko zai sabunta da kansa cikin minti ɗaya",
 "New version ready: tap to update now, or it updates by itself in a minute": "Sabon sigar ya shirya: taɓa don sabuntawa yanzu, ko zai sabunta da kansa cikin minti ɗaya",
-"Open My Quiet Bible on your other phone": "Buɗe My Quiet Bible a kan ɗayan wayarku",
 "Allow": "Ba da izini",
 "Waiting… this unlocks here by itself.": "Ana jira… wannan zai buɗe a nan da kansa.",
 "Asking…": "Ana nema…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Riƙe don gogewa",
 "Deleting…": "Ana gogewa…",
 "Press and hold the red button until it fills.": "Danna ku riƙe jan maɓallin har ya cika.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (ko kwamfuta) inda addu’o’inku ke buɗewa riga, ku rubuta waɗannan lambobi 4 a can:",
 "Type the 4 digits your {device} shows:": "Rubuta lambobi 4 da {device} ɗinku ke nunawa:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Waɗannan lambobin ba su yi daidai ba. Sake duba {device} ɗinku. Idan bai nuna lambobi ba, taɓa Ba ni ba ne.",
 "Shared": "Abubuwan da aka raba",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "Shafinka na {day}",
 "Start a new page instead": "Fara sabon shafi maimakon haka",
 "Open the quick note": "Buɗe gajeren bayanin",
-"Write a quick note": "Rubuta gajeren bayani"
+"Write a quick note": "Rubuta gajeren bayani",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} inda addu’o'inka da da'irorinka suke buɗewa: wata waya, kwamfuta, ko burauzar yanar gizo a wannan wayar. Wani kati a can zai nemi waɗannan lambobi 4:",
+"Open My Quiet Bible": "Buɗe My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Babu kati a can? Sake loda shafin, ko rufe manhajar ka sake buɗewa.",
+"Type my key instead": "Gara in rubuta mabuɗina",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Waɗannan lambobi 4 a kan ɗayan na'urarka ake rubuta su, ba a nan ba. Buɗe My Quiet Bible a can: wani kati zai nemi su."
 }

@@ -63,7 +63,6 @@
 "Back to": "Ddayo ku",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Enkyusa empya etuuse. Nyiga okugiteekamu kati, oba ejja kwetekamu yokka mu ddakiika emu",
 "New version ready: tap to update now, or it updates by itself in a minute": "Enkyusa empya etuuse: nyiga okugiteekamu kati, oba ejja kwetekamu yokka mu ddakiika emu",
-"Open My Quiet Bible on your other phone": "Ggulawo My Quiet Bible ku ssimu yo endala",
 "Allow": "Kkiriza",
 "Waiting… this unlocks here by itself.": "Tulinze… kino kijja kweggulawo kyokka wano.",
 "Asking…": "Kisabibwa…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Nyigira wansi okusangula",
 "Deleting…": "Kisangulwa…",
 "Press and hold the red button until it fills.": "Nyigira ku ppeesa erimyufu okutuusa lwe lijjula.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (oba kompyuta) essaala zo gye ziggukira dda, owandiike ennamba zino 4 eyo:",
 "Type the 4 digits your {device} shows:": "Wandiika ennamba 4 {device} yo z’eraga:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Ennamba ezo tezikwatagana. Tunuulira nate {device} yo. Bw’eba teraga nnamba, nyiga Si nze.",
 "Shared": "Ebigabaniddwa",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "Olupapula lwo olwa {day}",
 "Start a new page instead": "Tandika olupapula olupya mu kifo ky'ekyo",
 "Open the quick note": "Ggulawo ekiwandiiko ekimpi",
-"Write a quick note": "Wandiika ekiwandiiko ekimpi"
+"Write a quick note": "Wandiika ekiwandiiko ekimpi",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} awo essaala zo n'enkuŋŋaana zo gye zisinziira okuggulwawo: essimu endala, kompyuta, oba web browser ku ssimu eno. Kaadi eyo ejja kukusaba ennamba zino 4:",
+"Open My Quiet Bible": "Ggulawo My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Tewali kaadi eyo? Ddamu otikke olupapula, oba ggalawo app oddemu ogiggulewo.",
+"Type my key instead": "Mu kifo ky'ekyo wandiika ekisumuluzo kyange",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Ennamba zino 4 ziwandiikibwa ku kyuma kyo ekirala, si wano. Ggulawo My Quiet Bible eyo: kaadi ejja kuzikusaba."
 }

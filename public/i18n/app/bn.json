@@ -63,7 +63,6 @@
 "Back to": "ফিরে যান",
 "New version ready. Tap to update now, or it updates by itself in a minute": "নতুন সংস্করণ প্রস্তুত। এখনই আপডেট করতে ট্যাপ করুন, না হলে এক মিনিটের মধ্যে নিজে থেকেই আপডেট হবে",
 "New version ready: tap to update now, or it updates by itself in a minute": "নতুন সংস্করণ প্রস্তুত: এখনই আপডেট করতে ট্যাপ করুন, না হলে এক মিনিটের মধ্যে নিজে থেকেই আপডেট হবে",
-"Open My Quiet Bible on your other phone": "আপনার অন্য ফোনে My Quiet Bible খুলুন",
 "Allow": "অনুমতি দিন",
 "Waiting… this unlocks here by itself.": "অপেক্ষা করা হচ্ছে… এটি এখানে নিজে থেকেই খুলে যাবে।",
 "Asking…": "অনুরোধ করা হচ্ছে…",
@@ -788,7 +787,6 @@
 "Hold to delete": "মুছতে চেপে ধরে রাখুন",
 "Deleting…": "মুছে ফেলা হচ্ছে…",
 "Press and hold the red button until it fills.": "লাল বোতামটি ভরে না যাওয়া পর্যন্ত চেপে ধরে রাখুন।",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (বা কম্পিউটারে), যেখানে আপনার প্রার্থনা আগে থেকেই খোলে, এবং সেখানে এই 4টি সংখ্যা টাইপ করুন:",
 "Type the 4 digits your {device} shows:": "আপনার {device}-এ যে 4টি সংখ্যা দেখাচ্ছে তা টাইপ করুন:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "সংখ্যাগুলি মেলেনি। আপনার {device} আবার দেখুন। কোনো সংখ্যা না দেখালে, এটি আমি নই-তে ট্যাপ করুন।",
 "Shared": "শেয়ার করা",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "{day}-এর আপনার পৃষ্ঠা",
 "Start a new page instead": "এর বদলে নতুন পৃষ্ঠা শুরু করুন",
 "Open the quick note": "দ্রুত নোটটি খুলুন",
-"Write a quick note": "একটি দ্রুত নোট লিখুন"
+"Write a quick note": "একটি দ্রুত নোট লিখুন",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "যেখানে আপনার প্রার্থনা ও চক্র আগে থেকেই খোলে, সেখানে {open}: অন্য একটি ফোন, একটি কম্পিউটার, বা এই ফোনের ওয়েব ব্রাউজার। সেখানে একটি কার্ড এই ৪টি সংখ্যা চাইবে:",
+"Open My Quiet Bible": "My Quiet Bible খুলুন",
+"No card there? Reload the page, or close the app and open it again.": "সেখানে কার্ড নেই? পেজটি রিলোড করুন, বা অ্যাপটি বন্ধ করে আবার খুলুন।",
+"Type my key instead": "বরং আমার কী টাইপ করি",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "এই ৪টি সংখ্যা আপনার অন্য ডিভাইসে দিতে হবে, এখানে নয়। সেখানে My Quiet Bible খুলুন: একটি কার্ড সেগুলো চাইবে।"
 }

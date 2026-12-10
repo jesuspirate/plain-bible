@@ -63,7 +63,6 @@
 "Back to": "Buyela ku",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Inguqulo entsha isilungile. Thintani ukuze libuyekeze khathesi, kumbe izazibuyekeza ngemva komzuzu",
 "New version ready: tap to update now, or it updates by itself in a minute": "Inguqulo entsha isilungile: thintani ukuze libuyekeze khathesi, kumbe izazibuyekeza ngemva komzuzu",
-"Open My Quiet Bible on your other phone": "Vulani i-My Quiet Bible kwenye ifoni yenu",
 "Allow": "Vumela",
 "Waiting… this unlocks here by itself.": "Kulindiwe… lokhu kuzavuleka lapha ngokuzenzakalela.",
 "Asking…": "Kuyacelwa…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Bamba ukuze ususe",
 "Deleting…": "Kuyasuswa…",
 "Press and hold the red button until it fills.": "Cindezelani libambe inkinobho ebomvu ize igcwale.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (kumbe ikhompyutha) lapho imikhuleko yenu isivele ivuleka khona, lithayiphe lezi zinombolo ezi-4 khona:",
 "Type the 4 digits your {device} shows:": "Thayiphani izinombolo ezi-4 ezitshengiswa yi-{device} yenu:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Lezo zinombolo kazifanani. Khangelani i-{device} yenu futhi. Nxa ingatshengisi zinombolo, thintani Akusimi.",
 "Shared": "Kwabelwene",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "Ikhasi lakho lango {day}",
 "Start a new page instead": "Qala ikhasi elitsha esikhundleni salokho",
 "Open the quick note": "Vula inothi esheshayo",
-"Write a quick note": "Bhala inothi esheshayo"
+"Write a quick note": "Bhala inothi esheshayo",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} lapho imikhuleko yakho lemibuthano yakho sekuvuleka khona: elinye ifoni, ikhompyutha, kumbe i-web browser kule foni. Ikhadi elilapho lizacela lezinombolo ezi-4:",
+"Open My Quiet Bible": "Vula i-My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Akulakhadi lapho? Layisha ikhasi futhi, kumbe uvale i-app uphinde uyivule.",
+"Type my key instead": "Bhala isikhiya sami esikhundleni",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Lezinombolo ezi-4 zibhalwa kwenye idivayisi yakho, hatshi lapha. Vula i-My Quiet Bible lapho: ikhadi lizazicela."
 }

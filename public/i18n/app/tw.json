@@ -63,7 +63,6 @@
 "Back to": "San kɔ",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Nsakraeɛ foforo awie. Mia na sesa no seesei, anyɛ saa a ɛbɛsesa ankasa simma baako akyi",
 "New version ready: tap to update now, or it updates by itself in a minute": "Nsakraeɛ foforo awie: mia na sesa no seesei, anyɛ saa a ɛbɛsesa ankasa simma baako akyi",
-"Open My Quiet Bible on your other phone": "Bue My Quiet Bible wɔ wo fon foforo no so",
 "Allow": "Ma kwan",
 "Waiting… this unlocks here by itself.": "Ɛretwɛn… ɛbɛbue ha ankasa.",
 "Asking…": "Ɛrebisa…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Mia so kyɛ na pepa",
 "Deleting…": "Ɛrepepa…",
 "Press and hold the red button until it fills.": "Mia bɔtɔn kɔkɔɔ no so kyɛ kosi sɛ ɛbɛyɛ ma.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (anaa kɔmputa) a wo mpaebɔ bue wɔ so dedaw, na kyerɛw saa nɔma 4 yi wɔ hɔ:",
 "Type the 4 digits your {device} shows:": "Kyerɛw nɔma 4 a wo {device} kyerɛ no:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Saa nɔma no nhyia. San hwɛ wo {device}. Sɛ ɛnkyerɛ nɔma biara a, mia Ɛnyɛ me.",
 "Shared": "Wɔakyɛ",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "Wo kratafa a efi {day}",
 "Start a new page instead": "Fi kratafa foforo ase mmom",
 "Open the quick note": "Bue nsɛm tiawa a woakyerɛw no",
-"Write a quick note": "Kyerɛw nsɛm tiawa"
+"Write a quick note": "Kyerɛw nsɛm tiawa",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} faako a wo mpaebɔ ne wo kuw abue dedaw: fon foforo, kɔmputa, anaa web browser wɔ fon yi so. Kaad bi wɔ hɔ bɛbisa saa nɔma 4 yi:",
+"Open My Quiet Bible": "Bue My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Kaad biara nni hɔ? San hyɛ krataafa no ma, anaa to app no mu na san bue.",
+"Type my key instead": "Kyerɛw me safe no mmom",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Saa nɔma 4 yi, wokyerɛw no wo mfiri foforo no so, ɛnyɛ ha. Bue My Quiet Bible wɔ hɔ: kaad bi bɛbisa."
 }

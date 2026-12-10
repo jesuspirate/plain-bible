@@ -63,7 +63,6 @@
 "Back to": "Revenir à",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Nouvelle version prête. Touchez pour mettre à jour maintenant, sinon elle se fera toute seule dans une minute",
 "New version ready: tap to update now, or it updates by itself in a minute": "Nouvelle version prête : touchez pour mettre à jour maintenant, sinon elle se fera toute seule dans une minute",
-"Open My Quiet Bible on your other phone": "Ouvrez My Quiet Bible sur votre autre téléphone",
 "Allow": "Autoriser",
 "Waiting… this unlocks here by itself.": "En attente… cela se déverrouillera tout seul ici.",
 "Asking…": "Demande en cours…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Maintenir pour supprimer",
 "Deleting…": "Suppression…",
 "Press and hold the red button until it fills.": "Appuyez sur le bouton rouge sans lâcher jusqu’à ce qu’il se remplisse.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (ou votre ordinateur), là où vos prières s’ouvrent déjà, et tapez-y ces 4 chiffres :",
 "Type the 4 digits your {device} shows:": "Tapez les 4 chiffres affichés sur votre {device} :",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Ces chiffres ne correspondent pas. Regardez de nouveau votre {device}. S’il n’affiche aucun chiffre, touchez Ce n’est pas moi.",
 "Shared": "Partagé",
@@ -1296,5 +1294,10 @@
 "Your page from {day}": "Votre page du {day}",
 "Start a new page instead": "Commencer plutôt une nouvelle page",
 "Open the quick note": "Ouvrir la note rapide",
-"Write a quick note": "Écrire une note rapide"
+"Write a quick note": "Écrire une note rapide",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} là où vos prières et vos cercles s’ouvrent déjà : un autre téléphone, un ordinateur ou un navigateur sur ce téléphone. Une carte y demande ces 4 chiffres :",
+"Open My Quiet Bible": "Ouvrez My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Pas de carte là-bas ? Rechargez la page, ou fermez l’app et rouvrez-la.",
+"Type my key instead": "Saisir ma clé plutôt",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Ces 4 chiffres se saisissent sur votre autre appareil, pas ici. Ouvrez My Quiet Bible là-bas : une carte vous les demande."
 }

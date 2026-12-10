@@ -63,7 +63,6 @@
 "Back to": "ಇಲ್ಲಿಗೆ ಹಿಂತಿರುಗಿ",
 "New version ready. Tap to update now, or it updates by itself in a minute": "ಹೊಸ ಆವೃತ್ತಿ ಸಿದ್ಧವಾಗಿದೆ. ಈಗಲೇ ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ, ಇಲ್ಲವಾದರೆ ಒಂದು ನಿಮಿಷದಲ್ಲಿ ತಾನಾಗಿಯೇ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ",
 "New version ready: tap to update now, or it updates by itself in a minute": "ಹೊಸ ಆವೃತ್ತಿ ಸಿದ್ಧವಾಗಿದೆ: ಈಗಲೇ ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ, ಇಲ್ಲವಾದರೆ ಒಂದು ನಿಮಿಷದಲ್ಲಿ ತಾನಾಗಿಯೇ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ",
-"Open My Quiet Bible on your other phone": "ನಿಮ್ಮ ಇನ್ನೊಂದು ಫೋನ್‌ನಲ್ಲಿ My Quiet Bible ತೆರೆಯಿರಿ",
 "Allow": "ಅನುಮತಿಸಿ",
 "Waiting… this unlocks here by itself.": "ಕಾಯಲಾಗುತ್ತಿದೆ… ಇದು ಇಲ್ಲಿ ತಾನಾಗಿಯೇ ತೆರೆಯುತ್ತದೆ.",
 "Asking…": "ಕೇಳಲಾಗುತ್ತಿದೆ…",
@@ -788,7 +787,6 @@
 "Hold to delete": "ಅಳಿಸಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ",
 "Deleting…": "ಅಳಿಸಲಾಗುತ್ತಿದೆ…",
 "Press and hold the red button until it fills.": "ಕೆಂಪು ಬಟನ್ ತುಂಬುವವರೆಗೆ ಒತ್ತಿ ಹಿಡಿಯಿರಿ.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (ಅಥವಾ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ), ನಿಮ್ಮ ಪ್ರಾರ್ಥನೆಗಳು ಈಗಾಗಲೇ ತೆರೆಯುವಲ್ಲಿ, ಅಲ್ಲಿ ಈ 4 ಅಂಕಿಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ:",
 "Type the 4 digits your {device} shows:": "ನಿಮ್ಮ {device} ತೋರಿಸುವ 4 ಅಂಕಿಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "ಆ ಅಂಕಿಗಳು ಹೊಂದುತ್ತಿಲ್ಲ. ನಿಮ್ಮ {device} ಅನ್ನು ಮತ್ತೆ ನೋಡಿ. ಅದು ಯಾವುದೇ ಅಂಕಿ ತೋರಿಸದಿದ್ದರೆ, ಇದು ನಾನಲ್ಲ ಟ್ಯಾಪ್ ಮಾಡಿ.",
 "Shared": "ಹಂಚಿಕೊಂಡದ್ದು",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "{day} ರ ನಿಮ್ಮ ಪುಟ",
 "Start a new page instead": "ಬದಲಿಗೆ ಹೊಸ ಪುಟ ಪ್ರಾರಂಭಿಸಿ",
 "Open the quick note": "ತ್ವರಿತ ಟಿಪ್ಪಣಿ ತೆರೆಯಿರಿ",
-"Write a quick note": "ತ್ವರಿತ ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ"
+"Write a quick note": "ತ್ವರಿತ ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "ನಿಮ್ಮ ಪ್ರಾರ್ಥನೆಗಳು ಮತ್ತು ವೃತ್ತಗಳು ಈಗಾಗಲೇ ತೆರೆಯುವಲ್ಲಿ {open}: ಇನ್ನೊಂದು ಫೋನ್, ಕಂಪ್ಯೂಟರ್ ಅಥವಾ ಈ ಫೋನ್‌ನ ವೆಬ್ ಬ್ರೌಸರ್. ಅಲ್ಲಿ ಒಂದು ಕಾರ್ಡ್ ಈ 4 ಅಂಕಿಗಳನ್ನು ಕೇಳುತ್ತದೆ:",
+"Open My Quiet Bible": "My Quiet Bible ತೆರೆಯಿರಿ",
+"No card there? Reload the page, or close the app and open it again.": "ಅಲ್ಲಿ ಕಾರ್ಡ್ ಇಲ್ಲವೇ? ಪುಟವನ್ನು ಮರುಲೋಡ್ ಮಾಡಿ, ಅಥವಾ ಆ್ಯಪ್ ಮುಚ್ಚಿ ಮತ್ತೆ ತೆರೆಯಿರಿ.",
+"Type my key instead": "ಬದಲಿಗೆ ನನ್ನ ಕೀ ಟೈಪ್ ಮಾಡಿ",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "ಈ 4 ಅಂಕಿಗಳನ್ನು ನಿಮ್ಮ ಇನ್ನೊಂದು ಸಾಧನದಲ್ಲಿ ಹಾಕಬೇಕು, ಇಲ್ಲಿ ಅಲ್ಲ. ಅಲ್ಲಿ My Quiet Bible ತೆರೆಯಿರಿ: ಒಂದು ಕಾರ್ಡ್ ಅವನ್ನು ಕೇಳುತ್ತದೆ."
 }

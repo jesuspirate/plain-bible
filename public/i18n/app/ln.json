@@ -63,7 +63,6 @@
 "Back to": "Zonga na",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Mobongoli ya sika ezali prɛ. Finá mpo na kobongola sikawa, to ekobongwana yango moko na miniti moko",
 "New version ready: tap to update now, or it updates by itself in a minute": "Mobongoli ya sika ezali prɛ: finá mpo na kobongola sikawa, to ekobongwana yango moko na miniti moko",
-"Open My Quiet Bible on your other phone": "Fungolá My Quiet Bible na telefone na yo mosusu",
 "Allow": "Pesa nzela",
 "Waiting… this unlocks here by itself.": "Ezali kozela… ekofungwama awa yango moko.",
 "Asking…": "Ezali kosɛnga…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Simbá mpo na kolongola",
 "Deleting…": "Ezali kolongola…",
 "Press and hold the red button until it fills.": "Finá butɔ ya motane mpe simbá tii etonda.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (to ordinatɛ) epai mabondeli na yo esili kofungwama, mpe komá mitángo oyo 4 kuna:",
 "Type the 4 digits your {device} shows:": "Komá mitángo 4 oyo {device} na yo ezali komonisa:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Mitángo wana ekokani te. Tálá lisusu {device} na yo. Soki ezali komonisa mitángo te, finá Ezali ngai te.",
 "Shared": "Ekabolami",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "Lokasa na yo ya {day}",
 "Start a new page instead": "Banda lokasa ya sika na esika na yango",
 "Open the quick note": "Fungola makomi ya mokuse",
-"Write a quick note": "Koma makomi ya mokuse"
+"Write a quick note": "Koma makomi ya mokuse",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} esika mabondeli na yo mpe masanga na yo efungwamaka kala: telefone mosusu, ordinatɛ́r, to navigatɛ́r ya web na telefone oyo. Kaati moko kuna ekosɛnga mituya oyo 4:",
+"Open My Quiet Bible": "Fungolá My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Kaati ezali kuna te? Zongisá lokasa, to kangá app mpe fungolá yango lisusu.",
+"Type my key instead": "Kotá fungola na ngai na esika na yango",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Mituya oyo 4 ekɔtaka na aparɛyi na yo mosusu, awa te. Fungolá My Quiet Bible kuna: kaati moko ekosɛnga yango."
 }

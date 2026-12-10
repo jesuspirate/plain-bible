@@ -63,7 +63,6 @@
 "Back to": "回到",
 "New version ready. Tap to update now, or it updates by itself in a minute": "新版本已就绪。轻点立即更新，或在一分钟后自动更新",
 "New version ready: tap to update now, or it updates by itself in a minute": "新版本已就绪：轻点立即更新，或在一分钟后自动更新",
-"Open My Quiet Bible on your other phone": "在你的另一部手机上打开 My Quiet Bible",
 "Allow": "允许",
 "Waiting… this unlocks here by itself.": "正在等待… 这里会自动解锁。",
 "Asking…": "正在请求…",
@@ -788,7 +787,6 @@
 "Hold to delete": "按住以删除",
 "Deleting…": "正在删除…",
 "Press and hold the red button until it fills.": "按住红色按钮，直到它填满。",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open}（或电脑），只要能打开你的祷告即可，然后在那里输入这 4 位数字：",
 "Type the 4 digits your {device} shows:": "输入你的{device}上显示的 4 位数字：",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "数字不一致。请再看看你的{device}。如果上面没有显示数字，请轻点“不是我”。",
 "Shared": "已分享",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "你在{day}的页面",
 "Start a new page instead": "改为新建一页",
 "Open the quick note": "打开快速笔记",
-"Write a quick note": "写快速笔记"
+"Write a quick note": "写快速笔记",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "在你的祷告和圈子已能打开的地方{open}：另一部手机、电脑，或这部手机上的网页浏览器。那里会有一张卡片要你输入这 4 位数字：",
+"Open My Quiet Bible": "打开 My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "那里没有卡片？请刷新页面，或关闭应用后重新打开。",
+"Type my key instead": "改为输入我的密钥",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "这 4 位数字要输入到你的另一台设备上，不是这里。在那里打开 My Quiet Bible：会有一张卡片请你输入。"
 }

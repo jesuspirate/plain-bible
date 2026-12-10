@@ -63,7 +63,6 @@
 "Back to": "戻る：",
 "New version ready. Tap to update now, or it updates by itself in a minute": "新しいバージョンの準備ができました。タップすると今すぐ更新します。1分後には自動で更新されます",
 "New version ready: tap to update now, or it updates by itself in a minute": "新しいバージョンの準備ができました：タップで今すぐ更新。1分後には自動で更新されます",
-"Open My Quiet Bible on your other phone": "もう一台の電話で My Quiet Bible を開いてください",
 "Allow": "許可",
 "Waiting… this unlocks here by itself.": "待っています… ここは自動でロック解除されます。",
 "Asking…": "リクエスト中…",
@@ -788,7 +787,6 @@
 "Hold to delete": "長押しで削除",
 "Deleting…": "削除しています…",
 "Press and hold the red button until it fills.": "赤いボタンが満たされるまで長押ししてください。",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open}（またはコンピュータ）。祈りがすでに開けるデバイスで、この4桁の数字を入力してください：",
 "Type the 4 digits your {device} shows:": "{device} に表示されている4桁の数字を入力してください：",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "数字が一致しません。{device} をもう一度確認してください。数字が表示されていない場合は、「自分ではない」をタップしてください。",
 "Shared": "共有",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "{day}のページ",
 "Start a new page instead": "代わりに新しいページを始める",
 "Open the quick note": "クイックメモを開く",
-"Write a quick note": "クイックメモを書く"
+"Write a quick note": "クイックメモを書く",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "祈りとサークルがすでに開ける場所で{open}（別の電話、コンピューター、またはこの電話のWebブラウザー）。そこでカードがこの4桁を求めます：",
+"Open My Quiet Bible": "My Quiet Bible を開いてください",
+"No card there? Reload the page, or close the app and open it again.": "カードが出ない場合は、ページを再読み込みするか、アプリを閉じてもう一度開いてください。",
+"Type my key instead": "代わりにキーを入力する",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "この4桁はここではなく、もう一方の端末に入力します。そちらで My Quiet Bible を開くと、カードが入力を求めます。"
 }

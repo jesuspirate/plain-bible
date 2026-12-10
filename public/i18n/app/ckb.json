@@ -63,7 +63,6 @@
 "Back to": "گەڕانەوە بۆ",
 "New version ready. Tap to update now, or it updates by itself in a minute": "وەشانێکی نوێ ئامادەیە. کرتە بکە بۆ نوێکردنەوە ئێستا، یان لە ماوەی خولەکێکدا خۆی نوێ دەبێتەوە",
 "New version ready: tap to update now, or it updates by itself in a minute": "وەشانێکی نوێ ئامادەیە: کرتە بکە بۆ نوێکردنەوە ئێستا، یان لە ماوەی خولەکێکدا خۆی نوێ دەبێتەوە",
-"Open My Quiet Bible on your other phone": "My Quiet Bible لەسەر مۆبایلەکەی ترت بکەرەوە",
 "Allow": "ڕێگەدان",
 "Waiting… this unlocks here by itself.": "چاوەڕێ… ئەمە خۆی لێرە دەکرێتەوە.",
 "Asking…": "داوا دەکرێت…",
@@ -788,7 +787,6 @@
 "Hold to delete": "دایبگرە بۆ سڕینەوە",
 "Deleting…": "دەسڕدرێتەوە…",
 "Press and hold the red button until it fills.": "دوگمە سوورەکە دابگرە تا پڕ دەبێت.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (یان کۆمپیوتەر) کە نوێژەکانت پێشتر تێیدا دەکرێنەوە، و ئەم 4 ژمارەیە لەوێ بنووسە:",
 "Type the 4 digits your {device} shows:": "ئەو 4 ژمارەیە بنووسە کە {device}ەکەت نیشانی دەدات:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "ئەو ژمارانە ناگونجێن. دووبارە سەیری {device}ەکەت بکە. ئەگەر هیچ ژمارەیەک نیشان نادات، کرتە لە «من نیم» بکە.",
 "Shared": "هاوبەشکراو",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "پەڕەکەت لە {day}",
 "Start a new page instead": "لە جیاتی ئەوە پەڕەیەکی نوێ دەست پێبکە",
 "Open the quick note": "تێبینییە خێراکە بکەرەوە",
-"Write a quick note": "تێبینییەکی خێرا بنووسە"
+"Write a quick note": "تێبینییەکی خێرا بنووسە",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} لەو شوێنەی نوێژ و بازنەکانت پێشتر تێیدا دەکرێنەوە: مۆبایلێکی تر، کۆمپیوتەرێک، یان وێبگەڕێکی ئەم مۆبایلە. لەوێ کارتێک ئەم ٤ ژمارەیەت لێ دەخوازێت:",
+"Open My Quiet Bible": "My Quiet Bible بکەرەوە",
+"No card there? Reload the page, or close the app and open it again.": "لەوێ کارت نییە؟ پەڕەکە نوێ بکەرەوە، یان ئەپەکە دابخە و دووبارە بیکەرەوە.",
+"Type my key instead": "لە جیاتی ئەوە کلیلەکەم بنووسە",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "ئەم ٤ ژمارەیە لە ئامێرەکەی ترت دەنووسرێن، نەک لێرە. لەوێ My Quiet Bible بکەرەوە: کارتێک داوایان دەکات."
 }

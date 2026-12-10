@@ -63,7 +63,6 @@
 "Back to": "Gbugbɔ yi",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Tɔtrɔ yeye le klalo. Zi edzi nàwɔe yeye fifia, alo awɔ eɖokui yeye le aɖabaƒoƒo ɖeka me",
 "New version ready: tap to update now, or it updates by itself in a minute": "Tɔtrɔ yeye le klalo: zi edzi nàwɔe yeye fifia, alo awɔ eɖokui yeye le aɖabaƒoƒo ɖeka me",
-"Open My Quiet Bible on your other phone": "Ʋu My Quiet Bible le wò kalẽtefonu bubu dzi",
 "Allow": "Ɖe mɔ",
 "Waiting… this unlocks here by itself.": "Ele lalam… esia aʋu le afi sia le eɖokui si.",
 "Asking…": "Ele biabiam…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Te edzi ɖi be nàtutui ɖa",
 "Deleting…": "Ele etutum ɖa…",
 "Press and hold the red button until it fills.": "Te bɔtɔ dzẽ la dzi ɖi va se ɖe esime wòayɔ.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (alo kɔmpiuta) afi si wò gbedodoɖawo ʋuna le xoxo, eye nàŋlɔ xexlẽdzesi 4 siawo ɖe afima:",
 "Type the 4 digits your {device} shows:": "Ŋlɔ xexlẽdzesi 4 siwo wò {device} le fiam:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Xexlẽdzesi mawo mesɔ o. Gakpɔ wò {device} ɖa. Ne mele xexlẽdzesi aɖeke fiam o la, zi Menye nye o dzi.",
 "Shared": "Nu siwo woma",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "Wò axa tso {day}",
 "Start a new page instead": "Dze axa yeye gɔme le esia teƒe",
 "Open the quick note": "Ʋu nuŋɔŋlɔ kpui la",
-"Write a quick note": "Ŋlɔ nuŋɔŋlɔ kpui aɖe"
+"Write a quick note": "Ŋlɔ nuŋɔŋlɔ kpui aɖe",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} afi si wò gbedodoɖawo kple ƒuƒoƒewo vuna xoxo: fon bubu, kɔmpiuta, alo web browser le fon sia dzi. Kard aɖe afima abia xexlẽdzesi 4 siawo:",
+"Open My Quiet Bible": "Ʋu My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Kard aɖeke mele afima o? Gbugbɔ axa la ɖo, alo tu app la eye nàgaʋui.",
+"Type my key instead": "Ŋlɔ nye safui boŋ",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Xexlẽdzesi 4 siawo le na wò mɔ̃ bubu, menye afi sia o. Ʋu My Quiet Bible le afima: kard aɖe abia wo."
 }

@@ -68,7 +68,6 @@
 "Back to": "Zpět na",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Nová verze je připravena. Klepnutím ji aktualizujete hned, jinak se aktualizuje sama za minutu",
 "New version ready: tap to update now, or it updates by itself in a minute": "Nová verze je připravena: klepnutím ji aktualizujete hned, jinak se aktualizuje sama za minutu",
-"Open My Quiet Bible on your other phone": "Otevřete My Quiet Bible na svém druhém telefonu",
 "Allow": "Povolit",
 "Waiting… this unlocks here by itself.": "Čeká se… tady se to odemkne samo.",
 "Asking…": "Žádost se odesílá…",
@@ -883,7 +882,6 @@
 "Hold to delete": "Smažete podržením",
 "Deleting…": "Mazání…",
 "Press and hold the red button until it fills.": "Stiskněte a podržte červené tlačítko, dokud se nezaplní.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (nebo na počítači), kde se vaše modlitby už otevírají, a zadejte tam tyto 4 číslice:",
 "Type the 4 digits your {device} shows:": "Zadejte 4 číslice, které ukazuje zařízení ({device}):",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Číslice nesouhlasí. Podívejte se znovu na zařízení ({device}). Pokud žádné číslice neukazuje, klepněte na To nejsem já.",
 "Shared": "Sdílené",
@@ -1581,5 +1579,10 @@
 "Your page from {day}": "Vaše stránka z {day}",
 "Start a new page instead": "Začít raději novou stránku",
 "Open the quick note": "Otevřít rychlou poznámku",
-"Write a quick note": "Napsat rychlou poznámku"
+"Write a quick note": "Napsat rychlou poznámku",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} tam, kde se vaše modlitby a kruhy už otevírají: na jiném telefonu, počítači nebo ve webovém prohlížeči v tomto telefonu. Karta tam požádá o tyto 4 číslice:",
+"Open My Quiet Bible": "Otevřete My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Žádná karta? Obnovte stránku, nebo aplikaci zavřete a znovu otevřete.",
+"Type my key instead": "Raději zadat můj klíč",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Tyto 4 číslice patří na vaše druhé zařízení, ne sem. Otevřete tam My Quiet Bible: karta o ně požádá."
 }

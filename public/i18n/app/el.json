@@ -63,7 +63,6 @@
 "Back to": "Επιστροφή σε",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Νέα έκδοση έτοιμη. Αγγίξτε για ενημέρωση τώρα, αλλιώς θα ενημερωθεί μόνη της σε ένα λεπτό",
 "New version ready: tap to update now, or it updates by itself in a minute": "Νέα έκδοση έτοιμη: αγγίξτε για ενημέρωση τώρα, αλλιώς θα ενημερωθεί μόνη της σε ένα λεπτό",
-"Open My Quiet Bible on your other phone": "Ανοίξτε το My Quiet Bible στο άλλο σας τηλέφωνο",
 "Allow": "Να επιτρέπεται",
 "Waiting… this unlocks here by itself.": "Αναμονή… θα ξεκλειδωθεί εδώ από μόνο του.",
 "Asking…": "Αίτημα…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Πατήστε παρατεταμένα για διαγραφή",
 "Deleting…": "Διαγραφή…",
 "Press and hold the red button until it fills.": "Πατήστε παρατεταμένα το κόκκινο κουμπί μέχρι να γεμίσει.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (ή τον υπολογιστή) όπου οι προσευχές σας ήδη ανοίγουν και πληκτρολογήστε εκεί αυτά τα 4 ψηφία:",
 "Type the 4 digits your {device} shows:": "Πληκτρολογήστε τα 4 ψηφία που δείχνει η συσκευή σας {device}:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Αυτά τα ψηφία δεν ταιριάζουν. Κοιτάξτε ξανά τη συσκευή σας {device}. Αν δεν δείχνει ψηφία, αγγίξτε «Δεν είμαι εγώ».",
 "Shared": "Κοινοποιήσεις",
@@ -1464,5 +1462,10 @@
 "Your page from {day}": "Η σελίδα σας από {day}",
 "Start a new page instead": "Έναρξη νέας σελίδας αντί γι' αυτό",
 "Open the quick note": "Άνοιγμα της γρήγορης σημείωσης",
-"Write a quick note": "Γράψτε μια γρήγορη σημείωση"
+"Write a quick note": "Γράψτε μια γρήγορη σημείωση",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} εκεί όπου ανοίγουν ήδη οι προσευχές και οι κύκλοι σας: άλλο τηλέφωνο, υπολογιστής ή πρόγραμμα περιήγησης σε αυτό το τηλέφωνο. Μια κάρτα εκεί ζητά αυτά τα 4 ψηφία:",
+"Open My Quiet Bible": "Ανοίξτε το My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Δεν εμφανίζεται κάρτα; Ανανεώστε τη σελίδα ή κλείστε την εφαρμογή και ανοίξτε την ξανά.",
+"Type my key instead": "Πληκτρολόγηση κλειδιού αντί γι’ αυτό",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Αυτά τα 4 ψηφία μπαίνουν στην άλλη σας συσκευή, όχι εδώ. Ανοίξτε εκεί το My Quiet Bible: μια κάρτα τα ζητά."
 }

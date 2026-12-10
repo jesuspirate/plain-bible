@@ -63,7 +63,6 @@
 "Back to": "ਵਾਪਸ ਜਾਓ:",
 "New version ready. Tap to update now, or it updates by itself in a minute": "ਨਵਾਂ ਸੰਸਕਰਣ ਤਿਆਰ ਹੈ। ਹੁਣੇ ਅੱਪਡੇਟ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ, ਨਹੀਂ ਤਾਂ ਇਹ ਇੱਕ ਮਿੰਟ ਵਿੱਚ ਆਪਣੇ ਆਪ ਅੱਪਡੇਟ ਹੋ ਜਾਵੇਗਾ",
 "New version ready: tap to update now, or it updates by itself in a minute": "ਨਵਾਂ ਸੰਸਕਰਣ ਤਿਆਰ ਹੈ: ਹੁਣੇ ਅੱਪਡੇਟ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ, ਨਹੀਂ ਤਾਂ ਇਹ ਇੱਕ ਮਿੰਟ ਵਿੱਚ ਆਪਣੇ ਆਪ ਅੱਪਡੇਟ ਹੋ ਜਾਵੇਗਾ",
-"Open My Quiet Bible on your other phone": "ਆਪਣੇ ਦੂਜੇ ਫ਼ੋਨ ’ਤੇ My Quiet Bible ਖੋਲ੍ਹੋ",
 "Allow": "ਇਜਾਜ਼ਤ ਦਿਓ",
 "Waiting… this unlocks here by itself.": "ਉਡੀਕ ਹੋ ਰਹੀ ਹੈ… ਇਹ ਇੱਥੇ ਆਪਣੇ ਆਪ ਖੁੱਲ੍ਹ ਜਾਵੇਗਾ।",
 "Asking…": "ਪੁੱਛਿਆ ਜਾ ਰਿਹਾ ਹੈ…",
@@ -788,7 +787,6 @@
 "Hold to delete": "ਮਿਟਾਉਣ ਲਈ ਦਬਾਈ ਰੱਖੋ",
 "Deleting…": "ਮਿਟਾਇਆ ਜਾ ਰਿਹਾ ਹੈ…",
 "Press and hold the red button until it fills.": "ਲਾਲ ਬਟਨ ਨੂੰ ਉਦੋਂ ਤੱਕ ਦਬਾਈ ਰੱਖੋ ਜਦੋਂ ਤੱਕ ਉਹ ਭਰ ਨਾ ਜਾਵੇ।",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (ਜਾਂ ਕੰਪਿਊਟਰ ’ਤੇ), ਜਿੱਥੇ ਤੁਹਾਡੀਆਂ ਪ੍ਰਾਰਥਨਾਵਾਂ ਪਹਿਲਾਂ ਹੀ ਖੁੱਲ੍ਹਦੀਆਂ ਹਨ, ਅਤੇ ਉੱਥੇ ਇਹ 4 ਅੰਕ ਟਾਈਪ ਕਰੋ:",
 "Type the 4 digits your {device} shows:": "ਤੁਹਾਡੇ {device} ’ਤੇ ਦਿਸ ਰਹੇ 4 ਅੰਕ ਟਾਈਪ ਕਰੋ:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "ਇਹ ਅੰਕ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ। ਆਪਣੇ {device} ਨੂੰ ਦੁਬਾਰਾ ਦੇਖੋ। ਜੇ ਉਸ ’ਤੇ ਕੋਈ ਅੰਕ ਨਹੀਂ ਦਿਸਦੇ, ਤਾਂ ਇਹ ਮੈਂ ਨਹੀਂ ਹਾਂ ’ਤੇ ਟੈਪ ਕਰੋ।",
 "Shared": "ਸਾਂਝਾ ਕੀਤਾ",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "{day} ਦਾ ਤੁਹਾਡਾ ਪੰਨਾ",
 "Start a new page instead": "ਇਸ ਦੀ ਬਜਾਏ ਨਵਾਂ ਪੰਨਾ ਸ਼ੁਰੂ ਕਰੋ",
 "Open the quick note": "ਛੋਟਾ ਨੋਟ ਖੋਲ੍ਹੋ",
-"Write a quick note": "ਛੋਟਾ ਨੋਟ ਲਿਖੋ"
+"Write a quick note": "ਛੋਟਾ ਨੋਟ ਲਿਖੋ",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "ਜਿੱਥੇ ਤੁਹਾਡੀਆਂ ਪ੍ਰਾਰਥਨਾਵਾਂ ਅਤੇ ਮੰਡਲੀਆਂ ਪਹਿਲਾਂ ਹੀ ਖੁੱਲ੍ਹਦੀਆਂ ਹਨ, ਉੱਥੇ {open}: ਕੋਈ ਹੋਰ ਫ਼ੋਨ, ਕੰਪਿਊਟਰ, ਜਾਂ ਇਸ ਫ਼ੋਨ ਦਾ ਵੈੱਬ ਬ੍ਰਾਊਜ਼ਰ। ਉੱਥੇ ਇੱਕ ਕਾਰਡ ਇਹ 4 ਅੰਕ ਮੰਗੇਗਾ:",
+"Open My Quiet Bible": "My Quiet Bible ਖੋਲ੍ਹੋ",
+"No card there? Reload the page, or close the app and open it again.": "ਉੱਥੇ ਕਾਰਡ ਨਹੀਂ? ਪੰਨਾ ਮੁੜ ਲੋਡ ਕਰੋ, ਜਾਂ ਐਪ ਬੰਦ ਕਰਕੇ ਮੁੜ ਖੋਲ੍ਹੋ।",
+"Type my key instead": "ਇਸਦੀ ਬਜਾਏ ਮੇਰੀ ਕੁੰਜੀ ਟਾਈਪ ਕਰੋ",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "ਇਹ 4 ਅੰਕ ਤੁਹਾਡੇ ਦੂਜੇ ਡਿਵਾਈਸ 'ਤੇ ਪਾਉਣੇ ਹਨ, ਇੱਥੇ ਨਹੀਂ। ਉੱਥੇ My Quiet Bible ਖੋਲ੍ਹੋ: ਇੱਕ ਕਾਰਡ ਇਹ ਮੰਗੇਗਾ।"
 }

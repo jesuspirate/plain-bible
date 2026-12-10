@@ -63,7 +63,6 @@
 "Back to": "Agsubli iti",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Nakasagana ti baro a bersion. I-tap tapno ma-update itan, wenno agbukbukod a ma-update iti uneg ti maysa a minuto",
 "New version ready: tap to update now, or it updates by itself in a minute": "Nakasagana ti baro a bersion: i-tap tapno ma-update itan, wenno agbukbukod a ma-update iti uneg ti maysa a minuto",
-"Open My Quiet Bible on your other phone": "Lukatam ti My Quiet Bible iti sabali a phone-mo",
 "Allow": "Palubosan",
 "Waiting… this unlocks here by itself.": "Agur-uray… agbukbukod a malukatan daytoy ditoy.",
 "Asking…": "Agkidkiddaw…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Petpetan tapno ikkaten",
 "Deleting…": "Ikkikkaten…",
 "Press and hold the red button until it fills.": "Petpetam ti nalabaga a button agingga a mapno.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (wenno computer) a nakalukatan dagiti kararag-mo, ket i-type sadiay dagitoy 4 a numero:",
 "Type the 4 digits your {device} shows:": "I-type ti 4 a numero nga ipakita ti {device}-mo:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Saan nga agpada dagita a numero. Kitaem manen ti {device}-mo. No awan ti numero nga ipakitana, i-tap ti Saan a siak daytoy.",
 "Shared": "Naibingay",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "Ti panidmo manipud {day}",
 "Start a new page instead": "Mangrugi ketdi iti baro a panid",
 "Open the quick note": "Lukatan ti napartak a nota",
-"Write a quick note": "Agsurat iti napartak a nota"
+"Write a quick note": "Agsurat iti napartak a nota",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} iti lugar a malukatanen dagiti kararagmo ken dagiti sirkulom: sabali a telepono, kompiuter, wenno web browser iti daytoy a telepono. Adda kard sadiay a mangdawat kadagitoy 4 a numero:",
+"Open My Quiet Bible": "Lukatam ti My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Awan ti kard sadiay? I-reload ti panid, wenno iserrem ti app ket lukatam manen.",
+"Type my key instead": "I-type ketdi ti tulbekko",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Dagitoy 4 a numero ket maisurat iti sabali nga aparatom, saan nga ditoy. Lukatam sadiay ti My Quiet Bible: adda kard a mangdawat kadagitoy."
 }

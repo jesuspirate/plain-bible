@@ -63,7 +63,6 @@
 "Back to": "Padà sí",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Ẹ̀dà tuntun ti ṣetán. Ẹ tẹ̀ ẹ́ láti ṣe àfikún báyìí, tàbí yóò ṣe é fúnra rẹ̀ láàárín ìṣẹ́jú kan",
 "New version ready: tap to update now, or it updates by itself in a minute": "Ẹ̀dà tuntun ti ṣetán: ẹ tẹ̀ ẹ́ láti ṣe àfikún báyìí, tàbí yóò ṣe é fúnra rẹ̀ láàárín ìṣẹ́jú kan",
-"Open My Quiet Bible on your other phone": "Ẹ ṣí My Quiet Bible lórí fóònù yín mìíràn",
 "Allow": "Gbà á láàyè",
 "Waiting… this unlocks here by itself.": "Ó ń dúró… èyí yóò ṣí níbí fúnra rẹ̀.",
 "Asking…": "Ó ń béèrè…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Tẹ̀ ẹ́ mọ́lẹ̀ láti pa á rẹ́",
 "Deleting…": "Ó ń pa á rẹ́…",
 "Press and hold the red button until it fills.": "Ẹ tẹ bọ́tìnnì pupa náà mọ́lẹ̀ títí yóò fi kún.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (tàbí kọ̀ǹpútà) níbi tí àwọn àdúrà yín ti ń ṣí tẹ́lẹ̀, kí ẹ sì tẹ nọ́mbà 4 yìí síbẹ̀:",
 "Type the 4 digits your {device} shows:": "Ẹ tẹ nọ́mbà 4 tí {device} yín ń fi hàn:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Àwọn nọ́mbà yẹn kò bá ara wọn mu. Ẹ tún wo {device} yín. Tí kò bá fi nọ́mbà kankan hàn, ẹ tẹ Kì í ṣe èmi.",
 "Shared": "Ohun tí a pín",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "Ojú-ìwé rẹ láti {day}",
 "Start a new page instead": "Bẹ̀rẹ̀ ojú-ìwé tuntun dípò rẹ̀",
 "Open the quick note": "Ṣí àkọsílẹ̀ kíákíá náà",
-"Write a quick note": "Kọ àkọsílẹ̀ kíákíá"
+"Write a quick note": "Kọ àkọsílẹ̀ kíákíá",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} níbi tí àdúrà àti àwọn àyíká rẹ ti ń ṣí tẹ́lẹ̀: fóònù mìíràn, kọ̀ǹpútà, tàbí aṣàwákiri wẹ́ẹ̀bù lórí fóònù yìí. Káàdì kan níbẹ̀ yóò béèrè àwọn nọ́mbà 4 yìí:",
+"Open My Quiet Bible": "Ṣí My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Kò sí káàdì níbẹ̀? Tún ojú-ìwé náà gbé, tàbí pa áàpù náà kí o sì tún ṣí i.",
+"Type my key instead": "Kàkà bẹ́ẹ̀, tẹ kọ́kọ́rọ́ mi",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Orí ẹ̀rọ rẹ mìíràn ni a ti ń tẹ nọ́mbà 4 yìí, kì í ṣe ibí. Ṣí My Quiet Bible níbẹ̀: káàdì kan yóò béèrè wọn."
 }

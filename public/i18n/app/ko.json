@@ -63,7 +63,6 @@
 "Back to": "돌아가기:",
 "New version ready. Tap to update now, or it updates by itself in a minute": "새 버전이 준비되었습니다. 탭하여 지금 업데이트하거나, 1분 뒤에 자동으로 업데이트됩니다",
 "New version ready: tap to update now, or it updates by itself in a minute": "새 버전 준비됨: 탭하여 지금 업데이트하거나, 1분 뒤에 자동으로 업데이트됩니다",
-"Open My Quiet Bible on your other phone": "다른 휴대폰에서 My Quiet Bible을 여세요",
 "Allow": "허용",
 "Waiting… this unlocks here by itself.": "기다리는 중… 여기는 자동으로 잠금 해제됩니다.",
 "Asking…": "요청하는 중…",
@@ -788,7 +787,6 @@
 "Hold to delete": "길게 눌러 삭제",
 "Deleting…": "삭제하는 중…",
 "Press and hold the red button until it fills.": "빨간 버튼이 다 찰 때까지 길게 누르세요.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open}(또는 컴퓨터). 기도가 이미 열리는 곳에서 이 4자리 숫자를 입력하세요:",
 "Type the 4 digits your {device} shows:": "{device}에 표시된 4자리 숫자를 입력하세요:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "숫자가 일치하지 않습니다. {device}을(를) 다시 확인하세요. 숫자가 표시되지 않으면 내가 아님을 탭하세요.",
 "Shared": "나눔",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "{day}의 페이지",
 "Start a new page instead": "대신 새 페이지 시작하기",
 "Open the quick note": "빠른 메모 열기",
-"Write a quick note": "빠른 메모 쓰기"
+"Write a quick note": "빠른 메모 쓰기",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "기도와 서클이 이미 열리는 곳에서 {open}: 다른 휴대폰, 컴퓨터, 또는 이 휴대폰의 웹 브라우저. 그곳의 카드가 이 4자리 숫자를 물어봅니다:",
+"Open My Quiet Bible": "My Quiet Bible을 여세요",
+"No card there? Reload the page, or close the app and open it again.": "카드가 안 보이나요? 페이지를 새로 고치거나, 앱을 닫았다가 다시 여세요.",
+"Type my key instead": "대신 내 키 입력하기",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "이 4자리 숫자는 여기가 아니라 다른 기기에 입력합니다. 그곳에서 My Quiet Bible을 열면 카드가 물어봅니다."
 }

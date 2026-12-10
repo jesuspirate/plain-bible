@@ -63,7 +63,6 @@
 "Back to": "Hoʻi i",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Ua mākaukau kekahi mana hou. E kaomi e hōʻano hou i kēia manawa, a i ʻole e hōʻano hou ʻia ʻo ia iho i hoʻokahi minuke",
 "New version ready: tap to update now, or it updates by itself in a minute": "Ua mākaukau kekahi mana hou: e kaomi e hōʻano hou i kēia manawa, a i ʻole e hōʻano hou ʻia ʻo ia iho i hoʻokahi minuke",
-"Open My Quiet Bible on your other phone": "E wehe i My Quiet Bible ma kāu kelepona ʻē aʻe",
 "Allow": "ʻAe",
 "Waiting… this unlocks here by itself.": "Ke kali nei… e wehe ʻia ana ma ʻaneʻi iho nō.",
 "Asking…": "Ke noi nei…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Kaomi lōʻihi e holoi",
 "Deleting…": "Ke holoi nei…",
 "Press and hold the red button until it fills.": "E kaomi a paʻa i ke pihi ʻulaʻula a piha.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (a i ʻole kamepiula), kahi e wehe ʻia ai kāu mau pule, a e kikokiko i kēia mau helu 4 ma laila:",
 "Type the 4 digits your {device} shows:": "E kikokiko i nā helu 4 e hōʻike ʻia ana ma kāu {device}:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "ʻAʻole kūlike kēlā mau helu. E nānā hou i kāu {device}. Inā ʻaʻohe helu i hōʻike ʻia, e kaomi iā ʻAʻole ʻo wau.",
 "Shared": "Ua kaʻana ʻia",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "Kou ʻaoʻao mai {day}",
 "Start a new page instead": "E hoʻomaka i ʻaoʻao hou ma kahi o ia",
 "Open the quick note": "Wehe i ka palapala pōkole",
-"Write a quick note": "Kākau i palapala pōkole"
+"Write a quick note": "Kākau i palapala pōkole",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} ma kahi e wehe ʻia ai kāu mau pule a me nā pōʻai: kekahi kelepona ʻē aʻe, kamepiula, a i ʻole polokalamu pūnaewele ma kēia kelepona. Na kekahi kāleka ma laila e noi i kēia mau helu 4:",
+"Open My Quiet Bible": "E wehe i ka My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "ʻAʻohe kāleka ma laila? E hoʻouka hou i ka ʻaoʻao, a i ʻole e pani i ka polokalamu a wehe hou.",
+"Type my key instead": "E kikokiko i kaʻu kī",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "E kikokiko ʻia kēia mau helu 4 ma kāu mea ʻē aʻe, ʻaʻole ma ʻaneʻi. E wehe i ka My Quiet Bible ma laila: na kekahi kāleka e noi iā lākou."
 }

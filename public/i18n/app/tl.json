@@ -63,7 +63,6 @@
 "Back to": "Bumalik sa",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Handa na ang bagong bersiyon. I-tap para mag-update ngayon, o kusa itong mag-a-update sa loob ng isang minuto",
 "New version ready: tap to update now, or it updates by itself in a minute": "Handa na ang bagong bersiyon: i-tap para mag-update ngayon, o kusa itong mag-a-update sa loob ng isang minuto",
-"Open My Quiet Bible on your other phone": "Buksan ang My Quiet Bible sa iba mong phone",
 "Allow": "Payagan",
 "Waiting… this unlocks here by itself.": "Naghihintay… kusa itong mabubuksan dito.",
 "Asking…": "Humihiling…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Pindutin nang matagal para burahin",
 "Deleting…": "Binubura…",
 "Press and hold the red button until it fills.": "Pindutin nang matagal ang pulang button hanggang mapuno ito.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (o computer) kung saan bukas na ang mga panalangin mo, at i-type doon ang 4 na numerong ito:",
 "Type the 4 digits your {device} shows:": "I-type ang 4 na numerong ipinapakita ng iyong {device}:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Hindi tugma ang mga numerong iyan. Tingnan ulit ang iyong {device}. Kung walang numerong ipinapakita, i-tap ang Hindi ako ito.",
 "Shared": "Ibinahagi",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "Ang pahina mo mula {day}",
 "Start a new page instead": "Magsimula na lang ng bagong pahina",
 "Open the quick note": "Buksan ang mabilis na tala",
-"Write a quick note": "Sumulat ng mabilis na tala"
+"Write a quick note": "Sumulat ng mabilis na tala",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} kung saan bumubukas na ang iyong mga panalangin at bilog: ibang telepono, kompyuter, o web browser sa teleponong ito. Isang card doon ang hihingi ng 4 na numerong ito:",
+"Open My Quiet Bible": "Buksan ang My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Walang card doon? I-reload ang page, o isara ang app at buksan muli.",
+"Type my key instead": "I-type na lang ang aking susi",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Ang 4 na numerong ito ay inilalagay sa iyong ibang device, hindi dito. Buksan doon ang My Quiet Bible: isang card ang hihingi nito."
 }

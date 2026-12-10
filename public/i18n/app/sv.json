@@ -63,7 +63,6 @@
 "Back to": "Tillbaka till",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Ny version klar. Tryck för att uppdatera nu, annars uppdateras den av sig själv om en minut",
 "New version ready: tap to update now, or it updates by itself in a minute": "Ny version klar: tryck för att uppdatera nu, annars uppdateras den av sig själv om en minut",
-"Open My Quiet Bible on your other phone": "Öppna My Quiet Bible på din andra telefon",
 "Allow": "Tillåt",
 "Waiting… this unlocks here by itself.": "Väntar… det här låses upp här av sig själv.",
 "Asking…": "Frågar…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Håll ned för att radera",
 "Deleting…": "Raderar…",
 "Press and hold the red button until it fills.": "Håll ned den röda knappen tills den fylls.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (eller dator) där dina böner redan öppnas, och skriv in de här 4 siffrorna där:",
 "Type the 4 digits your {device} shows:": "Skriv in de 4 siffrorna som din {device} visar:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Siffrorna stämmer inte. Titta på din {device} igen. Om den inte visar några siffror, tryck på Det är inte jag.",
 "Shared": "Delat",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "Din sida från {day}",
 "Start a new page instead": "Börja en ny sida i stället",
 "Open the quick note": "Öppna snabbanteckningen",
-"Write a quick note": "Skriv en snabbanteckning"
+"Write a quick note": "Skriv en snabbanteckning",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} där dina böner och cirklar redan öppnas: en annan telefon, en dator eller en webbläsare på den här telefonen. Ett kort där ber om de här 4 siffrorna:",
+"Open My Quiet Bible": "Öppna My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Inget kort där? Ladda om sidan, eller stäng appen och öppna den igen.",
+"Type my key instead": "Skriv min nyckel i stället",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "De 4 siffrorna ska skrivas på din andra enhet, inte här. Öppna My Quiet Bible där: ett kort ber om dem."
 }

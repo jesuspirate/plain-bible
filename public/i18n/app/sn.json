@@ -63,7 +63,6 @@
 "Back to": "Dzokera ku",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Vhezheni itsva yagadzirira. Bayai kuti mugadzirise izvozvi, kana kuti ichazvigadzirisa yega mushure meminiti",
 "New version ready: tap to update now, or it updates by itself in a minute": "Vhezheni itsva yagadzirira: bayai kuti mugadzirise izvozvi, kana kuti ichazvigadzirisa yega mushure meminiti",
-"Open My Quiet Bible on your other phone": "Vhurai My Quiet Bible pane imwe foni yenyu",
 "Allow": "Bvumira",
 "Waiting… this unlocks here by itself.": "Kumirira… izvi zvichavhurika pano zvega.",
 "Asking…": "Kukumbira…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Bata kuti udzime",
 "Deleting…": "Kudzima…",
 "Press and hold the red button until it fills.": "Dzvanyai mobata bhatani dzvuku kusvikira razara.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (kana kombiyuta) pane minamato yenyu inotovhurika, monyora nhamba idzi 4 ikoko:",
 "Type the 4 digits your {device} shows:": "Nyorai nhamba 4 dziri kuratidzwa ne{device} yenyu:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Nhamba idzodzo hadzienderani. Tarisai {device} yenyu zvakare. Kana isingaratidze nhamba, bayai Handisi ini.",
 "Shared": "Zvagoverwa",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "Peji yako ye{day}",
 "Start a new page instead": "Tanga peji itsva pachinzvimbo",
 "Open the quick note": "Vhura chinyorwa chipfupi",
-"Write a quick note": "Nyora chinyorwa chipfupi"
+"Write a quick note": "Nyora chinyorwa chipfupi",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} panovhurwa minamato yako nemadenderedzwa ako kare: imwe foni, komputa, kana web browser pafoni ino. Kadhi ikoko ichakumbira nhamba idzi 4:",
+"Open My Quiet Bible": "Vhura My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Hapana kadhi ikoko? Rodha peji zvakare, kana vhara app wozoivhura zvakare.",
+"Type my key instead": "Panzvimbo pacho nyora kiyi yangu",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Nhamba idzi 4 dzinonyorwa pane imwe mudziyo wako, kwete pano. Vhura My Quiet Bible ikoko: kadhi richadzikumbira."
 }

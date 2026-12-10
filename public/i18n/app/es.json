@@ -63,7 +63,6 @@
 "Back to": "Volver a",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Nueva versión lista. Toca para actualizar ahora, o se actualizará sola en un minuto",
 "New version ready: tap to update now, or it updates by itself in a minute": "Nueva versión lista: toca para actualizar ahora, o se actualizará sola en un minuto",
-"Open My Quiet Bible on your other phone": "Abre My Quiet Bible en tu otro teléfono",
 "Allow": "Permitir",
 "Waiting… this unlocks here by itself.": "Esperando… esto se desbloquea aquí solo.",
 "Asking…": "Pidiendo…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Mantén pulsado para eliminar",
 "Deleting…": "Eliminando…",
 "Press and hold the red button until it fills.": "Mantén pulsado el botón rojo hasta que se llene.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (o computadora) donde ya se abren tus oraciones, y escribe allí estos 4 dígitos:",
 "Type the 4 digits your {device} shows:": "Escribe los 4 dígitos que muestra tu {device}:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Esos dígitos no coinciden. Mira de nuevo tu {device}. Si no muestra dígitos, toca No soy yo.",
 "Shared": "Compartido",
@@ -1296,5 +1294,10 @@
 "Your page from {day}": "Tu página del {day}",
 "Start a new page instead": "Empezar una página nueva",
 "Open the quick note": "Abrir la nota rápida",
-"Write a quick note": "Escribir una nota rápida"
+"Write a quick note": "Escribir una nota rápida",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} donde tus oraciones y círculos ya se abren: otro teléfono, una computadora o un navegador en este teléfono. Allí una tarjeta pide estos 4 dígitos:",
+"Open My Quiet Bible": "Abre My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "¿No aparece la tarjeta? Recarga la página, o cierra la app y ábrela de nuevo.",
+"Type my key instead": "Escribir mi clave",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Esos 4 dígitos van en tu otro dispositivo, no aquí. Abre My Quiet Bible allí: una tarjeta te los pide."
 }

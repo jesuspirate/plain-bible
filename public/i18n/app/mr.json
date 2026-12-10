@@ -63,7 +63,6 @@
 "Back to": "परत जा:",
 "New version ready. Tap to update now, or it updates by itself in a minute": "नवीन आवृत्ती तयार आहे. आता अपडेट करण्यासाठी टॅप करा, नाहीतर एका मिनिटात ती आपोआप अपडेट होईल",
 "New version ready: tap to update now, or it updates by itself in a minute": "नवीन आवृत्ती तयार आहे: आता अपडेट करण्यासाठी टॅप करा, नाहीतर एका मिनिटात ती आपोआप अपडेट होईल",
-"Open My Quiet Bible on your other phone": "तुमच्या दुसऱ्या फोनवर My Quiet Bible उघडा",
 "Allow": "परवानगी द्या",
 "Waiting… this unlocks here by itself.": "वाट पाहत आहे… हे इथे आपोआप उघडेल.",
 "Asking…": "विचारत आहे…",
@@ -788,7 +787,6 @@
 "Hold to delete": "हटवण्यासाठी दाबून ठेवा",
 "Deleting…": "हटवत आहे…",
 "Press and hold the red button until it fills.": "लाल बटण भरून येईपर्यंत दाबून ठेवा.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (किंवा संगणकावर), जिथे तुमच्या प्रार्थना आधीच उघडतात, आणि तिथे हे 4 अंक टाइप करा:",
 "Type the 4 digits your {device} shows:": "तुमच्या {device} वर दिसणारे 4 अंक टाइप करा:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "हे अंक जुळत नाहीत. तुमच्या {device} कडे पुन्हा पाहा. त्यावर कोणतेही अंक दिसत नसतील, तर हा मी नाही वर टॅप करा.",
 "Shared": "शेअर केलेले",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "{day} चे तुमचे पान",
 "Start a new page instead": "त्याऐवजी नवे पान सुरू करा",
 "Open the quick note": "झटपट टीप उघडा",
-"Write a quick note": "झटपट टीप लिहा"
+"Write a quick note": "झटपट टीप लिहा",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "जिथे तुमच्या प्रार्थना आणि मंडळे आधीच उघडतात तिथे {open}: दुसरा फोन, संगणक किंवा याच फोनवरचा वेब ब्राउझर. तिथे एक कार्ड हे 4 अंक विचारेल:",
+"Open My Quiet Bible": "My Quiet Bible उघडा",
+"No card there? Reload the page, or close the app and open it again.": "तिथे कार्ड नाही? पान रीलोड करा, किंवा ॲप बंद करून पुन्हा उघडा.",
+"Type my key instead": "त्याऐवजी माझी की टाइप करा",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "हे 4 अंक तुमच्या दुसऱ्या डिव्हाइसवर टाकायचे आहेत, इथे नाही. तिथे My Quiet Bible उघडा: एक कार्ड ते विचारेल."
 }

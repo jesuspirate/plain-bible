@@ -68,7 +68,6 @@
 "Back to": "Вернуться к",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Готова новая версия. Нажмите, чтобы обновить сейчас, или она обновится сама через минуту",
 "New version ready: tap to update now, or it updates by itself in a minute": "Готова новая версия: нажмите, чтобы обновить сейчас, или она обновится сама через минуту",
-"Open My Quiet Bible on your other phone": "Откройте My Quiet Bible на другом телефоне",
 "Allow": "Разрешить",
 "Waiting… this unlocks here by itself.": "Ожидание… здесь всё откроется само.",
 "Asking…": "Запрос…",
@@ -883,7 +882,6 @@
 "Hold to delete": "Удерживайте, чтобы удалить",
 "Deleting…": "Удаление…",
 "Press and hold the red button until it fills.": "Нажмите и удерживайте красную кнопку, пока она не заполнится.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (или на компьютере), где ваши молитвы уже открываются, и введите там эти 4 цифры:",
 "Type the 4 digits your {device} shows:": "Введите 4 цифры, которые показывает устройство ({device}):",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Цифры не совпадают. Посмотрите ещё раз на устройство ({device}). Если цифр нет, нажмите «Это не я».",
 "Shared": "Общее",
@@ -1581,5 +1579,10 @@
 "Your page from {day}": "Ваша страница от {day}",
 "Start a new page instead": "Начать новую страницу вместо этой",
 "Open the quick note": "Открыть быструю заметку",
-"Write a quick note": "Написать быструю заметку"
+"Write a quick note": "Написать быструю заметку",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} там, где ваши молитвы и круги уже открываются: на другом телефоне, компьютере или в браузере на этом телефоне. Там карточка попросит эти 4 цифры:",
+"Open My Quiet Bible": "Откройте My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Карточки нет? Обновите страницу или закройте приложение и откройте снова.",
+"Type my key instead": "Лучше ввести мой ключ",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Эти 4 цифры вводятся на другом устройстве, а не здесь. Откройте там My Quiet Bible: карточка их попросит."
 }

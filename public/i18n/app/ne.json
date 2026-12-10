@@ -63,7 +63,6 @@
 "Back to": "फर्कनुहोस्:",
 "New version ready. Tap to update now, or it updates by itself in a minute": "नयाँ संस्करण तयार छ। अहिले अपडेट गर्न थिच्नुहोस्, नत्र एक मिनेटमा आफैं अपडेट हुनेछ",
 "New version ready: tap to update now, or it updates by itself in a minute": "नयाँ संस्करण तयार छ: अहिले अपडेट गर्न थिच्नुहोस्, नत्र एक मिनेटमा आफैं अपडेट हुनेछ",
-"Open My Quiet Bible on your other phone": "आफ्नो अर्को फोनमा My Quiet Bible खोल्नुहोस्",
 "Allow": "अनुमति दिनुहोस्",
 "Waiting… this unlocks here by itself.": "पर्खँदै… यो यहाँ आफैं खुल्नेछ।",
 "Asking…": "सोध्दै…",
@@ -788,7 +787,6 @@
 "Hold to delete": "मेटाउन थिचिराख्नुहोस्",
 "Deleting…": "मेटाउँदै…",
 "Press and hold the red button until it fills.": "रातो बटन नभरिउन्जेल थिचिराख्नुहोस्।",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (वा कम्प्युटरमा), जहाँ तपाईंका प्रार्थनाहरू पहिले नै खुल्छन्, र त्यहाँ यी 4 अङ्क टाइप गर्नुहोस्:",
 "Type the 4 digits your {device} shows:": "तपाईंको {device} मा देखिएका 4 अङ्क टाइप गर्नुहोस्:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "यी अङ्क मिलेनन्। आफ्नो {device} फेरि हेर्नुहोस्। त्यसमा कुनै अङ्क देखिँदैन भने, यो म होइन थिच्नुहोस्।",
 "Shared": "साझा गरिएको",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "{day} को तपाईंको पृष्ठ",
 "Start a new page instead": "बरु नयाँ पृष्ठ सुरु गर्नुहोस्",
 "Open the quick note": "छिटो नोट खोल्नुहोस्",
-"Write a quick note": "छिटो नोट लेख्नुहोस्"
+"Write a quick note": "छिटो नोट लेख्नुहोस्",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "जहाँ तपाईंका प्रार्थना र सर्कलहरू पहिले नै खुल्छन्, त्यहाँ {open}: अर्को फोन, कम्प्युटर, वा यही फोनको वेब ब्राउजर। त्यहाँ एउटा कार्डले यी ४ अङ्क माग्नेछ:",
+"Open My Quiet Bible": "My Quiet Bible खोल्नुहोस्",
+"No card there? Reload the page, or close the app and open it again.": "त्यहाँ कार्ड छैन? पेज फेरि लोड गर्नुहोस्, वा एप बन्द गरेर फेरि खोल्नुहोस्।",
+"Type my key instead": "बरु मेरो की टाइप गर्ने",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "यी ४ अङ्क यहाँ होइन, तपाईंको अर्को उपकरणमा हाल्ने हो। त्यहाँ My Quiet Bible खोल्नुहोस्: एउटा कार्डले माग्नेछ।"
 }

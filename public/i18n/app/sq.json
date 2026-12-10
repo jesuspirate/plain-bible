@@ -63,7 +63,6 @@
 "Back to": "Kthehu te",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Version i ri gati. Prekni për ta përditësuar tani, ose përditësohet vetë pas një minute",
 "New version ready: tap to update now, or it updates by itself in a minute": "Version i ri gati: prekni për ta përditësuar tani, ose përditësohet vetë pas një minute",
-"Open My Quiet Bible on your other phone": "Hapni My Quiet Bible në telefonin tuaj tjetër",
 "Allow": "Lejo",
 "Waiting… this unlocks here by itself.": "Në pritje… kjo do të shkyçet këtu vetë.",
 "Asking…": "Po kërkohet leje…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Mbaje shtypur për ta fshirë",
 "Deleting…": "Po fshihet…",
 "Press and hold the red button until it fills.": "Shtypni dhe mbani butonin e kuq derisa të mbushet.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (ose kompjuterin) ku lutjet tuaja hapen tashmë, dhe shkruani aty këto 4 shifra:",
 "Type the 4 digits your {device} shows:": "Shkruani 4 shifrat që shfaq pajisja juaj {device}:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Këto shifra nuk përputhen. Shikoni përsëri pajisjen tuaj {device}. Nëse nuk shfaq shifra, prekni Nuk jam unë.",
 "Shared": "Të ndara",
@@ -1464,5 +1462,10 @@
 "Your page from {day}": "Faqja jote nga {day}",
 "Start a new page instead": "Fillo një faqe të re në vend të saj",
 "Open the quick note": "Hap shënimin e shpejtë",
-"Write a quick note": "Shkruaj një shënim të shpejtë"
+"Write a quick note": "Shkruaj një shënim të shpejtë",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} aty ku lutjet dhe rrathët tuaj hapen tashmë: një telefon tjetër, një kompjuter ose një shfletues në këtë telefon. Atje një kartë kërkon këto 4 shifra:",
+"Open My Quiet Bible": "Hapni My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "S’ka kartë atje? Ringarkoni faqen, ose mbyllni aplikacionin dhe hapeni përsëri.",
+"Type my key instead": "Më mirë shkruaj çelësin tim",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Këto 4 shifra shkruhen në pajisjen tuaj tjetër, jo këtu. Hapni atje My Quiet Bible: një kartë do t’i kërkojë."
 }

@@ -63,7 +63,6 @@
 "Back to": "ပြန်သွားရန်:",
 "New version ready. Tap to update now, or it updates by itself in a minute": "ဗားရှင်းအသစ် အသင့်ဖြစ်ပါပြီ။ ယခု အပ်ဒိတ်လုပ်ရန် တို့ပါ၊ သို့မဟုတ် တစ်မိနစ်အတွင်း အလိုအလျောက် အပ်ဒိတ်ဖြစ်ပါမည်",
 "New version ready: tap to update now, or it updates by itself in a minute": "ဗားရှင်းအသစ် အသင့်ဖြစ်ပါပြီ: ယခု အပ်ဒိတ်လုပ်ရန် တို့ပါ၊ သို့မဟုတ် တစ်မိနစ်အတွင်း အလိုအလျောက် အပ်ဒိတ်ဖြစ်ပါမည်",
-"Open My Quiet Bible on your other phone": "သင့်အခြားဖုန်းတွင် My Quiet Bible ကို ဖွင့်ပါ",
 "Allow": "ခွင့်ပြုရန်",
 "Waiting… this unlocks here by itself.": "စောင့်နေသည်… ဤနေရာတွင် အလိုအလျောက် ပွင့်လာပါမည်။",
 "Asking…": "တောင်းဆိုနေသည်…",
@@ -788,7 +787,6 @@
 "Hold to delete": "ဖျက်ရန် ဖိထားပါ",
 "Deleting…": "ဖျက်နေသည်…",
 "Press and hold the red button until it fills.": "အနီရောင်ခလုတ် ပြည့်သည်အထိ ဖိထားပါ။",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (သို့မဟုတ် ကွန်ပျူတာ) သင့်ဆုတောင်းချက်များ ပွင့်ပြီးသားနေရာတွင် ဤဂဏန်း 4 လုံးကို ရိုက်ထည့်ပါ:",
 "Type the 4 digits your {device} shows:": "သင့် {device} တွင် ပြသော ဂဏန်း 4 လုံးကို ရိုက်ထည့်ပါ:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "ထိုဂဏန်းများ မကိုက်ညီပါ။ သင့် {device} ကို ထပ်ကြည့်ပါ။ ဂဏန်း မပြလျှင် ကျွန်ုပ် မဟုတ်ပါ ကို တို့ပါ။",
 "Shared": "မျှဝေထားသည်",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "{day} မှ သင့်စာမျက်နှာ",
 "Start a new page instead": "ယင်းအစား စာမျက်နှာအသစ် စရန်",
 "Open the quick note": "အမြန်မှတ်စုကို ဖွင့်ရန်",
-"Write a quick note": "အမြန်မှတ်စု ရေးရန်"
+"Write a quick note": "အမြန်မှတ်စု ရေးရန်",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "သင့်ဆုတောင်းချက်များနှင့် စက်ဝိုင်းများ ဖွင့်ပြီးသားနေရာတွင် {open}- အခြားဖုန်း၊ ကွန်ပျူတာ သို့မဟုတ် ဤဖုန်းရှိ ဝဘ်ဘရောက်ဇာ။ ထိုနေရာရှိ ကတ်တစ်ခုက ဤဂဏန်း ၄ လုံးကို တောင်းပါမည်-",
+"Open My Quiet Bible": "My Quiet Bible ကို ဖွင့်ပါ",
+"No card there? Reload the page, or close the app and open it again.": "ထိုနေရာတွင် ကတ်မရှိပါသလား။ စာမျက်နှာကို ပြန်ဖွင့်ပါ၊ သို့မဟုတ် အက်ပ်ကိုပိတ်ပြီး ပြန်ဖွင့်ပါ။",
+"Type my key instead": "အစား ကျွန်ုပ်၏ကီးကို ရိုက်ထည့်မည်",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "ဤဂဏန်း ၄ လုံးကို ဤနေရာမဟုတ်ဘဲ သင့်အခြားစက်တွင် ရိုက်ထည့်ရပါမည်။ ထိုနေရာတွင် My Quiet Bible ကို ဖွင့်ပါ- ကတ်တစ်ခုက တောင်းပါမည်။"
 }

@@ -63,7 +63,6 @@
 "Back to": "ᏗᎤᏨ",
 "New version ready. Tap to update now, or it updates by itself in a minute": "ᎢᏤ ᎤᏛᏅᎢᏍᏔᏅ. ᎪᎯ ᎯᏯᏏᎳᏛ ᎢᏤ ᎢᏳᏩᏁᏗ, ᎠᎴ ᏑᏟᎶᏛ ᎤᏩᏒ ᏓᏓᏁᏟᏴᏍᏔᏂ",
 "New version ready: tap to update now, or it updates by itself in a minute": "ᎢᏤ ᎤᏛᏅᎢᏍᏔᏅ: ᎪᎯ ᎯᏯᏏᎳᏛ ᎢᏤ ᎢᏳᏩᏁᏗ, ᎠᎴ ᏑᏟᎶᏛ ᎤᏩᏒ ᏓᏓᏁᏟᏴᏍᏔᏂ",
-"Open My Quiet Bible on your other phone": "My Quiet Bible ᎯᏍᏚᎢ ᏐᎢ ᏣᏤᎵ ᏗᎦᏬᏂᎯᏍᏗ",
 "Allow": "ᎯᏁᏗ",
 "Waiting… this unlocks here by itself.": "ᎠᎦᏘᏰᏍᎬ… ᎯᎠ ᎠᏂ ᎤᏩᏒ ᏓᏍᏚᎢᏍᏔᏂ.",
 "Asking…": "ᎠᏔᏲᎯᎲ…",
@@ -788,7 +787,6 @@
 "Hold to delete": "ᎯᏂᏴ ᎯᎲᏍᏗ",
 "Deleting…": "ᎠᎲᏍᎬ…",
 "Press and hold the red button until it fills.": "ᎩᎦᎨ ᎦᏃᏙᏗ ᎯᏂᏴ ᎬᏂ ᎤᎧᎵᏨᎭ.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (ᎠᎴ ᎠᏓᏃᏣᎵᏍᎩ) ᎾᎿ ᏣᏤᎵ ᎠᏓᏙᎵᏍᏙᏗ ᏥᏓᏍᏚᎢᏍᎪ, ᎠᎴ ᎾᎿ ᎯᎠ 4 ᏗᏎᏍᏗ ᎯᏬᏪᎳ:",
 "Type the 4 digits your {device} shows:": "ᏣᏤᎵ {device} ᎾᏄᎪᏫᏍᎬ 4 ᏗᏎᏍᏗ ᎯᏬᏪᎳ:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "ᎾᏍᎩ ᏗᏎᏍᏗ Ꮭ ᏳᏓᎵᎪᏅ. ᏔᎵᏁ ᏣᏤᎵ {device} ᎯᎦᏔᎲᎦ. ᎢᏳᏃ Ꮭ ᏗᏎᏍᏗ ᏱᎾᏄᎪᏫᏍᎦ, Ꮭ ᎠᏴ ᏱᎩ ᎯᏯᏏᎳᏛ.",
 "Shared": "ᏓᏓᏁᎸ",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "ᏣᏤᎵ ᎪᏪᎵ {day}",
 "Start a new page instead": "ᎢᏤ ᎪᏪᎵ ᎯᎴᏅ",
 "Open the quick note": "ᎯᏍᏆᏗᏍᎩ ᎪᏪᎵ ᎯᏍᏚᎢ",
-"Write a quick note": "ᎯᏍᏆᏗᏍᎩ ᎪᏪᎵ ᎯᏬᏪᎳ"
+"Write a quick note": "ᎯᏍᏆᏗᏍᎩ ᎪᏪᎵ ᎯᏬᏪᎳ",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} ᎢᏢ ᏣᏓᏙᎵᏍᏗ ᎠᎴ ᏣᏓᏟᏌᏅ ᎦᏍᎩᎶ ᏗᏍᏚᎢᏍᏗ: ᏐᎢ ᏗᎦᏬᏂᎯᏍᏗ, ᎠᏓᏬᏍᎩ, ᎠᎴ ᎾᏍᎩ ᎯᎠ ᏗᎦᏬᏂᎯᏍᏗ ᏕᎪᏪᎵ ᎠᎦᏛᏂᏙᏗ. ᎾᎿ ᎪᏪᎵ ᎯᎠ 4 ᏗᏎᏍᏗ ᏓᏛᏛᏂ:",
+"Open My Quiet Bible": "My Quiet Bible ᏍᏚᎢᎦ",
+"No card there? Reload the page, or close the app and open it again.": "ᎾᎿ ᎪᏪᎵ ᏂᎨᏒᎾ? ᏔᎵᏁ ᏍᏚᎢᎦ ᎪᏪᎵ, ᎠᎴ ᏍᏚᎲ ᎠᏓᏬᏍᎩ ᏔᎵᏁᏃ ᏍᏚᎢᎦ.",
+"Type my key instead": "ᎠᏴ ᏗᏍᏚᎢᏍᏗ ᏫᏂᎪᏪᎳ",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "ᎯᎠ 4 ᏗᏎᏍᏗ ᏐᎢ ᏗᎦᏬᏂᎯᏍᏗ ᏫᏂᎪᏪᎳ, ᎥᏝ ᎠᏂ. ᎾᎿ My Quiet Bible ᏍᏚᎢᎦ: ᎪᏪᎵ ᏓᏛᏛᏂ."
 }

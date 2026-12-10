@@ -63,7 +63,6 @@
 "Back to": "Dok e",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Version manyien oikore. Mul mondo iket sani, kata obiro lokore kende bang’ dakika achiel",
 "New version ready: tap to update now, or it updates by itself in a minute": "Version manyien oikore: mul mondo iket sani, kata obiro lokore kende bang’ dakika achiel",
-"Open My Quiet Bible on your other phone": "Yaw My Quiet Bible e simu mari machielo",
 "Allow": "Yie",
 "Waiting… this unlocks here by itself.": "Rito… ma biro yawore kende ka.",
 "Asking…": "Kwayo…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Mak matek mondo igol",
 "Deleting…": "Golo…",
 "Press and hold the red button until it fills.": "Mak button makwar matek nyaka opong’.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (kata kompiuta) kama lemo mari yawore e iye, kendo indik nambe 4 gi kuno:",
 "Type the 4 digits your {device} shows:": "Ndik nambe 4 ma {device} mari nyiso:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Nambe go ok winjore. Rang’ {device} mari kendo. Ka ok onyis nambe moro, mul Ok an.",
 "Shared": "Mopog",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "Oboke mari mar {day}",
 "Start a new page instead": "Chak oboke manyien kar mano",
 "Open the quick note": "Yaw ndiko machuok",
-"Write a quick note": "Ndik ndiko machuok"
+"Write a quick note": "Ndik ndiko machuok",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} kama lamo mag-i gi gole mag-i yawore ndalo: simu machielo, kompiuta, kata web browser e simu ni. Kad moro kanyo biro kwayo namba 4-gi:",
+"Open My Quiet Bible": "Yaw My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Onge kad kanyo? Ket ite kendo, kata lor app mondo iyawe kendo.",
+"Type my key instead": "Ndik rayawa mara kar mano",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Namba 4-gi ondiki e gimani machielo, ok ka. Yaw My Quiet Bible kanyo: kad moro biro kwayogi."
 }

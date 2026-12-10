@@ -63,7 +63,6 @@
 "Back to": "উভতি যাওক",
 "New version ready. Tap to update now, or it updates by itself in a minute": "নতুন সংস্কৰণ সাজু। এতিয়াই আপডেট কৰিবলৈ টিপক, নহ'লে এক মিনিটৰ ভিতৰতে নিজে নিজে আপডেট হ'ব",
 "New version ready: tap to update now, or it updates by itself in a minute": "নতুন সংস্কৰণ সাজু: এতিয়াই আপডেট কৰিবলৈ টিপক, নহ'লে এক মিনিটৰ ভিতৰতে নিজে নিজে আপডেট হ'ব",
-"Open My Quiet Bible on your other phone": "আপোনাৰ আনটো ফোনত My Quiet Bible খোলক",
 "Allow": "অনুমতি দিয়ক",
 "Waiting… this unlocks here by itself.": "অপেক্ষা কৰি আছে… ই ইয়াত নিজে নিজে খোল খাব।",
 "Asking…": "অনুৰোধ কৰি আছে…",
@@ -788,7 +787,6 @@
 "Hold to delete": "মচিবলৈ টিপি ধৰি ৰাখক",
 "Deleting…": "মচি আছে…",
 "Press and hold the red button until it fills.": "ৰঙা বুটামটো ভৰি নপৰালৈকে টিপি ধৰি ৰাখক।",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (বা কম্পিউটাৰত), য'ত আপোনাৰ প্ৰাৰ্থনা ইতিমধ্যে খোলে, আৰু তাত এই 4টা সংখ্যা টাইপ কৰক:",
 "Type the 4 digits your {device} shows:": "আপোনাৰ {device}ত দেখুওৱা 4টা সংখ্যা টাইপ কৰক:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "সংখ্যাবোৰ মিল নাখালে। আপোনাৰ {device} পুনৰ চাওক। কোনো সংখ্যা নেদেখুৱালে, এয়া মই নহয়ত টিপক।",
 "Shared": "শ্বেয়াৰ কৰা",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "{day}ৰ আপোনাৰ পৃষ্ঠা",
 "Start a new page instead": "ইয়াৰ সলনি নতুন পৃষ্ঠা আৰম্ভ কৰক",
 "Open the quick note": "দ্ৰুত টোকাটো খোলক",
-"Write a quick note": "এটা দ্ৰুত টোকা লিখক"
+"Write a quick note": "এটা দ্ৰুত টোকা লিখক",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "য'ত আপোনাৰ প্ৰাৰ্থনা আৰু চক্ৰ ইতিমধ্যে খোল খায়, তাত {open}: আন এটা ফোন, কম্পিউটাৰ, বা এই ফোনৰ ৱেব ব্ৰাউজাৰ। তাত এখন কাৰ্ডে এই ৪টা অংক বিচাৰিব:",
+"Open My Quiet Bible": "My Quiet Bible খোলক",
+"No card there? Reload the page, or close the app and open it again.": "তাত কাৰ্ড নাই? পৃষ্ঠাটো পুনৰ লোড কৰক, বা এপটো বন্ধ কৰি আকৌ খোলক।",
+"Type my key instead": "তাৰ সলনি মোৰ চাবি টাইপ কৰক",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "এই ৪টা অংক আপোনাৰ আনটো ডিভাইচত দিব লাগে, ইয়াত নহয়। তাত My Quiet Bible খোলক: এখন কাৰ্ডে সেইবোৰ বিচাৰিব।"
 }

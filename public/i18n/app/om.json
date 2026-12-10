@@ -63,7 +63,6 @@
 "Back to": "Itti deebi'i",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Hiikkaan haaraan qophaa'eera. Amma haaromsuuf tuqi, yoo kana hin taane daqiiqaa tokko booda ofumaan haaromfama",
 "New version ready: tap to update now, or it updates by itself in a minute": "Hiikkaan haaraan qophaa'eera: amma haaromsuuf tuqi, yoo kana hin taane daqiiqaa tokko booda ofumaan haaromfama",
-"Open My Quiet Bible on your other phone": "Bilbila kee isa biraa irratti My Quiet Bible bani",
 "Allow": "Hayyami",
 "Waiting… this unlocks here by itself.": "Eegaa jira… kun asitti ofumaan banama.",
 "Asking…": "Gaafachaa jira…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Haquuf qabadhu",
 "Deleting…": "Haqaa jira…",
 "Press and hold the red button until it fills.": "Hanga guutamutti qabduu diimaa irra qabadhu.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (ykn kompiitara) bakka kadhannaawwan kee duraan itti banaman, achittis lakkoofsota 4 kanneen barreessi:",
 "Type the 4 digits your {device} shows:": "Lakkoofsota 4 {device} kee agarsiisu barreessi:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Lakkoofsonni sun walhin simne. Irra deebi'ii {device} kee ilaali. Yoo lakkoofsa homaa hin agarsiisne, Ana miti tuqi.",
 "Shared": "Kan qoodame",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "Fuula kee kan {day}",
 "Start a new page instead": "Kanaa mannaa fuula haaraa jalqabi",
 "Open the quick note": "Yaadannoo gabaabaa bani",
-"Write a quick note": "Yaadannoo gabaabaa barreessi"
+"Write a quick note": "Yaadannoo gabaabaa barreessi",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} bakka kadhannii fi marsaan kee duraanuu itti banamanitti: bilbila biraa, kompiitara, ykn browser weebii bilbila kana irratti. Kaardiin achi jiru lakkoofsota 4 kana si gaafata:",
+"Open My Quiet Bible": "My Quiet Bible bani",
+"No card there? Reload the page, or close the app and open it again.": "Kaardiin achi hin jiru? Fuula irra deebi'ii fe'i, ykn appii cufii irra deebi'ii bani.",
+"Type my key instead": "Qooda sanaa furtuu koo barreessi",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Lakkoofsonni 4 kun meeshaa kee biraa irratti barreeffamu, as miti. Achitti My Quiet Bible bani: kaardiin isaan si gaafata."
 }

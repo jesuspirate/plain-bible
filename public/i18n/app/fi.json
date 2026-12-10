@@ -63,7 +63,6 @@
 "Back to": "Takaisin:",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Uusi versio valmiina. Päivitä nyt napauttamalla, tai se päivittyy itsestään minuutin kuluttua",
 "New version ready: tap to update now, or it updates by itself in a minute": "Uusi versio valmiina: päivitä nyt napauttamalla, tai se päivittyy itsestään minuutin kuluttua",
-"Open My Quiet Bible on your other phone": "Avaa My Quiet Bible toisella puhelimellasi",
 "Allow": "Salli",
 "Waiting… this unlocks here by itself.": "Odotetaan… tämä avautuu täällä itsestään.",
 "Asking…": "Pyydetään…",
@@ -788,7 +787,6 @@
 "Hold to delete": "Poista pitämällä painettuna",
 "Deleting…": "Poistetaan…",
 "Press and hold the red button until it fills.": "Paina punaista painiketta pitkään, kunnes se täyttyy.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (tai tietokoneella), jolla rukouksesi jo avautuvat, ja kirjoita siellä nämä 4 numeroa:",
 "Type the 4 digits your {device} shows:": "Kirjoita 4 numeroa, jotka näkyvät laitteella {device}:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Numerot eivät täsmää. Katso uudelleen laitetta {device}. Jos siinä ei näy numeroita, napauta En ole minä.",
 "Shared": "Jaetut",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "Sivusi päivältä {day}",
 "Start a new page instead": "Aloita sen sijaan uusi sivu",
 "Open the quick note": "Avaa pikamuistiinpano",
-"Write a quick note": "Kirjoita pikamuistiinpano"
+"Write a quick note": "Kirjoita pikamuistiinpano",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} siellä, missä rukouksesi ja piirisi jo aukeavat: toinen puhelin, tietokone tai tämän puhelimen verkkoselain. Siellä kortti kysyy näitä 4 numeroa:",
+"Open My Quiet Bible": "Avaa My Quiet Bible",
+"No card there? Reload the page, or close the app and open it again.": "Ei korttia siellä? Lataa sivu uudelleen tai sulje sovellus ja avaa se uudelleen.",
+"Type my key instead": "Kirjoita mieluummin avaimeni",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Nämä 4 numeroa kirjoitetaan toiseen laitteeseesi, ei tänne. Avaa siellä My Quiet Bible: kortti kysyy niitä."
 }

@@ -63,7 +63,6 @@
 "Back to": "પાછા જાઓ:",
 "New version ready. Tap to update now, or it updates by itself in a minute": "નવી આવૃત્તિ તૈયાર છે. હમણાં અપડેટ કરવા ટૅપ કરો, નહીં તો એક મિનિટમાં તે આપમેળે અપડેટ થશે",
 "New version ready: tap to update now, or it updates by itself in a minute": "નવી આવૃત્તિ તૈયાર છે: હમણાં અપડેટ કરવા ટૅપ કરો, નહીં તો એક મિનિટમાં તે આપમેળે અપડેટ થશે",
-"Open My Quiet Bible on your other phone": "તમારા બીજા ફોન પર My Quiet Bible ખોલો",
 "Allow": "મંજૂરી આપો",
 "Waiting… this unlocks here by itself.": "રાહ જોઈ રહ્યાં છીએ… આ અહીં આપમેળે ખૂલી જશે.",
 "Asking…": "પૂછી રહ્યાં છીએ…",
@@ -788,7 +787,6 @@
 "Hold to delete": "કાઢી નાખવા દબાવી રાખો",
 "Deleting…": "કાઢી નાખી રહ્યાં છીએ…",
 "Press and hold the red button until it fills.": "લાલ બટન ભરાઈ જાય ત્યાં સુધી દબાવી રાખો.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (અથવા કમ્પ્યુટર પર), જ્યાં તમારી પ્રાર્થનાઓ પહેલેથી ખૂલે છે, અને ત્યાં આ 4 અંકો ટાઇપ કરો:",
 "Type the 4 digits your {device} shows:": "તમારા {device} પર દેખાતા 4 અંકો ટાઇપ કરો:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "આ અંકો મેળ ખાતા નથી. તમારા {device}ને ફરી જુઓ. જો તેના પર કોઈ અંકો ન દેખાય, તો આ હું નથી પર ટૅપ કરો.",
 "Shared": "શેર કરેલું",
@@ -1461,5 +1459,10 @@
 "Your page from {day}": "{day}નું તમારું પાનું",
 "Start a new page instead": "તેના બદલે નવું પાનું શરૂ કરો",
 "Open the quick note": "ઝડપી નોંધ ખોલો",
-"Write a quick note": "ઝડપી નોંધ લખો"
+"Write a quick note": "ઝડપી નોંધ લખો",
+"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "જ્યાં તમારી પ્રાર્થનાઓ અને વર્તુળો પહેલેથી ખૂલે છે ત્યાં {open}: બીજો ફોન, કમ્પ્યુટર, અથવા આ ફોન પરનું વેબ બ્રાઉઝર. ત્યાં એક કાર્ડ આ 4 અંકો માગશે:",
+"Open My Quiet Bible": "My Quiet Bible ખોલો",
+"No card there? Reload the page, or close the app and open it again.": "ત્યાં કાર્ડ નથી? પેજ ફરી લોડ કરો, અથવા એપ બંધ કરીને ફરી ખોલો.",
+"Type my key instead": "તેના બદલે મારી કી ટાઇપ કરો",
+"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "આ 4 અંકો તમારા બીજા ઉપકરણ પર લખવાના છે, અહીં નહીં. ત્યાં My Quiet Bible ખોલો: એક કાર્ડ તે માગશે."
 }
