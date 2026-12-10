@@ -27,6 +27,7 @@ if [ -z "$id" ]; then
   npx wrangler d1 create "$DB" >&2
   id=$(db_id)
 fi
+[ -n "$id" ] || { echo "Couldn't find or create D1 database $DB." >&2; exit 1; }
 sed -i "s/^database_id = .*/database_id = \"$id\"/" wrangler.toml
 
 npx wrangler d1 migrations apply "$DB" --remote >&2
@@ -34,7 +35,10 @@ npx wrangler d1 migrations apply "$DB" --remote >&2
 # Storage for recorded readings (R2). Made once; if the account can't have it
 # (R2 not turned on, or the token isn't allowed), the service deploys without
 # it and the app simply doesn't offer those readings.
-AUDIO=plain-bible-audio
+AUDIO=${SYNC_AUDIO:-plain-bible-audio}
+if [ "$AUDIO" != plain-bible-audio ]; then
+  sed -i "s/^bucket_name = .*/bucket_name = \"$AUDIO\"/" wrangler.toml
+fi
 if ! npx wrangler r2 bucket info "$AUDIO" >/dev/null 2>&1 && ! npx wrangler r2 bucket create "$AUDIO" >&2; then
   echo "No R2 storage for $AUDIO: deploying without recorded readings." >&2
   sed -i '/^\[\[r2_buckets\]\]/,/^bucket_name/d' wrangler.toml
@@ -45,15 +49,15 @@ echo "$out" >&2
 # Email sign-in: on once RESEND_API_KEY is a repository secret. EMAIL_SECRET
 # (the key for email fingerprints) is made once and then never changed, or
 # no one could sign in by email again.
-# Only when the list really came back and really lacks it: a failed list
-# once made a new one (2026-11-20) and every saved address stopped matching.
-secrets=$(npx wrangler secret list 2>/dev/null || echo '[]')
-# A brand-new test service has no secrets yet, so its list holds no names;
-# its keys can be made at once (losing one there costs only test accounts).
-if [ "$DB" != plain-bible-sync ] && ! echo "$secrets" | grep -q '"name"'; then secrets='[{"name":"-"}]'; fi
+# Only when the list really came back as valid JSON and really lacks it: a
+# failed list once made a new one (2026-11-20) and every saved address stopped matching.
+secrets_ok=0
+if secrets=$(npx wrangler secret list 2>/dev/null) && echo "$secrets" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{process.exit(Array.isArray(JSON.parse(s))?0:1)})' 2>/dev/null; then
+  secrets_ok=1
+fi
 if [ -n "${RESEND_API_KEY:-}" ]; then
   printf '%s' "$RESEND_API_KEY" | npx wrangler secret put RESEND_API_KEY >&2
-  if echo "$secrets" | grep -q '"name"'; then
+  if [ "$secrets_ok" = 1 ]; then
     if ! echo "$secrets" | grep -q '"EMAIL_SECRET"'; then
       openssl rand -base64 32 | tr -d '\n' | npx wrangler secret put EMAIL_SECRET >&2
     fi
@@ -90,7 +94,7 @@ fi
 # Notifications for circles: the service's own key (VAPID), made here once
 # and kept only as a Worker secret. Never changed after, or every phone
 # would have to turn its notifications on again.
-if echo "$secrets" | grep -q '"name"' && ! echo "$secrets" | grep -q '"VAPID_KEY"'; then
+if [ "$secrets_ok" = 1 ] && ! echo "$secrets" | grep -q '"VAPID_KEY"'; then
   node -e 'const k=require("crypto").generateKeyPairSync("ec",{namedCurve:"P-256"}).privateKey.export({format:"jwk"});process.stdout.write(JSON.stringify(k))' \
     | npx wrangler secret put VAPID_KEY >&2
 fi

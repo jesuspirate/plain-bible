@@ -58,7 +58,9 @@ export async function vapidHeader(endpoint: string, v: Vapid, now = Date.now()) 
   const pub = vapidPublic(v.jwk)
   if (!signers.has(pub)) {
     const { d, x, y } = v.jwk
-    signers.set(pub, crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', d, x, y }, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']))
+    const key = crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', d, x, y }, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign'])
+    key.catch(() => { if (signers.get(pub) === key) signers.delete(pub) })
+    signers.set(pub, key)
   }
   const head = b64(enc.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })))
   const claims = b64(enc.encode(JSON.stringify({ aud: new URL(endpoint).origin, exp: Math.floor(now / 1000) + 12 * 3600, sub: v.subject })))
@@ -71,6 +73,7 @@ export async function vapidHeader(endpoint: string, v: Vapid, now = Date.now()) 
 export async function send(sub: Subscription, payload: unknown, v: Vapid, topic?: string): Promise<boolean> {
   const res = await fetch(sub.endpoint, {
     method: 'POST',
+    redirect: 'error',
     headers: {
       Authorization: await vapidHeader(sub.endpoint, v),
       'Content-Encoding': 'aes128gcm',
