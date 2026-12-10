@@ -60,6 +60,13 @@ describe('query matching', () => {
   it('supports regex', () => {
     expect(matches('/believ(e|eth)/', JOHN316)).toBe(true)
   })
+  it('takes regex flags without failing on repeated or unknown ones', () => {
+    for (const q of ['/BELIEVETH/i', '/believeth/ii', '/believeth/gz', '/BeLiEvEtH/imsy']) {
+      expect(matches(q, JOHN316)).toBe(true)
+      const p = parseQuery(q)
+      expect(() => highlight(p.node!, JOHN316, JOHN316, O)).not.toThrow()
+    }
+  })
   it('reads book filters', () => {
     const p = parseQuery('love in:1john,gospels')
     expect(p.books!.has('1John')).toBe(true)

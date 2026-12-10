@@ -12,6 +12,8 @@ const ALL = {
   'plain-bible:key-saved': '1', 'plain-bible:circles': '2', 'plain-bible:circle-seen': '{}', 'plain-bible:circle-name': 'Jet',
   'plain-bible:share-circle': 'c', 'plain-bible:push-circles': '[]', 'plain-bible:marks': '{}', 'plain-bible:days': '{}',
   'plain-bible:settings-t': '{}', 'plain-bible:history': '[]', 'plain-bible:recent': '[]',
+  'plain-bible:read-chapters': '{}', 'plain-bible:search-trail': '{}', 'plain-bible:study-history': '[]', 'plain-bible:lead-news': 'new',
+  'plain-bible:study-draft': '{}',
   'plain-bible:settings': '{"theme":"sepia"}', 'plain-bible:last': 'JHN.3', 'plain-bible:catalog': '[]',
 }
 
@@ -22,14 +24,14 @@ describe('forgetAccount', () => {
     vi.stubGlobal('localStorage', ls)
     await forgetAccount()
     const left = Object.keys(localStorage)
-    for (const k of ['account', 'owner', 'prayer-sync', 'no-passkey', 'key-saved', 'circles', 'circle-seen', 'circle-name', 'share-circle', 'push-circles']) {
+    for (const k of ['account', 'owner', 'prayer-sync', 'no-passkey', 'key-saved', 'circles', 'circle-seen', 'circle-name', 'share-circle', 'push-circles', 'lead-news']) {
       expect(left).not.toContain('plain-bible:' + k)
     }
-    expect(left).toEqual(expect.arrayContaining(['plain-bible:marks', 'plain-bible:days', 'plain-bible:settings', 'plain-bible:last']))
+    expect(left).toEqual(expect.arrayContaining(['plain-bible:marks', 'plain-bible:days', 'plain-bible:read-chapters', 'plain-bible:settings', 'plain-bible:last']))
   })
   it('on sign out, also what syncs, but keeps device preferences', async () => {
     vi.stubGlobal('localStorage', fakeStorage(ALL))
     await forgetAccount({ personal: true })
-    expect(Object.keys(localStorage).sort()).toEqual(['plain-bible:catalog', 'plain-bible:last', 'plain-bible:settings'])
+    expect(Object.keys(localStorage).sort()).toEqual(['plain-bible:catalog', 'plain-bible:last', 'plain-bible:settings', 'plain-bible:study-draft'])
   })
 })

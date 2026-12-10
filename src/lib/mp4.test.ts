@@ -97,3 +97,26 @@ describe('lengthMs', () => {
     expect(lengthMs(new ArrayBuffer(10), 'audio/mp4')).toBeUndefined()
   })
 })
+
+describe('defragment, a long prayer', () => {
+  // An hour and more: the same second-long fragments, over and over. Its
+  // tables hold more numbers than one function call may take as arguments
+  // (Safari stops at about 25 minutes of audio), so they're never spread.
+  it('builds its tables without running out of arguments', () => {
+    const b = new Uint8Array(fragmented)
+    const all = boxes(b)
+    const head = all.filter(x => x.type !== 'moof' && x.type !== 'mdat' && x.type !== 'mfra')
+    const frags = all.filter(x => x.type === 'moof' || x.type === 'mdat')
+    const times = 2000
+    const parts = [...head.map(x => b.subarray(x.start, x.end))]
+    for (let i = 0; i < times; i++) for (const x of frags) parts.push(b.subarray(x.start, x.end))
+    const long = new Uint8Array(parts.reduce((n, p) => n + p.length, 0))
+    parts.reduce((o, p) => { long.set(p, o); return o + p.length }, 0)
+
+    const after = new Uint8Array(defragment(long.buffer))
+    expect(boxes(after).map(x => x.type)).toEqual(['ftyp', 'moov', 'mdat'])
+    const stsz = find(after, ['moov', 'trak', 'mdia', 'minf', 'stbl', 'stsz'])!
+    expect(u32(after, stsz.start + 16)).toBeGreaterThan(150_000)
+    expect(seconds(after) / (4 * times)).toBeCloseTo(1, 1)
+  })
+})
