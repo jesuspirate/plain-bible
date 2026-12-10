@@ -33,7 +33,9 @@ function box(type: string, ...parts: Uint8Array[]) {
   return out
 }
 
-const u32s = (...n: number[]) => { const out = new Uint8Array(n.length * 4), v = new DataView(out.buffer); n.forEach((x, i) => v.setUint32(i * 4, x)); return out }
+// An array, never spread into arguments: a long prayer has tens of thousands
+// of samples, more arguments than Safari allows in one call (about 25 min).
+const u32s = (n: number[]) => { const out = new Uint8Array(n.length * 4), v = new DataView(out.buffer); n.forEach((x, i) => v.setUint32(i * 4, x)); return out }
 
 /** One plain MP4 from a fragmented one. Anything else (or anything it can't
  *  read) comes back as it was. */
@@ -109,10 +111,10 @@ function join(input: ArrayBuffer): ArrayBuffer | undefined {
   const head = b.slice(ftyp.start, ftyp.end)
   const build = (mdatAt: number) => {
     const table = box('stbl', b.slice(stsd.start, stsd.end),
-      box('stts', u32s(0, stts.length / 2, ...stts)),
-      box('stsc', u32s(0, 1, 1, sizes.length, 1)),
-      box('stsz', u32s(0, 0, sizes.length, ...sizes)),
-      box('stco', u32s(0, 1, mdatAt)))
+      box('stts', u32s([0, stts.length / 2].concat(stts))),
+      box('stsc', u32s([0, 1, 1, sizes.length, 1])),
+      box('stsz', u32s([0, 0, sizes.length].concat(sizes))),
+      box('stco', u32s([0, 1, mdatAt])))
     const minf = child(b, v, mdia, 'minf')!
     const minfOut = box('minf', ...boxes(b, v, minf.body, minf.end).map(x => x.type === 'stbl' ? table : b.slice(x.start, x.end)))
     const mdiaOut = box('mdia', ...boxes(b, v, mdia.body, mdia.end).map(x =>

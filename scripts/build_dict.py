@@ -58,7 +58,9 @@ NAME_ONLY = re.compile(r"\b(sur|given |first |family )name\b|^(Prénom|Nom de fa
 NAME_TITLES = {"Prénom", "Nom de famille"}
 
 WORD = re.compile(r"[^\W\d_]+(?:['’\-‑][^\W\d_]+)*")
-MARKUP = re.compile(r"<[^>]*>|\{[^}]*\}")
+# Tags, and Strong's numbers: "{the earth|H776}" keeps "the earth" (KJV, BSB
+# and LSG mark most words this way; dropping the braces whole lost them).
+MARKUP = re.compile(r"<[^>]*>|\{([^}|]*)\|[^}]*\}|\{[^}]*\}")
 
 
 def norm(w):
@@ -78,7 +80,7 @@ def bible_words(lang):
         for chapters in bible["books"].values():
             for chapter in chapters:
                 for verse in chapter:
-                    for m in WORD.finditer(MARKUP.sub(" ", verse)):
+                    for m in WORD.finditer(MARKUP.sub(lambda m: " " + (m.group(1) or "") + " ", verse)):
                         w = norm(m.group())
                         words.add(w)
                         words.update(p for p in re.split(r"['\-]", w) if p)

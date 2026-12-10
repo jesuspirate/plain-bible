@@ -29,6 +29,14 @@ export type Tok =
   | { k: 'word'; v: string } | { k: 'phrase'; v: string } | { k: 'regex'; v: string; flags: string }
   | { k: 'and' | 'or' | 'not' | 'lp' | 'rp' } | { k: 'near'; n: number } | { k: 'in'; v: string }
 
+/** The flags for a /pattern/flags search: each once, and only ones that
+ *  mean something here. "/grace/i" asked for i, which search adds anyway,
+ *  and a repeated or unknown letter made the whole search fail. */
+function reFlags(base: string, asked: string, o: SearchOptions) {
+  const all = base + (o.caseSensitive ? '' : 'i') + asked.replace(/[^ims]/g, '')
+  return [...new Set(all)].join('')
+}
+
 export function lex(q: string, errors: string[]): Tok[] {
   const out: Tok[] = []
   let i = 0
@@ -250,7 +258,7 @@ export function compile(node: Node, o: SearchOptions): Matcher {
       }
       case 'strongs': return ctx => ctx.strongs.includes(n.num)
       case 'regex': {
-        const re = new RegExp(n.source, 'u' + (o.caseSensitive ? '' : 'i') + n.flags.replace(/[gu]/g, ''))
+        const re = new RegExp(n.source, reFlags('u', n.flags, o))
         return ctx => re.test(ctx.plain)
       }
       case 'and': { const ms = n.items.map(build); return ctx => ms.every(m => m(ctx)) }
@@ -307,7 +315,7 @@ export function highlight(node: Node, verse: string, plainText: string, o: Searc
         off += s.text.length
       }
     } else if (n.type === 'regex') {
-      const re = new RegExp(n.source, 'gu' + (o.caseSensitive ? '' : 'i') + n.flags.replace(/[gu]/g, ''))
+      const re = new RegExp(n.source, reFlags('gu', n.flags, o))
       for (const m of plainText.matchAll(re)) if (m[0]) ranges.push([m.index!, m.index! + m[0].length])
     } else if (noSpace(n)) {
       const normFull = normalize(plainText, o)

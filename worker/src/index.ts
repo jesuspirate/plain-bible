@@ -17,6 +17,7 @@ import { plainBookName } from '../../src/lib/bookList'
 import { suggestionMail } from './suggest'
 import { CARD_ID, CARD_MAX, cardId, isCard } from './card'
 import { litCountries, MAP_DAYS, MAP_FLOOR, prayedIn } from './world'
+import { hasMarks } from './hasMarks'
 
 export interface Env {
   DB: D1Database
@@ -245,8 +246,17 @@ async function strayEmailAccount(env: Env, userId: string) {
     env.DB.prepare('SELECT 1 FROM credentials WHERE user_id = ?').bind(userId).first(),
     env.DB.prepare('SELECT 1 FROM nostr_keys WHERE user_id = ?').bind(userId).first(),
   ])
-  return !!user && user.created >= EMAIL_SECRET_RESET && !cred && !nostr
+  if (!user || user.created < EMAIL_SECRET_RESET || cred || nostr) return false
+  // Only an empty one: an account someone uses by email alone (highlights,
+  // notes, prayers, circles, study pages) never loses its address this way.
+  const [data, kept] = await Promise.all([
+    env.DB.prepare('SELECT body FROM data WHERE user_id = ?').bind(userId).first<{ body: string }>(),
+    env.DB.prepare(`SELECT 1 FROM prayer_parts WHERE user_id = ?1 UNION ALL SELECT 1 FROM circle_members WHERE user_id = ?1
+      UNION ALL SELECT 1 FROM study_pages WHERE user_id = ?1 UNION ALL SELECT 1 FROM prayer_keys WHERE user_id = ?1 LIMIT 1`).bind(userId).first(),
+  ])
+  return !kept && !hasMarks(data?.body)
 }
+
 const emailHint = (email: string) => { const [name, domain] = email.split('@'); return `${name[0]}•••@${domain}` }
 
 // The code email in the language the app is in (src/lib/sync.ts sends it).
@@ -393,7 +403,9 @@ async function emailVerify(req: Request, env: Env) {
     if (owner && owner.user_id !== row.user_id && !await strayEmailAccount(env, owner.user_id))
       throw new HttpError(409, 'This email already signs in to another My Quiet Bible account.')
     await db.batch([
-      db.prepare('DELETE FROM emails WHERE user_id = ?').bind(row.user_id),
+      // The address may still sit with a stray account (checked above): it
+      // moves here, or the insert broke on the address already being there.
+      db.prepare('DELETE FROM emails WHERE user_id = ? OR hash = ?').bind(row.user_id, hash),
       db.prepare('INSERT INTO emails (hash, user_id, hint, created) VALUES (?, ?, ?, ?)').bind(hash, row.user_id, hint, now),
     ])
     return json({ added: true, email: hint })

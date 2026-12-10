@@ -51,7 +51,10 @@ export function makeDeviceCode(): Promise<{ code: string; expires: number }> {
   }
   return made.then(c => {
     if (Date.now() < c.expires - 60_000) return c
+    // About to run out: forget it here too, or the kept copy (still good for
+    // a few seconds) came straight back and this went round forever.
     made = undefined
+    keepDeviceCode(null)
     return makeDeviceCode()
   })
 }

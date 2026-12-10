@@ -234,9 +234,13 @@ let switched = false
 const owner = () => { try { return localStorage.getItem(OWNER) } catch { return null } }
 const setOwner = (who: string) => { try { localStorage.setItem(OWNER, who) } catch { /* ignore */ } }
 export async function claim(token: string) {
-  const info = await accountInfo(token).catch(() => null)
+  const prev = owner()
+  // Asked twice. Not knowing which account this is, a device that holds
+  // another one's things stops here (the sign-in can simply be tried again)
+  // rather than let them slip into this account.
+  const info = await accountInfo(token).catch(() => accountInfo(token)).catch(e => { if (prev) throw e; return null })
   if (!info?.created) return
-  const who = String(info.created), prev = owner()
+  const who = String(info.created)
   if (prev && prev !== who) {
     await import('./signout').then(m => m.forgetAccount({ personal: true }))
     switched = true
