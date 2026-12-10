@@ -231,13 +231,16 @@ export function busy(now = Date.now(), d: Pick<Document, 'querySelector' | 'acti
  *  under you mid-sentence (search open, a note half typed), so the button
  *  shows for a minute first, and then it waits for a quiet moment. */
 export function newVersionReady() {
-  if (state === 'ready') return
+  if (state === 'ready' || applying) return
   if (!fresh && !newerThanPage()) return
   // You just asked for it: switch now.
   if (state === 'checking') { set('ready'); return applyUpdate() }
   readyAt = Date.now()
-  set('ready')
+  // Just opened: the app switches straight away, under the plain sheet.
+  // The Update button isn't shown for it: it only flashed up as the sheet
+  // came down, a button that vanished before it could be tapped.
   if (justOpened()) return applyUpdate()
+  set('ready')
   document.addEventListener('visibilitychange', whileAway)
   // Timers stop while the phone sleeps; checking every couple of seconds
   // picks up again as soon as it wakes. Out of sight (a tab behind another,
