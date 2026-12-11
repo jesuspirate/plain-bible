@@ -2230,6 +2230,14 @@ ${reportActs(r)}</div>`).join('')}` : ''
   interface Metric { name: string; what: string; cells: { v: number; sub: string }[] }
   const plural = (x: number, one: string, more = one + 's') => `${n(x)} ${x === 1 ? one : more}`
   const metrics: Metric[] = [
+    // Who opened the app: each device once a day, week, month; Ever = all
+    // devices since the count began (less the maker's own family's).
+    { name: 'Opened the app', what: 'devices, and how many were new', cells: [
+      { v: get(yesterday, 'day'), sub: `${n(get(yesterday, 'new'))} new · ${n(get(day, 'day'))} so far today` },
+      { v: get(weekId, 'week'), sub: `${n(sum('new', monday))} new` },
+      { v: get(day.slice(0, 7), 'month'), sub: `${n(sum('new', monthStart))} new` },
+      { v: ever, sub: own ? `not counting your own ${n(own)}` : 'since the count began' },
+    ] },
     { name: 'Prayer map', what: 'countries with someone praying', cells: [
       { v: countriesIn(yesterday, day), sub: '' }, { v: countriesIn(monday), sub: '' }, { v: countriesIn(monthStart), sub: '' },
       { v: countriesIn(''), sub: `${n(mapLit.length)} lit now` },
