@@ -63,9 +63,7 @@
 "Back to": "Rudi kwenye",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Toleo jipya liko tayari. Gusa ili kusasisha sasa, au litajisasisha lenyewe baada ya dakika moja",
 "New version ready: tap to update now, or it updates by itself in a minute": "Toleo jipya liko tayari: gusa ili kusasisha sasa, au litajisasisha lenyewe baada ya dakika moja",
-"Open My Quiet Bible on your other phone": "Fungua My Quiet Bible kwenye simu yako nyingine",
 "Allow": "Ruhusu",
-"Waiting… this unlocks here by itself.": "Inasubiri… hii itafunguka hapa yenyewe.",
 "Asking…": "Inaomba…",
 "Approve from my other phone": "Idhinisha kutoka kwenye simu yangu nyingine",
 "Done. Your {device} can open your prayers and circles now.": "Imekamilika. Sasa {device} yako inaweza kufungua maombi na vikundi vyako.",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Ili kujiunga, fungua akaunti ya bure kwa ufunguo wa siri: simu yako huifungua kwa Face ID, alama ya kidole au kufuli ya skrini yako. Hakuna barua pepe, hakuna nenosiri.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Vikundi vinahitaji akaunti ya bure yenye ufunguo wa siri: simu yako huifungua kwa Face ID, alama ya kidole au kufuli ya skrini yako. Hakuna barua pepe, hakuna nenosiri.",
 "I have one: sign in": "Ninayo: ingia",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Kifaa hiki bado hakiwezi kufungua vikundi vyako chenyewe. Acha kifaa ambacho tayari vinafunguka kikiruhusu:",
 "Or type your key from there (Circles → Show my key):": "Au andika ufunguo wako kutoka huko (Vikundi → Onyesha ufunguo wangu):",
 "Your key": "Ufunguo wako",
 "Unlocking…": "Inafungua…",
@@ -788,7 +785,6 @@
 "Hold to delete": "Shikilia ili kufuta",
 "Deleting…": "Inafuta…",
 "Press and hold the red button until it fills.": "Bonyeza na ushikilie kitufe chekundu hadi kijae.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (au kompyuta) ambapo maombi yako tayari yanafunguka, na uandike tarakimu hizi 4 huko:",
 "Type the 4 digits your {device} shows:": "Andika tarakimu 4 zinazoonyeshwa na {device} yako:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Tarakimu hizo hazilingani. Angalia {device} yako tena. Ikiwa haionyeshi tarakimu zozote, gusa Si mimi.",
 "Shared": "Vilivyoshirikiwa",
@@ -1468,5 +1464,9 @@
 "Sign out other devices": "Toka kwenye vifaa vingine",
 "This device stays signed in. Other devices will need to sign in again.": "Kifaa hiki kitabaki kimeingia. Vifaa vingine vitahitaji kuingia tena.",
 "Other devices were signed out.": "Vifaa vingine vimetolewa.",
-"No other devices were signed in.": "Hakukuwa na vifaa vingine vilivyoingia."
+"No other devices were signed in.": "Hakukuwa na vifaa vingine vilivyoingia.",
+"Type my key instead": "Andika ufunguo wangu badala yake",
+"Circles are locked on this device.": "Vikundi vimefungwa kwenye kifaa hiki.",
+"Open My Quiet Bible where your circles already open, and type:": "Fungua My Quiet Bible mahali vikundi vyako tayari vinafunguka, kisha andika:",
+"Type these 4 digits on your other device.": "Andika tarakimu hizi 4 kwenye kifaa chako kingine."
 }

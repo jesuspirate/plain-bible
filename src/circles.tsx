@@ -262,17 +262,25 @@ function NostrSignIn() {
 /** The account key typed in, for a device whose passkey can't unlock it. */
 function CodeEntry({ busy, onCode, onCancel, onApproved }: { busy: boolean; onCode: (code: string) => void; onCancel: () => void; onApproved: () => void }) {
   const [code, setCode] = useState('')
+  // The key box stays folded away until asked for: open, it looked like the
+  // place to type the 4 digits.
+  const [typing, setTyping] = useState(false)
   return (
     <div class="c-card">
-      <p class="muted">{t('This device can’t unlock your circles by itself yet. Let one where they already open allow it:')}</p>
+      <p class="muted">{t('Circles are locked on this device.')}</p>
       <AskApproval onDone={onApproved} />
-      <p class="muted small">{t('Or type your key from there (Circles → Show my key):')}</p>
-      <input class="c-code" value={code} onInput={e => setCode((e.target as HTMLInputElement).value)} placeholder={t('Your key')}
-        autoComplete="off" autoCorrect="off" autoCapitalize="characters" spellcheck={false} />
-      <div class="c-row">
-        <button class="c-btn primary" disabled={busy || !code.trim()} onClick={() => onCode(code)}>{busy ? t('Unlocking…') : t('Unlock')}</button>
+      {!typing ? <div class="c-row">
+        <button class="c-btn" onClick={() => setTyping(true)}>{t('Type my key instead')}</button>
         <button class="c-btn" onClick={onCancel}>{t('Cancel')}</button>
-      </div>
+      </div> : <>
+        <p class="muted small">{t('Or type your key from there (Circles → Show my key):')}</p>
+        <input class="c-code" value={code} onInput={e => setCode((e.target as HTMLInputElement).value)} placeholder={t('Your key')}
+          autoComplete="off" autoCorrect="off" autoCapitalize="characters" spellcheck={false} />
+        <div class="c-row">
+          <button class="c-btn primary" disabled={busy || !code.trim()} onClick={() => onCode(code)}>{busy ? t('Unlocking…') : t('Unlock')}</button>
+          <button class="c-btn" onClick={onCancel}>{t('Cancel')}</button>
+        </div>
+      </>}
       <StartOver onDone={onApproved} />
     </div>
   )

@@ -63,9 +63,7 @@
 "Back to": "Itti deebi'i",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Hiikkaan haaraan qophaa'eera. Amma haaromsuuf tuqi, yoo kana hin taane daqiiqaa tokko booda ofumaan haaromfama",
 "New version ready: tap to update now, or it updates by itself in a minute": "Hiikkaan haaraan qophaa'eera: amma haaromsuuf tuqi, yoo kana hin taane daqiiqaa tokko booda ofumaan haaromfama",
-"Open My Quiet Bible on your other phone": "Bilbila kee isa biraa irratti My Quiet Bible bani",
 "Allow": "Hayyami",
-"Waiting… this unlocks here by itself.": "Eegaa jira… kun asitti ofumaan banama.",
 "Asking…": "Gaafachaa jira…",
 "Approve from my other phone": "Bilbila koo isa biraa irraa hayyami",
 "Done. Your {device} can open your prayers and circles now.": "Xumurameera. {device} kee amma kadhannaawwan kee fi gareewwan kee banuu danda'a.",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Makamuuf, herrega bilisaa passkey qabu uumi: bilbilli kee Face ID, ashaboo quba keetii ykn cufaa iskiriinii keetiin bana. Imeeliin hin jiru, jechi icciitii hin jiru.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Gareewwan herrega bilisaa passkey qabu barbaadu: bilbilli kee Face ID, ashaboo quba keetii ykn cufaa iskiriinii keetiin bana. Imeeliin hin jiru, jechi icciitii hin jiru.",
 "I have one: sign in": "Qabaadha: seeni",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Meeshaan kun ammallee ofumaan gareewwan kee banuu hin danda'u. Meeshaan isaan duraan irratti banaman akka hayyamu godhi:",
 "Or type your key from there (Circles → Show my key):": "Ykn furtuu kee achii barreessi (Gareewwan → Furtuu koo agarsiisi):",
 "Your key": "Furtuu kee",
 "Unlocking…": "Banaa jira…",
@@ -788,7 +785,6 @@
 "Hold to delete": "Haquuf qabadhu",
 "Deleting…": "Haqaa jira…",
 "Press and hold the red button until it fills.": "Hanga guutamutti qabduu diimaa irra qabadhu.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (ykn kompiitara) bakka kadhannaawwan kee duraan itti banaman, achittis lakkoofsota 4 kanneen barreessi:",
 "Type the 4 digits your {device} shows:": "Lakkoofsota 4 {device} kee agarsiisu barreessi:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Lakkoofsonni sun walhin simne. Irra deebi'ii {device} kee ilaali. Yoo lakkoofsa homaa hin agarsiisne, Ana miti tuqi.",
 "Shared": "Kan qoodame",
@@ -1468,5 +1464,9 @@
 "Sign out other devices": "Meeshaalee biroo keessaa ba'i",
 "This device stays signed in. Other devices will need to sign in again.": "Meeshaan kun seenamee tura. Meeshaaleen biroon irra deebi'anii seenuu qabu.",
 "Other devices were signed out.": "Meeshaaleen biroon baafamaniiru.",
-"No other devices were signed in.": "Meeshaan biroo seene hin turre."
+"No other devices were signed in.": "Meeshaan biroo seene hin turre.",
+"Type my key instead": "Qooda sanaa furtuu koo barreessi",
+"Circles are locked on this device.": "Marsaan meeshaa kana irratti cufamaniiru.",
+"Open My Quiet Bible where your circles already open, and type:": "My Quiet Bible bakka marsaan kee duraanuu itti banamanitti bani, barreessi:",
+"Type these 4 digits on your other device.": "Lakkoofsota 4 kana meeshaa kee biraa irratti barreessi."
 }

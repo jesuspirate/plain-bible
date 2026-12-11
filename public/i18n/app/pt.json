@@ -63,9 +63,7 @@
 "Back to": "Voltar para",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Nova versão pronta. Toque para atualizar agora, ou ela se atualiza sozinha em um minuto",
 "New version ready: tap to update now, or it updates by itself in a minute": "Nova versão pronta: toque para atualizar agora, ou ela se atualiza sozinha em um minuto",
-"Open My Quiet Bible on your other phone": "Abra o My Quiet Bible no seu outro celular",
 "Allow": "Permitir",
-"Waiting… this unlocks here by itself.": "Aguardando… isto vai se desbloquear aqui sozinho.",
 "Asking…": "Pedindo…",
 "Approve from my other phone": "Aprovar pelo meu outro celular",
 "Done. Your {device} can open your prayers and circles now.": "Pronto. Seu {device} agora pode abrir suas orações e círculos.",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Para entrar, crie uma conta gratuita com uma chave-senha: seu celular a desbloqueia com Face ID, sua digital ou o bloqueio de tela. Sem e-mail, sem senha.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Os círculos precisam de uma conta gratuita com uma chave-senha: seu celular a desbloqueia com Face ID, sua digital ou o bloqueio de tela. Sem e-mail, sem senha.",
 "I have one: sign in": "Já tenho: entrar",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Este dispositivo ainda não consegue desbloquear seus círculos sozinho. Peça a um dispositivo onde eles já abrem que o autorize:",
 "Or type your key from there (Circles → Show my key):": "Ou digite sua chave que aparece lá (Círculos → Mostrar minha chave):",
 "Your key": "Sua chave",
 "Unlocking…": "Desbloqueando…",
@@ -788,7 +785,6 @@
 "Hold to delete": "Mantenha pressionado para apagar",
 "Deleting…": "Apagando…",
 "Press and hold the red button until it fills.": "Mantenha o botão vermelho pressionado até ele ficar cheio.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (ou computador) onde suas orações já abrem, e digite lá estes 4 dígitos:",
 "Type the 4 digits your {device} shows:": "Digite os 4 dígitos que seu {device} mostra:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Esses dígitos não correspondem. Olhe de novo seu {device}. Se ele não mostrar nenhum dígito, toque em Não fui eu.",
 "Shared": "Compartilhado",
@@ -1468,5 +1464,9 @@
 "Sign out other devices": "Sair de outros dispositivos",
 "This device stays signed in. Other devices will need to sign in again.": "Este dispositivo continua conectado. Os outros precisarão entrar novamente.",
 "Other devices were signed out.": "Os outros dispositivos foram desconectados.",
-"No other devices were signed in.": "Não havia outros dispositivos conectados."
+"No other devices were signed in.": "Não havia outros dispositivos conectados.",
+"Type my key instead": "Digitar minha chave",
+"Circles are locked on this device.": "Os círculos estão bloqueados neste aparelho.",
+"Open My Quiet Bible where your circles already open, and type:": "Abra o My Quiet Bible onde seus círculos já abrem e digite:",
+"Type these 4 digits on your other device.": "Digite estes 4 dígitos no seu outro aparelho."
 }

@@ -63,9 +63,7 @@
 "Back to": "Balik sa",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Andam na ang bag-ong bersiyon. I-tap aron i-update karon, o kusa kining ma-update sulod sa usa ka minuto",
 "New version ready: tap to update now, or it updates by itself in a minute": "Andam na ang bag-ong bersiyon: i-tap aron i-update karon, o kusa kining ma-update sulod sa usa ka minuto",
-"Open My Quiet Bible on your other phone": "Ablihi ang My Quiet Bible sa imong laing phone",
 "Allow": "Tugoti",
-"Waiting… this unlocks here by itself.": "Naghulat… kusa kining maabli dinhi.",
 "Asking…": "Nangayo…",
 "Approve from my other phone": "Aprobahi gikan sa akong laing phone",
 "Done. Your {device} can open your prayers and circles now.": "Nahuman. Maabli na sa imong {device} ang imong mga pag-ampo ug pundok.",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Aron moapil, paghimo og libreng account gamit ang passkey: ablihan kini sa imong phone gamit ang Face ID, fingerprint o ang imong screen lock. Walay email, walay password.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Ang mga pundok nagkinahanglan og libreng account nga may passkey: ablihan kini sa imong phone gamit ang Face ID, fingerprint o ang imong screen lock. Walay email, walay password.",
 "I have one: sign in": "Naa na koy account: mag-sign in",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Dili pa maabli niining device ang imong mga pundok sa iyang kaugalingon. Pasagdi nga tugotan kini sa usa ka device diin abli na sila:",
 "Or type your key from there (Circles → Show my key):": "O i-type ang imong yawe gikan didto (Mga Pundok → Ipakita ang akong yawe):",
 "Your key": "Imong yawe",
 "Unlocking…": "Giablihan…",
@@ -788,7 +785,6 @@
 "Hold to delete": "Pugngi aron papason",
 "Deleting…": "Gipapas…",
 "Press and hold the red button until it fills.": "Pugngi ang pula nga button hangtod mapuno kini.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (o computer) diin abli na ang imong mga pag-ampo, ug i-type didto kining 4 ka numero:",
 "Type the 4 digits your {device} shows:": "I-type ang 4 ka numero nga gipakita sa imong {device}:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Dili mohaom kanang mga numero. Tan-awa pag-usab ang imong {device}. Kon walay numero nga gipakita, i-tap ang Dili ako kini.",
 "Shared": "Gipaambit",
@@ -1468,5 +1464,9 @@
 "Sign out other devices": "I-sign out ang ubang mga device",
 "This device stays signed in. Other devices will need to sign in again.": "Magpabiling naka-sign in kini nga device. Kinahanglang mo-sign in pag-usab ang ubang mga device.",
 "Other devices were signed out.": "Na-sign out na ang ubang mga device.",
-"No other devices were signed in.": "Walay laing device nga naka-sign in."
+"No other devices were signed in.": "Walay laing device nga naka-sign in.",
+"Type my key instead": "I-type na lang ang akong yawe",
+"Circles are locked on this device.": "Naka-lock ang mga lingin niining device.",
+"Open My Quiet Bible where your circles already open, and type:": "Ablihi ang My Quiet Bible diin moabli na ang imong mga lingin, ug i-type:",
+"Type these 4 digits on your other device.": "I-type kining 4 ka numero sa imong laing device."
 }

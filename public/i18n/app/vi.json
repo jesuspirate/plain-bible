@@ -63,9 +63,7 @@
 "Back to": "Quay lại",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Đã có phiên bản mới. Chạm để cập nhật ngay, nếu không ứng dụng sẽ tự cập nhật sau một phút",
 "New version ready: tap to update now, or it updates by itself in a minute": "Đã có phiên bản mới: chạm để cập nhật ngay, nếu không ứng dụng sẽ tự cập nhật sau một phút",
-"Open My Quiet Bible on your other phone": "Mở My Quiet Bible trên điện thoại kia của bạn",
 "Allow": "Cho phép",
-"Waiting… this unlocks here by itself.": "Đang chờ… chỗ này sẽ tự mở khóa.",
 "Asking…": "Đang yêu cầu…",
 "Approve from my other phone": "Chấp thuận từ điện thoại kia của tôi",
 "Done. Your {device} can open your prayers and circles now.": "Xong. {device} của bạn giờ đã có thể mở lời cầu nguyện và nhóm của bạn.",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Để tham gia, hãy tạo một tài khoản miễn phí với mã khóa: điện thoại của bạn mở khóa bằng Face ID, vân tay hoặc khóa màn hình. Không cần email, không cần mật khẩu.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Tính năng nhóm cần một tài khoản miễn phí với mã khóa: điện thoại của bạn mở khóa bằng Face ID, vân tay hoặc khóa màn hình. Không cần email, không cần mật khẩu.",
 "I have one: sign in": "Tôi đã có tài khoản: đăng nhập",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Thiết bị này chưa thể tự mở khóa các nhóm của bạn. Hãy để một thiết bị đã mở được nhóm cho phép thiết bị này:",
 "Or type your key from there (Circles → Show my key):": "Hoặc nhập khóa của bạn từ thiết bị đó (Nhóm → Hiện khóa của tôi):",
 "Your key": "Khóa của bạn",
 "Unlocking…": "Đang mở khóa…",
@@ -788,7 +785,6 @@
 "Hold to delete": "Giữ để xóa",
 "Deleting…": "Đang xóa…",
 "Press and hold the red button until it fills.": "Nhấn và giữ nút đỏ cho đến khi nút đầy màu.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (hoặc máy tính) nơi lời cầu nguyện của bạn đã mở được, và nhập 4 chữ số này ở đó:",
 "Type the 4 digits your {device} shows:": "Nhập 4 chữ số mà {device} của bạn đang hiện:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Các chữ số không khớp. Hãy xem lại {device} của bạn. Nếu không có chữ số nào, hãy chạm Không phải tôi.",
 "Shared": "Đã chia sẻ",
@@ -1468,5 +1464,9 @@
 "Sign out other devices": "Đăng xuất các thiết bị khác",
 "This device stays signed in. Other devices will need to sign in again.": "Thiết bị này vẫn đăng nhập. Các thiết bị khác sẽ cần đăng nhập lại.",
 "Other devices were signed out.": "Đã đăng xuất các thiết bị khác.",
-"No other devices were signed in.": "Không có thiết bị nào khác đang đăng nhập."
+"No other devices were signed in.": "Không có thiết bị nào khác đang đăng nhập.",
+"Type my key instead": "Nhập khóa của tôi thay vào đó",
+"Circles are locked on this device.": "Các vòng tròn đang bị khóa trên thiết bị này.",
+"Open My Quiet Bible where your circles already open, and type:": "Mở My Quiet Bible ở nơi vòng tròn của bạn đã mở được, và nhập:",
+"Type these 4 digits on your other device.": "Nhập 4 chữ số này trên thiết bị kia của bạn."
 }

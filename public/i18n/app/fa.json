@@ -63,9 +63,7 @@
 "Back to": "بازگشت به",
 "New version ready. Tap to update now, or it updates by itself in a minute": "نسخهٔ جدید آماده است. برای به‌روزرسانی اکنون ضربه بزنید، وگرنه تا یک دقیقهٔ دیگر خودش به‌روز می‌شود",
 "New version ready: tap to update now, or it updates by itself in a minute": "نسخهٔ جدید آماده است: برای به‌روزرسانی اکنون ضربه بزنید، وگرنه تا یک دقیقهٔ دیگر خودش به‌روز می‌شود",
-"Open My Quiet Bible on your other phone": "My Quiet Bible را در تلفن دیگرتان باز کنید",
 "Allow": "اجازه دادن",
-"Waiting… this unlocks here by itself.": "در انتظار… اینجا خودش باز می‌شود.",
 "Asking…": "در حال درخواست…",
 "Approve from my other phone": "تأیید از تلفن دیگرم",
 "Done. Your {device} can open your prayers and circles now.": "انجام شد. {device} شما اکنون می‌تواند دعاها و حلقه‌هایتان را باز کند.",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "برای پیوستن، یک حساب رایگان با گذرکلید بسازید: تلفنتان آن را با Face ID، اثر انگشت یا قفل صفحه باز می‌کند. بدون ایمیل، بدون گذرواژه.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "حلقه‌ها به یک حساب رایگان با گذرکلید نیاز دارند: تلفنتان آن را با Face ID، اثر انگشت یا قفل صفحه باز می‌کند. بدون ایمیل، بدون گذرواژه.",
 "I have one: sign in": "حساب دارم: ورود",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "این دستگاه هنوز نمی‌تواند خودش حلقه‌هایتان را باز کند. از دستگاهی که حلقه‌ها در آن باز می‌شوند بخواهید اجازه دهد:",
 "Or type your key from there (Circles → Show my key):": "یا کلیدتان را از آنجا وارد کنید (حلقه‌ها ← نمایش کلیدم):",
 "Your key": "کلید شما",
 "Unlocking…": "در حال باز کردن…",
@@ -788,7 +785,6 @@
 "Hold to delete": "برای حذف نگه دارید",
 "Deleting…": "در حال حذف…",
 "Press and hold the red button until it fills.": "دکمهٔ قرمز را فشار دهید و نگه دارید تا پر شود.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (یا رایانه) که دعاهایتان از قبل در آن باز می‌شوند، و این 4 رقم را آنجا وارد کنید:",
 "Type the 4 digits your {device} shows:": "4 رقمی را که {device} شما نشان می‌دهد وارد کنید:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "این رقم‌ها جور نیستند. دوباره به {device} خود نگاه کنید. اگر رقمی نشان نمی‌دهد، روی «من نیستم» بزنید.",
 "Shared": "هم‌رسانی‌شده",
@@ -1468,5 +1464,9 @@
 "Sign out other devices": "خروج از دستگاه‌های دیگر",
 "This device stays signed in. Other devices will need to sign in again.": "این دستگاه وارد حساب می‌ماند. دستگاه‌های دیگر باید دوباره وارد شوند.",
 "Other devices were signed out.": "از دستگاه‌های دیگر خارج شدید.",
-"No other devices were signed in.": "دستگاه دیگری وارد حساب نبود."
+"No other devices were signed in.": "دستگاه دیگری وارد حساب نبود.",
+"Type my key instead": "به‌جایش کلیدم را بنویسم",
+"Circles are locked on this device.": "حلقه‌ها روی این دستگاه قفل هستند.",
+"Open My Quiet Bible where your circles already open, and type:": "My Quiet Bible را جایی که حلقه‌هایتان از قبل باز می‌شوند باز کنید و بنویسید:",
+"Type these 4 digits on your other device.": "این ۴ رقم را در دستگاه دیگرتان بنویسید."
 }

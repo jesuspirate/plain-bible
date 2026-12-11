@@ -41,9 +41,9 @@ export function AskApproval({ onDone, btn = 'c-btn' }: { onDone: () => void; btn
 
   return code ? (
     <div class="approve-wait" ref={wait}>
-      <p>{tj('{open} (or computer) where your prayers already open, and type these 4 digits there:', { open: <strong>{t('Open My Quiet Bible on your other phone')}</strong> })}</p>
-      <p class="approve-code">{spaced(code)}</p>
-      <p class="muted small">{t('Waiting… this unlocks here by itself.')}</p>
+      <p>{t('Open My Quiet Bible where your circles already open, and type:')}</p>
+      <p class="approve-code big">{spaced(code)}</p>
+      <p class="muted small">{t('Waiting…')}</p>
     </div>
   ) : <>
     <button class={btn + ' primary'} disabled={busy} onClick={ask}>{busy ? t('Asking…') : t('Approve from my other phone')}</button>
@@ -64,15 +64,23 @@ export function ApproveCard() {
   const [typed, setTyped] = useState('')
   const last = useRef(0)
   useEffect(() => {
+    // The new device asks while this one is often already open (a browser
+    // tab, the app in the background): look on opening and coming back, and
+    // then every 10 s for 3 minutes, so the card turns up without a reload.
+    // Only devices that hold the key ask the server (see waitingApprovals).
+    let until = 0
     const look = () => {
-      if (!loadAccount() || navigator.onLine === false || document.visibilityState !== 'visible' || Date.now() - last.current < 20_000) return
+      if (!loadAccount() || navigator.onLine === false || document.visibilityState !== 'visible' || Date.now() - last.current < 5_000) return
       last.current = Date.now()
       load().then(l => l.waitingApprovals()).then(setAsks).catch(() => {})
     }
-    look()
-    document.addEventListener('visibilitychange', look)
-    addEventListener('online', look)
-    return () => { document.removeEventListener('visibilitychange', look); removeEventListener('online', look) }
+    const wake = () => { until = Date.now() + 180_000; look() }
+    const timer = setInterval(() => { if (Date.now() < until) look() }, 10_000)
+    wake()
+    document.addEventListener('visibilitychange', wake)
+    addEventListener('focus', wake)
+    addEventListener('online', wake)
+    return () => { clearInterval(timer); document.removeEventListener('visibilitychange', wake); removeEventListener('focus', wake); removeEventListener('online', wake) }
   }, [])
   const ask = asks[0]
   if (!ask && !msg) return null

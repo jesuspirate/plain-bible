@@ -63,9 +63,7 @@
 "Back to": "Agsubli iti",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Nakasagana ti baro a bersion. I-tap tapno ma-update itan, wenno agbukbukod a ma-update iti uneg ti maysa a minuto",
 "New version ready: tap to update now, or it updates by itself in a minute": "Nakasagana ti baro a bersion: i-tap tapno ma-update itan, wenno agbukbukod a ma-update iti uneg ti maysa a minuto",
-"Open My Quiet Bible on your other phone": "Lukatam ti My Quiet Bible iti sabali a phone-mo",
 "Allow": "Palubosan",
-"Waiting… this unlocks here by itself.": "Agur-uray… agbukbukod a malukatan daytoy ditoy.",
 "Asking…": "Agkidkiddaw…",
 "Approve from my other phone": "Aprobaran manipud iti sabali a phone-ko",
 "Done. Your {device} can open your prayers and circles now.": "Nalpas. Mabalinen ti {device}-mo a lukatan dagiti kararag ken bunggoy-mo.",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Tapno makikadua, agaramid iti libre nga account babaen ti passkey: lukatan daytoy ti phone-mo babaen ti Face ID, fingerprint wenno ti screen lock. Awan ti email, awan ti password.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Kasapulan dagiti bunggoy ti libre nga account nga addaan passkey: lukatan daytoy ti phone-mo babaen ti Face ID, fingerprint wenno ti screen lock. Awan ti email, awan ti password.",
 "I have one: sign in": "Adda kaddakon: ag-sign in",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Saan pay a kabaelan daytoy a device a lukatan a bukbukodna dagiti bunggoy-mo. Palubosan koma daytoy ti maysa a device a nakalukatan dagitoy:",
 "Or type your key from there (Circles → Show my key):": "Wenno i-type ti tulbek-mo manipud sadiay (Dagiti Bunggoy → Ipakita ti tulbek-ko):",
 "Your key": "Ti tulbek-mo",
 "Unlocking…": "Lukluktan…",
@@ -788,7 +785,6 @@
 "Hold to delete": "Petpetan tapno ikkaten",
 "Deleting…": "Ikkikkaten…",
 "Press and hold the red button until it fills.": "Petpetam ti nalabaga a button agingga a mapno.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (wenno computer) a nakalukatan dagiti kararag-mo, ket i-type sadiay dagitoy 4 a numero:",
 "Type the 4 digits your {device} shows:": "I-type ti 4 a numero nga ipakita ti {device}-mo:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Saan nga agpada dagita a numero. Kitaem manen ti {device}-mo. No awan ti numero nga ipakitana, i-tap ti Saan a siak daytoy.",
 "Shared": "Naibingay",
@@ -1468,5 +1464,9 @@
 "Sign out other devices": "I-sign out dagiti sabali a device",
 "This device stays signed in. Other devices will need to sign in again.": "Agtalinaed a naka-sign in daytoy a device. Kasapulan nga ag-sign in manen dagiti sabali a device.",
 "Other devices were signed out.": "Naka-sign out dagiti sabali a device.",
-"No other devices were signed in.": "Awan ti sabali a device a naka-sign in."
+"No other devices were signed in.": "Awan ti sabali a device a naka-sign in.",
+"Type my key instead": "I-type ketdi ti tulbekko",
+"Circles are locked on this device.": "Nakandado dagiti sirkulo iti daytoy nga aparato.",
+"Open My Quiet Bible where your circles already open, and type:": "Lukatam ti My Quiet Bible iti lugar a malukatanen dagiti sirkulom, ket i-type:",
+"Type these 4 digits on your other device.": "I-type dagitoy 4 a numero iti sabali nga aparatom."
 }

@@ -1231,6 +1231,7 @@ body:has(.sb.sb-open) .pick-verse, body:has(.pick-verse) .listen { display: none
 
 /* ---- approve a new device ---- */
 .approve-code { font: 700 28px var(--sans); letter-spacing: 2px; margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+.approve-code.big { font-size: 44px; letter-spacing: 6px; margin: 8px 0 10px; }
 .approve-code.inline { font-size: 18px; letter-spacing: 1px; }
 .approve-wait { margin: 8px 0; }
 .approve-wait p { margin: 0 0 6px; }

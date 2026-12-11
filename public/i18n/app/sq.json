@@ -63,9 +63,7 @@
 "Back to": "Kthehu te",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Version i ri gati. Prekni për ta përditësuar tani, ose përditësohet vetë pas një minute",
 "New version ready: tap to update now, or it updates by itself in a minute": "Version i ri gati: prekni për ta përditësuar tani, ose përditësohet vetë pas një minute",
-"Open My Quiet Bible on your other phone": "Hapni My Quiet Bible në telefonin tuaj tjetër",
 "Allow": "Lejo",
-"Waiting… this unlocks here by itself.": "Në pritje… kjo do të shkyçet këtu vetë.",
 "Asking…": "Po kërkohet leje…",
 "Approve from my other phone": "Mirato nga telefoni im tjetër",
 "Done. Your {device} can open your prayers and circles now.": "U krye. Pajisja juaj {device} tani mund të hapë lutjet dhe rrethet tuaja.",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Për t’u bashkuar, krijoni një llogari falas me çelës kalimi: telefoni e shkyç me Face ID, gjurmë gishti ose kyçjen e ekranit. Pa email, pa fjalëkalim.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Rrethet kërkojnë një llogari falas me çelës kalimi: telefoni e shkyç me Face ID, gjurmë gishti ose kyçjen e ekranit. Pa email, pa fjalëkalim.",
 "I have one: sign in": "Kam llogari: identifikohu",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Kjo pajisje ende nuk mund t’i shkyçë vetë rrethet tuaja. Kërkoni leje nga një pajisje ku ato hapen tashmë:",
 "Or type your key from there (Circles → Show my key):": "Ose shkruani çelësin tuaj nga ajo pajisje (Rrethet → Shfaq çelësin tim):",
 "Your key": "Çelësi juaj",
 "Unlocking…": "Po shkyçet…",
@@ -788,7 +785,6 @@
 "Hold to delete": "Mbaje shtypur për ta fshirë",
 "Deleting…": "Po fshihet…",
 "Press and hold the red button until it fills.": "Shtypni dhe mbani butonin e kuq derisa të mbushet.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (ose kompjuterin) ku lutjet tuaja hapen tashmë, dhe shkruani aty këto 4 shifra:",
 "Type the 4 digits your {device} shows:": "Shkruani 4 shifrat që shfaq pajisja juaj {device}:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Këto shifra nuk përputhen. Shikoni përsëri pajisjen tuaj {device}. Nëse nuk shfaq shifra, prekni Nuk jam unë.",
 "Shared": "Të ndara",
@@ -1471,5 +1467,9 @@
 "Sign out other devices": "Dil nga pajisjet e tjera",
 "This device stays signed in. Other devices will need to sign in again.": "Kjo pajisje mbetet e hyrë. Pajisjet e tjera do të duhet të hyjnë përsëri.",
 "Other devices were signed out.": "Pajisjet e tjera dolën.",
-"No other devices were signed in.": "Asnjë pajisje tjetër nuk ishte e hyrë."
+"No other devices were signed in.": "Asnjë pajisje tjetër nuk ishte e hyrë.",
+"Type my key instead": "Më mirë shkruaj çelësin tim",
+"Circles are locked on this device.": "Rrathët janë të kyçur në këtë pajisje.",
+"Open My Quiet Bible where your circles already open, and type:": "Hapni My Quiet Bible aty ku rrathët tuaj hapen tashmë, dhe shkruani:",
+"Type these 4 digits on your other device.": "Shkruani këto 4 shifra në pajisjen tuaj tjetër."
 }

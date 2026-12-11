@@ -63,9 +63,7 @@
 "Back to": "Torna a",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Nuova versione pronta. Tocca per aggiornare ora, oppure si aggiornerà da sola tra un minuto",
 "New version ready: tap to update now, or it updates by itself in a minute": "Nuova versione pronta: tocca per aggiornare ora, oppure si aggiornerà da sola tra un minuto",
-"Open My Quiet Bible on your other phone": "Apri My Quiet Bible sull’altro telefono",
 "Allow": "Consenti",
-"Waiting… this unlocks here by itself.": "In attesa… si sbloccherà qui da solo.",
 "Asking…": "Richiesta in corso…",
 "Approve from my other phone": "Approva dall’altro mio telefono",
 "Done. Your {device} can open your prayers and circles now.": "Fatto. Il tuo {device} ora può aprire le tue preghiere e le tue cerchie.",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Per entrare, crea un account gratuito con una passkey: il telefono lo sblocca con Face ID, un’impronta o il blocco schermo. Nessuna email, nessuna password.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Le cerchie richiedono un account gratuito con una passkey: il telefono lo sblocca con Face ID, un’impronta o il blocco schermo. Nessuna email, nessuna password.",
 "I have one: sign in": "Ne ho uno: accedi",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Questo dispositivo non può ancora sbloccare da solo le tue cerchie. Chiedi a un dispositivo dove si aprono già di autorizzarlo:",
 "Or type your key from there (Circles → Show my key):": "Oppure digita la chiave mostrata lì (Cerchie → Mostra la mia chiave):",
 "Your key": "La tua chiave",
 "Unlocking…": "Sblocco…",
@@ -788,7 +785,6 @@
 "Hold to delete": "Tieni premuto per eliminare",
 "Deleting…": "Eliminazione…",
 "Press and hold the red button until it fills.": "Tieni premuto il pulsante rosso finché non si riempie.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (o il computer) dove le tue preghiere si aprono già, e lì digita queste 4 cifre:",
 "Type the 4 digits your {device} shows:": "Digita le 4 cifre che mostra il tuo {device}:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Le cifre non corrispondono. Guarda di nuovo il tuo {device}. Se non mostra nessuna cifra, tocca Non sono io.",
 "Shared": "Condivisi",
@@ -1468,5 +1464,9 @@
 "Sign out other devices": "Disconnetti altri dispositivi",
 "This device stays signed in. Other devices will need to sign in again.": "Questo dispositivo resta connesso. Gli altri dispositivi dovranno accedere di nuovo.",
 "Other devices were signed out.": "Gli altri dispositivi sono stati disconnessi.",
-"No other devices were signed in.": "Non c’erano altri dispositivi connessi."
+"No other devices were signed in.": "Non c’erano altri dispositivi connessi.",
+"Type my key instead": "Digita invece la mia chiave",
+"Circles are locked on this device.": "I cerchi sono bloccati su questo dispositivo.",
+"Open My Quiet Bible where your circles already open, and type:": "Apri My Quiet Bible dove i tuoi cerchi si aprono già, e digita:",
+"Type these 4 digits on your other device.": "Digita queste 4 cifre sull’altro dispositivo."
 }

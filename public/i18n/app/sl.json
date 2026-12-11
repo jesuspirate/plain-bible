@@ -68,9 +68,7 @@
 "Back to": "Nazaj na",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Nova različica je pripravljena. Tapnite za posodobitev zdaj ali pa se bo sama posodobila čez minuto",
 "New version ready: tap to update now, or it updates by itself in a minute": "Nova različica je pripravljena: tapnite za posodobitev zdaj ali pa se bo sama posodobila čez minuto",
-"Open My Quiet Bible on your other phone": "Odprite My Quiet Bible na drugem telefonu",
 "Allow": "Dovoli",
-"Waiting… this unlocks here by itself.": "Čakanje … to se bo tukaj odklenilo samo.",
 "Asking…": "Pošiljanje prošnje …",
 "Approve from my other phone": "Odobri z drugega telefona",
 "Done. Your {device} can open your prayers and circles now.": "Končano. Naprava ({device}) zdaj lahko odpre vaše molitve in kroge.",
@@ -95,7 +93,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Če se želite pridružiti, ustvarite brezplačen račun s ključem za dostop: telefon ga odklene s Face ID, prstnim odtisom ali zaklepom zaslona. Brez e-pošte in gesla.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Krogi potrebujejo brezplačen račun s ključem za dostop: telefon ga odklene s Face ID, prstnim odtisom ali zaklepom zaslona. Brez e-pošte in gesla.",
 "I have one: sign in": "Račun že imam: prijava",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Ta naprava vaših krogov še ne more odkleniti sama. Naj to dovoli naprava, kjer se že odprejo:",
 "Or type your key from there (Circles → Show my key):": "Ali pa vnesite ključ s tiste naprave (Krogi → Pokaži moj ključ):",
 "Your key": "Vaš ključ",
 "Unlocking…": "Odklepanje …",
@@ -883,7 +880,6 @@
 "Hold to delete": "Pridržite za izbris",
 "Deleting…": "Brisanje …",
 "Press and hold the red button until it fills.": "Pritisnite in pridržite rdeči gumb, dokler se ne napolni.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (ali računalniku), kjer se vaše molitve že odprejo, in tam vnesite te 4 številke:",
 "Type the 4 digits your {device} shows:": "Vnesite 4 številke, ki jih kaže naprava ({device}):",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Številke se ne ujemajo. Znova poglejte napravo ({device}). Če ne kaže številk, tapnite To nisem jaz.",
 "Shared": "Deljeno",
@@ -1588,5 +1584,9 @@
 "Sign out other devices": "Odjavi druge naprave",
 "This device stays signed in. Other devices will need to sign in again.": "Ta naprava ostane prijavljena. Druge naprave se bodo morale znova prijaviti.",
 "Other devices were signed out.": "Druge naprave so bile odjavljene.",
-"No other devices were signed in.": "Nobena druga naprava ni bila prijavljena."
+"No other devices were signed in.": "Nobena druga naprava ni bila prijavljena.",
+"Type my key instead": "Raje vnesti moj ključ",
+"Circles are locked on this device.": "Krogi so na tej napravi zaklenjeni.",
+"Open My Quiet Bible where your circles already open, and type:": "Odprite My Quiet Bible tam, kjer se vaši krogi že odpirajo, in vnesite:",
+"Type these 4 digits on your other device.": "Te 4 števke vnesite v drugo napravo."
 }

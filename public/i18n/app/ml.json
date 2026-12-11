@@ -63,9 +63,7 @@
 "Back to": "ഇവിടേക്ക് മടങ്ങുക",
 "New version ready. Tap to update now, or it updates by itself in a minute": "പുതിയ പതിപ്പ് തയ്യാറാണ്. ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ ഒരു മിനിറ്റിനുള്ളിൽ അത് സ്വയം അപ്ഡേറ്റ് ആകും",
 "New version ready: tap to update now, or it updates by itself in a minute": "പുതിയ പതിപ്പ് തയ്യാറാണ്: ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ ഒരു മിനിറ്റിനുള്ളിൽ അത് സ്വയം അപ്ഡേറ്റ് ആകും",
-"Open My Quiet Bible on your other phone": "നിങ്ങളുടെ മറ്റേ ഫോണിൽ My Quiet Bible തുറക്കുക",
 "Allow": "അനുവദിക്കുക",
-"Waiting… this unlocks here by itself.": "കാത്തിരിക്കുന്നു… ഇത് ഇവിടെ സ്വയം തുറക്കും.",
 "Asking…": "ചോദിക്കുന്നു…",
 "Approve from my other phone": "എന്റെ മറ്റേ ഫോണിൽ നിന്ന് അംഗീകരിക്കുക",
 "Done. Your {device} can open your prayers and circles now.": "പൂർത്തിയായി. ഇനി നിങ്ങളുടെ {device}-ന് നിങ്ങളുടെ പ്രാർത്ഥനകളും കൂട്ടായ്മകളും തുറക്കാം.",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "ചേരാൻ, പാസ്‌കീ ഉപയോഗിച്ച് ഒരു സൗജന്യ അക്കൗണ്ട് ഉണ്ടാക്കുക: Face ID, വിരലടയാളം അല്ലെങ്കിൽ സ്ക്രീൻ ലോക്ക് ഉപയോഗിച്ച് നിങ്ങളുടെ ഫോൺ അത് തുറക്കും. ഇമെയിലും പാസ്‌വേഡും വേണ്ട.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "കൂട്ടായ്മകൾക്ക് പാസ്‌കീ ഉള്ള ഒരു സൗജന്യ അക്കൗണ്ട് വേണം: Face ID, വിരലടയാളം അല്ലെങ്കിൽ സ്ക്രീൻ ലോക്ക് ഉപയോഗിച്ച് നിങ്ങളുടെ ഫോൺ അത് തുറക്കും. ഇമെയിലും പാസ്‌വേഡും വേണ്ട.",
 "I have one: sign in": "എനിക്കുണ്ട്: സൈൻ ഇൻ ചെയ്യുക",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "ഈ ഉപകരണത്തിന് ഇതുവരെ സ്വയം നിങ്ങളുടെ കൂട്ടായ്മകൾ തുറക്കാനാവില്ല. അവ ഇതിനകം തുറക്കുന്ന ഒരു ഉപകരണത്തിൽ നിന്ന് അനുവദിക്കുക:",
 "Or type your key from there (Circles → Show my key):": "അല്ലെങ്കിൽ അവിടെ നിന്ന് നിങ്ങളുടെ കീ ടൈപ്പ് ചെയ്യുക (കൂട്ടായ്മകൾ → എന്റെ കീ കാണിക്കുക):",
 "Your key": "നിങ്ങളുടെ കീ",
 "Unlocking…": "തുറക്കുന്നു…",
@@ -788,7 +785,6 @@
 "Hold to delete": "ഇല്ലാതാക്കാൻ അമർത്തിപ്പിടിക്കുക",
 "Deleting…": "ഇല്ലാതാക്കുന്നു…",
 "Press and hold the red button until it fills.": "ചുവന്ന ബട്ടൺ നിറയുന്നതുവരെ അമർത്തിപ്പിടിക്കുക.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (അല്ലെങ്കിൽ കമ്പ്യൂട്ടറിൽ), നിങ്ങളുടെ പ്രാർത്ഥനകൾ ഇതിനകം തുറക്കുന്നിടത്ത്, അവിടെ ഈ 4 അക്കങ്ങൾ ടൈപ്പ് ചെയ്യുക:",
 "Type the 4 digits your {device} shows:": "നിങ്ങളുടെ {device} കാണിക്കുന്ന 4 അക്കങ്ങൾ ടൈപ്പ് ചെയ്യുക:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "ആ അക്കങ്ങൾ പൊരുത്തപ്പെടുന്നില്ല. നിങ്ങളുടെ {device} വീണ്ടും നോക്കുക. അതിൽ അക്കങ്ങളൊന്നും കാണിക്കുന്നില്ലെങ്കിൽ, ഇത് ഞാനല്ല ടാപ്പ് ചെയ്യുക.",
 "Shared": "പങ്കിട്ടവ",
@@ -1468,5 +1464,9 @@
 "Sign out other devices": "മറ്റ് ഉപകരണങ്ങളിൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്യുക",
 "This device stays signed in. Other devices will need to sign in again.": "ഈ ഉപകരണം സൈൻ ഇൻ ആയി തുടരും. മറ്റ് ഉപകരണങ്ങൾ വീണ്ടും സൈൻ ഇൻ ചെയ്യേണ്ടിവരും.",
 "Other devices were signed out.": "മറ്റ് ഉപകരണങ്ങൾ സൈൻ ഔട്ട് ചെയ്തു.",
-"No other devices were signed in.": "മറ്റ് ഉപകരണങ്ങളൊന്നും സൈൻ ഇൻ ചെയ്തിരുന്നില്ല."
+"No other devices were signed in.": "മറ്റ് ഉപകരണങ്ങളൊന്നും സൈൻ ഇൻ ചെയ്തിരുന്നില്ല.",
+"Type my key instead": "പകരം എന്റെ കീ ടൈപ്പ് ചെയ്യുക",
+"Circles are locked on this device.": "ഈ ഉപകരണത്തിൽ സർക്കിളുകൾ ലോക്ക് ആണ്.",
+"Open My Quiet Bible where your circles already open, and type:": "നിങ്ങളുടെ സർക്കിളുകൾ ഇതിനകം തുറക്കുന്നിടത്ത് My Quiet Bible തുറന്ന് ടൈപ്പ് ചെയ്യുക:",
+"Type these 4 digits on your other device.": "ഈ 4 അക്കങ്ങൾ നിങ്ങളുടെ മറ്റേ ഉപകരണത്തിൽ ടൈപ്പ് ചെയ്യുക."
 }

@@ -63,9 +63,7 @@
 "Back to": "Hoʻi i",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Ua mākaukau kekahi mana hou. E kaomi e hōʻano hou i kēia manawa, a i ʻole e hōʻano hou ʻia ʻo ia iho i hoʻokahi minuke",
 "New version ready: tap to update now, or it updates by itself in a minute": "Ua mākaukau kekahi mana hou: e kaomi e hōʻano hou i kēia manawa, a i ʻole e hōʻano hou ʻia ʻo ia iho i hoʻokahi minuke",
-"Open My Quiet Bible on your other phone": "E wehe i My Quiet Bible ma kāu kelepona ʻē aʻe",
 "Allow": "ʻAe",
-"Waiting… this unlocks here by itself.": "Ke kali nei… e wehe ʻia ana ma ʻaneʻi iho nō.",
 "Asking…": "Ke noi nei…",
 "Approve from my other phone": "ʻAe mai kaʻu kelepona ʻē aʻe",
 "Done. Your {device} can open your prayers and circles now.": "Ua pau. Hiki i kāu {device} ke wehe i kāu mau pule a me nā pōʻai i kēia manawa.",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "No ke komo ʻana, e hana i moʻokāki manuahi me ke kī komo: wehe kāu kelepona iā ia me Face ID, ka manamana lima a i ʻole ka laka pale. ʻAʻohe leka uila, ʻaʻohe ʻōlelo huna.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Pono nā pōʻai i moʻokāki manuahi me ke kī komo: wehe kāu kelepona iā ia me Face ID, ka manamana lima a i ʻole ka laka pale. ʻAʻohe leka uila, ʻaʻohe ʻōlelo huna.",
 "I have one: sign in": "Loaʻa iaʻu: komo",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "ʻAʻole hiki i kēia mīkini ke wehe iho i kāu mau pōʻai i kēia manawa. E ʻae mai kekahi mīkini e wehe ʻia ai lākou:",
 "Or type your key from there (Circles → Show my key):": "A i ʻole e kikokiko i kou kī mai laila mai (Nā Pōʻai → Hōʻike i kuʻu kī):",
 "Your key": "Kou kī",
 "Unlocking…": "Ke wehe nei…",
@@ -788,7 +785,6 @@
 "Hold to delete": "Kaomi lōʻihi e holoi",
 "Deleting…": "Ke holoi nei…",
 "Press and hold the red button until it fills.": "E kaomi a paʻa i ke pihi ʻulaʻula a piha.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (a i ʻole kamepiula), kahi e wehe ʻia ai kāu mau pule, a e kikokiko i kēia mau helu 4 ma laila:",
 "Type the 4 digits your {device} shows:": "E kikokiko i nā helu 4 e hōʻike ʻia ana ma kāu {device}:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "ʻAʻole kūlike kēlā mau helu. E nānā hou i kāu {device}. Inā ʻaʻohe helu i hōʻike ʻia, e kaomi iā ʻAʻole ʻo wau.",
 "Shared": "Ua kaʻana ʻia",
@@ -1468,5 +1464,9 @@
 "Sign out other devices": "Puka i waho ma nā mīkini ʻē aʻe",
 "This device stays signed in. Other devices will need to sign in again.": "E noho komo ana kēia mīkini. Pono nā mīkini ʻē aʻe e komo hou.",
 "Other devices were signed out.": "Ua puka i waho nā mīkini ʻē aʻe.",
-"No other devices were signed in.": "ʻAʻohe mīkini ʻē aʻe i komo."
+"No other devices were signed in.": "ʻAʻohe mīkini ʻē aʻe i komo.",
+"Type my key instead": "E kikokiko i kaʻu kī",
+"Circles are locked on this device.": "Ua laka ʻia nā pōʻai ma kēia mea.",
+"Open My Quiet Bible where your circles already open, and type:": "E wehe i ka My Quiet Bible ma kahi e wehe ʻia ai kāu mau pōʻai, a e kikokiko:",
+"Type these 4 digits on your other device.": "E kikokiko i kēia mau helu 4 ma kāu mea ʻē aʻe."
 }

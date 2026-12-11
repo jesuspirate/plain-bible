@@ -63,9 +63,7 @@
 "Back to": "પાછા જાઓ:",
 "New version ready. Tap to update now, or it updates by itself in a minute": "નવી આવૃત્તિ તૈયાર છે. હમણાં અપડેટ કરવા ટૅપ કરો, નહીં તો એક મિનિટમાં તે આપમેળે અપડેટ થશે",
 "New version ready: tap to update now, or it updates by itself in a minute": "નવી આવૃત્તિ તૈયાર છે: હમણાં અપડેટ કરવા ટૅપ કરો, નહીં તો એક મિનિટમાં તે આપમેળે અપડેટ થશે",
-"Open My Quiet Bible on your other phone": "તમારા બીજા ફોન પર My Quiet Bible ખોલો",
 "Allow": "મંજૂરી આપો",
-"Waiting… this unlocks here by itself.": "રાહ જોઈ રહ્યાં છીએ… આ અહીં આપમેળે ખૂલી જશે.",
 "Asking…": "પૂછી રહ્યાં છીએ…",
 "Approve from my other phone": "મારા બીજા ફોનથી મંજૂર કરો",
 "Done. Your {device} can open your prayers and circles now.": "થઈ ગયું. હવે તમારું {device} તમારી પ્રાર્થનાઓ અને જૂથો ખોલી શકે છે.",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "જોડાવા માટે, પાસકી સાથે મફત એકાઉન્ટ બનાવો: તમારો ફોન તેને Face ID, ફિંગરપ્રિન્ટ અથવા સ્ક્રીન લૉકથી ખોલે છે. ન ઇમેઇલ, ન પાસવર્ડ.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "જૂથો માટે પાસકી સાથે મફત એકાઉન્ટ જોઈએ: તમારો ફોન તેને Face ID, ફિંગરપ્રિન્ટ અથવા સ્ક્રીન લૉકથી ખોલે છે. ન ઇમેઇલ, ન પાસવર્ડ.",
 "I have one: sign in": "મારું એકાઉન્ટ છે: સાઇન ઇન કરો",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "આ ડિવાઇસ હજી જાતે તમારાં જૂથો ખોલી શકતું નથી. જ્યાં તે પહેલેથી ખૂલે છે તે ડિવાઇસથી મંજૂરી અપાવો:",
 "Or type your key from there (Circles → Show my key):": "અથવા ત્યાંથી તમારી કી ટાઇપ કરો (જૂથો → મારી કી બતાવો):",
 "Your key": "તમારી કી",
 "Unlocking…": "ખોલી રહ્યાં છીએ…",
@@ -788,7 +785,6 @@
 "Hold to delete": "કાઢી નાખવા દબાવી રાખો",
 "Deleting…": "કાઢી નાખી રહ્યાં છીએ…",
 "Press and hold the red button until it fills.": "લાલ બટન ભરાઈ જાય ત્યાં સુધી દબાવી રાખો.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (અથવા કમ્પ્યુટર પર), જ્યાં તમારી પ્રાર્થનાઓ પહેલેથી ખૂલે છે, અને ત્યાં આ 4 અંકો ટાઇપ કરો:",
 "Type the 4 digits your {device} shows:": "તમારા {device} પર દેખાતા 4 અંકો ટાઇપ કરો:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "આ અંકો મેળ ખાતા નથી. તમારા {device}ને ફરી જુઓ. જો તેના પર કોઈ અંકો ન દેખાય, તો આ હું નથી પર ટૅપ કરો.",
 "Shared": "શેર કરેલું",
@@ -1468,5 +1464,9 @@
 "Sign out other devices": "અન્ય ઉપકરણોમાંથી સાઇન આઉટ કરો",
 "This device stays signed in. Other devices will need to sign in again.": "આ ઉપકરણ સાઇન ઇન રહેશે. અન્ય ઉપકરણોને ફરીથી સાઇન ઇન કરવું પડશે.",
 "Other devices were signed out.": "અન્ય ઉપકરણો સાઇન આઉટ થઈ ગયા છે.",
-"No other devices were signed in.": "અન્ય કોઈ ઉપકરણ સાઇન ઇન નહોતું."
+"No other devices were signed in.": "અન્ય કોઈ ઉપકરણ સાઇન ઇન નહોતું.",
+"Type my key instead": "તેના બદલે મારી કી ટાઇપ કરો",
+"Circles are locked on this device.": "આ ઉપકરણ પર વર્તુળો લૉક છે.",
+"Open My Quiet Bible where your circles already open, and type:": "જ્યાં તમારાં વર્તુળો પહેલેથી ખૂલે છે ત્યાં My Quiet Bible ખોલો, અને લખો:",
+"Type these 4 digits on your other device.": "આ 4 અંકો તમારા બીજા ઉપકરણ પર લખો."
 }

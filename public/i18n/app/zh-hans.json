@@ -63,9 +63,7 @@
 "Back to": "回到",
 "New version ready. Tap to update now, or it updates by itself in a minute": "新版本已就绪。轻点立即更新，或在一分钟后自动更新",
 "New version ready: tap to update now, or it updates by itself in a minute": "新版本已就绪：轻点立即更新，或在一分钟后自动更新",
-"Open My Quiet Bible on your other phone": "在你的另一部手机上打开 My Quiet Bible",
 "Allow": "允许",
-"Waiting… this unlocks here by itself.": "正在等待… 这里会自动解锁。",
 "Asking…": "正在请求…",
 "Approve from my other phone": "从我的另一部手机批准",
 "Done. Your {device} can open your prayers and circles now.": "完成。你的{device}现在可以打开你的祷告和小组了。",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "要加入，请使用通行密钥创建一个免费账户：你的手机会用 Face ID、指纹或屏幕锁定来解锁。无需电子邮件，无需密码。",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "使用小组需要一个带通行密钥的免费账户：你的手机会用 Face ID、指纹或屏幕锁定来解锁。无需电子邮件，无需密码。",
 "I have one: sign in": "我已有账户：登录",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "这台设备还不能自行解锁你的小组。请让已经能打开小组的设备来允许它：",
 "Or type your key from there (Circles → Show my key):": "或者输入那台设备上显示的密钥（小组 → 显示我的密钥）：",
 "Your key": "你的密钥",
 "Unlocking…": "正在解锁…",
@@ -788,7 +785,6 @@
 "Hold to delete": "按住以删除",
 "Deleting…": "正在删除…",
 "Press and hold the red button until it fills.": "按住红色按钮，直到它填满。",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open}（或电脑），只要能打开你的祷告即可，然后在那里输入这 4 位数字：",
 "Type the 4 digits your {device} shows:": "输入你的{device}上显示的 4 位数字：",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "数字不一致。请再看看你的{device}。如果上面没有显示数字，请轻点“不是我”。",
 "Shared": "已分享",
@@ -1468,5 +1464,9 @@
 "Sign out other devices": "退出其他设备",
 "This device stays signed in. Other devices will need to sign in again.": "此设备会保持登录。其他设备需要重新登录。",
 "Other devices were signed out.": "已退出其他设备。",
-"No other devices were signed in.": "没有其他已登录的设备。"
+"No other devices were signed in.": "没有其他已登录的设备。",
+"Type my key instead": "改为输入我的密钥",
+"Circles are locked on this device.": "此设备上的圈子已锁定。",
+"Open My Quiet Bible where your circles already open, and type:": "在你的圈子已能打开的地方打开 My Quiet Bible，然后输入：",
+"Type these 4 digits on your other device.": "请在你的另一台设备上输入这 4 位数字。"
 }

@@ -63,9 +63,7 @@
 "Back to": "Boela go",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Phetolelo ye mpsha ya app e loketše. Kgotla go mpshafatša bjale, goba e tla mpshafatšega ka bo yona ka motsotso",
 "New version ready: tap to update now, or it updates by itself in a minute": "Phetolelo ye mpsha ya app e loketše: kgotla go mpshafatša bjale, goba e tla mpshafatšega ka bo yona ka motsotso",
-"Open My Quiet Bible on your other phone": "Bula My Quiet Bible mogaleng wa gago wo mongwe",
 "Allow": "Dumelela",
-"Waiting… this unlocks here by itself.": "Re a leta… se se tla bulega mo ka bosona.",
 "Asking…": "Re a kgopela…",
 "Approve from my other phone": "Dumelela go tšwa mogaleng wa ka wo mongwe",
 "Done. Your {device} can open your prayers and circles now.": "Go fedile. {device} ya gago bjale e ka bula dithapelo le didikologo tša gago.",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Go tsena, dira akhaonte ya mahala ka senotlelo sa go tsena: mogala wa gago o e bula ka Face ID, monwana goba senotlelo sa sekirini sa gago. Ga go imeile, ga go phasewete.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Didikologo di nyaka akhaonte ya mahala ka senotlelo sa go tsena: mogala wa gago o e bula ka Face ID, monwana goba senotlelo sa sekirini sa gago. Ga go imeile, ga go phasewete.",
 "I have one: sign in": "Ke na le yona: tsena",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Sedirišwa se ga se nke se kgona go bula didikologo tša gago se nnoši. Dumelela sedirišwa seo di šetšego di bulega go sona gore se se dumelele:",
 "Or type your key from there (Circles → Show my key):": "Goba tlanya senotlelo sa gago go tšwa moo (Didikologo → Bontšha senotlelo sa ka):",
 "Your key": "Senotlelo sa gago",
 "Unlocking…": "Re a bula…",
@@ -788,7 +785,6 @@
 "Hold to delete": "Kgotla o swarelele go phumola",
 "Deleting…": "Re a phumola…",
 "Press and hold the red button until it fills.": "Kgotla o swarelele konopo ye khubedu go fihlela e tlala.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (goba khomphutha) moo dithapelo tša gago di šetšego di bulega, gomme o tlanye dinomoro tše 4 moo:",
 "Type the 4 digits your {device} shows:": "Tlanya dinomoro tše 4 tšeo {device} ya gago e di bontšhago:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Dinomoro tšeo ga di swane. Lebelela {device} ya gago gape. Ge e sa bontšhe dinomoro, kgotla Ga se nna.",
 "Shared": "Tše di abetšwego",
@@ -1468,5 +1464,9 @@
 "Sign out other devices": "Tšwa didirišweng tše dingwe",
 "This device stays signed in. Other devices will need to sign in again.": "Sedirišwa se se tla dula se tsene. Didirišwa tše dingwe di tla swanelwa ke go tsena gape.",
 "Other devices were signed out.": "Didirišwa tše dingwe di ntšhitšwe.",
-"No other devices were signed in.": "Go be go se na didirišwa tše dingwe tše di tsenego."
+"No other devices were signed in.": "Go be go se na didirišwa tše dingwe tše di tsenego.",
+"Type my key instead": "Ngwala senotlelo sa ka go e na le moo",
+"Circles are locked on this device.": "Didikologo di notletšwe sedirišweng se.",
+"Open My Quiet Bible where your circles already open, and type:": "Bula My Quiet Bible moo didikologo tša gago di šetšego di bulega, gomme o ngwale:",
+"Type these 4 digits on your other device.": "Ngwala dinomoro tše 4 sedirišweng sa gago se sengwe."
 }

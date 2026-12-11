@@ -183,6 +183,8 @@ export async function unlockKey(code?: string): Promise<Uint8Array | 'needCode'>
   const held = code === undefined && kept ? await heldKey(remote.keyId) : undefined
   if (code !== undefined) {
     raw = parseKeyCode(code)
+    // The 4 digits this device shows belong on the other device, in its card.
+    if (!raw && /^\s*\d(\s*\d){3}\s*$/.test(code)) throw new SyncError('Type these 4 digits on your other device.')
     if (!raw) throw new SyncError('That isn’t a whole prayer key. It has 32 letters and numbers.')
     if (remote.keyId && (await prayerKey(raw)).id !== remote.keyId) throw new SyncError('That key doesn’t match the prayers on this account.')
   } else if (held) {

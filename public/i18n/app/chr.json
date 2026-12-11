@@ -63,9 +63,7 @@
 "Back to": "ᏗᎤᏨ",
 "New version ready. Tap to update now, or it updates by itself in a minute": "ᎢᏤ ᎤᏛᏅᎢᏍᏔᏅ. ᎪᎯ ᎯᏯᏏᎳᏛ ᎢᏤ ᎢᏳᏩᏁᏗ, ᎠᎴ ᏑᏟᎶᏛ ᎤᏩᏒ ᏓᏓᏁᏟᏴᏍᏔᏂ",
 "New version ready: tap to update now, or it updates by itself in a minute": "ᎢᏤ ᎤᏛᏅᎢᏍᏔᏅ: ᎪᎯ ᎯᏯᏏᎳᏛ ᎢᏤ ᎢᏳᏩᏁᏗ, ᎠᎴ ᏑᏟᎶᏛ ᎤᏩᏒ ᏓᏓᏁᏟᏴᏍᏔᏂ",
-"Open My Quiet Bible on your other phone": "My Quiet Bible ᎯᏍᏚᎢ ᏐᎢ ᏣᏤᎵ ᏗᎦᏬᏂᎯᏍᏗ",
 "Allow": "ᎯᏁᏗ",
-"Waiting… this unlocks here by itself.": "ᎠᎦᏘᏰᏍᎬ… ᎯᎠ ᎠᏂ ᎤᏩᏒ ᏓᏍᏚᎢᏍᏔᏂ.",
 "Asking…": "ᎠᏔᏲᎯᎲ…",
 "Approve from my other phone": "ᏐᎢ ᎠᏆᏤᎵ ᏗᎦᏬᏂᎯᏍᏗ ᎯᏁᏗ",
 "Done. Your {device} can open your prayers and circles now.": "ᎤᏍᏆᏛ. ᏣᏤᎵ {device} ᎪᎯ ᏰᎵ ᏓᏍᏚᎢᏍᏔᏂ ᏣᏤᎵ ᎠᏓᏙᎵᏍᏙᏗ ᎠᎴ ᏓᏓᏡᎬ.",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "ᏫᏣᏴᎸᎢ, ᎠᎧᎤᏂ ᎯᏲᏢ passkey ᎬᏗ, Ꮭ ᎠᏓᏴᏗ: ᏣᏤᎵ ᏗᎦᏬᏂᎯᏍᏗ ᏓᏍᏚᎢᏍᎪ Face ID, ᏧᏰᏌᏛ, ᎠᎴ ᎦᎶᎯᏍᏗ ᎠᏍᏚᏗ. Ꮭ ᎢᎺᎵ, Ꮭ ᎦᏁᎦ ᏚᏙᎥ.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "ᏓᏓᏡᎬ ᎤᏚᎵᏍᎪ ᎠᎧᎤᏂ passkey ᎬᏗ, Ꮭ ᎠᏓᏴᏗ: ᏣᏤᎵ ᏗᎦᏬᏂᎯᏍᏗ ᏓᏍᏚᎢᏍᎪ Face ID, ᏧᏰᏌᏛ, ᎠᎴ ᎦᎶᎯᏍᏗ ᎠᏍᏚᏗ. Ꮭ ᎢᎺᎵ, Ꮭ ᎦᏁᎦ ᏚᏙᎥ.",
 "I have one: sign in": "ᎠᎩᎭ: ᏫᏥᏴᎵ",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "ᎯᎠ ᏗᎦᏬᏂᎯᏍᏗ ᎠᏏ Ꮭ ᎤᏩᏒ ᏰᎵ ᏱᏓᏍᏚᎢᏍᏗ ᏣᏤᎵ ᏓᏓᏡᎬ. ᏐᎢ ᏗᎦᏬᏂᎯᏍᏗ ᎾᎿ ᏥᏓᏍᏚᎢᏍᎪ ᎤᏁᏗ:",
 "Or type your key from there (Circles → Show my key):": "ᎠᎴ ᎾᎿ ᏣᏤᎵ ᎠᏍᏚᎢᏍᏙᏗ ᎯᏬᏪᎳ (ᏓᏓᏡᎬ → ᎠᏆᏤᎵ ᎠᏍᏚᎢᏍᏙᏗ ᎾᏄᎪᏩ):",
 "Your key": "ᏣᏤᎵ ᎠᏍᏚᎢᏍᏙᏗ",
 "Unlocking…": "ᎠᏍᏚᎢᏍᏗᏍᎬ…",
@@ -788,7 +785,6 @@
 "Hold to delete": "ᎯᏂᏴ ᎯᎲᏍᏗ",
 "Deleting…": "ᎠᎲᏍᎬ…",
 "Press and hold the red button until it fills.": "ᎩᎦᎨ ᎦᏃᏙᏗ ᎯᏂᏴ ᎬᏂ ᎤᎧᎵᏨᎭ.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (ᎠᎴ ᎠᏓᏃᏣᎵᏍᎩ) ᎾᎿ ᏣᏤᎵ ᎠᏓᏙᎵᏍᏙᏗ ᏥᏓᏍᏚᎢᏍᎪ, ᎠᎴ ᎾᎿ ᎯᎠ 4 ᏗᏎᏍᏗ ᎯᏬᏪᎳ:",
 "Type the 4 digits your {device} shows:": "ᏣᏤᎵ {device} ᎾᏄᎪᏫᏍᎬ 4 ᏗᏎᏍᏗ ᎯᏬᏪᎳ:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "ᎾᏍᎩ ᏗᏎᏍᏗ Ꮭ ᏳᏓᎵᎪᏅ. ᏔᎵᏁ ᏣᏤᎵ {device} ᎯᎦᏔᎲᎦ. ᎢᏳᏃ Ꮭ ᏗᏎᏍᏗ ᏱᎾᏄᎪᏫᏍᎦ, Ꮭ ᎠᏴ ᏱᎩ ᎯᏯᏏᎳᏛ.",
 "Shared": "ᏓᏓᏁᎸ",
@@ -1468,5 +1464,9 @@
 "Sign out other devices": "ᏐᎢ ᏗᎦᏬᏂᎯᏍᏗ ᏘᏄᎪᎢ",
 "This device stays signed in. Other devices will need to sign in again.": "ᎯᎠ ᎦᏬᏂᎯᏍᏗ ᎠᏏᏉ ᏫᏣᏴᎵ. ᏐᎢ ᏗᎦᏬᏂᎯᏍᏗ ᏔᎵᏁ ᏫᏣᏴᎵ ᎤᏚᎸᏗ.",
 "Other devices were signed out.": "ᏐᎢ ᏗᎦᏬᏂᎯᏍᏗ ᏚᏄᎪᏨ.",
-"No other devices were signed in.": "ᏐᎢ ᏗᎦᏬᏂᎯᏍᏗ ᎥᏝ ᏫᏣᏴᎵ ᏱᎨᏎ."
+"No other devices were signed in.": "ᏐᎢ ᏗᎦᏬᏂᎯᏍᏗ ᎥᏝ ᏫᏣᏴᎵ ᏱᎨᏎ.",
+"Type my key instead": "ᎠᏴ ᏗᏍᏚᎢᏍᏗ ᏫᏂᎪᏪᎳ",
+"Circles are locked on this device.": "ᏣᏓᏟᏌᏅ ᎦᏍᎩᎶ ᎠᏍᏚᎲ ᎯᎠ ᎠᏓᏬᏍᎩ.",
+"Open My Quiet Bible where your circles already open, and type:": "My Quiet Bible ᏍᏚᎢᎦ ᎢᏢ ᏣᏓᏟᏌᏅ ᏗᏍᏚᎢᏍᏗ, ᎠᎴ ᏫᏂᎪᏪᎳ:",
+"Type these 4 digits on your other device.": "ᎯᎠ 4 ᏗᏎᏍᏗ ᏐᎢ ᏗᎦᏬᏂᎯᏍᏗ ᏫᏂᎪᏪᎳ."
 }

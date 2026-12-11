@@ -63,9 +63,7 @@
 "Back to": "Koma zuwa",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Sabon sigar ya shirya. Taɓa don sabuntawa yanzu, ko zai sabunta da kansa cikin minti ɗaya",
 "New version ready: tap to update now, or it updates by itself in a minute": "Sabon sigar ya shirya: taɓa don sabuntawa yanzu, ko zai sabunta da kansa cikin minti ɗaya",
-"Open My Quiet Bible on your other phone": "Buɗe My Quiet Bible a kan ɗayan wayarku",
 "Allow": "Ba da izini",
-"Waiting… this unlocks here by itself.": "Ana jira… wannan zai buɗe a nan da kansa.",
 "Asking…": "Ana nema…",
 "Approve from my other phone": "Amince daga ɗayan wayata",
 "Done. Your {device} can open your prayers and circles now.": "An gama. Yanzu {device} ɗinku zai iya buɗe addu’o’inku da ƙungiyoyinku.",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Don shiga, buɗe asusu kyauta da maɓallin shiga: wayarku na buɗe shi da Face ID, zanen yatsa ko makullin allo. Babu imel, babu kalmar sirri.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Ƙungiyoyi na buƙatar asusu kyauta mai maɓallin shiga: wayarku na buɗe shi da Face ID, zanen yatsa ko makullin allo. Babu imel, babu kalmar sirri.",
 "I have one: sign in": "Ina da shi: shiga",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Wannan na’urar ba za ta iya buɗe ƙungiyoyinku da kanta ba tukuna. Bari na’urar da suke buɗewa a kanta ta ba da izini:",
 "Or type your key from there (Circles → Show my key):": "Ko rubuta maɓallinku daga can (Ƙungiyoyi → Nuna maɓallina):",
 "Your key": "Maɓallinku",
 "Unlocking…": "Ana buɗewa…",
@@ -788,7 +785,6 @@
 "Hold to delete": "Riƙe don gogewa",
 "Deleting…": "Ana gogewa…",
 "Press and hold the red button until it fills.": "Danna ku riƙe jan maɓallin har ya cika.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (ko kwamfuta) inda addu’o’inku ke buɗewa riga, ku rubuta waɗannan lambobi 4 a can:",
 "Type the 4 digits your {device} shows:": "Rubuta lambobi 4 da {device} ɗinku ke nunawa:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Waɗannan lambobin ba su yi daidai ba. Sake duba {device} ɗinku. Idan bai nuna lambobi ba, taɓa Ba ni ba ne.",
 "Shared": "Abubuwan da aka raba",
@@ -1468,5 +1464,9 @@
 "Sign out other devices": "Fita daga sauran na’urori",
 "This device stays signed in. Other devices will need to sign in again.": "Wannan na’ura za ta ci gaba da kasancewa a ciki. Sauran na’urori za su buƙaci sake shiga.",
 "Other devices were signed out.": "An fita daga sauran na’urori.",
-"No other devices were signed in.": "Babu wata na’ura da take a ciki."
+"No other devices were signed in.": "Babu wata na’ura da take a ciki.",
+"Type my key instead": "Gara in rubuta mabuɗina",
+"Circles are locked on this device.": "Da'irori a kulle suke a wannan na'urar.",
+"Open My Quiet Bible where your circles already open, and type:": "Buɗe My Quiet Bible inda da'irorinka suke buɗewa, ka rubuta:",
+"Type these 4 digits on your other device.": "Rubuta waɗannan lambobi 4 a ɗayan na'urarka."
 }

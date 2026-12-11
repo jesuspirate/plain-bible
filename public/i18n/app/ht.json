@@ -63,9 +63,7 @@
 "Back to": "Retounen nan",
 "New version ready. Tap to update now, or it updates by itself in a minute": "Nouvo vèsyon an pare. Peze pou mete l ajou kounye a, oswa l ap mete tèt li ajou nan yon minit",
 "New version ready: tap to update now, or it updates by itself in a minute": "Nouvo vèsyon an pare: peze pou mete l ajou kounye a, oswa l ap mete tèt li ajou nan yon minit",
-"Open My Quiet Bible on your other phone": "Louvri My Quiet Bible sou lòt telefòn ou an",
 "Allow": "Pèmèt",
-"Waiting… this unlocks here by itself.": "N ap tann… sa ap debloke isit la poukont li.",
 "Asking…": "N ap mande…",
 "Approve from my other phone": "Apwouve sou lòt telefòn mwen an",
 "Done. Your {device} can open your prayers and circles now.": "Fini. {device} ou a ka louvri lapriyè ak sèk ou yo kounye a.",
@@ -90,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Pou antre, kreye yon kont gratis ak yon kle aksè: telefòn ou louvri l ak Face ID, anprent dwèt ou oswa fèmen ekran ou. Pa gen imèl, pa gen modpas.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Sèk yo bezwen yon kont gratis ak yon kle aksè: telefòn ou louvri l ak Face ID, anprent dwèt ou oswa fèmen ekran ou. Pa gen imèl, pa gen modpas.",
 "I have one: sign in": "Mwen genyen youn: konekte",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Aparèy sa a poko ka debloke sèk ou yo poukont li. Mande yon aparèy kote yo deja louvri pou l ba l pèmisyon:",
 "Or type your key from there (Circles → Show my key):": "Oswa tape kle ou ki parèt sou lòt aparèy la (Sèk → Montre kle mwen):",
 "Your key": "Kle ou",
 "Unlocking…": "N ap debloke…",
@@ -788,7 +785,6 @@
 "Hold to delete": "Kenbe peze pou efase",
 "Deleting…": "N ap efase…",
 "Press and hold the red button until it fills.": "Kenbe bouton wouj la peze jiskaske li plen.",
-"{open} (or computer) where your prayers already open, and type these 4 digits there:": "{open} (oswa òdinatè) kote lapriyè ou yo deja louvri, epi tape 4 chif sa yo la:",
 "Type the 4 digits your {device} shows:": "Tape 4 chif {device} ou a montre:",
 "Those digits don’t match. Look at your {device} again. If it shows no digits, tap Not me.": "Chif sa yo pa koresponn. Gade {device} ou a ankò. Si li pa montre okenn chif, peze Se pa mwen.",
 "Shared": "Pataje",
@@ -1468,5 +1464,9 @@
 "Sign out other devices": "Dekonekte lòt aparèy yo",
 "This device stays signed in. Other devices will need to sign in again.": "Aparèy sa a ap rete konekte. Lòt aparèy yo ap bezwen konekte ankò.",
 "Other devices were signed out.": "Lòt aparèy yo dekonekte.",
-"No other devices were signed in.": "Pa t gen lòt aparèy ki konekte."
+"No other devices were signed in.": "Pa t gen lòt aparèy ki konekte.",
+"Type my key instead": "Tape kle mwen pito",
+"Circles are locked on this device.": "Sèk yo fèmen sou aparèy sa a.",
+"Open My Quiet Bible where your circles already open, and type:": "Louvri My Quiet Bible kote sèk ou yo deja louvri, epi tape:",
+"Type these 4 digits on your other device.": "Tape 4 chif sa yo sou lòt aparèy ou a."
 }
