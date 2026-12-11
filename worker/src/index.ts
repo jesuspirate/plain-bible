@@ -1875,6 +1875,12 @@ div.wide{overflow-x:auto;margin-top:12px;border-radius:12px}@media (max-width:52
 th{color:#bfe9f7}td:first-child,th:first-child{text-align:left}p.note{color:#b9c7e6;font-size:.85em}
 input,button{font:inherit;font-size:1.1em;padding:12px 14px;border-radius:12px;border:2px solid #9fd8f066;width:100%;box-sizing:border-box;margin-top:10px;background:#0a1226;color:#eef3ff}
 button{background:#e9d6a8;color:#1a1408;border-color:#e9d6a8;font-weight:bold;min-height:56px;cursor:pointer}p.error{color:#ff8a80;font-weight:bold}
+.metrics{display:grid;gap:16px;margin-top:8px}.metric{border:2px solid #9fd8f040;border-radius:16px;padding:6px 16px 16px;background:#0a1226f7}
+.metric h2{margin:10px 0 12px;border:0;padding:0}.metric h2 small{display:block;text-transform:none;letter-spacing:0;color:#9fc3d6;font-weight:400;font-size:.8em;margin-top:2px}
+.spans{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media (max-width:560px){.spans{grid-template-columns:1fr 1fr}}
+.span small{display:block;color:#9fc3d6;font-size:.75em;text-transform:uppercase;letter-spacing:.05em}.span b{display:block;font-size:2.2em;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}.span span{display:block;color:#b9c7e6;font-size:.75em;line-height:1.3}
+.span.ever b{color:#e9d6a8}
+.more{margin-top:28px;border:2px solid #9fd8f040;border-radius:14px;padding:4px 16px 16px;background:#0a1226cc}.more>summary{cursor:pointer;font-weight:bold;color:#bfe9f7;padding:14px 0;font-size:1.1em;min-height:24px}
 .report{--red:#ff8a80;border:2px solid var(--red);border-radius:14px;padding:14px 16px;background:#1a0d18ee;color:#eef3ff;margin-bottom:16px;scroll-margin-top:16px}
 .report pre{white-space:pre-wrap;font:inherit;margin:8px 0}.report .when{color:#b9c7e6;font-size:.85em;margin:0}
 .report .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;margin-top:6px}
@@ -2188,6 +2194,65 @@ ${reportActs(r)}</div>`).join('')}` : ''
     const x = get(weekId, `did-week:${k}`)
     return { id: `w-${k}`, label, value: n(x), sub: `${ofWeek(x)} · ${many(weekTotal(k), one, more)}` }
   })
+  // ---- Metrics: what matters most, first and alone (Jet 12-11): the
+  // prayer map, prayers, circles, Open doors and Remnants, for yesterday
+  // (a day fills in with the next day's hellos), this week, this month and
+  // ever. Everything else is folded away below. Days and weeks in UTC.
+  const monday = mondayOf(now), monthStart = `${day.slice(0, 7)}-01`
+  const ms = (d: string) => Date.parse(`${d}T00:00:00Z`)
+  const [yMs, tMs, wMs, mMs] = [ms(yesterday), ms(day), ms(monday), ms(monthStart)]
+  type Four = [number, number, number, number]
+  // Rows of a table with an "at": how many (and how many circles) in each span.
+  const spans = async (table: string, distinct = '', where = '') => {
+    const col = (cond: string) => distinct ? `COUNT(DISTINCT CASE WHEN ${cond} THEN ${distinct} END)` : `SUM(CASE WHEN ${cond} THEN 1 ELSE 0 END)`
+    const r = await env.DB.prepare(`SELECT ${col('at >= ?1 AND at < ?2')} AS y, ${col('at >= ?3')} AS w, ${col('at >= ?4')} AS m, ${distinct ? `COUNT(DISTINCT ${distinct})` : 'COUNT(*)'} AS e FROM ${table} ${where}`)
+      .bind(yMs, tMs, wMs, mMs).first<{ y: number | null; w: number | null; m: number | null; e: number | null }>()
+    return [r?.y ?? 0, r?.w ?? 0, r?.m ?? 0, r?.e ?? 0] as Four
+  }
+  const [activeC, sharedC, amensC, remnantPrayers, remnantsMade] = await Promise.all([
+    spans('circle_items', 'circle_id'),
+    spans('circle_items'),
+    spans('circle_amens'),
+    spans('circle_request_prayers'),
+    spans('(SELECT created AS at FROM circles WHERE remnant_of IS NOT NULL)'),
+  ])
+  // The prayer map: countries with any praying device in each span.
+  const countriesIn = (from: string, to = '9999') => {
+    let c = 0
+    for (const [kind, list] of byKind) if (kind.startsWith('prayedin:') && list.some(r => r.period >= from && r.period < to && !r.period.includes('W') && r.n > 0)) c++
+    return c
+  }
+  const helloSpans = (kind: string): Four => [get(yesterday, kind), sum(kind, monday), sum(kind, monthStart), sum(kind)]
+  const prayers = helloSpans('total:pr'), joins = helloSpans('door:join'), asks = helloSpans('door:ask'), doorPrayed = helloSpans('door:prayed')
+  const prayDevices = [get(yesterday, 'did:pr'), get(weekId, 'did-week:pr'), get(day.slice(0, 7), 'did-month:pr')]
+  const remnantsNow = (await env.DB.prepare('SELECT COUNT(*) AS n FROM circles WHERE remnant_of IS NOT NULL').first<{ n: number }>())?.n ?? 0
+  const SPANS = ['Yesterday', 'This week', 'This month', 'Ever']
+  interface Metric { name: string; what: string; cells: { v: number; sub: string }[] }
+  const plural = (x: number, one: string, more = one + 's') => `${n(x)} ${x === 1 ? one : more}`
+  const metrics: Metric[] = [
+    { name: 'Prayer map', what: 'countries with someone praying', cells: [
+      { v: countriesIn(yesterday, day), sub: '' }, { v: countriesIn(monday), sub: '' }, { v: countriesIn(monthStart), sub: '' },
+      { v: countriesIn(''), sub: `${n(mapLit.length)} lit now` },
+    ] },
+    { name: 'Prayers', what: 'recorded, and by how many devices', cells: [
+      ...prayers.slice(0, 3).map((v, i) => ({ v, sub: plural(prayDevices[i], 'device') })),
+      { v: prayers[3], sub: 'since the count began' },
+    ] },
+    { name: 'Circles', what: 'circles that shared something', cells: [
+      ...activeC.slice(0, 3).map((v, i) => ({ v, sub: `${plural(sharedC[i], 'share')} · ${n(amensC[i])} 🙏` })),
+      { v: circles, sub: `made · ${plural(sharedC[3], 'share')} kept` },
+    ] },
+    { name: 'Open doors', what: 'people who came in through a link', cells: [
+      ...joins.slice(0, 3).map((v, i) => ({ v, sub: `${plural(asks[i], 'request')} · ${n(doorPrayed[i])} prayed` })),
+      { v: joins[3], sub: `${plural(doors, 'door')} · ${n(doorPeople)} in them now` },
+    ] },
+    { name: 'The Remnant', what: 'prayers for newcomers', cells: [
+      ...remnantPrayers.slice(0, 3).map((v, i) => ({ v, sub: remnantsMade[i] ? `${plural(remnantsMade[i], 'new Remnant')}` : '' })),
+      { v: remnantPrayers[3], sub: plural(remnantsNow, 'Remnant') },
+    ] },
+  ]
+  const metricsHtml = `<div class="metrics">${metrics.map(m => `<section class="metric"><h2>${esc(m.name)} <small>${esc(m.what)}</small></h2><div class="spans">${m.cells.map((c, i) =>
+    `<div class="span${i === 3 ? ' ever' : ''}"><small>${SPANS[i]}</small><b>${n(c.v)}</b>${c.sub ? `<span>${esc(c.sub)}</span>` : ''}</div>`).join('')}</div></section>`).join('')}</div>`
   const sections: Section[] = [
     { title: 'Today', tiles: [
       { id: 'today', label: 'Devices', value: n(get(day, 'day')), sub: 'opened the app today' },
@@ -2286,7 +2351,8 @@ ${reportActs(r)}</div>`).join('')}` : ''
   // A quiet word among the stars: every device here found the app on its
   // own, with no ads and no social media. No target, no countdown.
   const found = ever && layout.get('mark') !== 'hide' ? `${n(ever)} device${ever === 1 ? ' has' : 's have'} found My Quiet Bible, all without a single ad.` : ''
-  return statsPage(`${reportList}${leadList}${found ? `<p class="mark">\u2726 ${esc(found)}</p>` : ''}
+  return statsPage(`${reportList}${leadList}${metricsHtml}${found ? `<p class="mark">\u2726 ${esc(found)}</p>` : ''}
+<details class="more"><summary>Everything else</summary>
 ${sections.slice(0, FIRST).map(sec => sectionHtml(sec, layout)).join('')}
 ${layout.get('table') === 'hide' ? '' : `<h2>Day by day</h2><div class="wide"><table><tr><th>Day</th><th>Opened</th><th>New</th><th>Prayed</th><th>Shared</th><th>Read</th><th>Heard</th></tr>
 ${days.map(d => `<tr><td>${shortDay(d)}</td>${[get(d, 'day'), get(d, 'new')].map(x => `<td>${n(x)}</td>`).join('')}${['did:pr', 'did:sh', 'did:ch', 'heard'].map(k => `<td>${d === day ? '…' : n(get(d, k))}</td>`).join('')}</tr>`).join('')}
@@ -2294,7 +2360,7 @@ ${days.map(d => `<tr><td>${shortDay(d)}</td>${[get(d, 'day'), get(d, 'new')].map
 ${sections.slice(FIRST).map(sec => sectionHtml(sec, layout)).join('')}
 <p class="note">Each device says hello at most once a day, with no name, id or address, so these count devices, not people.
 On the first day, every device already using the app counts as new. Days are in UTC.</p>
-${chooser(sections, layout, key)}`, 200, await myVerse(env))
+${chooser(sections, layout, key)}</details>`, 200, await myVerse(env))
 }
 
 /** "You can lead an Open door circle now", on each device of theirs that
