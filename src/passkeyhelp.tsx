@@ -71,12 +71,12 @@ export const PASSKEY_PATIENCE = 5000
 
 /** Under the button while it waits for a passkey: a bar that fills, then the
  *  way out to email, so nobody sits there wondering. */
-export function PasskeyWait({ onEmail }: { onEmail: () => void }) {
+export function PasskeyWait({ onEmail, other }: { onEmail: () => void; other?: string }) {
   const [slow, setSlow] = useState(false)
   useEffect(() => { const id = setTimeout(() => setSlow(true), PASSKEY_PATIENCE); return () => clearTimeout(id) }, [])
   return (
     <div class="passkey-wait" role="status">
-      {slow ? <button class="primary" onClick={onEmail}><MailIcon size={22} />{t('Use my email instead')}</button>
+      {slow ? <button class="primary" onClick={onEmail}>{other ?? <><MailIcon size={22} />{t('Use my email instead')}</>}</button>
         : <div class="pw-bar" aria-hidden="true"><span style={{ animationDuration: PASSKEY_PATIENCE + 'ms' }} /></div>}
     </div>
   )

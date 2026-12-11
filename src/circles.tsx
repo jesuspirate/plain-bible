@@ -20,7 +20,7 @@ import { MAX_TIED, PrayerVerse, verseLabel, versesOf } from './lib/prayerVerses'
 import { chapterSize, inYourBible, readerVersions, Shown } from './lib/passage'
 import { renumbered, toStandard } from './lib/versification'
 import { EmailCode } from './account'
-import { emailSignInOn, isPasskeyFail, loadAccount, noPasskey, passkeysLikely, pendingEmail, prepareSignIn, register, signIn, stopPasskey, SYNC_URL } from './lib/sync'
+import { emailSignInOn, isPasskeyFail, loadAccount, noPasskey, passkeysHere, passkeysLikely, pendingEmail, signedInByEmail, prepareSignIn, register, signIn, stopPasskey, SYNC_URL } from './lib/sync'
 import { PasskeyHelp, PasskeyWait, TestSiteNote } from './passkeyhelp'
 import { inFedi, nostrSignIn } from './lib/nostr'
 import { AskApproval } from './approve'
@@ -289,7 +289,7 @@ function NostrSignIn() {
 }
 
 /** The account key typed in, for a device whose passkey can't unlock it. */
-function CodeEntry({ busy, onCode, onCancel, onApproved }: { busy: boolean; onCode: (code: string) => void; onCancel: () => void; onApproved: () => void }) {
+function CodeEntry({ busy, onCode, onCancel, onApproved, onPasskey }: { busy: boolean; onCode: (code: string) => void; onCancel: () => void; onApproved: () => void; onPasskey?: () => void }) {
   const [code, setCode] = useState('')
   // The key box stays folded away until asked for: open, it looked like the
   // place to type the 4 digits.
@@ -310,6 +310,7 @@ function CodeEntry({ busy, onCode, onCancel, onApproved }: { busy: boolean; onCo
           <button class="c-btn" onClick={onCancel}>{t('Cancel')}</button>
         </div>
       </>}
+      {onPasskey && <p class="c-paste"><button class="link small" onClick={onPasskey}>{t('Unlock with my passkey')}</button></p>}
       <StartOver onDone={onApproved} />
     </div>
   )
@@ -410,7 +411,21 @@ function CircleList() {
   // What's kept shows at once (and offline); the server fills in the rest.
   // Unlocking can ask for the passkey, so that waits for a tap.
   useEffect(() => { keptCircles().then(k => { setList(lastList = k); if (navigator.onLine !== false) load() }) }, [])
-  const unlock = () => load(true)
+  // Unlocking can wait on a passkey window that never opens (Zen and other
+  // small Mac browsers): a filling bar, then the other ways in.
+  const [unlocking, setUnlocking] = useState(false)
+  useEffect(() => { passkeysLikely() }, [])
+  const unlock = async () => { setUnlocking(true); try { await load(true) } finally { setUnlocking(false) } }
+  // No passkey asked here: an account without one, a device signed in by
+  // email, or a browser with no passkeys. Unlock goes to the approval card.
+  const [tryingPasskey, setTryingPasskey] = useState(false)
+  const quiet = !tryingPasskey && (noPasskey() || signedInByEmail() || passkeysHere === false)
+  // From that card, the passkey after all (where it could work).
+  const withPasskey = !noPasskey() && passkeysHere !== false
+    ? async () => {
+      (await import('./lib/prayerSync')).usePasskeyNext(); setNeedCode(''); setTryingPasskey(true)
+      try { await unlock() } finally { setTryingPasskey(false) }
+    } : undefined
   // Circles with a prayer request waiting for your prayer come first, so
   // they're seen. Counted from what's kept on this device; a circle with
   // something new is fetched first (quietly), so a fresh request counts too.
@@ -468,12 +483,14 @@ function CircleList() {
       {!arranging && <p class="muted">{t('Share verses and prayers with a few people you choose. Everything is encrypted on your device; only your circle can read or hear it.')}</p>}
       {needCode
         ? <CodeEntry busy={busy} onCode={c => needCode === 'create' ? create(c) : load(true, c)} onCancel={() => setNeedCode('')}
+          onPasskey={needCode === 'list' ? withPasskey : undefined}
           onApproved={() => needCode === 'create' ? create() : load(true)} />
         : <>
           {locked > 0 && (
             <div class="c-card">
               <p class="small">{tn(locked, 'One circle isn’t unlocked on this device yet.', '{n} circles aren’t unlocked on this device yet.')}</p>
-              <button class="c-btn primary" disabled={busy} onClick={unlock}>{noPasskey() ? (busy ? t('Unlocking…') : t('Unlock')) : busy ? t('Waiting for passkey…') : t('Unlock with my passkey')}</button>
+              <button class="c-btn primary" disabled={busy} onClick={unlock}>{quiet ? (busy ? t('Unlocking…') : t('Unlock')) : busy ? t('Waiting for passkey…') : t('Unlock with my passkey')}</button>
+              {unlocking && busy && !quiet && <PasskeyWait other={t('Unlock another way')} onEmail={() => import('./lib/prayerSync').then(m => m.skipPasskey())} />}
             </div>
           )}
           {stale > 0 && (
