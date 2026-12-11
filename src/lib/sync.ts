@@ -294,6 +294,10 @@ export const removePasskey = (token: string, id: string) => api('/auth/passkey',
 let likely: Promise<boolean> | null = null
 export function passkeysLikely(): Promise<boolean> {
   if (typeof PublicKeyCredential === 'undefined') return Promise.resolve(false)
+  // The test site (pr-N.…pages.dev) is another address with its own test
+  // accounts: passkeys made on myquietbible.com never show there, so its
+  // sign-in starts with the email code.
+  if (import.meta.env.VITE_TEST_SITE === '1') return Promise.resolve(false)
   likely ??= (async () => {
     const PKC = PublicKeyCredential as any
     const ask = async () => {
