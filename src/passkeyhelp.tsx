@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks'
+import { useEffect, useState } from 'preact/hooks'
 import { EmailCode } from './account'
 import { KeyIcon, MailIcon } from './icons'
 import { t } from './i18n'
@@ -59,6 +59,24 @@ export function PasskeyHelp({ email, onEmail, onRetry, onToken }: {
         {email && <button class="primary" onClick={() => onEmail ? onEmail() : setUseEmail(true)}>{t('Use my email instead')}</button>}
         <button onClick={onRetry}>{t('Try the passkey again')}</button>
       </div>}
+    </div>
+  )
+}
+
+/** How long the passkey window gets before email is offered. A browser that
+ *  can't open one (Zen and other small browsers on a Mac) never says so: it
+ *  just waits, for a minute or more. */
+export const PASSKEY_PATIENCE = 5000
+
+/** Under the button while it waits for a passkey: a bar that fills, then the
+ *  way out to email, so nobody sits there wondering. */
+export function PasskeyWait({ onEmail }: { onEmail: () => void }) {
+  const [slow, setSlow] = useState(false)
+  useEffect(() => { const id = setTimeout(() => setSlow(true), PASSKEY_PATIENCE); return () => clearTimeout(id) }, [])
+  return (
+    <div class="passkey-wait" role="status">
+      {slow ? <button class="primary" onClick={onEmail}><MailIcon size={22} />{t('Use my email instead')}</button>
+        : <div class="pw-bar" aria-hidden="true"><span style={{ animationDuration: PASSKEY_PATIENCE + 'ms' }} /></div>}
     </div>
   )
 }

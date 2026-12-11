@@ -286,6 +286,29 @@ export const removeNostrKey = (token: string, pubkey: string) => api('/auth/nost
 export const renamePasskey = (token: string, id: string, name: string) => api<{ name: string | null }>('/auth/passkey', { method: 'PUT', token, body: { id, name } })
 export const removePasskey = (token: string, id: string) => api('/auth/passkey', { method: 'DELETE', token, body: { id } })
 
+/** Whether this browser can likely make or find a passkey at all. Some
+ *  can't, yet still say they can: a Mac browser that Apple hasn't let use
+ *  the passwords app (Zen, other small browsers) never opens the passkey
+ *  window and just waits. Asked once, quickly; unsure counts as yes, so
+ *  Safari and Chrome keep the passkey first, as before. */
+let likely: Promise<boolean> | null = null
+export function passkeysLikely(): Promise<boolean> {
+  if (typeof PublicKeyCredential === 'undefined') return Promise.resolve(false)
+  likely ??= (async () => {
+    const PKC = PublicKeyCredential as any
+    const ask = async () => {
+      // Newer browsers say what they have: no passkeys here and none from a
+      // phone nearby (QR code) leaves only USB security keys.
+      const caps = await PKC.getClientCapabilities?.().catch(() => null)
+      if (caps && caps.passkeyPlatformAuthenticator === false && caps.hybridTransport === false) return false
+      if (caps && (caps.passkeyPlatformAuthenticator || caps.hybridTransport)) return true
+      return PKC.isUserVerifyingPlatformAuthenticatorAvailable ? !!(await PKC.isUserVerifyingPlatformAuthenticatorAvailable()) : true
+    }
+    try { return await Promise.race([ask(), new Promise<boolean>(r => setTimeout(() => r(true), 1500))]) } catch { return true }
+  })()
+  return likely
+}
+
 /** Stop waiting for a passkey: a password manager's window that closed
  *  without an answer would otherwise leave it waiting for minutes. */
 export const stopPasskey = () => WebAuthnAbortService.cancelCeremony()

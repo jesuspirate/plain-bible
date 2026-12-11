@@ -20,8 +20,8 @@ import { MAX_TIED, PrayerVerse, verseLabel, versesOf } from './lib/prayerVerses'
 import { chapterSize, inYourBible, readerVersions, Shown } from './lib/passage'
 import { renumbered, toStandard } from './lib/versification'
 import { EmailCode } from './account'
-import { emailSignInOn, isPasskeyFail, loadAccount, noPasskey, prepareSignIn, register, signIn, SYNC_URL } from './lib/sync'
-import { PasskeyHelp } from './passkeyhelp'
+import { emailSignInOn, isPasskeyFail, loadAccount, noPasskey, passkeysLikely, prepareSignIn, register, signIn, stopPasskey, SYNC_URL } from './lib/sync'
+import { PasskeyHelp, PasskeyWait } from './passkeyhelp'
 import { inFedi, nostrSignIn } from './lib/nostr'
 import { AskApproval } from './approve'
 import { startOver } from './lib/prayerSync'
@@ -176,14 +176,19 @@ export function CirclesPage({ route }: { route: Route }) {
 /** Make an account or sign in, here, with a passkey. No email, no password. */
 function SignIn({ joining }: { joining?: boolean }) {
   const { sync } = useApp()
-  const nav = useNav()
   const [working, setWorking] = useState('')
   const [msg, setMsg] = useState('')
   const [failed, setFailed] = useState<'' | 'create' | 'login'>('')
-  // Joining from an invite: the email code goes right here, so the invite
-  // stays open (Settings would leave it).
+  // The email code goes right here: an invite stays open, and nobody is sent
+  // off to Settings.
   const [byEmail, setByEmail] = useState(false)
-  useEffect(() => { if (navigator.onLine !== false) prepareSignIn() }, [])
+  // A browser that can't make passkeys (a Mac browser Apple hasn't let use
+  // the passwords app) starts with the email code; the passkey is a tap away.
+  const [likely, setLikely] = useState(true)
+  const [tryPasskey, setTryPasskey] = useState(false)
+  // Email picked while the passkey was still awaited: its "canceled" is ours.
+  const gaveUp = useRef(false)
+  useEffect(() => { if (navigator.onLine !== false) prepareSignIn(); passkeysLikely().then(setLikely) }, [])
   // Inside Fedi: no passkeys there, but the person's Nostr key signs in.
   if (inFedi()) return <NostrSignIn />
   if (typeof PublicKeyCredential === 'undefined') {
@@ -198,11 +203,12 @@ function SignIn({ joining }: { joining?: boolean }) {
     )
   }
   const act = (label: 'create' | 'login', fn: () => Promise<string | undefined>) => async () => {
-    setWorking(label); setMsg(''); setFailed('')
+    setWorking(label); setMsg(''); setFailed(''); setByEmail(false); gaveUp.current = false
     try { const token = await fn(); if (token) sync.signedIn(token) } catch (e) {
       // "Canceled" is all the phone says, also when it can't make a passkey
       // (passwords app off or removed): show why, how to fix it, and email.
-      if (isPasskeyFail(e)) setFailed(label)
+      if (gaveUp.current) { /* went to email */ }
+      else if (isPasskeyFail(e)) setFailed(label)
       else setMsg((e as Error).message)
       if (label === 'login') prepareSignIn()
     } finally { setWorking('') }
@@ -210,6 +216,21 @@ function SignIn({ joining }: { joining?: boolean }) {
   const create = act('create', () => register())
   const login = act('login', signIn)
   const email = emailSignInOn()
+  const toEmail = () => {
+    gaveUp.current = true; stopPasskey(); setWorking(''); setFailed(''); setByEmail(true)
+    // The email box, in view and ready to type in.
+    setTimeout(() => {
+      const box = document.querySelector<HTMLInputElement>('.c-by-email input[type=email]')
+      box?.scrollIntoView({ behavior: 'smooth', block: 'center' }); box?.focus({ preventScroll: true })
+    }, 50)
+  }
+  if (email && !likely && !tryPasskey) return (
+    <div class="c-card">
+      <p class="small">{t('No password: we email you a code. New here? The same code makes your account.')}</p>
+      <EmailCode onToken={sync.signedIn} />
+      <button class="link c-email" onClick={() => setTryPasskey(true)}>{t('Use a passkey instead')}</button>
+    </div>
+  )
   return (
     <div class="c-card">
       <p class="small">{email ? t('Circles need a free account. Easiest with a passkey: Face ID, a fingerprint or your screen lock. No password.')
@@ -219,14 +240,14 @@ function SignIn({ joining }: { joining?: boolean }) {
         <button class="c-btn primary" disabled={!!working} onClick={create}>{working === 'create' ? t('Waiting for passkey…') : t('Create account')}</button>
         <button class="c-btn" disabled={!!working} onClick={login}>{working === 'login' ? t('Waiting for passkey…') : t('I have one: sign in')}</button>
       </div>
-      {failed ? <PasskeyHelp email={email} onRetry={failed === 'create' ? create : login} onToken={sync.signedIn} />
+      {working ? email && <PasskeyWait onEmail={toEmail} />
+        : failed ? <PasskeyHelp email={email} onRetry={failed === 'create' ? create : login} onToken={sync.signedIn} />
         : byEmail ? <div class="c-by-email">
           <p class="small">{t('We email you a 6-digit code. New here? It makes your account.')}</p>
           <EmailCode onToken={sync.signedIn} />
         </div>
-        /* An email code works for circles too: Settings → Account shows how;
-           an invite keeps it right here. */
-        : email && <button class="link c-email" onClick={() => { if (joining) setByEmail(true); else { nav.away(); openSettings('sync') } }}>{t('No passkey? Use your email')}</button>}
+        /* An email code works for circles too, right here. */
+        : email && <button class="link c-email" onClick={toEmail}>{t('No passkey? Use your email')}</button>}
       {msg && <p class="note small">{msg}</p>}
     </div>
   )

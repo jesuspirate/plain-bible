@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'preact/hooks'
 import { holdUpdate } from './lib/update'
 import { Marks, saveMarks } from './lib/marks'
 import {
-  Account, accountInfo, changedAt, checkPasskey, stopPasskey, PasskeyInfo, NostrKeyInfo, removePasskey, removeNostrKey, renamePasskey, checkEmailSignIn, deleteAccount, docKey, emailSignInOn, loadAccount, mergeDocs, register,
+  Account, accountInfo, changedAt, checkPasskey, stopPasskey, passkeysLikely, PasskeyInfo, NostrKeyInfo, removePasskey, removeNostrKey, renamePasskey, checkEmailSignIn, deleteAccount, docKey, emailSignInOn, loadAccount, mergeDocs, register,
   noteOwner, removeEmail, saveAccount, prepareSignIn, sendEmailCode, signIn, signOut, signOutOthers, SYNC_URL, SyncDoc, SyncError, syncNow, takeSwitched,
   verifyEmailCode, isPasskeyFail,
 } from './lib/sync'
@@ -15,7 +15,7 @@ import { latestPlace, ownPlace, PLACE_EVENT, takePlace } from './lib/place'
 import { DeviceLink, PasteMove } from './move'
 import { EnterDeviceCode } from './devicecode'
 import { showTapHints } from './taphint'
-import { PasskeyHelp } from './passkeyhelp'
+import { PasskeyHelp, PasskeyWait } from './passkeyhelp'
 import { KeyBackup } from './approve'
 import { DownloadEverything } from './exporter'
 import { inFedi, nostrPubkey, nostrSignIn } from './lib/nostr'
@@ -479,6 +479,11 @@ export function AccountSection() {
   const [addEmail, setAddEmail] = useState(false)
   // A passkey sheet that failed: which button, for Try again (see PasskeyHelp).
   const [failed, setFailed] = useState<'' | 'create' | 'login'>('')
+  // A browser that can't make passkeys lists email first (see passkeysLikely).
+  const [likely, setLikely] = useState(true)
+  useEffect(() => { passkeysLikely().then(setLikely) }, [])
+  // Email picked while the passkey was still awaited: its "canceled" is ours.
+  const gaveUp = useRef(false)
   const acct = sync.account
   useEffect(() => { if (acct) accountInfo(acct.token).then(setInfo).catch(() => {}) }, [acct?.token, msg])
   useEffect(() => { if (!acct && SYNC_URL && navigator.onLine !== false) prepareSignIn() }, [acct?.token])
@@ -508,9 +513,10 @@ export function AccountSection() {
   const fedi = inFedi()
 
   const act = (label: string, fn: () => Promise<void>) => async () => {
-    setWorking(label); setMsg(''); setFailed('')
+    setWorking(label); setMsg(''); setFailed(''); gaveUp.current = false
     try { await fn() } catch (e) {
       const m = (e as Error).message
+      if (gaveUp.current) return
       // The phone tells us only "canceled", also when it couldn't make or
       // find a passkey at all: say why, how to fix it, and offer email.
       if ((label === 'login' || label === 'create') && isPasskeyFail(e)) setFailed(label)
@@ -536,7 +542,9 @@ export function AccountSection() {
     box?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     box?.focus({ preventScroll: true })
   }
-  const help = failed && <PasskeyHelp email={email && !fedi} onEmail={toEmail} onRetry={failed === 'create' ? create : login} />
+  const waiting = working === 'login' || working === 'create'
+  const help = waiting ? email && !fedi && <PasskeyWait onEmail={() => { gaveUp.current = true; stopPasskey(); setWorking(''); toEmail() }} />
+    : failed && <PasskeyHelp email={email && !fedi} onEmail={toEmail} onRetry={failed === 'create' ? create : login} />
   const fediButton = fedi && <>
     <div class="row wrap">
       <button class="primary" disabled={!!working} onClick={nostr}>{working === 'nostr' ? t('Waiting for Fedi…') : t('Sign in with Nostr')}</button>
@@ -636,24 +644,29 @@ export function AccountSection() {
     )
     // Shown more than told, like Audio: two small steps with the real
     // buttons in them, a passkey or an email code, and what comes after.
+    // Where passkeys can't work (see passkeysLikely), email comes first.
+    const passkeyWay = passkeys && <>
+      <div class="signin-way">
+        <span class="way-name"><KeyIcon size={22} />{t('Passkey')}<span class="what">{t('Face ID, a fingerprint or your screen lock')}</span></span>
+        <div class="row wrap">
+          <button class={likely ? 'primary' : ''} disabled={!!working} onClick={login}>{working === 'login' ? t('Waiting for passkey…') : t('Sign in with a passkey')}</button>
+          <button class="signin-new" disabled={!!working} onClick={create}>{working === 'create' ? t('Waiting for passkey…') : t('New account with a passkey')}</button>
+        </div>
+      </div>
+      {help}
+    </>
     if (email) return (
       <div class="account">
         <p class="muted">{t('Free and optional. Sign in to join Circles, and keep your highlights, notes, settings and prayers on all your devices.')}</p>
         <ol class="signin-steps">
           <li><span class="step-n">1</span><span class="step-body">
             <span class="step-title">{t('Pick one way in:')}</span>
-            {passkeys && <div class="signin-way">
-              <span class="way-name"><KeyIcon size={22} />{t('Passkey')}<span class="what">{t('Face ID, a fingerprint or your screen lock')}</span></span>
-              <div class="row wrap">
-                <button class="primary" disabled={!!working} onClick={login}>{working === 'login' ? t('Waiting for passkey…') : t('Sign in with a passkey')}</button>
-                <button class="signin-new" disabled={!!working} onClick={create}>{working === 'create' ? t('Waiting for passkey…') : t('New account with a passkey')}</button>
-              </div>
-            </div>}
-            {help}
+            {likely && passkeyWay}
             <div class="signin-way">
               <span class="way-name"><MailIcon size={22} />{t('Email')}<span class="what">{t('We email you a 6-digit code. New here? It makes your account.')}</span></span>
               <EmailCode onToken={sync.signedIn} />
             </div>
+            {!likely && passkeyWay}
           </span></li>
           <li><span class="step-n">2</span><span class="step-body">
             <span class="step-title">{t('That’s it, you’re in.')}</span>
