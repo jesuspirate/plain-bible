@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "Na-sign out na ang ibang mga device.",
 "No other devices were signed in.": "Walang ibang device na naka-sign in.",
 "Welcome back.": "Maligayang pagbabalik.",
-"Carry me": "Buhatin ako",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Mahirap manalangin ngayon? Hilingin sa iyong mga circle na buhatin ka sa panalangin.",
 "I’m struggling to pray. Please pray for me.": "Nahihirapan akong manalangin. Pakiusap, ipanalangin ninyo ako.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Ipinapadala ito bilang kahilingan sa panalangin. Walang sinumang nakakakita kung gaano ka kadalas manalangin.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "Isang tahimik na sandali para manalangin?",
 "Whenever you’re ready, He’s listening.": "Kapag handa ka na, nakikinig Siya.",
 "A gentle reminder to pray": "Isang malumanay na paalala na manalangin",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Pagkatapos lamang ng dalawang araw na walang panalangin, isang beses, sa oras ng huli mong panalangin. Ang telepono mo mismo ang nagtatakda nito; walang ipinapadala kahit saan."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Pagkatapos lamang ng dalawang araw na walang panalangin, isang beses, sa oras ng huli mong panalangin. Ang telepono mo mismo ang nagtatakda nito; walang ipinapadala kahit saan.",
+"Pray for me": "Ipanalangin ninyo ako",
+"{name} needs your prayer": "Kailangan ni {name} ang iyong panalangin"
 }

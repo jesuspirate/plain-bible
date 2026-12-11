@@ -35,7 +35,7 @@ export async function tellNudge(on = nudgeOn(), ask = false): Promise<'on' | 'of
   const r = await askNative<'on' | 'off' | 'denied'>({
     op: 'nudge', on, ask, last: on ? await lastPrayer() : 0,
     title: t('A quiet moment to pray?'), text: t('Whenever you’re ready, He’s listening.'),
-    ...(canShareInCircles() ? { carry: t('Carry me') } : {}),
+    ...(canShareInCircles() ? { carry: t('Pray for me') } : {}),
   })
   try { localStorage.setItem(KEY, on && r === 'on' ? '1' : '0') } catch { /* ignore */ }
   return r

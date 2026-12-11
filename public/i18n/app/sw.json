@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "Vifaa vingine vimetolewa.",
 "No other devices were signed in.": "Hakukuwa na vifaa vingine vilivyoingia.",
 "Welcome back.": "Karibu tena.",
-"Carry me": "Nibebeni",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Ni vigumu kuomba sasa? Waombe vikundi vyako wakubebe katika maombi.",
 "I’m struggling to pray. Please pray for me.": "Ninapata shida kuomba. Tafadhali niombeeni.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Inatumwa kama ombi la maombi. Hakuna mtu anayewahi kuona unaomba mara ngapi.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "Wakati wa utulivu wa kuomba?",
 "Whenever you’re ready, He’s listening.": "Wakati wowote ukiwa tayari, Yeye anasikiliza.",
 "A gentle reminder to pray": "Kikumbusho cha upole cha kuomba",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Baada tu ya siku mbili bila maombi, mara moja, saa ulipoomba mara ya mwisho. Simu yako huiweka yenyewe; hakuna kinachotumwa popote."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Baada tu ya siku mbili bila maombi, mara moja, saa ulipoomba mara ya mwisho. Simu yako huiweka yenyewe; hakuna kinachotumwa popote.",
+"Pray for me": "Niombeeni",
+"{name} needs your prayer": "{name} anahitaji maombi yako"
 }

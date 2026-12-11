@@ -1566,7 +1566,6 @@
 "Other devices were signed out.": "Други уређаји су одјављени.",
 "No other devices were signed in.": "Ниједан други уређај није био пријављен.",
 "Welcome back.": "Драго нам је што си опет ту.",
-"Carry me": "Носите ме",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Тешко ти је сада да се молиш? Замоли своје кругове да те носе у молитви.",
 "I’m struggling to pray. Please pray for me.": "Тешко ми је да се молим. Молим вас, молите се за мене.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Шаље се као молитвена молба. Нико никада не види колико често се молиш.",
@@ -1574,5 +1573,7 @@
 "A quiet moment to pray?": "Тренутак тишине за молитву?",
 "Whenever you’re ready, He’s listening.": "Кад будеш спреман, Он слуша.",
 "A gentle reminder to pray": "Благ подсетник на молитву",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Само после два дана без молитве, једном, у сат твоје последње молитве. Телефон га сам подешава; ништа се никуда не шаље."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Само после два дана без молитве, једном, у сат твоје последње молитве. Телефон га сам подешава; ништа се никуда не шаље.",
+"Pray for me": "Молите се за мене",
+"{name} needs your prayer": "{name} треба твоју молитву"
 }

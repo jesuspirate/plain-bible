@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "अन्य उपकरण साइन आउट कर दिए गए।",
 "No other devices were signed in.": "कोई अन्य उपकरण साइन इन नहीं था।",
 "Welcome back.": "फिर से स्वागत है।",
-"Carry me": "मुझे थामे रहो",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "अभी प्रार्थना करना कठिन है? अपने मंडलों से कहें कि वे प्रार्थना में आपको थामे रहें।",
 "I’m struggling to pray. Please pray for me.": "मुझे प्रार्थना करने में कठिनाई हो रही है। कृपया मेरे लिए प्रार्थना करें।",
 "It goes as a prayer request. No one ever sees how often you pray.": "यह प्रार्थना अनुरोध के रूप में जाता है। कोई कभी नहीं देखता कि आप कितनी बार प्रार्थना करते हैं।",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "प्रार्थना के लिए एक शांत पल?",
 "Whenever you’re ready, He’s listening.": "जब भी आप तैयार हों, वह सुन रहा है।",
 "A gentle reminder to pray": "प्रार्थना के लिए एक कोमल याद",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "केवल दो दिन बिना प्रार्थना के बाद, एक बार, उसी समय जब आपने आख़िरी बार प्रार्थना की। आपका फ़ोन इसे ख़ुद सेट करता है; कहीं कुछ नहीं भेजा जाता।"
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "केवल दो दिन बिना प्रार्थना के बाद, एक बार, उसी समय जब आपने आख़िरी बार प्रार्थना की। आपका फ़ोन इसे ख़ुद सेट करता है; कहीं कुछ नहीं भेजा जाता।",
+"Pray for me": "मेरे लिए प्रार्थना करें",
+"{name} needs your prayer": "{name} को आपकी प्रार्थना की ज़रूरत है"
 }

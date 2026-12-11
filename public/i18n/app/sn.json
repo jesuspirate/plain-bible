@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "Mimwe midziyo yabudiswa.",
 "No other devices were signed in.": "Pakange pasina mimwe midziyo yakapinda.",
 "Welcome back.": "Mauya zvakare.",
-"Carry me": "Nditakurei",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Zvakaoma kunamata izvozvi? Kumbira mapoka ako kuti akutakure muminamato.",
 "I’m struggling to pray. Please pray for me.": "Ndiri kunetseka kunamata. Ndapota, ndinamatirei.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Inoenda sechikumbiro chemunamato. Hapana anomboona kuti unonamata kangani.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "Nguva yakanyarara yekunamata?",
 "Whenever you’re ready, He’s listening.": "Chero paunenge wagadzirira, Ari kunzwa.",
 "A gentle reminder to pray": "Chiyeuchidzo chinyoro chekunamata",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Chete mushure memazuva maviri usina kunamata, kamwe, paawa yawakapedzisira kunamata. Foni yako inozviisa yega; hapana chinotumirwa kupi zvako."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Chete mushure memazuva maviri usina kunamata, kamwe, paawa yawakapedzisira kunamata. Foni yako inozviisa yega; hapana chinotumirwa kupi zvako.",
+"Pray for me": "Ndinamatirei",
+"{name} needs your prayer": "{name} anoda munamato wako"
 }

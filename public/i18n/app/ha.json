@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "An fita daga sauran na’urori.",
 "No other devices were signed in.": "Babu wata na’ura da take a ciki.",
 "Welcome back.": "Barka da dawowa.",
-"Carry me": "Ku ɗauke ni",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Yana da wuya ka yi addu’a yanzu? Ka roƙi da’irorinka su ɗauke ka cikin addu’a.",
 "I’m struggling to pray. Please pray for me.": "Ina fama da yin addu’a. Don Allah ku yi mini addu’a.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Yana tafiya a matsayin roƙon addu’a. Ba wanda zai taɓa ganin sau nawa kake addu’a.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "Ɗan lokaci na natsuwa don addu’a?",
 "Whenever you’re ready, He’s listening.": "Duk lokacin da ka shirya, Yana saurare.",
 "A gentle reminder to pray": "Tunatarwa mai laushi don yin addu’a",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Sai bayan kwana biyu ba addu’a, sau ɗaya, a lokacin addu’arka ta ƙarshe. Wayarka ce ke saita ta da kanta; ba a aika komai ko’ina."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Sai bayan kwana biyu ba addu’a, sau ɗaya, a lokacin addu’arka ta ƙarshe. Wayarka ce ke saita ta da kanta; ba a aika komai ko’ina.",
+"Pray for me": "Ku yi mini addu’a",
+"{name} needs your prayer": "{name} yana bukatar addu’arka"
 }

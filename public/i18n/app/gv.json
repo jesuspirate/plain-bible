@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "Hie greieyn elley magh.",
 "No other devices were signed in.": "Cha row greieyn elley stiagh.",
 "Welcome back.": "Failt erriu reesht.",
-"Carry me": "Gymmyr-jee mee",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Doillee padjer y ghoaill nish? Shir er dty chiarkylyn oo y ymmyrkey ayns padjer.",
 "I’m struggling to pray. Please pray for me.": "Ta mee streeu dy ghoaill padjer. Gow-jee padjer er my hon, my sailt.",
 "It goes as a prayer request. No one ever sees how often you pray.": "T’eh goll myr aghin son padjer. Cha vaik peiagh erbee dy bragh cre cho mennick as t’ou guee.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "Tammylt feagh dy ghoaill padjer?",
 "Whenever you’re ready, He’s listening.": "Tra t’ou aarloo, t’Eh clashtyn.",
 "A gentle reminder to pray": "Cooinaghtyn meein dy ghoaill padjer",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Ynrican lurg daa laa gyn padjer, un cheayrt, ec yn oor ghow oo padjer s’jerree. Ta dty fone dy chur eh er bun eh hene; cha nel veg currit raad erbee."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Ynrican lurg daa laa gyn padjer, un cheayrt, ec yn oor ghow oo padjer s’jerree. Ta dty fone dy chur eh er bun eh hene; cha nel veg currit raad erbee.",
+"Pray for me": "Gow-jee padjer er my hon",
+"{name} needs your prayer": "Ta feme ec {name} er dty phadjer"
 }

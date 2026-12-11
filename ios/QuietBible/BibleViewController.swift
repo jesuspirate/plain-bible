@@ -443,7 +443,7 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
     /// A tapped notification: its circle (or the list, if it named none).
     private func openTappedCircle() {
         guard let c = Notify.shared.takePending() else { return }
-        // The prayer reminder: prayer, already listening, or Carry me.
+        // The prayer reminder: prayer, already listening, or Pray for me.
         if c == PrayerNudge.toPray { return show("pray") }
         if c == PrayerNudge.toCarry { return show("carry") }
         show(c.isEmpty ? "circles" : "circles/" + c)

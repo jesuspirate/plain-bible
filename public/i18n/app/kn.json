@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "ಇತರ ಸಾಧನಗಳನ್ನು ಸೈನ್ ಔಟ್ ಮಾಡಲಾಗಿದೆ.",
 "No other devices were signed in.": "ಬೇರೆ ಯಾವುದೇ ಸಾಧನಗಳು ಸೈನ್ ಇನ್ ಆಗಿರಲಿಲ್ಲ.",
 "Welcome back.": "ಮರಳಿ ಸ್ವಾಗತ.",
-"Carry me": "ನನ್ನನ್ನು ಹೊತ್ತುಕೊಳ್ಳಿ",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "ಈಗ ಪ್ರಾರ್ಥಿಸುವುದು ಕಷ್ಟವೇ? ಪ್ರಾರ್ಥನೆಯಲ್ಲಿ ನಿಮ್ಮನ್ನು ಹೊತ್ತುಕೊಳ್ಳಲು ನಿಮ್ಮ ವೃತ್ತಗಳನ್ನು ಕೇಳಿ.",
 "I’m struggling to pray. Please pray for me.": "ನನಗೆ ಪ್ರಾರ್ಥಿಸಲು ಕಷ್ಟವಾಗುತ್ತಿದೆ. ದಯವಿಟ್ಟು ನನಗಾಗಿ ಪ್ರಾರ್ಥಿಸಿ.",
 "It goes as a prayer request. No one ever sees how often you pray.": "ಇದು ಪ್ರಾರ್ಥನಾ ವಿನಂತಿಯಾಗಿ ಹೋಗುತ್ತದೆ. ನೀವು ಎಷ್ಟು ಬಾರಿ ಪ್ರಾರ್ಥಿಸುತ್ತೀರಿ ಎಂಬುದನ್ನು ಯಾರೂ ಎಂದಿಗೂ ನೋಡುವುದಿಲ್ಲ.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "ಪ್ರಾರ್ಥನೆಗೆ ಒಂದು ಶಾಂತ ಕ್ಷಣ?",
 "Whenever you’re ready, He’s listening.": "ನೀವು ಸಿದ್ಧರಾದಾಗ, ಆತನು ಕೇಳುತ್ತಿದ್ದಾನೆ.",
 "A gentle reminder to pray": "ಪ್ರಾರ್ಥಿಸಲು ಒಂದು ಮೃದು ಜ್ಞಾಪನೆ",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "ಪ್ರಾರ್ಥನೆಯಿಲ್ಲದ ಎರಡು ದಿನಗಳ ನಂತರ ಮಾತ್ರ, ಒಮ್ಮೆ, ನೀವು ಕೊನೆಯದಾಗಿ ಪ್ರಾರ್ಥಿಸಿದ ಸಮಯಕ್ಕೆ. ನಿಮ್ಮ ಫೋನ್ ಅದನ್ನು ತಾನೇ ಹೊಂದಿಸುತ್ತದೆ; ಎಲ್ಲಿಗೂ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "ಪ್ರಾರ್ಥನೆಯಿಲ್ಲದ ಎರಡು ದಿನಗಳ ನಂತರ ಮಾತ್ರ, ಒಮ್ಮೆ, ನೀವು ಕೊನೆಯದಾಗಿ ಪ್ರಾರ್ಥಿಸಿದ ಸಮಯಕ್ಕೆ. ನಿಮ್ಮ ಫೋನ್ ಅದನ್ನು ತಾನೇ ಹೊಂದಿಸುತ್ತದೆ; ಎಲ್ಲಿಗೂ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
+"Pray for me": "ನನಗಾಗಿ ಪ್ರಾರ್ಥಿಸಿ",
+"{name} needs your prayer": "{name} ಅವರಿಗೆ ನಿಮ್ಮ ಪ್ರಾರ್ಥನೆ ಬೇಕು"
 }

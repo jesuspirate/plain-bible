@@ -1473,7 +1473,6 @@
 "Other devices were signed out.": "Pajisjet e tjera dolën.",
 "No other devices were signed in.": "Asnjë pajisje tjetër nuk ishte e hyrë.",
 "Welcome back.": "Mirë se u ktheve.",
-"Carry me": "Më mbani",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "E vështirë të lutesh tani? Kërkoju rretheve të tua të të mbajnë në lutje.",
 "I’m struggling to pray. Please pray for me.": "E kam të vështirë të lutem. Ju lutem, lutuni për mua.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Dërgohet si kërkesë për lutje. Askush nuk sheh kurrë sa shpesh lutesh.",
@@ -1481,5 +1480,7 @@
 "A quiet moment to pray?": "Një çast i qetë për lutje?",
 "Whenever you’re ready, He’s listening.": "Kur të jesh gati, Ai dëgjon.",
 "A gentle reminder to pray": "Një kujtesë e butë për t’u lutur",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Vetëm pas dy ditësh pa lutje, një herë, në orën kur u lute për herë të fundit. Telefoni e cakton vetë; asgjë nuk dërgohet askund."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Vetëm pas dy ditësh pa lutje, një herë, në orën kur u lute për herë të fundit. Telefoni e cakton vetë; asgjë nuk dërgohet askund.",
+"Pray for me": "Lutuni për mua",
+"{name} needs your prayer": "{name} ka nevojë për lutjen tënde"
 }

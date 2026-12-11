@@ -111,7 +111,7 @@ final class Notify: NSObject, UNUserNotificationCenterDelegate {
     }
 
     /// Tapped: open that circle. The prayer reminder opens prayer, or
-    /// Carry me from its button.
+    /// Pray for me from its button.
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                 withCompletionHandler done: @escaping () -> Void) {
         if response.notification.request.identifier == PrayerNudge.id {
@@ -151,7 +151,7 @@ enum PrayerNudge {
             return w.isEmpty || w.count > 120 ? fallback : w
         }
         let words = (title: clip("title", "A quiet moment to pray?"), text: clip("text", "Whenever you’re ready, He’s listening."),
-                     carry: body["carry"] is String ? clip("carry", "Carry me") : nil)
+                     carry: body["carry"] is String ? clip("carry", "Pray for me") : nil)
         let center = UNUserNotificationCenter.current()
         guard want else {
             UserDefaults.standard.set(false, forKey: onKey)

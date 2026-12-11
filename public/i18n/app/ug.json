@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "باشقا ئۈسكۈنىلەردىن چىقىلدى.",
 "No other devices were signed in.": "كىرگەن باشقا ئۈسكۈنە يوق ئىدى.",
 "Welcome back.": "قايتىپ كەلگىنىڭىزنى قارشى ئالىمىز.",
-"Carry me": "مېنى كۆتۈرۈڭلار",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "ھازىر دۇئا قىلىش تەسمۇ؟ چەمبىرەكلىرىڭىزدىن سىزنى دۇئادا كۆتۈرۈشنى سوراڭ.",
 "I’m struggling to pray. Please pray for me.": "دۇئا قىلىش ماڭا تەس كېلىۋاتىدۇ. مەن ئۈچۈن دۇئا قىلىڭلار.",
 "It goes as a prayer request. No one ever sees how often you pray.": "دۇئا تەلىپى سۈپىتىدە ئەۋەتىلىدۇ. ھېچكىم سىزنىڭ قانچە قېتىم دۇئا قىلغانلىقىڭىزنى ھەرگىز كۆرمەيدۇ.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "دۇئا ئۈچۈن تىنچ بىر دەقىقە؟",
 "Whenever you’re ready, He’s listening.": "قاچان تەييار بولسىڭىز، ئۇ ئاڭلايدۇ.",
 "A gentle reminder to pray": "دۇئا قىلىشقا مۇلايىم ئەسكەرتىش",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "پەقەت ئىككى كۈن دۇئا قىلمىغاندىن كېيىن، بىر قېتىم، ئاخىرقى دۇئا قىلغان ۋاقتىڭىزدا. تېلېفونىڭىز ئۆزى تەڭشەيدۇ؛ ھېچنەرسە ھېچيەرگە ئەۋەتىلمەيدۇ."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "پەقەت ئىككى كۈن دۇئا قىلمىغاندىن كېيىن، بىر قېتىم، ئاخىرقى دۇئا قىلغان ۋاقتىڭىزدا. تېلېفونىڭىز ئۆزى تەڭشەيدۇ؛ ھېچنەرسە ھېچيەرگە ئەۋەتىلمەيدۇ.",
+"Pray for me": "مەن ئۈچۈن دۇئا قىلىڭلار",
+"{name} needs your prayer": "{name} سىزنىڭ دۇئايىڭىزغا موھتاج"
 }

@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "Amanye amadivayisi akhutshiwe.",
 "No other devices were signed in.": "Akukho amanye amadivayisi abengenile.",
 "Welcome back.": "Wamukelekile futhi.",
-"Carry me": "Ngithwaleni",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Kunzima ukukhuleka khathesi? Cela amaqembu akho ukuthi akuthwale emthandazweni.",
 "I’m struggling to pray. Please pray for me.": "Kunzima kimi ukukhuleka. Ngicela lingikhulekele.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Kuhamba njengesicelo somthandazo. Kakho ozake abone ukuthi ukhuleka kangaki.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "Isikhathi esithulileyo sokukhuleka?",
 "Whenever you’re ready, He’s listening.": "Nxa usulungile, Uyalalela.",
 "A gentle reminder to pray": "Isikhumbuzo esimnene sokukhuleka",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Kuphela ngemva kwensuku ezimbili ungakhulekanga, kanye, ngehola owacina ukukhuleka ngalo. Ifoni yakho iyazibekela yona; kakulalutho oluthunyelwa ndawo."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Kuphela ngemva kwensuku ezimbili ungakhulekanga, kanye, ngehola owacina ukukhuleka ngalo. Ifoni yakho iyazibekela yona; kakulalutho oluthunyelwa ndawo.",
+"Pray for me": "Ngikhulekeleni",
+"{name} needs your prayer": "{name} udinga umkhuleko wakho"
 }

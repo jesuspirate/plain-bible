@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "Andre einingar vart logga ut.",
 "No other devices were signed in.": "Ingen andre einingar var innlogga.",
 "Welcome back.": "Godt å sjå deg att.",
-"Carry me": "Ber meg",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Vanskeleg å be akkurat no? Be sirklane dine om å bera deg i bøn.",
 "I’m struggling to pray. Please pray for me.": "Eg strevar med å be. Be for meg.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Det vert sendt som eit bøneemne. Ingen ser nokon gong kor ofte du ber.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "Eit stille augeblikk til bøn?",
 "Whenever you’re ready, He’s listening.": "Når du er klar, lyttar Han.",
 "A gentle reminder to pray": "Ei mild påminning om å be",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Berre etter to dagar utan bøn, éin gong, på tidspunktet du sist bad. Telefonen set henne sjølv; ingenting vert sendt nokon stad."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Berre etter to dagar utan bøn, éin gong, på tidspunktet du sist bad. Telefonen set henne sjølv; ingenting vert sendt nokon stad.",
+"Pray for me": "Be for meg",
+"{name} needs your prayer": "{name} treng bøna di"
 }

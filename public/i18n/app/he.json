@@ -1474,7 +1474,6 @@
 "Other devices were signed out.": "המכשירים האחרים נותקו.",
 "No other devices were signed in.": "לא היו מכשירים אחרים מחוברים.",
 "Welcome back.": "ברוך שובך.",
-"Carry me": "שאו אותי",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "קשה להתפלל עכשיו? בקש מהמעגלים שלך לשאת אותך בתפילה.",
 "I’m struggling to pray. Please pray for me.": "קשה לי להתפלל. בבקשה התפללו עליי.",
 "It goes as a prayer request. No one ever sees how often you pray.": "זה נשלח כבקשת תפילה. אף אחד אף פעם לא רואה באיזו תדירות אתה מתפלל.",
@@ -1482,5 +1481,7 @@
 "A quiet moment to pray?": "רגע שקט לתפילה?",
 "Whenever you’re ready, He’s listening.": "כשתהיה מוכן, הוא מקשיב.",
 "A gentle reminder to pray": "תזכורת עדינה להתפלל",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "רק אחרי יומיים בלי תפילה, פעם אחת, בשעה שבה התפללת לאחרונה. הטלפון מגדיר אותה בעצמו; שום דבר לא נשלח לשום מקום."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "רק אחרי יומיים בלי תפילה, פעם אחת, בשעה שבה התפללת לאחרונה. הטלפון מגדיר אותה בעצמו; שום דבר לא נשלח לשום מקום.",
+"Pray for me": "התפללו עליי",
+"{name} needs your prayer": "{name} זקוק לתפילתך"
 }

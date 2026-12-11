@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "لە ئامێرەکانی تر چووەدەرەوە.",
 "No other devices were signed in.": "هیچ ئامێرێکی تر لە ژوورەوە نەبوو.",
 "Welcome back.": "بەخێربێیتەوە.",
-"Carry me": "هەڵمبگرن",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "ئێستا نوێژکردن قورسە؟ داوا لە بازنەکانت بکە لە نوێژدا هەڵتبگرن.",
 "I’m struggling to pray. Please pray for me.": "نوێژکردن بۆم قورسە. تکایە نوێژم بۆ بکەن.",
 "It goes as a prayer request. No one ever sees how often you pray.": "وەک داوای نوێژ دەنێردرێت. هیچ کەس هەرگیز نابینێت چەند جار نوێژ دەکەیت.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "ساتێکی هێمن بۆ نوێژ؟",
 "Whenever you’re ready, He’s listening.": "هەر کاتێک ئامادە بیت، ئەو گوێ دەگرێت.",
 "A gentle reminder to pray": "بیرخستنەوەیەکی نەرم بۆ نوێژ",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "تەنها دوای دوو ڕۆژ بێ نوێژ، یەک جار، لە کاتژمێری دوایین نوێژت. مۆبایلەکەت خۆی دایدەنێت؛ هیچ شتێک بۆ هیچ شوێنێک نانێردرێت."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "تەنها دوای دوو ڕۆژ بێ نوێژ، یەک جار، لە کاتژمێری دوایین نوێژت. مۆبایلەکەت خۆی دایدەنێت؛ هیچ شتێک بۆ هیچ شوێنێک نانێردرێت.",
+"Pray for me": "نوێژم بۆ بکەن",
+"{name} needs your prayer": "{name} پێویستی بە نوێژی تۆیە"
 }

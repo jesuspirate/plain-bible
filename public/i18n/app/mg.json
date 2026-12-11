@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "Navoaka ny fitaovana hafa.",
 "No other devices were signed in.": "Tsy nisy fitaovana hafa tafiditra.",
 "Welcome back.": "Tongasoa indray.",
-"Carry me": "Ento aho",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Sarotra ve ny mivavaka izao? Angataho ireo vondronao hitondra anao amin’ny vavaka.",
 "I’m struggling to pray. Please pray for me.": "Sahirana aho mivavaka. Mba mivavaha ho ahy.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Alefa ho fangatahana vavaka izy io. Tsy misy olona mahita mihitsy hoe impiry ianao no mivavaka.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "Fotoana mangina hivavahana?",
 "Whenever you’re ready, He’s listening.": "Rehefa vonona ianao, mihaino Izy.",
 "A gentle reminder to pray": "Fampahatsiahivana malefaka hivavaka",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Aorian’ny roa andro tsy nivavahana ihany, indray mandeha, amin’ny ora nivavahanao farany. Ny findainao no mametraka azy; tsy misy alefa na aiza na aiza."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Aorian’ny roa andro tsy nivavahana ihany, indray mandeha, amin’ny ora nivavahanao farany. Ny findainao no mametraka azy; tsy misy alefa na aiza na aiza.",
+"Pray for me": "Mivavaha ho ahy",
+"{name} needs your prayer": "Mila ny vavakao i {name}"
 }

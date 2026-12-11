@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "Andere apparaten zijn uitgelogd.",
 "No other devices were signed in.": "Er waren geen andere apparaten ingelogd.",
 "Welcome back.": "Fijn dat je er weer bent.",
-"Carry me": "Draag mij",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Is bidden nu moeilijk? Vraag je kringen om je in gebed te dragen.",
 "I’m struggling to pray. Please pray for me.": "Ik vind het moeilijk om te bidden. Bid alsjeblieft voor mij.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Het gaat als gebedsverzoek. Niemand ziet ooit hoe vaak je bidt.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "Een stil moment om te bidden?",
 "Whenever you’re ready, He’s listening.": "Wanneer je er klaar voor bent, Hij luistert.",
 "A gentle reminder to pray": "Een zachte herinnering om te bidden",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Alleen na twee dagen zonder gebed, één keer, op het uur van je laatste gebed. Je telefoon zet het zelf; er wordt niets verstuurd."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Alleen na twee dagen zonder gebed, één keer, op het uur van je laatste gebed. Je telefoon zet het zelf; er wordt niets verstuurd.",
+"Pray for me": "Bid voor mij",
+"{name} needs your prayer": "{name} heeft je gebed nodig"
 }

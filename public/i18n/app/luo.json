@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "Owuogi e gik moko.",
 "No other devices were signed in.": "Ne onge gir machielo modonjo.",
 "Welcome back.": "Waroyo kendo.",
-"Carry me": "Tingauru",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Lamo tek ni sani? Kwa grupe mag-gi mondo otingi e lamo.",
 "I’m struggling to pray. Please pray for me.": "Lamo tek na. Yie ulamna.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Odhi kaka kwayo mar lamo. Onge ng'ama neno kinde adi ma ilamoe.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "Kinde mar kwe mar lamo?",
 "Whenever you’re ready, He’s listening.": "Kinde ma iikore, En to winjo.",
 "A gentle reminder to pray": "Paro mamuol mar lamo",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Mana bang' ndalo ariyo ma onge lamo, dichiel, e sa ma ne ilamoe gikone. Simu ni ema keto owuon; onge gima oor kamoro amora."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Mana bang' ndalo ariyo ma onge lamo, dichiel, e sa ma ne ilamoe gikone. Simu ni ema keto owuon; onge gima oor kamoro amora.",
+"Pray for me": "Lamnauru",
+"{name} needs your prayer": "{name} dwaro lamo mari"
 }

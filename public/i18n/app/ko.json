@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "다른 기기에서 로그아웃되었습니다.",
 "No other devices were signed in.": "로그인된 다른 기기가 없었습니다.",
 "Welcome back.": "다시 오신 것을 환영해요.",
-"Carry me": "저를 붙들어 주세요",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "지금 기도하기가 힘든가요? 서클에 기도로 붙들어 달라고 부탁하세요.",
 "I’m struggling to pray. Please pray for me.": "기도하기가 힘들어요. 저를 위해 기도해 주세요.",
 "It goes as a prayer request. No one ever sees how often you pray.": "기도 요청으로 보내집니다. 얼마나 자주 기도하는지는 아무도 보지 못해요.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "조용히 기도할 시간인가요?",
 "Whenever you’re ready, He’s listening.": "준비되면 언제든, 그분이 듣고 계세요.",
 "A gentle reminder to pray": "기도를 위한 부드러운 알림",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "기도하지 않은 날이 이틀 지난 뒤에만, 한 번, 마지막으로 기도한 시각에 알려요. 휴대폰이 스스로 설정하며 어디로도 보내지 않아요."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "기도하지 않은 날이 이틀 지난 뒤에만, 한 번, 마지막으로 기도한 시각에 알려요. 휴대폰이 스스로 설정하며 어디로도 보내지 않아요.",
+"Pray for me": "저를 위해 기도해 주세요",
+"{name} needs your prayer": "{name}님에게 당신의 기도가 필요해요"
 }

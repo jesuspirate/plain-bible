@@ -1566,7 +1566,6 @@
 "Other devices were signed out.": "Citas ierīces tika izrakstītas.",
 "No other devices were signed in.": "Citas ierīces nebija pierakstījušās.",
 "Welcome back.": "Prieks tevi atkal redzēt.",
-"Carry me": "Nesiet mani",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Šobrīd grūti lūgt? Palūdz savus lokus nest tevi lūgšanā.",
 "I’m struggling to pray. Please pray for me.": "Man ir grūti lūgt. Lūdzu, lūdziet par mani.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Tas aiziet kā lūgšanu lūgums. Neviens nekad neredz, cik bieži tu lūdz.",
@@ -1574,5 +1573,7 @@
 "A quiet moment to pray?": "Kluss brīdis lūgšanai?",
 "Whenever you’re ready, He’s listening.": "Kad būsi gatavs, Viņš klausās.",
 "A gentle reminder to pray": "Maigs atgādinājums lūgt",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Tikai pēc divām dienām bez lūgšanas, vienreiz, tavas pēdējās lūgšanas stundā. Tālrunis to iestata pats; nekas netiek nekur sūtīts."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Tikai pēc divām dienām bez lūgšanas, vienreiz, tavas pēdējās lūgšanas stundā. Tālrunis to iestata pats; nekas netiek nekur sūtīts.",
+"Pray for me": "Lūdziet par mani",
+"{name} needs your prayer": "{name} vajag tavu lūgšanu"
 }

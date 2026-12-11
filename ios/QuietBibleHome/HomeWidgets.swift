@@ -23,7 +23,7 @@ struct StillEntry: TimelineEntry {
     var news = false
     var circle: String?
     var circleName: String?
-    /// "Carry me" in the app's language, once you're in a circle you can ask.
+    /// "Pray for me" in the app's language, once you're in a circle you can ask.
     var carry: String?
 
     /// Circles, or straight to the one circle with something new.
@@ -79,12 +79,16 @@ private func rgb(_ hex: UInt32) -> Color {
 
 struct Palette {
     let paper: Color, surface: Color, ink: Color, line: Color
+    /// Pray for me's solid button, as the app's primary buttons.
+    let accent: Color, accentInk: Color
 
     init(_ scheme: ColorScheme) {
         if scheme == .dark {
             paper = rgb(0x16161a); surface = rgb(0x1f1f24); ink = rgb(0xe6e3dc); line = rgb(0x2f2f36)
+            accent = rgb(0xe0a96d); accentInk = rgb(0x16161a)
         } else {
             paper = rgb(0xf4ecd8); surface = rgb(0xfbf5e6); ink = rgb(0x3b2f22); line = rgb(0xe0d3b6)
+            accent = rgb(0x7a4b1e); accentInk = rgb(0xffffff)
         }
     }
 }
@@ -145,7 +149,7 @@ struct CirclesMark: Shape {
     }
 }
 
-/// Carry me (the app's prayer request mark, src/circles.tsx AskIcon): a
+/// Pray for me (the app's prayer request mark, src/circles.tsx AskIcon): a
 /// speech bubble with a heart in it.
 struct CarryMark: Shape {
     func path(in rect: CGRect) -> Path {
@@ -166,7 +170,7 @@ struct CarryMark: Shape {
     }
 }
 
-/// The heart inside Carry me's bubble, filled.
+/// The heart inside Pray for me's bubble, filled.
 struct CarryHeart: Shape {
     func path(in rect: CGRect) -> Path {
         let s = min(rect.width, rect.height) / 24
@@ -185,7 +189,7 @@ struct CarryHeart: Shape {
     }
 }
 
-/// Carry me on a plain round button, like Circles.
+/// Pray for me on a solid round button in the app's accent: never missed.
 struct CarryDisc: View {
     let size: CGFloat
     @Environment(\.colorScheme) private var scheme
@@ -193,10 +197,10 @@ struct CarryDisc: View {
     var body: some View {
         let c = Palette(scheme)
         ZStack {
-            Circle().fill(c.surface).overlay(Circle().stroke(c.line, lineWidth: 1))
+            Circle().fill(c.accent).shadow(color: c.accent.opacity(0.35), radius: size * 0.08)
             ZStack {
-                CarryMark().stroke(c.ink, style: StrokeStyle(lineWidth: size * 0.6 / 24 * 2, lineJoin: .round))
-                CarryHeart().fill(c.ink)
+                CarryMark().stroke(c.accentInk, style: StrokeStyle(lineWidth: size * 0.6 / 24 * 2, lineJoin: .round))
+                CarryHeart().fill(c.accentInk)
             }
             .frame(width: size * 0.6, height: size * 0.6)
         }
@@ -383,7 +387,7 @@ struct CirclesBar: View {
     }
 }
 
-/// Carry me as a quieter wide button, under Circles.
+/// Pray for me as a solid wide button, under Circles.
 struct CarryBar: View {
     let name: String
     @Environment(\.colorScheme) private var scheme
@@ -392,17 +396,17 @@ struct CarryBar: View {
         let c = Palette(scheme)
         HStack(spacing: 10) {
             ZStack {
-                CarryMark().stroke(c.ink, style: StrokeStyle(lineWidth: 2.2, lineJoin: .round))
-                CarryHeart().fill(c.ink)
+                CarryMark().stroke(c.accentInk, style: StrokeStyle(lineWidth: 2.4, lineJoin: .round))
+                CarryHeart().fill(c.accentInk)
             }
-            .frame(width: 24, height: 24)
+            .frame(width: 26, height: 26)
             Text(verbatim: name)
-                .font(.system(size: 17, weight: .semibold)).foregroundStyle(c.ink)
+                .font(.system(size: 19, weight: .bold)).foregroundStyle(c.accentInk)
                 .lineLimit(1).minimumScaleFactor(0.7)
         }
         .padding(.horizontal, 14)
-        .frame(maxWidth: .infinity, minHeight: 48)
-        .background(Capsule().stroke(c.line, lineWidth: 1))
+        .frame(maxWidth: .infinity, minHeight: 54)
+        .background(Capsule().fill(c.accent))
     }
 }
 

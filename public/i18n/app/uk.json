@@ -1590,7 +1590,6 @@
 "Other devices were signed out.": "Вихід на інших пристроях виконано.",
 "No other devices were signed in.": "Інших підключених пристроїв не було.",
 "Welcome back.": "З поверненням.",
-"Carry me": "Понесіть мене",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Зараз важко молитися? Попросіть свої кола понести вас у молитві.",
 "I’m struggling to pray. Please pray for me.": "Мені важко молитися. Будь ласка, помоліться за мене.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Надсилається як молитовне прохання. Ніхто ніколи не бачить, як часто ви молитеся.",
@@ -1598,5 +1597,7 @@
 "A quiet moment to pray?": "Тиха хвилина для молитви?",
 "Whenever you’re ready, He’s listening.": "Коли будете готові, Він слухає.",
 "A gentle reminder to pray": "Лагідне нагадування про молитву",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Лише після двох днів без молитви, один раз, о годині вашої останньої молитви. Телефон ставить його сам; нічого нікуди не надсилається."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Лише після двох днів без молитви, один раз, о годині вашої останньої молитви. Телефон ставить його сам; нічого нікуди не надсилається.",
+"Pray for me": "Помоліться за мене",
+"{name} needs your prayer": "{name} потребує вашої молитви"
 }

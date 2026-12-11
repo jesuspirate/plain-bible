@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "Meeshaaleen biroon baafamaniiru.",
 "No other devices were signed in.": "Meeshaan biroo seene hin turre.",
 "Welcome back.": "Baga deebite.",
-"Carry me": "Na baadhaa",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Amma kadhachuun sitti ulfaateeraa? Marsaa kee akka si kadhannaan si baatan gaafadhu.",
 "I’m struggling to pray. Please pray for me.": "Kadhachuun natti ulfaateera. Maaloo naaf kadhadhaa.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Akka gaaffii kadhannaatti ergama. Namni tokkollee yeroo meeqa akka kadhattu hin argu.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "Yeroo tasgabbii kadhannaaf?",
 "Whenever you’re ready, He’s listening.": "Yeroo qophoofte kamiyyuu, Inni ni dhaggeeffata.",
 "A gentle reminder to pray": "Yaadachiisa laafaa kadhannaaf",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Guyyaa lama kadhannaa malee booda qofa, al tokko, sa’aatii yeroo dhumaaf kadhatte sanatti. Bilbilli kee ofuma isaatii qindeessa; wanti tokkollee bakka kamittuu hin ergamu."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Guyyaa lama kadhannaa malee booda qofa, al tokko, sa’aatii yeroo dhumaaf kadhatte sanatti. Bilbilli kee ofuma isaatii qindeessa; wanti tokkollee bakka kamittuu hin ergamu.",
+"Pray for me": "Naaf kadhadhaa",
+"{name} needs your prayer": "{name} kadhannaa kee barbaada"
 }

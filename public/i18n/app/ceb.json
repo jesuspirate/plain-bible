@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "Na-sign out na ang ubang mga device.",
 "No other devices were signed in.": "Walay laing device nga naka-sign in.",
 "Welcome back.": "Maayong pagbalik.",
-"Carry me": "Dad-a ko",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Lisod ba nga mag-ampo karon? Hangyoa ang imong mga circle nga dad-on ka sa pag-ampo.",
 "I’m struggling to pray. Please pray for me.": "Naglisod ko sa pag-ampo. Palihug ampoi ko.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Ipadala kini isip hangyo sa pag-ampo. Walay bisan kinsa nga makakita kung unsa ka kasubsob mag-ampo.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "Usa ka hilom nga higayon sa pag-ampo?",
 "Whenever you’re ready, He’s listening.": "Kon andam ka na, naminaw Siya.",
 "A gentle reminder to pray": "Usa ka malumo nga pahinumdom sa pag-ampo",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Human lang sa duha ka adlaw nga walay pag-ampo, kausa, sa oras sa imong kataposang pag-ampo. Ang imong telepono mismo ang magbutang niini; walay ipadala bisan asa."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Human lang sa duha ka adlaw nga walay pag-ampo, kausa, sa oras sa imong kataposang pag-ampo. Ang imong telepono mismo ang magbutang niini; walay ipadala bisan asa.",
+"Pray for me": "Ampoi ko",
+"{name} needs your prayer": "Nagkinahanglan si {name} sa imong pag-ampo"
 }

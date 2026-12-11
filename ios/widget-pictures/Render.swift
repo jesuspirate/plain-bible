@@ -116,24 +116,24 @@ struct CirclesSheet: View {
     }
 }
 
-/// Carry me, once you're in a circle you can ask: its button in the medium
+/// Pray for me, once you're in a circle you can ask: its button in the medium
 /// widget, its quieter bar under Circles in the large one, and its mark.
 struct CarrySheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Caption(s: "Carry me, up close (beside the app's prayer request mark)")
+            Caption(s: "Pray for me, up close (beside the app's prayer request mark)")
             HStack(spacing: 24) {
                 CarryDisc(size: 160).environment(\.colorScheme, .light)
                 CarryDisc(size: 160).environment(\.colorScheme, .dark)
             }
-            Caption(s: "Pray and Circles with Carry me (Sepia and Dark)")
-            HStack(spacing: 24) { Both(dark: false, carry: "Carry me"); Both(dark: true, carry: "Carry me") }
+            Caption(s: "Pray and Circles with Pray for me (Sepia and Dark)")
+            HStack(spacing: 24) { Both(dark: false, carry: "Pray for me"); Both(dark: true, carry: "Pray for me") }
             Caption(s: "In French and Spanish")
-            HStack(spacing: 24) { Both(dark: false, carry: "Portez-moi"); Both(dark: false, carry: "Sostenme") }
-            Caption(s: "The large widget's bars: Circles, then Carry me")
+            HStack(spacing: 24) { Both(dark: false, carry: "Priez pour moi"); Both(dark: false, carry: "Oren por mí") }
+            Caption(s: "The large widget's bars: Circles, then Pray for me")
             VStack(spacing: 12) {
                 CirclesBar(entry: StillEntry(date: .now))
-                CarryBar(name: "Carry me")
+                CarryBar(name: "Pray for me")
             }
             .frame(width: 332).padding(16).background(Paper())
         }

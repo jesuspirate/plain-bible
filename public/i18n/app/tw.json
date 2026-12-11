@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "Wɔayi mfidi foforo afi mu.",
 "No other devices were signed in.": "Ná afidie foforo biara nni mu.",
 "Welcome back.": "Akwaaba bio.",
-"Carry me": "Monsoa me",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Ɛyɛ den sɛ wobɛbɔ mpae seesei? Bisa wo kuw no sɛ wɔnsoa wo wɔ mpaebɔ mu.",
 "I’m struggling to pray. Please pray for me.": "Ɛyɛ den ma me sɛ mɛbɔ mpae. Mesrɛ mo, mommɔ mpae mma me.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Ɛkɔ sɛ mpaebɔ abisade. Obiara nhu da sɛ mpɛn dodow a wobɔ mpae.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "Bere a ɛyɛ dinn de bɔ mpae?",
 "Whenever you’re ready, He’s listening.": "Bere biara a woasiesie wo ho no, Ɔretie.",
 "A gentle reminder to pray": "Nkaebɔ a ɛyɛ bɛrɛ sɛ wobɛbɔ mpae",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Nna abien a wommɔɔ mpae akyi nkutoo, prɛko, dɔnhwere a wobɔɔ mpae etwa to no mu. Wo fon no ankasa na ɛhyehyɛ; wɔmmfa biribiara nkɔ baabiara."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Nna abien a wommɔɔ mpae akyi nkutoo, prɛko, dɔnhwere a wobɔɔ mpae etwa to no mu. Wo fon no ankasa na ɛhyehyɛ; wɔmmfa biribiara nkɔ baabiara.",
+"Pray for me": "Mommɔ mpae mma me",
+"{name} needs your prayer": "{name} hia wo mpaebɔ"
 }

@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "பிற சாதனங்கள் வெளியேற்றப்பட்டன.",
 "No other devices were signed in.": "பிற சாதனங்கள் எதுவும் உள்நுழைந்திருக்கவில்லை.",
 "Welcome back.": "மீண்டும் வருக.",
-"Carry me": "என்னைத் தாங்குங்கள்",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "இப்போது ஜெபிப்பது கடினமா? ஜெபத்தில் உங்களைத் தாங்கும்படி உங்கள் வட்டங்களைக் கேளுங்கள்.",
 "I’m struggling to pray. Please pray for me.": "எனக்கு ஜெபிப்பது கடினமாக உள்ளது. தயவுசெய்து எனக்காக ஜெபியுங்கள்.",
 "It goes as a prayer request. No one ever sees how often you pray.": "இது ஜெப விண்ணப்பமாகச் செல்கிறது. நீங்கள் எவ்வளவு அடிக்கடி ஜெபிக்கிறீர்கள் என்பதை யாரும் ஒருபோதும் பார்ப்பதில்லை.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "ஜெபிக்க ஒரு அமைதியான நேரம்?",
 "Whenever you’re ready, He’s listening.": "நீங்கள் தயாரானதும், அவர் கேட்கிறார்.",
 "A gentle reminder to pray": "ஜெபிக்க ஒரு மென்மையான நினைவூட்டல்",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "ஜெபம் இல்லாத இரண்டு நாட்களுக்குப் பிறகு மட்டும், ஒருமுறை, நீங்கள் கடைசியாக ஜெபித்த நேரத்தில். உங்கள் தொலைபேசியே இதை அமைக்கும்; எங்கும் எதுவும் அனுப்பப்படாது."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "ஜெபம் இல்லாத இரண்டு நாட்களுக்குப் பிறகு மட்டும், ஒருமுறை, நீங்கள் கடைசியாக ஜெபித்த நேரத்தில். உங்கள் தொலைபேசியே இதை அமைக்கும்; எங்கும் எதுவும் அனுப்பப்படாது.",
+"Pray for me": "எனக்காக ஜெபியுங்கள்",
+"{name} needs your prayer": "{name}க்கு உங்கள் ஜெபம் தேவை"
 }

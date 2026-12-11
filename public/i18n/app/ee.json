@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "Wodo go le dɔwɔnu bubuwo dzi.",
 "No other devices were signed in.": "Dɔwɔnu bubu aɖeke menɔ eme o.",
 "Welcome back.": "Woezɔ ake.",
-"Carry me": "Mitsɔm",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Esesẽ be nàdo gbe ɖa fifia? Bia wò ƒuƒoƒowo be woatsɔ wò le gbedodoɖa me.",
 "I’m struggling to pray. Please pray for me.": "Esesẽ nam be mado gbe ɖa. Meɖe kuku, mido gbe ɖa ɖe tanye.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Eyina abe gbedodoɖa biabia ene. Ame aɖeke mekpɔa zi ale si nèdoa gbe ɖa o.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "Ɣeyiɣi fafa aɖe be nàdo gbe ɖa?",
 "Whenever you’re ready, He’s listening.": "Ɣesiaɣi si nèle klalo la, Ele to ɖom.",
 "A gentle reminder to pray": "Ŋkuɖodzinya bɔbɔe be nàdo gbe ɖa",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Ŋkeke eve si me mèdo gbe ɖa o megbe ko, zi ɖeka, le gaƒoƒo si nèdo gbe ɖa mamlɛtɔ. Wò fon ŋutɔ ɖoe ɖi; womeɖoa naneke ɖe afiaɖeke o."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Ŋkeke eve si me mèdo gbe ɖa o megbe ko, zi ɖeka, le gaƒoƒo si nèdo gbe ɖa mamlɛtɔ. Wò fon ŋutɔ ɖoe ɖi; womeɖoa naneke ɖe afiaɖeke o.",
+"Pray for me": "Mido gbe ɖa ɖe tanye",
+"{name} needs your prayer": "{name} hiã wò gbedodoɖa"
 }

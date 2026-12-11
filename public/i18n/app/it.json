@@ -1470,7 +1470,6 @@
 "Other devices were signed out.": "Gli altri dispositivi sono stati disconnessi.",
 "No other devices were signed in.": "Non c’erano altri dispositivi connessi.",
 "Welcome back.": "Bentornato tra noi.",
-"Carry me": "Portatemi",
 "Hard to pray right now? Ask your circles to carry you in prayer.": "Difficile pregare adesso? Chiedi ai tuoi cerchi di portarti nella preghiera.",
 "I’m struggling to pray. Please pray for me.": "Faccio fatica a pregare. Per favore, pregate per me.",
 "It goes as a prayer request. No one ever sees how often you pray.": "Parte come una richiesta di preghiera. Nessuno vede mai quanto spesso preghi.",
@@ -1478,5 +1477,7 @@
 "A quiet moment to pray?": "Un momento di quiete per pregare?",
 "Whenever you’re ready, He’s listening.": "Quando sei pronto, Lui ti ascolta.",
 "A gentle reminder to pray": "Un dolce promemoria per pregare",
-"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Solo dopo due giorni senza preghiera, una volta, all’ora in cui hai pregato l’ultima volta. Lo imposta il telefono da solo; non viene inviato nulla."
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Solo dopo due giorni senza preghiera, una volta, all’ora in cui hai pregato l’ultima volta. Lo imposta il telefono da solo; non viene inviato nulla.",
+"Pray for me": "Pregate per me",
+"{name} needs your prayer": "{name} ha bisogno della tua preghiera"
 }

@@ -43,7 +43,7 @@ export type Shared =
   /** a prayer request, in a few words, for the whole circle to pray for.
    *  Each one who prays taps 🙏 (`amens`); nobody marks it answered.
    *  `again`: asked once more, after everyone had prayed. */
-  | { k: 'ask'; note: string; again?: boolean; verses?: PrayerVerse[]; edited?: number }
+  | { k: 'ask'; note: string; again?: boolean; verses?: PrayerVerse[]; edited?: number; help?: boolean }
 /* `edited`: when the one who shared it last changed its words or verses. */
 
 /** `door`: an Open door circle, which you lead or are a member of. */
@@ -447,7 +447,7 @@ export function cleanShared(v: unknown): Shared | undefined {
   const edited = Number.isFinite(x.edited) && (x.edited as number) > 0 ? { edited: x.edited as number } : {}
   if (x.k === 'ask') {
     const verses = cleanVerses(x.verses)
-    return note ? { k: 'ask', note, ...(x.again === true ? { again: true } : {}), ...(verses.length ? { verses } : {}), ...edited } : undefined
+    return note ? { k: 'ask', note, ...(x.again === true ? { again: true } : {}), ...(x.help === true ? { help: true } : {}), ...(verses.length ? { verses } : {}), ...edited } : undefined
   }
   if (x.k === 'prayer' && Array.isArray(x.parts)) {
     const parts = x.parts.filter(p => p && Number.isInteger(p.size) && p.size > 0 && typeof p.type === 'string')
@@ -754,8 +754,9 @@ export async function react(circle: string, item: string, mid: string, e: Reacti
 
 /** A prayer request for the whole circle: everyone in it reads it and
  *  prays. `again`: the same request once more, after everyone prayed. */
-export const askPrayer = (circle: string, note: string, again = false, verses: PrayerVerse[] = []) =>
-  send(circle, { k: 'ask', note: note.trim().slice(0, 2000), ...(again ? { again: true } : {}), ...(verses.length ? { verses } : {}) })
+/** `help`: sent with Pray for me, when praying is hard: it stands out for everyone. */
+export const askPrayer = (circle: string, note: string, again = false, verses: PrayerVerse[] = [], help = false) =>
+  send(circle, { k: 'ask', note: note.trim().slice(0, 2000), ...(again ? { again: true } : {}), ...(help ? { help: true } : {}), ...(verses.length ? { verses } : {}) })
 
 /** The same prayer request asked before, by the same person, in the same
  *  words: Ask again is a new request, and these are the earlier rounds. */
