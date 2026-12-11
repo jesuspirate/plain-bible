@@ -193,6 +193,8 @@ export const takePrayNow = () => { const n = listenNow; listenNow = false; retur
  *  listening, with their words on top, and once the prayer is kept the
  *  request is marked prayed. */
 export type PrayFor = { circle: string; circleName: string; item: string; by: string; note: string
+  /** someone's Pray for me (counted, see lib/tally.ts) */
+  help?: boolean
   /** your own request: what's already in your sealed row on it, kept as is */
   own?: { me: string; e: string[]; a?: number } }
 let prayingFor: PrayFor | undefined

@@ -3,6 +3,7 @@
 // have their own buttons beside search.) They rise as
 // a sheet; pulling it down (or Done) goes back to the word. #/settings still
 // opens them as a page, for old links.
+import { tally } from './lib/tally'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { AWAY_ATTR, useLeave } from './motion'
 import { defaultSettings, DEFAULT_FONT_SIZE, FONTS, go, readPath, Settings, useApp, useRoute, openTour, showVerseBar, showSearchWays, takeSettingsPage, openStudy } from './state'
@@ -706,6 +707,7 @@ function NudgeRow() {
     setBusy(true); setMsg('')
     const r = await tellNudge(want, true)
     setOn(r === 'on'); setBusy(false)
+    if (want && r === 'on') tally('rn')
     if (want && r === 'denied') setMsg(t('Notifications are turned off for My Quiet Bible. To allow them: iPhone Settings → Notifications → My Quiet Bible.'))
   }
   return <>
