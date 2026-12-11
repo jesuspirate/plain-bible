@@ -1276,7 +1276,12 @@ function Item({ circle, item, mine, me, nameOf, fav, onChange, news, door, other
         </div>
       </div>
       {b.k === 'ask' ? <>
-        {b.help && !answered && <p class="c-help-banner"><AskIcon size={24} /> {mine ? t('Pray for me') : t('{name} needs your prayer', { name: nameOf(item.by) })}</p>}
+        {/* Your own Pray for me says loudly who carried you: not the
+            recordings to sit through, just that they prayed. */}
+        {b.help && !answered && (() => {
+          const heard = mine ? (others ?? []).filter(m => amens.includes(m)).length : 0
+          return <p class="c-help-banner"><AskIcon size={24} /> {!mine ? t('{name} needs your prayer', { name: nameOf(item.by) }) : heard ? tn(heard, '{n} person prayed for you', '{n} people prayed for you') : t('Pray for me')}</p>
+        })()}
         {b.again && <p class="c-ask-again"><AgainIcon /> {t('Asked again')}</p>}
         {editing ? <div class="c-edit">
           <label class="c-label">{t('What can we pray for?')}
