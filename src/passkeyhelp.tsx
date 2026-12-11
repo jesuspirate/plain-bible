@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks'
 import { EmailCode } from './account'
 import { KeyIcon, MailIcon } from './icons'
 import { t } from './i18n'
+import { onTestAddress } from './lib/sync'
 
 /** Which phone or computer this is, for the fix steps below. The iPad says
  *  it's a Mac but has touch; the App Store app on a Mac is the iPad app. */
@@ -84,5 +85,5 @@ export function PasskeyWait({ onEmail }: { onEmail: () => void }) {
 /** Only on the test site (pr-N.…pages.dev): its accounts and circles are
  *  test ones, apart from myquietbible.com, so nobody thinks theirs are lost.
  *  English only: nobody but the person testing ever sees it. */
-export const TestSiteNote = () => import.meta.env.VITE_TEST_SITE === '1'
+export const TestSiteNote = () => onTestAddress()
   ? <p class="test-site-note">Test site: separate test accounts and circles. Your real ones are safe on myquietbible.com.</p> : null

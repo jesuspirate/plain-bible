@@ -291,13 +291,17 @@ export const removePasskey = (token: string, id: string) => api('/auth/passkey',
  *  the passwords app (Zen, other small browsers) never opens the passkey
  *  window and just waits. Asked once, quickly; unsure counts as yes, so
  *  Safari and Chrome keep the passkey first, as before. */
+/** The per-PR test address (pr-N.…pages.dev), with its own test sync. Not
+ *  a test build served from a myquietbible.com address, which uses the real
+ *  sync and real passkeys. */
+export const onTestAddress = () => import.meta.env.VITE_TEST_SITE === '1' && location.hostname.endsWith('.pages.dev')
 let likely: Promise<boolean> | null = null
 export function passkeysLikely(): Promise<boolean> {
   if (typeof PublicKeyCredential === 'undefined') return Promise.resolve(false)
   // The test site (pr-N.…pages.dev) is another address with its own test
   // accounts: passkeys made on myquietbible.com never show there, so its
   // sign-in starts with the email code.
-  if (import.meta.env.VITE_TEST_SITE === '1') return Promise.resolve(false)
+  if (onTestAddress()) return Promise.resolve(false)
   likely ??= (async () => {
     const PKC = PublicKeyCredential as any
     const ask = async () => {
