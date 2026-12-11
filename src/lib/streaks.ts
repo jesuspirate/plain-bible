@@ -94,6 +94,9 @@ export function fallenBehind(days: Days, today = dayOf()) {
 /** When "Pray for me" was last sent from this device: the button over 🙏
  *  rests two days after, so it asks once and doesn't nag. */
 export const CARRY_SENT = 'plain-bible:carry-sent'
+/** The last day prayed: names one stretch without prayer, so "Pray for me"
+ *  can shrink to its icon once seen, and come back whole after the next. */
+export const lastPrayDay = (days: Days) => Object.keys(days).filter(d => days[d] & PRAY).sort().pop() ?? ''
 export function carryDue(days = loadDays(), now = Date.now()) {
   if (!fallenBehind(days, dayOf(now))) return false
   let sent = 0

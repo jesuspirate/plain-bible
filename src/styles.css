@@ -456,6 +456,8 @@ main.with-bar { padding-bottom: 120px; }
   -webkit-tap-highlight-color: transparent; animation: sb-carry-in .5s cubic-bezier(.2, .8, .2, 1) both;
 }
 .sb-carry svg { flex: none; }
+/* Seen once: the round mark alone, the size of 🙏, centred over it. */
+.sb-carry.small { width: 58px; min-height: 58px; padding: 0; justify-content: center; border-radius: 50%; animation: sb-carry-in .35s cubic-bezier(.2, .8, .2, 1) both; }
 .sb-carry:active { transform: scale(.96); }
 .sb-carry:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 3px; }
 @keyframes sb-carry-in { from { opacity: 0; transform: translateY(10px); } }
