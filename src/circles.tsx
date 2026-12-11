@@ -346,6 +346,7 @@ let lastList: CircleInfo[] | undefined
 export const warmList = () => lastList ? Promise.resolve() : keptCircles().then(k => { lastList = k })
 
 function CircleList() {
+  const [carry, setCarry] = useState(() => { const n = carryNext; carryNext = false; return n })
   const nav = useNav()
   // Just signed in: a clear yes before anything else, once.
   const [welcomed] = useState(() => { const w = justSignedIn; justSignedIn = false; return w })
@@ -463,6 +464,15 @@ function CircleList() {
     } catch (e) { setMsg(message(e)) } finally { setBusy(false) }
   }
 
+  // Pray for me fills the sheet on its own until sent or cancelled.
+  const carriers = list?.filter(c => !c.door) ?? []
+  if (carry && carriers.length) return (
+    <div class="circles">
+      {!nav.sheet && <h1 class="title-with-icon"><CircleIcon size="1.3em" /> {t('Circles')}</h1>}
+      <CarryMe circles={carriers} onDone={() => setCarry(false)} />
+    </div>
+  )
+
   return (
     <div class="circles">
       {!nav.sheet && (arranging
@@ -507,7 +517,7 @@ function CircleList() {
             <button class="c-btn primary c-arrange-done" onClick={saveOrder}>{t('Save')}</button>
           </>) : list?.length ? (<>
             {/* Pray for me: first, big, never missed when praying is hard. */}
-            <CarryMe circles={list.filter(c => !c.door)} />
+            {list.some(c => !c.door) && <button class="c-btn primary c-carry-btn" onClick={() => setCarry(true)}><AskIcon size={26} /> {t('Pray for me')}</button>}
             <ul class="c-list">
               {shown!.map(c => (
                 <li class={help[c.id] ? 'c-waits c-help' : waits[c.id] ? 'c-waits' : ''}><button class="c-open" onClick={() => nav.open(c)}>
@@ -1674,47 +1684,44 @@ function AskCircle({ circle, name, onSent }: { circle: string; name: string; onS
 let carryNext = false
 export const carryOnOpen = () => { carryNext = true }
 
-/** Carry me: when praying is hard, one tap asks your circles to pray for
+/** Pray for me: when praying is hard, one tap asks your circles to pray for
  *  you. It goes as an ordinary prayer request, only when you send it;
- *  nothing about how often anyone prays is ever counted or shown. */
-function CarryMe({ circles }: { circles: CircleInfo[] }) {
-  const [open, setOpen] = useState(() => { const n = carryNext; carryNext = false; return n && circles.length > 0 })
-  const [said, setSaid] = useState('')
-  const [picks, setPicks] = useState<string[]>([])
+ *  nothing about how often anyone prays is ever counted or shown. Open, it
+ *  fills the Circles sheet by itself, the list out of sight, with nothing
+ *  to read: the circles, the words (ready to send), Send. */
+function CarryMe({ circles, onDone }: { circles: CircleInfo[]; onDone: () => void }) {
+  const [said, setSaid] = useState(() => t('I’m struggling to pray. Please pray for me.'))
+  const [picks, setPicks] = useState<string[]>(() => circles.map(c => c.id))
   const [busy, setBusy] = useState(false)
   const [sent, setSent] = useState(false)
   const [msg, setMsg] = useState('')
-  const card = useRef<HTMLDivElement>(null)
-  useEffect(() => { if (open) { setSaid(t('I’m struggling to pray. Please pray for me.')); setPicks(circles.map(c => c.id)); card.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }) } }, [open])
-  if (!circles.length) return null
   const chosen = circles.filter(c => picks.includes(c.id))
   const toggle = (id: string) => setPicks(picks.includes(id) ? picks.filter(x => x !== id) : [...picks, id])
   const send = async () => {
     setBusy(true); setMsg('')
     try {
       for (const c of chosen) await askPrayer(c.id, said, false, [], true)
-      setSent(true); setOpen(false)
+      setSent(true)
       try { localStorage.setItem(CARRY_SENT, String(Date.now())) } catch { /* private mode */ }
     } catch (e) { setMsg(navigator.onLine === false ? t('You’re offline. Try again once you’re connected.') : message(e)) } finally { setBusy(false) }
   }
-  if (sent) return <p class="c-carry-sent" role="status">✓ {t('Sent. They’ll carry you in prayer.')}</p>
-  if (!open) return <button class="c-btn primary c-carry-btn" onClick={() => { setOpen(true); setMsg('') }}><AskIcon size={26} /> {t('Pray for me')}</button>
+  if (sent) return (
+    <div class="c-carry c-carry-done" role="status">
+      <p class="c-carry-sent"><CheckIcon size={30} /> {t('Sent. They’ll carry you in prayer.')}</p>
+      <button class="link c-carry-back" onClick={onDone}><BackIcon class="back-ico" /> {t('Circles')}</button>
+    </div>
+  )
   return (
-    <div class="c-card c-carry" ref={card}>
-      <p class="c-card-title">{t('Pray for me')}</p>
-      <p class="muted small">{t('Hard to pray right now? Ask your circles to carry you in prayer.')}</p>
+    <div class="c-carry">
+      <p class="c-carry-title"><AskIcon size={30} /> {t('Pray for me')}</p>
       {circles.length > 1 && (
         <div class="c-circles-pick" role="group" aria-label={t('Circles')}>
           {circles.map(c => <button aria-pressed={picks.includes(c.id)} class={picks.includes(c.id) ? 'on' : ''} onClick={() => toggle(c.id)}>{picks.includes(c.id) && '✓ '}{c.name}</button>)}
         </div>
       )}
-      <textarea rows={2} maxLength={2000} value={said} aria-label={t('Pray for me')} onInput={e => setSaid((e.target as HTMLTextAreaElement).value)} />
-      {chosen.length > 0 && <p class="muted small">{t('Everyone in {circle} can read it and pray.', { circle: chosen.map(c => c.name).join(', ') })}</p>}
-      <p class="muted small">{t('It goes as a prayer request. No one ever sees how often you pray.')}</p>
-      <div class="c-row c-two">
-        <button class="c-btn" onClick={() => setOpen(false)}>{t('Cancel')}</button>
-        <button class="c-btn primary" disabled={busy || !said.trim() || !chosen.length} onClick={send}>{busy ? t('Sending…') : t('Send')}</button>
-      </div>
+      <textarea rows={3} maxLength={2000} value={said} aria-label={t('Pray for me')} onInput={e => setSaid((e.target as HTMLTextAreaElement).value)} />
+      <button class="c-btn primary c-carry-btn" disabled={busy || !said.trim() || !chosen.length} onClick={send}>{busy ? t('Sending…') : t('Send')}</button>
+      <button class="link c-carry-back" onClick={onDone}>{t('Cancel')}</button>
       {msg && <p class="note small">{msg}</p>}
     </div>
   )
