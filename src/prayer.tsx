@@ -47,6 +47,8 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
   const { data, settings } = useApp()
   const version = settings.version
   const [phase, setPhase] = useState<Phase>('idle')
+  const phaseRef = useRef<Phase>(phase)
+  phaseRef.current = phase
   // Why the last pause happened.
   const [pausedBy, setPausedBy] = useState<Cut>('lock')
   // Praying, Your prayers, or Circles (opened from its own button beside 🙏).
@@ -171,7 +173,12 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
     refresh(); sync()
     data.bible(version).then(b => { if (alive.current) setBible(b) }).catch(() => {})
     document.documentElement.classList.add('praying')
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      if (document.querySelector('dialog[open]')) return
+      if (phaseRef.current === 'recording') return
+      onClose()
+    }
     // Phones cut the microphone off when the app goes to the background or
     // the screen locks: keep what was said so far, and offer to carry on.
     const hidden = () => { if (document.visibilityState === 'hidden') stop('lock') }
@@ -454,22 +461,22 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
             <span class="pray-candle" aria-hidden="true" />
             <svg viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12.5" rx="3.5" fill="currentColor" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" /></svg>
           </button>
-          <div class="pray-words" aria-live="polite">
-            {note ? <><p>{note}</p>
+          <div class="pray-words">
+            {note ? <div role="status"><p>{note}</p>
                 {chrome && <><p>{t('If it stays blocked, open My Quiet Bible in Chrome.')}</p>
-                  <a class="pray-pill" href={chrome}>{t('Open in Chrome')}</a></>}</>
-              : phase === 'recording' ? <><p class="pray-time">{duration(elapsed)}</p><p>{t('Tap when you’re done.')}</p></>
-              : phase === 'asking' ? <p>…</p>
-              : phase === 'paused' ? <>
+                  <a class="pray-pill" href={chrome}>{t('Open in Chrome')}</a></>}</div>
+              : phase === 'recording' ? <><p class="pray-time" aria-hidden="true">{duration(elapsed)}</p><p>{t('Tap when you’re done.')}</p></>
+              : phase === 'asking' ? <p aria-live="polite">…</p>
+              : phase === 'paused' ? <div role="status">
                   <p class="pray-time">{duration(elapsed)}</p>
                   <p>{pausedBy === 'mic'
                     ? t('The microphone stopped, so your prayer paused. This can happen with Bluetooth, like in a car. What it heard is kept.')
                     : t('The phone locked, so your prayer paused. Everything you said is kept.')}</p>
                   <p>{t('Tap the light to keep praying, or')}</p>
                   <button class="pray-pill pray-amen-btn" onClick={amen}>{t('Amen')}</button>
-                </>
+                </div>
               : phase === 'heard' ? <>
-                  <p class="pray-amen">{t('Amen. He heard you.')}</p>
+                  <p class="pray-amen" role="status">{t('Amen. He heard you.')}</p>
                   {settings.streaks && <PrayStreak />}
                   {/* The verse is the button: the prayer's verses can be added
                       to or taken off, on the page, with Add a verse's picker. */}
@@ -525,11 +532,13 @@ function CirclesCard({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
   useEffect(() => { if (!mod) warmCircles().then(() => setMod(() => circlesMod), () => {}) }, [])
   const [circle, setShown] = useState(at?.circle)
   const [arranging, setArranging] = useState(false)
+  const circleSeq = useRef(0)
   // A circle opens once what it holds is ready (it's kept on this phone, so
   // that's a moment), not as a bare title that then fills in.
   const setCircle = (c?: { id: string; name: string }) => {
+    const seq = ++circleSeq.current
     if (!c || !circlesMod) return setShown(c)
-    Promise.race([circlesMod.warmFeed(c.id).catch(() => {}), new Promise(r => setTimeout(r, 300))]).then(() => setShown(c))
+    Promise.race([circlesMod.warmFeed(c.id).catch(() => {}), new Promise(r => setTimeout(r, 300))]).then(() => { if (seq === circleSeq.current) setShown(c) })
   }
   useEffect(() => setCircle(at?.circle), [at])
   const box = useRef<HTMLDivElement>(null)
@@ -818,8 +827,9 @@ function PrayerList({ list, onChange, onClose, onRead, onPick, back }: {
           the round close button on the prayer closes the choices with the row. */}
       {open === p.id && edit?.id === p.id && edit.what === 'topic' && <form class="pray-edit" onSubmit={e => {
         e.preventDefault()
-        const typed = edit.text.trim(), mine = edit.topics ?? topicsOfPrayer(p)
-        if (!typed) return
+        const raw = edit.text.trim(), mine = edit.topics ?? topicsOfPrayer(p)
+        if (!raw) return
+        const typed = TOPICS.find(k => k === raw || t(k) === raw) ?? raw
         const topics = mine.includes(typed) ? mine : [...mine, typed]
         setEdit({ ...edit, text: '', topics })
         note(p, { topics }, true)

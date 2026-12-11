@@ -44,6 +44,9 @@ describe('share page', () => {
     const res = await ask('KJV/John/3/16-17', 'Mozilla/5.0 (iPhone)')
     expect(res.status).toBe(302)
     expect(res.headers.get('Location')).toBe('https://myquietbible.com/?r=KJV/John/3/16-17')
+    expect(res.headers.get('Vary')).toBe('User-Agent')
+    expect(res.headers.get('Cache-Control')).toBe('private, no-store')
+    expect((await ask('KJV/John/3/16')).headers.get('Vary')).toBe('User-Agent')
     expect((await ask('nonsense', 'Mozilla')).headers.get('Location')).toBe('https://myquietbible.com/')
   })
 

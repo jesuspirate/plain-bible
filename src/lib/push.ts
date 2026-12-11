@@ -104,6 +104,16 @@ export async function turnOff(circle: string) {
   if (!left.length) await sub?.unsubscribe().catch(() => {})
 }
 
+/** This device's notification address as the server keeps it, if it has
+ *  one (so "Sign out other devices" leaves this one's notifications on). */
+export async function pushAddress(): Promise<string | undefined> {
+  try {
+    if (inStoreApp()) { const s = await nativeSub(false); return s ? 'apns:' + s.apns : undefined }
+    const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : undefined
+    return (await reg?.pushManager?.getSubscription())?.endpoint
+  } catch { return undefined }
+}
+
 /** A phone can quietly change its push address; tell the server again
  *  (once a day at most) so notifications keep arriving. */
 export async function refreshPush() {

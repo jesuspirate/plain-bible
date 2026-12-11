@@ -26,6 +26,7 @@ import type { Bible } from './lib/data'
 import { plain } from './lib/text'
 import { chapterUrl, loadTimes, locate, nextTimed, recordingsFor, timesNow, type ChapterTimes, type Recording } from './lib/recordings'
 import { nowPlaying } from './lib/nowplaying'
+import { createSleepTimer, SLEEP_CHOICES, type SleepChoice } from './lib/sleepTimer'
 import { formatRef } from './lib/refs'
 import { go, parseHash, readPath } from './state'
 import { CloseIcon, PauseIcon, PlayIcon } from './icons'
@@ -395,13 +396,19 @@ function say(text: string, lang: string, my: number, then: () => void, spans?: S
   synth.speak(u)
 }
 
+const sleep = createSleepTimer(() => { if (now?.playing) pauseListening() }, emit)
+
 /** On into the next chapter, or the next book; the page follows, if you're
- * reading along. At the end of the Bible: stay, paused on the last verse,
- * until X, and say so by returning false. */
+ * reading along. At the end of the Bible (or when a chapter sleep timer is
+ * set): stay, paused on the last verse, until X, and say so by returning false. */
 function onward(): boolean {
   const n = now
   if (!n) return false
   const chapters = n.bible.books[n.book] ?? []
+  if (sleep.atChapterEnd()) {
+    now = { ...n, verse: (chapters[n.chapter - 1] ?? []).length }
+    pauseListening(); keep = false; return false
+  }
   let book = n.book, chapter = n.chapter + 1
   if (chapter > chapters.length) {
     const after = BOOKS.slice(BOOK_INDEX[n.book] + 1).find(b => n.bible.books[b.id]?.length)
@@ -430,6 +437,8 @@ let player: HTMLAudioElement | undefined
 let held: { rec: Recording; url: string; times?: ChapterTimes; from?: number; tries?: number; ends?: number } | undefined
 let keep = false // paused in the middle of a recording: play goes on from that very moment
 let frame = 0
+let beat = 0
+let alone = 0
 // Where the recording was the last time the highlight followed it, and when.
 let followed = { t: 0, at: 0 }
 const followedNow = (a: HTMLAudioElement) => { followed = { t: a.currentTime, at: performance.now() } }
@@ -438,6 +447,28 @@ const followedNow = (a: HTMLAudioElement) => { followed = { t: a.currentTime, at
 let overrule = false
 // When the reading was last started or moved to a verse.
 let moved = 0
+
+function startBeat(a: HTMLAudioElement) {
+  if (beat) return
+  alone = 0
+  // A steady beat besides: the page's own timers can stop calling (seen on
+  // iPhone), and then the highlight stood still while the voice went on.
+  // And the other way round (11-28, seen on an iPhone after Listen on a
+  // verse): the voice heard, the bar on Play and the highlight standing
+  // still, because the app took itself for paused while the player went on
+  // (it was still starting, muted, when it was told to wait). Two beats of
+  // that in a row and the reading follows the voice again.
+  beat = window.setInterval(() => {
+    if (now?.playing && held && !a.paused) { alone = 0; return track() }
+    alone = now && !now.playing && held?.times && recorded() && !a.paused && !a.muted && !a.ended ? alone + 1 : 0
+    if (alone >= 2) { alone = 0; playsAlone('the voice went on while paused') }
+  }, 400)
+}
+
+function stopBeat() {
+  if (!beat) return
+  clearInterval(beat); beat = 0; alone = 0
+}
 
 function audio(): HTMLAudioElement {
   if (player) return player
@@ -456,19 +487,6 @@ function audio(): HTMLAudioElement {
     playsAlone('the player started again by itself')
   })
   a.addEventListener('error', () => { if (now?.playing && held) lost(run) })
-  // A steady beat besides: the page's own timers can stop calling (seen on
-  // iPhone), and then the highlight stood still while the voice went on.
-  // And the other way round (11-28, seen on an iPhone after Listen on a
-  // verse): the voice heard, the bar on Play and the highlight standing
-  // still, because the app took itself for paused while the player went on
-  // (it was still starting, muted, when it was told to wait). Two beats of
-  // that in a row and the reading follows the voice again.
-  let alone = 0
-  setInterval(() => {
-    if (now?.playing && held && !a.paused) { alone = 0; return track() }
-    alone = now && !now.playing && held?.times && recorded() && !a.paused && !a.muted && !a.ended ? alone + 1 : 0
-    if (alone >= 2) { alone = 0; playsAlone('the voice went on while paused') }
-  }, 400)
   return a
 }
 
@@ -529,7 +547,7 @@ function lost(my: number) {
   }
   retries = 0
   unreachable = true
-  hush(); held = undefined; keep = false; lockButtons(keptVoice())
+  hush(); stopBeat(); held = undefined; keep = false; lockButtons(keptVoice())
   cur = undefined; resumeAt = 0
   if (typeof navigator !== 'undefined' && navigator.onLine === false) listenNote(t('No connection: the phone’s own voice'))
   counted(silentNow() || !synth ? 'silent' : 'voice')
@@ -564,6 +582,7 @@ function hear(my: number, flow = false) {
   const url = chapterUrl(rec, n.book, n.chapter)
   if (!url) return lost(my)
   const a = audio()
+  startBeat(a)
   // Paused a moment ago, nothing changed: go on from that very moment.
   // A player that failed (the connection went) can't just go on: it loads again.
   const broken = !!a.error
@@ -667,6 +686,9 @@ function jump(verse: number): number {
 
 /** The recording moved on: which verse and word it's at, shown on the page. */
 function track() {
+  // The sleep timer's time came while the screen was off (the page's own
+  // timers can sleep then, the recording's ticks go on).
+  if (now?.playing && sleep.check()) return
   const n = now, a = player, h = held
   if (!n?.playing || !a || !h?.times) return
   // The voice has plainly gone on for a while (seconds of it) without the
@@ -744,6 +766,7 @@ function chapterDone() {
  * phone stopped the sound while the app was away), the bar says so too:
  * paused, where it was, so one tap on play carries on. */
 function heardOnReturn() {
+  if (sleep.check()) return
   const a = player
   if (!now?.playing || !held || !a || !recorded()) return
   const t0 = a.currentTime
@@ -761,6 +784,8 @@ function heardOnReturn() {
 function next(my: number) {
   const n = now
   if (!n || my !== run) return
+  // The phone's own voice, verse by verse: the sleep timer is checked here too.
+  if (sleep.check()) return
   // Listen: the verses picked, and that's all; any left out in between are skipped.
   if (n.only) {
     const v = n.only.find(x => x >= n.verse)
@@ -789,6 +814,7 @@ function next(my: number) {
 
 function begin() {
   if (!now) return
+  sleep.check()
   const my = ++run
   now = { ...now, playing: true, trouble: undefined }
   retries = 0
@@ -796,7 +822,7 @@ function begin() {
   const rec = recorded()
   counted(rec ? rec.id : silentNow() || !synth ? 'silent' : 'voice')
   if (rec) { synth?.cancel(); emit(); return hear(my) }
-  hush(); held = undefined
+  hush(); stopBeat(); held = undefined
   // The phone's voice: in the iPhone app and on Android it goes on with the
   // screen locked, so the lock screen's (and the car's) play and pause work it too.
   lockButtons(keptVoice())
@@ -899,8 +925,9 @@ export function followPage(spot: Spot, bible: Bible) {
 
 export function stopListening() {
   run++
+  sleep.clear()
   synth?.cancel()
-  hush(); held = undefined; keep = false; lockButtons(false)
+  hush(); stopBeat(); held = undefined; keep = false; lockButtons(false)
   now = undefined; cur = undefined; lit = undefined
   clearWord()
   emit()
@@ -972,6 +999,8 @@ export function ListenPlayer({ floating = false }: { floating?: boolean }) {
     if (rec) { if (player) player.playbackRate = to } else if (n.playing && !silentNow()) begin()
   }
   const silent = silentNow()
+  const sl = sleep.status()
+  const sleepBadge = sl.active ? ` · ${sl.choice === 'chapter' ? t('End of chapter') : t('{n} min', { n: sl.remainingMin! })}` : ''
   // Picked in the voice sheet, inside the tap, so an iPhone lets the voice start.
   const pick = (quiet: boolean) => {
     setVoices(false)
@@ -980,20 +1009,24 @@ export function ListenPlayer({ floating = false }: { floating?: boolean }) {
     redraw(x => x + 1)
     if (n.playing) { if (!quiet) resumeAt = 0; begin() }
   }
+  const pickSleep = (c: SleepChoice) => {
+    sleep.set(c)
+    redraw(x => x + 1)
+  }
   return (
     <>
       <div class={'listen' + (floating ? ' listen-float' : '')} role="region" aria-label={t('Reading aloud')}>
         <button class="listen-play" onClick={() => n.playing ? pauseListening() : begin()} aria-label={n.playing ? t('Pause') : t('Play')}>
           {n.playing ? <PauseIcon size={24} /> : <PlayIcon size={24} />}
         </button>
-        <button class="listen-what" onClick={() => setVoices(true)} aria-label={t('Choose the voice')}>
+        <button class="listen-what" onClick={() => setVoices(true)} title={t('Choose the voice')}>
           <strong>{bookTitle(n.book, n.lang)} {n.chapter}:{n.verse}</strong>
-          <span class={n.trouble || tip || noteText ? 'listen-trouble' : 'muted'}>{noteText ? '✓ ' + noteText : n.trouble ?? (tip ? t('Flip the side switch off Silent to hear') : silent ? t('No voice') : rec ? (rec.credit ? <><img class="listen-logo" src={rec.credit.logo} alt="" />{rec.credit.short}</> : rec.name) : t('Phone’s own voice'))}{noteText ? '' : ' ▾'}</span>
+          <span class={n.trouble || tip || noteText ? 'listen-trouble' : 'muted'} aria-live={n.trouble || noteText ? 'polite' : undefined}>{noteText ? '✓ ' + noteText : n.trouble ?? (tip ? t('Flip the side switch off Silent to hear') : silent ? t('No voice') : rec ? (rec.credit ? <><img class="listen-logo" src={rec.credit.logo} alt="" />{rec.credit.short}</> : rec.name) : t('Phone’s own voice'))}{noteText || n.trouble || tip ? '' : sleepBadge}{noteText ? '' : ' ▾'}</span>
         </button>
         <button class="listen-rate" onClick={cycle} aria-label={t('Speed {rate} times. Change', { rate: r })}>{r.toLocaleString(locale())}×</button>
         <button class="close-btn listen-stop" onClick={stopListening} aria-label={t('Stop reading aloud')}><CloseIcon size={24} /></button>
       </div>
-      {voices && <VoiceSheet version={n.version} lang={n.lang} silent={silent} onClose={() => setVoices(false)} onPick={pick} />}
+      {voices && <VoiceSheet version={n.version} lang={n.lang} silent={silent} sleepChoice={sl.choice} onClose={() => setVoices(false)} onPick={pick} onSleep={pickSleep} />}
     </>
   )
 }
@@ -1030,16 +1063,21 @@ const androidHelp = () => (
 
 /** Who reads: for a Bible with a recorded reading, its narrators; for any
  * other, the phone's own voice. And always, no voice at all. */
-function VoiceSheet({ version, lang, silent, onClose, onPick }: { version: string; lang: string; silent: boolean; onClose: () => void; onPick: (silent: boolean) => void }) {
+function VoiceSheet({ version, lang, silent, sleepChoice, onClose, onPick, onSleep }: {
+  version: string; lang: string; silent: boolean; sleepChoice: SleepChoice
+  onClose: () => void; onPick: (silent: boolean) => void; onSleep: (c: SleepChoice) => void
+}) {
   const code = lang.split('-')[0]
   const readers = recordingsFor(version)
   const reader = recordingFor(version)
+  useEffect(() => () => { synth?.cancel() }, [])
   const sample = () => {
     pauseListening()
     const u = new SpeechSynthesisUtterance(SAMPLE[code] ?? SAMPLE.en)
     u.lang = speechTag(lang); u.rate = rate()
     synth?.speak(u)
   }
+  const sleepLabel = (c: SleepChoice) => c === 'off' ? t('Off') : c === 'chapter' ? t('End of chapter') : t('{n} min', { n: c })
   return (
     <Sheet title={t('Voice')} onClose={onClose}>
       {readers.length > 0
@@ -1051,7 +1089,7 @@ function VoiceSheet({ version, lang, silent, onClose, onPick }: { version: strin
       <div class="voice-list">
         {readers.map(r => (
           <div class={'voice-row' + (!silent && r === reader ? ' on' : '')}>
-            <button class="voice-pick" onClick={() => { put(REC_KEY + version, r.id); onPick(false) }}>
+            <button class="voice-pick" aria-pressed={!silent && r === reader} onClick={() => { put(REC_KEY + version, r.id); onPick(false) }}>
               <strong>{r.name}</strong>
               <span class="muted small">{t('A recorded reading')}</span>
             </button>
@@ -1059,7 +1097,7 @@ function VoiceSheet({ version, lang, silent, onClose, onPick }: { version: strin
         ))}
         {!readers.length && canListen && (
           <div class={'voice-row' + (!silent ? ' on' : '')}>
-            <button class="voice-pick" onClick={() => onPick(false)}>
+            <button class="voice-pick" aria-pressed={!silent} onClick={() => onPick(false)}>
               <strong>{t('Phone’s own voice')}</strong>
               <span class="muted small">{t('The voice picked in your phone’s settings')}</span>
             </button>
@@ -1067,10 +1105,20 @@ function VoiceSheet({ version, lang, silent, onClose, onPick }: { version: strin
           </div>
         )}
         <div class={'voice-row' + (silent ? ' on' : '')}>
-          <button class="voice-pick" onClick={() => onPick(true)}>
+          <button class="voice-pick" aria-pressed={silent} onClick={() => onPick(true)}>
             <strong>{t('No voice')}</strong>
             <span class="muted small">{t('Just the highlight, moving through the words at your speed')}</span>
           </button>
+        </div>
+      </div>
+      <div class="sleep-block">
+        <p class="muted small sleep-label">{t('Sleep timer')}</p>
+        <div class="seg sleep-seg" role="group" aria-label={t('Sleep timer')}>
+          {SLEEP_CHOICES.map(c => (
+            <button key={String(c)} class={sleepChoice === c ? 'on' : ''} aria-pressed={sleepChoice === c} onClick={() => onSleep(c)}>
+              {sleepLabel(c)}
+            </button>
+          ))}
         </div>
       </div>
       {readers.some(r => !r.credit) && <p class="muted small">{t('The recordings come from openbible.com, the home of the Berean Bible.')}</p>}

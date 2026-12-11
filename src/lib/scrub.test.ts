@@ -15,6 +15,7 @@ describe('scrub', () => {
     const e = `SecurityError: A history state object with URL 'https://myquietbible.com/#/join?d=${ID22}&k=${KEY43}' cannot be created`
     expect(scrub(e)).toBe("SecurityError: A history state object with URL 'https://myquietbible.com/#/join?d=…&k=…' cannot be created")
     expect(scrub('Load failed https://sync.example/x?token=abc#frag')).toBe('Load failed https://sync.example/x?…#…')
+    expect(scrub(`Failed PUT https://sync.example/move/${ID22}/0`)).toBe('Failed PUT https://sync.example/move/…/0')
     expect(scrub('Failed to fetch https://myquietbible.com/assets/index-B3k.js')).toBe('Failed to fetch https://myquietbible.com/assets/index-B3k.js')
   })
   it('hides a long key on its own, but not plain words or sizes', () => {

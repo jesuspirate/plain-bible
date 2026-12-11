@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -103,7 +103,7 @@ jobs:
           cat > dist/.well-known/apple-app-site-association <<JSON
           {"webcredentials":{"apps":["$APP_ID"]},
            "applinks":{"details":[{"appIDs":["$APP_ID"],"components":[
-             {"/":"/support/*","exclude":true},{"/":"/welcome/*","exclude":true},{"/":"/stats/*","exclude":true},{"/":"/privacy.html","exclude":true},{"/":"/*"}]}]}}
+             {"/":"/support","exclude":true},{"/":"/support/*","exclude":true},{"/":"/welcome","exclude":true},{"/":"/welcome/*","exclude":true},{"/":"/stats","exclude":true},{"/":"/stats/*","exclude":true},{"/":"/privacy.html","exclude":true},{"/":"/*"}]}]}}
           JSON
           python3 -m json.tool dist/.well-known/apple-app-site-association
       # Links the Play Store app to this site (android/README.md).
@@ -123,7 +123,7 @@ jobs:
       # share.myquietbible.com: the verse page Facebook reads (worker/src/share.ts).
       # Never blocks the main site.
       - name: Deploy share address
-        if: github.event_name != 'pull_request' && env.HAS_SYNC_SECRETS == 'true'
+        if: github.event_name != 'pull_request' && env.HAS_SYNC_SECRETS == 'true' && env.VITE_SYNC_URL != ''
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -157,7 +157,9 @@ jobs:
       name: test-site
       url: ${{ needs.build.outputs.test_site }}
     steps:
-      - run: echo "Test site ${{ needs.build.outputs.test_site }}"
+      - env:
+          TEST_SITE_URL: ${{ needs.build.outputs.test_site }}
+        run: echo "Test site $TEST_SITE_URL"
 
   deploy:
     if: github.event_name != 'pull_request'
