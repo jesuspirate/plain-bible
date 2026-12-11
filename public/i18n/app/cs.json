@@ -1599,5 +1599,8 @@
 "A gentle reminder to pray": "Jemná připomínka k modlitbě",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Jen po dvou dnech bez modlitby, jednou, v hodinu tvé poslední modlitby. Telefon si ji nastaví sám; nic se nikam neposílá.",
 "Pray for me": "Modlete se za mě",
-"{name} needs your prayer": "{name} potřebuje tvou modlitbu"
+"{name} needs your prayer": "{name} potřebuje tvou modlitbu",
+"Prayed for you": "Modlili se za tebe",
+"Sent to {name}": "Odesláno: {name}",
+"Send my prayer to {name}": "Poslat mou modlitbu: {name}"
 }

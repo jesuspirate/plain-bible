@@ -1599,5 +1599,8 @@
 "A gentle reminder to pray": "Лагідне нагадування про молитву",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Лише після двох днів без молитви, один раз, о годині вашої останньої молитви. Телефон ставить його сам; нічого нікуди не надсилається.",
 "Pray for me": "Помоліться за мене",
-"{name} needs your prayer": "{name} потребує вашої молитви"
+"{name} needs your prayer": "{name} потребує вашої молитви",
+"Prayed for you": "Молилися за вас",
+"Sent to {name}": "Надіслано: {name}",
+"Send my prayer to {name}": "Надіслати мою молитву: {name}"
 }

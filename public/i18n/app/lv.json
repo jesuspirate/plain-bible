@@ -1575,5 +1575,8 @@
 "A gentle reminder to pray": "Maigs atgādinājums lūgt",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Tikai pēc divām dienām bez lūgšanas, vienreiz, tavas pēdējās lūgšanas stundā. Tālrunis to iestata pats; nekas netiek nekur sūtīts.",
 "Pray for me": "Lūdziet par mani",
-"{name} needs your prayer": "{name} vajag tavu lūgšanu"
+"{name} needs your prayer": "{name} vajag tavu lūgšanu",
+"Prayed for you": "Lūdza par tevi",
+"Sent to {name}": "Nosūtīts: {name}",
+"Send my prayer to {name}": "Sūtīt manu lūgšanu: {name}"
 }

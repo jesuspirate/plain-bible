@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "প্ৰাৰ্থনাৰ এটা কোমল সোঁৱৰণী",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "কেৱল দুদিন প্ৰাৰ্থনা নকৰাৰ পিছত, এবাৰ, আপুনি শেষবাৰ প্ৰাৰ্থনা কৰা সময়ত। আপোনাৰ ফোনে নিজেই ইয়াক ছেট কৰে; ক’লৈকো একো পঠোৱা নহয়।",
 "Pray for me": "মোৰ বাবে প্ৰাৰ্থনা কৰক",
-"{name} needs your prayer": "{name}ক আপোনাৰ প্ৰাৰ্থনাৰ প্ৰয়োজন"
+"{name} needs your prayer": "{name}ক আপোনাৰ প্ৰাৰ্থনাৰ প্ৰয়োজন",
+"Prayed for you": "আপোনাৰ বাবে প্ৰাৰ্থনা কৰা হ’ল",
+"Sent to {name}": "{name}লৈ পঠোৱা হ’ল",
+"Send my prayer to {name}": "মোৰ প্ৰাৰ্থনা {name}লৈ পঠাওক"
 }

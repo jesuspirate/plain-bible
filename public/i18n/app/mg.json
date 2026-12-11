@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Fampahatsiahivana malefaka hivavaka",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Aorian’ny roa andro tsy nivavahana ihany, indray mandeha, amin’ny ora nivavahanao farany. Ny findainao no mametraka azy; tsy misy alefa na aiza na aiza.",
 "Pray for me": "Mivavaha ho ahy",
-"{name} needs your prayer": "Mila ny vavakao i {name}"
+"{name} needs your prayer": "Mila ny vavakao i {name}",
+"Prayed for you": "Novavahana ianao",
+"Sent to {name}": "Lasa tany amin’i {name}",
+"Send my prayer to {name}": "Alefaso any amin’i {name} ny vavako"
 }

@@ -1575,5 +1575,8 @@
 "A gentle reminder to pray": "Благ подсетник на молитву",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Само после два дана без молитве, једном, у сат твоје последње молитве. Телефон га сам подешава; ништа се никуда не шаље.",
 "Pray for me": "Молите се за мене",
-"{name} needs your prayer": "{name} треба твоју молитву"
+"{name} needs your prayer": "{name} треба твоју молитву",
+"Prayed for you": "Молили су се за тебе",
+"Sent to {name}": "Послато: {name}",
+"Send my prayer to {name}": "Пошаљи своју молитву: {name}"
 }

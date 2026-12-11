@@ -1482,5 +1482,8 @@
 "A gentle reminder to pray": "Μια απαλή υπενθύμιση για προσευχή",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Μόνο μετά από δύο μέρες χωρίς προσευχή, μία φορά, την ώρα της τελευταίας σου προσευχής. Το τηλέφωνο τη ρυθμίζει μόνο του· τίποτα δεν στέλνεται πουθενά.",
 "Pray for me": "Προσευχηθείτε για μένα",
-"{name} needs your prayer": "Ο/Η {name} χρειάζεται την προσευχή σου"
+"{name} needs your prayer": "Ο/Η {name} χρειάζεται την προσευχή σου",
+"Prayed for you": "Προσευχήθηκαν για σένα",
+"Sent to {name}": "Στάλθηκε σε: {name}",
+"Send my prayer to {name}": "Στείλε την προσευχή μου σε: {name}"
 }

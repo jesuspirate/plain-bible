@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Usa ka malumo nga pahinumdom sa pag-ampo",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Human lang sa duha ka adlaw nga walay pag-ampo, kausa, sa oras sa imong kataposang pag-ampo. Ang imong telepono mismo ang magbutang niini; walay ipadala bisan asa.",
 "Pray for me": "Ampoi ko",
-"{name} needs your prayer": "Nagkinahanglan si {name} sa imong pag-ampo"
+"{name} needs your prayer": "Nagkinahanglan si {name} sa imong pag-ampo",
+"Prayed for you": "Giampoan ka",
+"Sent to {name}": "Napadala kang {name}",
+"Send my prayer to {name}": "Ipadala ang akong pag-ampo kang {name}"
 }

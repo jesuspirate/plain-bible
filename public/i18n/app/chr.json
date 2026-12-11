@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "ᎤᏓᏅᏘ ᎠᏅᏓᏗᏍᏗ ᎠᏓᏙᎵᏍᏗᏱ",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "ᏔᎵ ᏧᏒᎯᏛ ᎠᏓᏙᎵᏍᏗ ᏂᎨᏒᎾ ᎣᏂ, ᏌᏉ, ᎾᎯᏳ ᎤᎵᏍᏆᎸᏗ ᏣᏓᏙᎵᏍᏔᏅ. ᏣᏬᏂᏍᏗ ᎤᏩᏒ ᎤᏬᏢᎯ; ᎥᏝ ᎪᎱᏍᏗ ᏗᎦᏅᏍᏗ ᏱᎩ.",
 "Pray for me": "ᏍᎩᏯᏓᏙᎵᏍᏓᏏ",
-"{name} needs your prayer": "{name} ᎤᏚᎵᎭ ᏣᏓᏙᎵᏍᏗᏍᎬᎢ"
+"{name} needs your prayer": "{name} ᎤᏚᎵᎭ ᏣᏓᏙᎵᏍᏗᏍᎬᎢ",
+"Prayed for you": "ᏣᏓᏙᎵᏍᏓᏁᎸ",
+"Sent to {name}": "ᎦᏅᏒ {name}",
+"Send my prayer to {name}": "ᏫᏅᏍᏓ ᎠᏆᏓᏙᎵᏍᏗ {name}"
 }

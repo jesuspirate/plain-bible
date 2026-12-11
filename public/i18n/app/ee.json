@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Ŋkuɖodzinya bɔbɔe be nàdo gbe ɖa",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Ŋkeke eve si me mèdo gbe ɖa o megbe ko, zi ɖeka, le gaƒoƒo si nèdo gbe ɖa mamlɛtɔ. Wò fon ŋutɔ ɖoe ɖi; womeɖoa naneke ɖe afiaɖeke o.",
 "Pray for me": "Mido gbe ɖa ɖe tanye",
-"{name} needs your prayer": "{name} hiã wò gbedodoɖa"
+"{name} needs your prayer": "{name} hiã wò gbedodoɖa",
+"Prayed for you": "Wodo gbe ɖa ɖe tawò",
+"Sent to {name}": "Wodɔe na {name}",
+"Send my prayer to {name}": "Ðo nye gbedodoɖa ɖe {name}"
 }

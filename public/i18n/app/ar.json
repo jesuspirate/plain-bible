@@ -1640,5 +1640,8 @@
 "A gentle reminder to pray": "تذكير لطيف بالصلاة",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "فقط بعد يومين بلا صلاة، مرة واحدة، في ساعة آخر صلاة لك. هاتفك يضبطه بنفسه؛ لا يُرسل أي شيء إلى أي مكان.",
 "Pray for me": "صلّوا من أجلي",
-"{name} needs your prayer": "{name} يحتاج إلى صلاتك"
+"{name} needs your prayer": "{name} يحتاج إلى صلاتك",
+"Prayed for you": "صُلّي من أجلك",
+"Sent to {name}": "أُرسلت إلى {name}",
+"Send my prayer to {name}": "أرسل صلاتي إلى {name}"
 }

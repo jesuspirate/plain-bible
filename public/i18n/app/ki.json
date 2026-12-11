@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Kĩririkania kĩhoreru gĩa kũhooya",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Thutha wa mĩthenya ĩĩrĩ ũtekũhooya tu, rĩmwe, ithaa rĩrĩa wahooyire rĩa kũrigĩrĩria. Thimũ yaku nĩyo ĩkĩhaaragĩria; gũtirĩ kĩndũ gĩtũmagwo kũndũ kũrĩ guothe.",
 "Pray for me": "Nhoyagĩrai",
-"{name} needs your prayer": "{name} nĩ abataire mahooya maku"
+"{name} needs your prayer": "{name} nĩ abataire mahooya maku",
+"Prayed for you": "Nĩ wahooyagĩrwo",
+"Sent to {name}": "Nĩ gĩtũmĩirwo {name}",
+"Send my prayer to {name}": "Tũma ihooya rĩakwa kũrĩ {name}"
 }

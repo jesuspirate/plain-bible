@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Chiyeuchidzo chinyoro chekunamata",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Chete mushure memazuva maviri usina kunamata, kamwe, paawa yawakapedzisira kunamata. Foni yako inozviisa yega; hapana chinotumirwa kupi zvako.",
 "Pray for me": "Ndinamatirei",
-"{name} needs your prayer": "{name} anoda munamato wako"
+"{name} needs your prayer": "{name} anoda munamato wako",
+"Prayed for you": "Wanamatirwa",
+"Sent to {name}": "Yatumirwa {name}",
+"Send my prayer to {name}": "Tumira {name} munamato wangu"
 }

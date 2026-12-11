@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Kgopotšo ye boleta ya go rapela",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Fela ka morago ga matšatši a mabedi o sa rapele, gatee, ka iri yeo o rapetšego la mafelelo. Mogala wa gago o e bea ka bowona; ga go selo seo se romelwago kae le kae.",
 "Pray for me": "Nthapeleleng",
-"{name} needs your prayer": "{name} o hloka thapelo ya gago"
+"{name} needs your prayer": "{name} o hloka thapelo ya gago",
+"Prayed for you": "O rapeletšwe",
+"Sent to {name}": "E rometšwe go {name}",
+"Send my prayer to {name}": "Romela thapelo ya ka go {name}"
 }

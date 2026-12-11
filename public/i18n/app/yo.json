@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Ìrántí jẹ́jẹ́ láti gbàdúrà",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Lẹ́yìn ọjọ́ méjì láìsí àdúrà nìkan, lẹ́ẹ̀kan, ní wákàtí tí o gbàdúrà kẹ́yìn. Fóònù rẹ ló ń ṣètò rẹ̀ fúnra rẹ̀; a kò fi nǹkan kan ránṣẹ́ síbikíbi.",
 "Pray for me": "Ẹ gbàdúrà fún mi",
-"{name} needs your prayer": "{name} nílò àdúrà rẹ"
+"{name} needs your prayer": "{name} nílò àdúrà rẹ",
+"Prayed for you": "A ti gbàdúrà fún ọ",
+"Sent to {name}": "A ti fi ránṣẹ́ sí {name}",
+"Send my prayer to {name}": "Fi àdúrà mi ránṣẹ́ sí {name}"
 }

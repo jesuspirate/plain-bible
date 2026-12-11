@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Tunatarwa mai laushi don yin addu’a",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Sai bayan kwana biyu ba addu’a, sau ɗaya, a lokacin addu’arka ta ƙarshe. Wayarka ce ke saita ta da kanta; ba a aika komai ko’ina.",
 "Pray for me": "Ku yi mini addu’a",
-"{name} needs your prayer": "{name} yana bukatar addu’arka"
+"{name} needs your prayer": "{name} yana bukatar addu’arka",
+"Prayed for you": "An yi maka addu’a",
+"Sent to {name}": "An aika wa {name}",
+"Send my prayer to {name}": "Aika addu’ata ga {name}"
 }

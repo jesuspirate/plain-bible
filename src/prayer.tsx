@@ -330,7 +330,7 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
       forRef.current = undefined
       setAskDone(true)
       const own = ask.own
-      setPrayedNow(ask.item)
+      setPrayedNow(ask.item, id)
       import('./lib/circles').then(m => own
         ? m.react(ask.circle, ask.item, own.me, own.e as never, false, { a: own.a, p: Date.now() })
         : m.amen(ask.circle, ask.item, true))

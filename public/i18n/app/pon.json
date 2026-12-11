@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Kataman ehu me kadek pwehn kapakap",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Ihte mwurin rahn riau me sohte kapakap, pak ehu, ni awa me ke kapakap keieu mwuri. Omw dellepwohn kin kapwaiada pein; sohte mehkot kin kohla wasa.",
 "Pray for me": "Kapakapkin ie",
-"{name} needs your prayer": "{name} anahne omw kapakap"
+"{name} needs your prayer": "{name} anahne omw kapakap",
+"Prayed for you": "Kapakapkinuhkda",
+"Sent to {name}": "Kadaridaridahr ong {name}",
+"Send my prayer to {name}": "Kadarala ai kapakap ong {name}"
 }

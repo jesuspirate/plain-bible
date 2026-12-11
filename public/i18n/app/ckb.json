@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "بیرخستنەوەیەکی نەرم بۆ نوێژ",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "تەنها دوای دوو ڕۆژ بێ نوێژ، یەک جار، لە کاتژمێری دوایین نوێژت. مۆبایلەکەت خۆی دایدەنێت؛ هیچ شتێک بۆ هیچ شوێنێک نانێردرێت.",
 "Pray for me": "نوێژم بۆ بکەن",
-"{name} needs your prayer": "{name} پێویستی بە نوێژی تۆیە"
+"{name} needs your prayer": "{name} پێویستی بە نوێژی تۆیە",
+"Prayed for you": "نوێژت بۆ کرا",
+"Sent to {name}": "بۆ {name} نێردرا",
+"Send my prayer to {name}": "نوێژەکەم بۆ {name} بنێرە"
 }

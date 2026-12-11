@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "기도를 위한 부드러운 알림",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "기도하지 않은 날이 이틀 지난 뒤에만, 한 번, 마지막으로 기도한 시각에 알려요. 휴대폰이 스스로 설정하며 어디로도 보내지 않아요.",
 "Pray for me": "저를 위해 기도해 주세요",
-"{name} needs your prayer": "{name}님에게 당신의 기도가 필요해요"
+"{name} needs your prayer": "{name}님에게 당신의 기도가 필요해요",
+"Prayed for you": "당신을 위해 기도했어요",
+"Sent to {name}": "{name}님에게 보냈어요",
+"Send my prayer to {name}": "내 기도를 {name}님에게 보내기"
 }

@@ -1314,5 +1314,8 @@
 "A gentle reminder to pray": "Un suave recordatorio para orar",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Solo tras dos días sin orar, una vez, a la hora en que oraste por última vez. Tu teléfono lo programa solo; no se envía nada a ningún lugar.",
 "Pray for me": "Oren por mí",
-"{name} needs your prayer": "{name} necesita tu oración"
+"{name} needs your prayer": "{name} necesita tu oración",
+"Prayed for you": "Oraron por ti",
+"Sent to {name}": "Enviado a {name}",
+"Send my prayer to {name}": "Enviar mi oración a {name}"
 }

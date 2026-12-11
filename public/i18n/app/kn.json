@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "ಪ್ರಾರ್ಥಿಸಲು ಒಂದು ಮೃದು ಜ್ಞಾಪನೆ",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "ಪ್ರಾರ್ಥನೆಯಿಲ್ಲದ ಎರಡು ದಿನಗಳ ನಂತರ ಮಾತ್ರ, ಒಮ್ಮೆ, ನೀವು ಕೊನೆಯದಾಗಿ ಪ್ರಾರ್ಥಿಸಿದ ಸಮಯಕ್ಕೆ. ನಿಮ್ಮ ಫೋನ್ ಅದನ್ನು ತಾನೇ ಹೊಂದಿಸುತ್ತದೆ; ಎಲ್ಲಿಗೂ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
 "Pray for me": "ನನಗಾಗಿ ಪ್ರಾರ್ಥಿಸಿ",
-"{name} needs your prayer": "{name} ಅವರಿಗೆ ನಿಮ್ಮ ಪ್ರಾರ್ಥನೆ ಬೇಕು"
+"{name} needs your prayer": "{name} ಅವರಿಗೆ ನಿಮ್ಮ ಪ್ರಾರ್ಥನೆ ಬೇಕು",
+"Prayed for you": "ನಿಮಗಾಗಿ ಪ್ರಾರ್ಥಿಸಿದರು",
+"Sent to {name}": "{name} ಅವರಿಗೆ ಕಳುಹಿಸಲಾಗಿದೆ",
+"Send my prayer to {name}": "ನನ್ನ ಪ್ರಾರ್ಥನೆಯನ್ನು {name} ಅವರಿಗೆ ಕಳುಹಿಸಿ"
 }

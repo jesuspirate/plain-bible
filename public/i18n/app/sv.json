@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "En mild påminnelse om att be",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Bara efter två dagar utan bön, en gång, vid den tid du senast bad. Telefonen ställer in den själv; inget skickas någonstans.",
 "Pray for me": "Be för mig",
-"{name} needs your prayer": "{name} behöver din bön"
+"{name} needs your prayer": "{name} behöver din bön",
+"Prayed for you": "Bett för dig",
+"Sent to {name}": "Skickat till {name}",
+"Send my prayer to {name}": "Skicka min bön till {name}"
 }

@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "ஜெபிக்க ஒரு மென்மையான நினைவூட்டல்",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "ஜெபம் இல்லாத இரண்டு நாட்களுக்குப் பிறகு மட்டும், ஒருமுறை, நீங்கள் கடைசியாக ஜெபித்த நேரத்தில். உங்கள் தொலைபேசியே இதை அமைக்கும்; எங்கும் எதுவும் அனுப்பப்படாது.",
 "Pray for me": "எனக்காக ஜெபியுங்கள்",
-"{name} needs your prayer": "{name}க்கு உங்கள் ஜெபம் தேவை"
+"{name} needs your prayer": "{name}க்கு உங்கள் ஜெபம் தேவை",
+"Prayed for you": "உங்களுக்காக ஜெபித்தார்கள்",
+"Sent to {name}": "{name}க்கு அனுப்பப்பட்டது",
+"Send my prayer to {name}": "என் ஜெபத்தை {name}க்கு அனுப்பு"
 }

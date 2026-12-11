@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Lời nhắc nhẹ nhàng để cầu nguyện",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Chỉ sau hai ngày không cầu nguyện, một lần, vào giờ bạn cầu nguyện lần cuối. Điện thoại tự đặt; không gửi gì đi đâu cả.",
 "Pray for me": "Hãy cầu nguyện cho tôi",
-"{name} needs your prayer": "{name} cần lời cầu nguyện của bạn"
+"{name} needs your prayer": "{name} cần lời cầu nguyện của bạn",
+"Prayed for you": "Đã cầu nguyện cho bạn",
+"Sent to {name}": "Đã gửi cho {name}",
+"Send my prayer to {name}": "Gửi lời cầu nguyện của tôi cho {name}"
 }

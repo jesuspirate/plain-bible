@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Kikumbusho cha upole cha kuomba",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Baada tu ya siku mbili bila maombi, mara moja, saa ulipoomba mara ya mwisho. Simu yako huiweka yenyewe; hakuna kinachotumwa popote.",
 "Pray for me": "Niombeeni",
-"{name} needs your prayer": "{name} anahitaji maombi yako"
+"{name} needs your prayer": "{name} anahitaji maombi yako",
+"Prayed for you": "Umeombewa",
+"Sent to {name}": "Imetumwa kwa {name}",
+"Send my prayer to {name}": "Tuma maombi yangu kwa {name}"
 }

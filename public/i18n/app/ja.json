@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "祈りのやさしいリマインダー",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "祈らない日が2日続いたときだけ、1回、最後に祈った時刻にお知らせします。電話が自分で設定し、どこにも何も送られません。",
 "Pray for me": "私のために祈って",
-"{name} needs your prayer": "{name}さんにはあなたの祈りが必要です"
+"{name} needs your prayer": "{name}さんにはあなたの祈りが必要です",
+"Prayed for you": "あなたのために祈りました",
+"Sent to {name}": "{name}さんに送りました",
+"Send my prayer to {name}": "私の祈りを{name}さんに送る"
 }

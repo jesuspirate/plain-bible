@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "温和的祷告提醒",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "只在两天没有祷告后提醒一次，时间是你上次祷告的钟点。由手机自己设定，不会发送到任何地方。",
 "Pray for me": "为我祷告",
-"{name} needs your prayer": "{name} 需要你的祷告"
+"{name} needs your prayer": "{name} 需要你的祷告",
+"Prayed for you": "有人为你祷告了",
+"Sent to {name}": "已发送给 {name}",
+"Send my prayer to {name}": "把我的祷告发给 {name}"
 }

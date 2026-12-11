@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "یادآوری آرام برای دعا",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "فقط پس از دو روز بدون دعا، یک بار، در ساعتی که آخرین بار دعا کردی. گوشی‌ات خودش آن را تنظیم می‌کند؛ هیچ چیز به هیچ جا فرستاده نمی‌شود.",
 "Pray for me": "برایم دعا کنید",
-"{name} needs your prayer": "{name} به دعای تو نیاز دارد"
+"{name} needs your prayer": "{name} به دعای تو نیاز دارد",
+"Prayed for you": "برایت دعا شد",
+"Sent to {name}": "برای {name} فرستاده شد",
+"Send my prayer to {name}": "دعایم را برای {name} بفرست"
 }

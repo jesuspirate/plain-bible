@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Yon ti rapèl dous pou priye",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Sèlman apre de jou san lapriyè, yon fwa, nan lè ou te priye dènye fwa a. Telefòn ou mete l poukont li; anyen pa voye okenn kote.",
 "Pray for me": "Priye pou mwen",
-"{name} needs your prayer": "{name} bezwen lapriyè ou"
+"{name} needs your prayer": "{name} bezwen lapriyè ou",
+"Prayed for you": "Yo priye pou ou",
+"Sent to {name}": "Voye bay {name}",
+"Send my prayer to {name}": "Voye lapriyè mwen bay {name}"
 }

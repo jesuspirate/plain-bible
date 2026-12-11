@@ -1599,5 +1599,8 @@
 "A gentle reminder to pray": "Łagodne przypomnienie o modlitwie",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Tylko po dwóch dniach bez modlitwy, raz, o godzinie twojej ostatniej modlitwy. Telefon ustawia je sam; nic nie jest nigdzie wysyłane.",
 "Pray for me": "Módlcie się za mnie",
-"{name} needs your prayer": "{name} potrzebuje twojej modlitwy"
+"{name} needs your prayer": "{name} potrzebuje twojej modlitwy",
+"Prayed for you": "Modlono się za ciebie",
+"Sent to {name}": "Wysłano do: {name}",
+"Send my prayer to {name}": "Wyślij moją modlitwę do: {name}"
 }

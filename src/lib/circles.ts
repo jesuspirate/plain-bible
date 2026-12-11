@@ -39,7 +39,7 @@ export type Shared =
   /** a note of yours: `note` is the note itself, `text` the verses it's on */
   | { k: 'note'; verse: PrayerVerse; version: string; text: string; size?: number; note: string }
   /** `prayed`: when it was prayed, which can be long before it was shared */
-  | { k: 'prayer'; ms: number; parts: { ms: number; type: string; size: number }[]; verse?: PrayerVerse; verses?: PrayerVerse[]; note?: string; prayed?: number; edited?: number }
+  | { k: 'prayer'; ms: number; parts: { ms: number; type: string; size: number }[]; verse?: PrayerVerse; verses?: PrayerVerse[]; note?: string; prayed?: number; edited?: number; re?: string }
   /** a prayer request, in a few words, for the whole circle to pray for.
    *  Each one who prays taps 🙏 (`amens`); nobody marks it answered.
    *  `again`: asked once more, after everyone had prayed. */
@@ -455,7 +455,9 @@ export function cleanShared(v: unknown): Shared | undefined {
     if (!parts.length) return
     const prayed = Number.isFinite(x.prayed) && (x.prayed as number) > 0 ? x.prayed as number : undefined
     const verses = cleanVerses(x.verses)
-    return { k: 'prayer', ms: Number(x.ms) || 0, parts, verse: cleanVerse(x.verse), ...(verses.length > 1 ? { verses } : {}), note, ...(prayed ? { prayed } : {}), ...edited }
+    // `re`: prayed for this prayer request, and sent back to the one who asked.
+    const re = typeof x.re === 'string' && /^[\w-]{1,64}$/.test(x.re) ? { re: x.re } : {}
+    return { k: 'prayer', ms: Number(x.ms) || 0, parts, verse: cleanVerse(x.verse), ...(verses.length > 1 ? { verses } : {}), note, ...(prayed ? { prayed } : {}), ...re, ...edited }
   }
 }
 
@@ -669,7 +671,7 @@ export function shareVerse(circle: string, k: 'verse' | 'bookmark' | 'note', ver
 
 /** `standard`: the prayer's verses as everyone numbers them (see versification).
  *  `verse` is the first, for apps that show only one; `verses` all of them. */
-export async function sharePrayer(circle: string, prayerId: string, note?: string, standard = (v: PrayerVerse) => v, up?: Upload, only?: PrayerVerse[]) {
+export async function sharePrayer(circle: string, prayerId: string, note?: string, standard = (v: PrayerVerse) => v, up?: Upload, only?: PrayerVerse[], re?: string) {
   const p = await prayers.get(prayerId)
   if (!p) throw new SyncError('That prayer is no longer on this device.')
   const parts = partsOf(p)
@@ -678,7 +680,7 @@ export async function sharePrayer(circle: string, prayerId: string, note?: strin
   const verses = (only ?? versesOf(p)).map(standard)
   const id = await send(circle, {
     k: 'prayer', ms: p.ms, verse: verses[0], ...(verses.length > 1 ? { verses } : {}), note: note || undefined, prayed: p.at,
-    parts: parts.map(x => ({ ms: x.ms, type: x.type, size: x.audio.byteLength })),
+    parts: parts.map(x => ({ ms: x.ms, type: x.type, size: x.audio.byteLength })), ...(re ? { re } : {}),
   }, audio, up)
   // So it shows as shared there, even before the circle is opened again.
   await keepPrayerSent(circle, p.at).catch(() => {})

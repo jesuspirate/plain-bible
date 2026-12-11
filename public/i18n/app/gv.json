@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Cooinaghtyn meein dy ghoaill padjer",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Ynrican lurg daa laa gyn padjer, un cheayrt, ec yn oor ghow oo padjer s’jerree. Ta dty fone dy chur eh er bun eh hene; cha nel veg currit raad erbee.",
 "Pray for me": "Gow-jee padjer er my hon",
-"{name} needs your prayer": "Ta feme ec {name} er dty phadjer"
+"{name} needs your prayer": "Ta feme ec {name} er dty phadjer",
+"Prayed for you": "Padjer er dty hon",
+"Sent to {name}": "Currit gys {name}",
+"Send my prayer to {name}": "Cur my phadjer gys {name}"
 }

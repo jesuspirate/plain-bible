@@ -1482,5 +1482,8 @@
 "A gentle reminder to pray": "Աղոթելու մեղմ հիշեցում",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Միայն աղոթքից զերծ երկու օրից հետո, մեկ անգամ, քո վերջին աղոթքի ժամին։ Հեռախոսն ինքն է այն սահմանում. ոչինչ ոչ մի տեղ չի ուղարկվում։",
 "Pray for me": "Աղոթեք ինձ համար",
-"{name} needs your prayer": "{name}-ը քո աղոթքի կարիքն ունի"
+"{name} needs your prayer": "{name}-ը քո աղոթքի կարիքն ունի",
+"Prayed for you": "Աղոթել են քեզ համար",
+"Sent to {name}": "Ուղարկվեց՝ {name}",
+"Send my prayer to {name}": "Ուղարկել իմ աղոթքը՝ {name}"
 }

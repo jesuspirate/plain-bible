@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Lempeä muistutus rukoilla",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Vain kahden päivän jälkeen ilman rukousta, kerran, siihen aikaan kun viimeksi rukoilit. Puhelin asettaa sen itse; mitään ei lähetetä minnekään.",
 "Pray for me": "Rukoilkaa puolestani",
-"{name} needs your prayer": "{name} tarvitsee rukoustasi"
+"{name} needs your prayer": "{name} tarvitsee rukoustasi",
+"Prayed for you": "Rukoiltu puolestasi",
+"Sent to {name}": "Lähetetty: {name}",
+"Send my prayer to {name}": "Lähetä rukoukseni: {name}"
 }

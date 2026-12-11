@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Pengingat lembut untuk berdoa",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Hanya setelah dua hari tanpa doa, sekali, pada jam terakhir kamu berdoa. Ponselmu mengaturnya sendiri; tidak ada yang dikirim ke mana pun.",
 "Pray for me": "Doakan aku",
-"{name} needs your prayer": "{name} membutuhkan doamu"
+"{name} needs your prayer": "{name} membutuhkan doamu",
+"Prayed for you": "Didoakan untukmu",
+"Sent to {name}": "Terkirim ke {name}",
+"Send my prayer to {name}": "Kirim doaku ke {name}"
 }

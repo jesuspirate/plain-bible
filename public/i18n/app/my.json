@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "ဆုတောင်းရန် နူးညံ့သော သတိပေးချက်",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "ဆုတောင်းခြင်းမရှိဘဲ နှစ်ရက်ကြာမှသာ၊ တစ်ကြိမ်၊ သင်နောက်ဆုံးဆုတောင်းခဲ့သည့် အချိန်တွင်။ သင့်ဖုန်းက ကိုယ်တိုင် သတ်မှတ်သည်၊ မည်သည့်နေရာသို့မျှ မပို့ပါ။",
 "Pray for me": "ကျွန်ုပ်အတွက် ဆုတောင်းပေးပါ",
-"{name} needs your prayer": "{name} သည် သင့်ဆုတောင်းချက် လိုအပ်နေသည်"
+"{name} needs your prayer": "{name} သည် သင့်ဆုတောင်းချက် လိုအပ်နေသည်",
+"Prayed for you": "သင့်အတွက် ဆုတောင်းခဲ့သည်",
+"Sent to {name}": "{name} ထံ ပို့ပြီး",
+"Send my prayer to {name}": "ကျွန်ုပ်၏ဆုတောင်းချက်ကို {name} ထံ ပို့ပါ"
 }

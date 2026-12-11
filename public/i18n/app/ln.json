@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Bokundoli ya malɛmbɛ mpo na kosambela",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Kaka nsima ya mikolo mibale kozanga losambo, mbala moko, na ngonga oyo osambelaki mbala ya nsuka. Telefone na yo yango moko ebongisaka yango; eloko moko te etindamaka esika moko.",
 "Pray for me": "Bosambelela ngai",
-"{name} needs your prayer": "{name} azali na mposa ya losambo na yo"
+"{name} needs your prayer": "{name} azali na mposa ya losambo na yo",
+"Prayed for you": "Basambeleli yo",
+"Sent to {name}": "Etindami epai ya {name}",
+"Send my prayer to {name}": "Tinda losambo na ngai epai ya {name}"
 }

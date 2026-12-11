@@ -355,3 +355,7 @@ body:has(.c-arrange) header.top .done-btn { visibility: hidden; }
 .c-carry { display: grid; gap: 10px; }
 .c-carry .c-card-title, .c-carry p { margin: 0; }
 .c-carry-sent { margin: 4px 0 14px; text-align: center; font-weight: 600; }
+.c-after-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; margin-top: 8px; }
+.c-after-send { display: grid; gap: 8px; margin-top: 8px; }
+.c-after-send textarea { width: 100%; box-sizing: border-box; font: 400 17px/1.4 var(--sans); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); }
+.c-after-sent { margin: 8px 0 0; font-weight: 600; }

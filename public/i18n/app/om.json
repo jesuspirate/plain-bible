@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Yaadachiisa laafaa kadhannaaf",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Guyyaa lama kadhannaa malee booda qofa, al tokko, sa’aatii yeroo dhumaaf kadhatte sanatti. Bilbilli kee ofuma isaatii qindeessa; wanti tokkollee bakka kamittuu hin ergamu.",
 "Pray for me": "Naaf kadhadhaa",
-"{name} needs your prayer": "{name} kadhannaa kee barbaada"
+"{name} needs your prayer": "{name} kadhannaa kee barbaada",
+"Prayed for you": "Siif kadhatame",
+"Sent to {name}": "Gara {name} ergame",
+"Send my prayer to {name}": "Kadhannaa koo gara {name} ergi"
 }

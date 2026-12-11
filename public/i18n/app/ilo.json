@@ -1479,5 +1479,8 @@
 "A gentle reminder to pray": "Maysa a naalumamay a palagip nga agkararag",
 "Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Kalpasan laeng ti dua nga aldaw nga awan kararag, maminsan, iti oras ti naudi a panagkararagmo. Ti teleponom ti mangikabil; awan ti maipatulod iti sadinoman.",
 "Pray for me": "Ikararagandak",
-"{name} needs your prayer": "Kasapulan ni {name} ti kararagmo"
+"{name} needs your prayer": "Kasapulan ni {name} ti kararagmo",
+"Prayed for you": "Naikararagandaka",
+"Sent to {name}": "Naipatulod ken {name}",
+"Send my prayer to {name}": "Ipatulod ti kararagko ken {name}"
 }
