@@ -2099,7 +2099,8 @@ function LeaderRequests({ circle, door, nameOf }: { circle: string; door: Door; 
       {!list && !msg && <p class="muted">{t('Opening…')}</p>}
       <ol class="c-feed">
         {list?.map(r => (
-          <li class="c-item c-request">
+          <li class={'c-item c-request' + (r.help && !r.prayed ? ' c-help-item' : '')}>
+            {r.help && !r.prayed && <p class="c-help-banner"><AskIcon size={24} /> {t('{name} needs your prayer', { name: nameOf(r.by ?? '') })}</p>}
             <p class="c-item-by"><strong>{nameOf(r.by ?? '')}</strong> <span class="muted small">· {when(r.at, true)}</span></p>
             <p class="c-note c-note-main">{r.text}</p>
             {door.remnant && (r.n ?? 0) > 0 && <p class="muted small c-prayed-n">🙏 {tn(r.n!, '{n} person prayed', '{n} people prayed')}</p>}
@@ -2128,6 +2129,8 @@ function AskPrayer({ circle, door, leader, feed }: { circle: string; door: Door;
   const [msg, setMsg] = useState('')
   const [mine, setMine] = useState<DoorRequest[]>([])
   const [asking, setAsking] = useState<string>()
+  // Pray for me: the same loud ask as in small circles, here to the leader (and its Remnant).
+  const [help, setHelp] = useState(false)
   const load = () => myRequests(circle).then(setMine, () => {})
   // Again each time the circle is fetched (coming back to it, say), so "prayed for this" shows.
   useEffect(() => { load() }, [circle, feed])
@@ -2136,7 +2139,7 @@ function AskPrayer({ circle, door, leader, feed }: { circle: string; door: Door;
     // With a Remnant, the name you go by here goes along, so they know who they pray for.
     const me = door.remnant ? feed.members.find(m => m.mid === feed.me)?.name ?? '' : ''
     try {
-      await sendRequest(circle, door.pub, said.trim(), me); setSaid(''); setOpen(false)
+      await sendRequest(circle, door.pub, said.trim(), me, help); setSaid(''); setOpen(false); setHelp(false)
       setMsg(door.remnant ? t('Sent. {name} and a small prayer team will pray for you.', { name: leader }) : t('Sent. Only {name} can read it.', { name: leader })); load()
     }
     catch (e) { setMsg(navigator.onLine === false ? t('You’re offline. Try again once you’re connected.') : message(e)) } finally { setBusy(false) }
@@ -2152,10 +2155,13 @@ function AskPrayer({ circle, door, leader, feed }: { circle: string; door: Door;
           <textarea rows={3} maxLength={1000} value={said} autoFocus onInput={e => setSaid((e.target as HTMLTextAreaElement).value)} /></label>
         <p class="muted small">{door.remnant ? t('Only {name} and a small prayer team can read this. Nobody else in the circle sees it.', { name: leader }) : t('Only {name} can read this. Nobody else in the circle sees it.', { name: leader })}</p>
         <div class="c-row c-two">
-          <button class="c-btn" onClick={() => { setOpen(false); setSaid('') }}>{t('Cancel')}</button>
+          <button class="c-btn" onClick={() => { setOpen(false); setSaid(''); setHelp(false) }}>{t('Cancel')}</button>
           <button class="c-btn primary" disabled={busy || !said.trim()} onClick={send}>{busy ? t('Sending…') : t('Send to {name}', { name: leader })}</button>
         </div>
-      </> : <button class="c-btn primary c-ask-btn" onClick={() => { setOpen(true); setMsg('') }}>{t('Ask {name} to pray for you', { name: leader })}</button>}
+      </> : <>
+        <button class="c-btn primary c-carry-btn" onClick={() => { setHelp(true); setSaid(t('I’m struggling to pray. Please pray for me.')); setOpen(true); setMsg('') }}><AskIcon size={26} /> {t('Pray for me')}</button>
+        <button class="c-btn c-ask-btn" onClick={() => { setHelp(false); setOpen(true); setMsg('') }}>{t('Ask {name} to pray for you', { name: leader })}</button>
+      </>}
       {msg && <p class="muted small">{msg}</p>}
       {mine.length > 0 && (
         <ul class="c-my-asks" aria-label={t('Your prayer requests')}>
@@ -2246,7 +2252,8 @@ function NewcomerRequests({ circle, remnant }: { circle: string; remnant: Remnan
       {!list && !msg && <p class="muted">{t('Opening…')}</p>}
       <ol class="c-feed">
         {list?.map(r => (
-          <li class={'c-item c-request' + (r.mine ? '' : ' c-waiting-one')}>
+          <li class={'c-item c-request' + (r.mine ? '' : ' c-waiting-one') + (r.help && !r.mine ? ' c-help-item' : '')}>
+            {r.help && !r.mine && <p class="c-help-banner"><AskIcon size={24} /> {r.name ? t('{name} needs your prayer', { name: r.name }) : t('Pray for me')}</p>}
             <p class="c-item-by"><strong>{r.name || t('Someone new')}</strong> <span class="muted small">· {when(r.at, true)}</span></p>
             <p class="c-note c-note-main">{r.text}</p>
             <div class="c-sure-row c-remnant-row">

@@ -888,18 +888,19 @@ export const removeMember = (circle: string, mid: string) => api(`/circles/${cir
 /** `n`: how many prayed for it (the leader, and anyone in its Remnant).
  *  `name`: the name the one who asked goes by, sent with newer requests.
  *  `mine`: you prayed for it (in a Remnant). */
-export interface DoorRequest { id: string; at: number; prayed?: number | null; text: string; by?: string; n?: number; name?: string; mine?: boolean }
+export interface DoorRequest { id: string; at: number; prayed?: number | null; text: string; by?: string; n?: number; name?: string; mine?: boolean; help?: boolean }
 const askAad = (circle: string, id: string) => `${circle}/request/${id}`
 const ASKED = (circle: string) => `door-asks:${circle}`
 
 /** A prayer request to the leader, sealed to the leader's key: nobody else
  *  can read it, not even others in the circle. A copy stays on this device. */
-export async function sendRequest(circle: string, pub: string, said: string, name = '') {
+/** `help`: sent with Pray for me, when praying is hard: it stands out for whoever prays. */
+export async function sendRequest(circle: string, pub: string, said: string, name = '', help = false) {
   const { EC, shared } = await import('./approve')
   const id = newId()
   const pair = await crypto.subtle.generateKey(EC, false, ['deriveBits']) as CryptoKeyPair
   const epk = b64url.encode(new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey)))
-  const body = await sealJson(await shared(pair.privateKey, pub, `door ${circle}`), { text: said, ...(name ? { name } : {}) }, askAad(circle, id))
+  const body = await sealJson(await shared(pair.privateKey, pub, `door ${circle}`), { text: said, ...(name ? { name } : {}), ...(help ? { help: true } : {}) }, askAad(circle, id))
   await api(`/circles/${circle}/requests/${id}`, { method: 'PUT', token: token(), body: { epk, body } })
   const kept = (await meta.get<Record<string, { text: string; at: number }>>(ASKED(circle))) ?? {}
   await meta.set(ASKED(circle), { ...kept, [id]: { text: said, at: Date.now() } })
@@ -923,9 +924,9 @@ export async function leaderRequests(circle: string, door: Door, code?: string):
   const { requests } = await api<{ requests: { id: string; mid: string; at: number; epk: string; body: string; prayed: number | null; n?: number }[] }>(`/circles/${circle}/requests`, { token: token() })
   const out: DoorRequest[] = []
   for (const r of requests) {
-    const v = await openJson(await shared(priv, r.epk, `door ${circle}`), r.body, askAad(circle, r.id)).catch(() => undefined) as { text?: unknown } | undefined
+    const v = await openJson(await shared(priv, r.epk, `door ${circle}`), r.body, askAad(circle, r.id)).catch(() => undefined) as { text?: unknown; help?: unknown } | undefined
     const said = text(v?.text, 2000)
-    if (said) out.push({ id: r.id, at: r.at, prayed: r.prayed, n: r.n ?? +!!r.prayed, text: said, by: r.mid })
+    if (said) out.push({ id: r.id, at: r.at, prayed: r.prayed, n: r.n ?? +!!r.prayed, text: said, by: r.mid, ...(v?.help === true ? { help: true } : {}) })
   }
   return out
 }
@@ -949,9 +950,9 @@ export async function remnantRequests(circle: string, remnant: Remnant): Promise
   const { requests } = await api<{ requests: { id: string; at: number; epk: string; body: string; n: number; mine: number }[] }>(`/circles/${circle}/newcomers`, { token: token() })
   const list: DoorRequest[] = []
   for (const r of requests) {
-    const o = await openJson(await shared(priv, r.epk, `door ${remnant.of}`), r.body, askAad(remnant.of, r.id)).catch(() => undefined) as { text?: unknown; name?: unknown } | undefined
+    const o = await openJson(await shared(priv, r.epk, `door ${remnant.of}`), r.body, askAad(remnant.of, r.id)).catch(() => undefined) as { text?: unknown; name?: unknown; help?: unknown } | undefined
     const said = text(o?.text, 2000)
-    if (said) list.push({ id: r.id, at: r.at, text: said, name: text(o?.name, 60), n: r.n, mine: !!r.mine })
+    if (said) list.push({ id: r.id, at: r.at, text: said, name: text(o?.name, 60), n: r.n, mine: !!r.mine, ...(o?.help === true ? { help: true } : {}) })
   }
   return { door: text(v.name, 80), list }
 }
