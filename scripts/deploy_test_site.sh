@@ -36,7 +36,12 @@ case "${1:-}" in
       sub=$(cf "" | field subdomain)
     fi
     [ -n "$sub" ] || { echo "No Pages project $PROJECT." >&2; exit 1; }
-    SYNC_NAME=plain-bible-sync-test SYNC_ORIGINS="https://*.$sub" bash "$ROOT/scripts/deploy_sync.sh"
+    out=$(SYNC_NAME=plain-bible-sync-test SYNC_ORIGINS="https://*.$sub" bash "$ROOT/scripts/deploy_sync.sh")
+    echo "$out"
+    # The real sync service sits beside the test one on the same workers.dev
+    # name. Only the sandbox (sandbox.myquietbible.com) uses it: there the
+    # same build signs in to the real account (src/lib/syncUrl.ts).
+    echo "$out" | sed -n 's|^VITE_SYNC_URL=https://plain-bible-sync-test\.|VITE_REAL_SYNC_URL=https://plain-bible-sync.|p'
     echo "VITE_TEST_SITE=1"
     echo "TEST_SITE_DOMAIN=$sub"
     ;;

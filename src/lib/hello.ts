@@ -28,7 +28,9 @@ import { HEARD_KINDS, heardSince, unheard, type Heard } from './heard'
 import { UPRIGHT, WIDE } from './spread'
 
 const KEY = 'plain-bible:hello'
-const SYNC_URL: string = (import.meta.env.VITE_SYNC_URL ?? '').replace(/\/$/, '')
+import { SANDBOX, SYNC_URL as SERVICE } from './syncUrl'
+// Not from the sandbox: trying a pull request isn't a real day of use.
+const SYNC_URL = SANDBOX ? '' : SERVICE
 
 /** The ISO week a day falls in, like "2026-W45" (weeks start on Monday). */
 export function isoWeek(d: Date) {
