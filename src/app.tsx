@@ -146,6 +146,8 @@ export function App() {
   // names it in its own three languages; this hands it the word in yours.
   useEffect(() => {
     if (inStoreApp()) tellNative({ op: 'shortcut', pray: t('Pray') })
+    // The gentle prayer reminder, if turned on: its words in your language.
+    if (inStoreApp()) import('./lib/nudge').then(m => { if (m.nudgeOn()) m.tellNudge() }).catch(() => {})
   }, [language, words])
 
   // Settings > Extras > Hide the clock when upright: the App Store app on an

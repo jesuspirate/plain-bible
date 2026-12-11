@@ -86,8 +86,9 @@ struct Sheet: View {
 /// against the app's own Circles button (src/icons.tsx CircleIcon).
 struct Both: View {
     let dark: Bool
+    var carry: String? = nil
     var body: some View {
-        BothFace(entry: StillEntry(date: .now))
+        BothFace(entry: StillEntry(date: .now, carry: carry))
             .padding(16)
             .frame(width: 364, height: 170)
             .background(Paper())
@@ -115,6 +116,32 @@ struct CirclesSheet: View {
     }
 }
 
+/// Carry me, once you're in a circle you can ask: its button in the medium
+/// widget, its quieter bar under Circles in the large one, and its mark.
+struct CarrySheet: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Caption(s: "Carry me, up close (beside the app's prayer request mark)")
+            HStack(spacing: 24) {
+                CarryDisc(size: 160).environment(\.colorScheme, .light)
+                CarryDisc(size: 160).environment(\.colorScheme, .dark)
+            }
+            Caption(s: "Pray and Circles with Carry me (Sepia and Dark)")
+            HStack(spacing: 24) { Both(dark: false, carry: "Carry me"); Both(dark: true, carry: "Carry me") }
+            Caption(s: "In French and Spanish")
+            HStack(spacing: 24) { Both(dark: false, carry: "Portez-moi"); Both(dark: false, carry: "Sostenme") }
+            Caption(s: "The large widget's bars: Circles, then Carry me")
+            VStack(spacing: 12) {
+                CirclesBar(entry: StillEntry(date: .now))
+                CarryBar(name: "Carry me")
+            }
+            .frame(width: 332).padding(16).background(Paper())
+        }
+        .padding(32)
+        .background(Color(white: 0.93))
+    }
+}
+
 @MainActor func save(_ view: some View, _ name: String) {
     let r = ImageRenderer(content: view)
     r.scale = 2
@@ -128,5 +155,6 @@ struct Render {
     @MainActor static func main() {
         save(Sheet(), "daily-verse-widget.png")
         save(CirclesSheet(), "circles-widget.png")
+        save(CarrySheet(), "carry-widget.png")
     }
 }

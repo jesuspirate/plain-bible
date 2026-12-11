@@ -10,7 +10,7 @@ import { canHear } from './listen'
 import { fine, Glyph } from './gesture'
 import { DataTools } from './import'
 import { VersionPicker } from './ui'
-import { AddHomeIcon, BackIcon, BookIcon, BookmarkIcon, BooksIcon, CompareIcon, CompassIcon, DataIcon, GlobeIcon, InfoIcon, LayoutIcon, RefreshIcon, ReturnIcon, SpinnerIcon, SearchIcon, SpeakerIcon, ReadIcon, SuggestIcon, TextSizeIcon, ThemeIcon, VideoIcon, HideBarsIcon, StudyIcon } from './icons'
+import { AddHomeIcon, BackIcon, BookIcon, BookmarkIcon, BooksIcon, CompareIcon, CompassIcon, DataIcon, GlobeIcon, InfoIcon, LayoutIcon, RefreshIcon, ReturnIcon, SpinnerIcon, SearchIcon, SpeakerIcon, ReadIcon, SuggestIcon, TextSizeIcon, ThemeIcon, VideoIcon, HideBarsIcon, StudyIcon, BellIcon } from './icons'
 import type { ComponentChildren } from 'preact'
 import { copyText } from './lib/native'
 import { fromPlayStore, inStoreApp, homeScreenHelps, isAndroid, isIPhone, openHomeScreen } from './lib/install'
@@ -28,6 +28,7 @@ import { bookName } from './lib/books'
 import { UNFOLDED, UPRIGHT, useWide } from './lib/spread'
 import { clearSteps } from './lib/steps'
 import { canHideClock } from './lib/nativeNotify'
+import { canNudge, nudgeOn, tellNudge } from './lib/nudge'
 import { currentLang, deviceLang, intlTag, LANGS, locale, N_, t, tj } from './i18n'
 
 // The version, quietly at the very bottom of Settings. Tap it to copy it
@@ -640,6 +641,7 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
           {settings.streaks && <StreakRow />}
           <Row icon={<BookmarkIcon size={24} />} label={t('Saved')} sub={t('Highlights, notes, bookmarks')} value={saved ? String(saved) : undefined} onClick={() => setPage('saved')} />
           <Row icon={<StudyIcon size={24} />} label={t('Study mode')} sub={t('The Bible beside your own notes')} onClick={openStudy} />
+          {canNudge() && <NudgeRow />}
         </div>
       </section>
       {sync.enabled && <section class="set-group">
@@ -692,6 +694,29 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
       <VersionLine />
     </>
   )
+}
+
+/** The gentle prayer reminder (lib/nudge.ts): only in the iPhone app, only
+ *  on this device, off until ticked. */
+function NudgeRow() {
+  const [on, setOn] = useState(nudgeOn)
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+  const flip = async (want: boolean) => {
+    setBusy(true); setMsg('')
+    const r = await tellNudge(want, true)
+    setOn(r === 'on'); setBusy(false)
+    if (want && r === 'denied') setMsg(t('Notifications are turned off for My Quiet Bible. To allow them: iPhone Settings → Notifications → My Quiet Bible.'))
+  }
+  return <>
+    <label class="set-row set-check">
+      <span class="set-icon" aria-hidden="true"><BellIcon size={24} /></span>
+      <span class="set-label">{t('A gentle reminder to pray')}
+        <span class="set-sub">{t('Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.')}</span></span>
+      <input type="checkbox" checked={on} disabled={busy} onChange={e => flip((e.target as HTMLInputElement).checked)} />
+    </label>
+    {msg && <p class="note small set-note">{msg}</p>}
+  </>
 }
 
 /** Reset settings, asked in the app's own card rather than the browser's box. */

@@ -12,6 +12,7 @@ import WidgetKit
 enum WidgetLink {
     static let pray = URL(string: "quietbible://pray")!
     static let circles = URL(string: "quietbible://circles")!
+    static let carry = URL(string: "quietbible://carry")!
 }
 
 struct StillEntry: TimelineEntry {
@@ -22,6 +23,8 @@ struct StillEntry: TimelineEntry {
     var news = false
     var circle: String?
     var circleName: String?
+    /// "Carry me" in the app's language, once you're in a circle you can ask.
+    var carry: String?
 
     /// Circles, or straight to the one circle with something new.
     var circlesLink: URL {
@@ -32,7 +35,8 @@ struct StillEntry: TimelineEntry {
         let news = SharedCircles.news
         let one = news.count == 1 ? news[0] : nil
         return StillEntry(date: .now, pray: "🙏" + SharedCircles.tone, news: !news.isEmpty,
-                          circle: one, circleName: one.flatMap { SharedCircles.names[$0] })
+                          circle: one, circleName: one.flatMap { SharedCircles.names[$0] },
+                          carry: SharedCircles.words["carry"])
     }
 }
 
@@ -138,6 +142,65 @@ struct CirclesMark: Shape {
                         startAngle: a, endAngle: .degrees(t + 120 - 18.24 - 90), clockwise: false)
         }
         return path
+    }
+}
+
+/// Carry me (the app's prayer request mark, src/circles.tsx AskIcon): a
+/// speech bubble with a heart in it.
+struct CarryMark: Shape {
+    func path(in rect: CGRect) -> Path {
+        let s = min(rect.width, rect.height) / 24
+        let ox = rect.midX - 12 * s, oy = rect.midY - 12 * s
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: ox + x * s, y: oy + y * s) }
+        var path = Path()
+        path.move(to: p(6.5, 3)); path.addLine(to: p(17.5, 3))
+        path.addQuadCurve(to: p(20, 5.5), control: p(20, 3))
+        path.addLine(to: p(20, 13.5))
+        path.addQuadCurve(to: p(17.5, 16), control: p(20, 16))
+        path.addLine(to: p(11, 16)); path.addLine(to: p(6.5, 20)); path.addLine(to: p(6.5, 16))
+        path.addQuadCurve(to: p(4, 13.5), control: p(4, 16))
+        path.addLine(to: p(4, 5.5))
+        path.addQuadCurve(to: p(6.5, 3), control: p(4, 3))
+        path.closeSubpath()
+        return path
+    }
+}
+
+/// The heart inside Carry me's bubble, filled.
+struct CarryHeart: Shape {
+    func path(in rect: CGRect) -> Path {
+        let s = min(rect.width, rect.height) / 24
+        let ox = rect.midX - 12 * s, oy = rect.midY - 12 * s
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: ox + x * s, y: oy + y * s) }
+        var path = Path()
+        path.move(to: p(12, 12.6))
+        path.addCurve(to: p(9, 8.9), control1: p(12, 12.6), control2: p(9, 10.8))
+        path.addCurve(to: p(10.6, 7.2), control1: p(9, 7.9), control2: p(9.8, 7.2))
+        path.addCurve(to: p(12, 8), control1: p(11.2, 7.2), control2: p(11.7, 7.5))
+        path.addCurve(to: p(13.4, 7.2), control1: p(12.3, 7.5), control2: p(12.8, 7.2))
+        path.addCurve(to: p(15, 8.9), control1: p(14.2, 7.2), control2: p(15, 7.9))
+        path.addCurve(to: p(12, 12.6), control1: p(15, 10.8), control2: p(12, 12.6))
+        path.closeSubpath()
+        return path
+    }
+}
+
+/// Carry me on a plain round button, like Circles.
+struct CarryDisc: View {
+    let size: CGFloat
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let c = Palette(scheme)
+        ZStack {
+            Circle().fill(c.surface).overlay(Circle().stroke(c.line, lineWidth: 1))
+            ZStack {
+                CarryMark().stroke(c.ink, style: StrokeStyle(lineWidth: size * 0.6 / 24 * 2, lineJoin: .round))
+                CarryHeart().fill(c.ink)
+            }
+            .frame(width: size * 0.6, height: size * 0.6)
+        }
+        .frame(width: size, height: size)
     }
 }
 
@@ -267,14 +330,16 @@ struct BothFace: View {
 
     var body: some View {
         if family == .systemLarge {
-            VStack(spacing: 18) {
+            VStack(spacing: entry.carry == nil ? 18 : 12) {
                 Text("My Quiet Bible")
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(Palette(scheme).ink.opacity(0.7))
                 Spacer(minLength: 0)
-                Link(destination: WidgetLink.pray) { Labeled(name: Text("Pray"), disc: PrayDisc(size: 120, pray: entry.pray)) }
+                Link(destination: WidgetLink.pray) { Labeled(name: Text("Pray"), disc: PrayDisc(size: entry.carry == nil ? 120 : 104, pray: entry.pray)) }
                 Spacer(minLength: 0)
                 Link(destination: entry.circlesLink) { CirclesBar(entry: entry) }
+                // When praying is hard: one tap asks your circles to pray for you.
+                if let carry = entry.carry { Link(destination: WidgetLink.carry) { CarryBar(name: carry) } }
             }
         } else {
             // The app's order: Circles on the left, 🙏 on the right.
@@ -282,6 +347,11 @@ struct BothFace: View {
                 Link(destination: entry.circlesLink) {
                     Labeled(name: entry.news ? newsWords(entry, named: false) : Text("Circles"), disc: CirclesDisc(size: 70, news: entry.news))
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+                if let carry = entry.carry {
+                    Link(destination: WidgetLink.carry) {
+                        Labeled(name: Text(verbatim: carry), disc: CarryDisc(size: 70)).frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
                 }
                 Link(destination: WidgetLink.pray) {
                     Labeled(name: Text("Pray"), disc: PrayDisc(size: 78, pray: entry.pray)).frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -310,6 +380,29 @@ struct CirclesBar: View {
         .padding(.horizontal, 14)
         .frame(maxWidth: .infinity, minHeight: 64)
         .background(Capsule().fill(c.surface).overlay(Capsule().stroke(c.line, lineWidth: 1)))
+    }
+}
+
+/// Carry me as a quieter wide button, under Circles.
+struct CarryBar: View {
+    let name: String
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let c = Palette(scheme)
+        HStack(spacing: 10) {
+            ZStack {
+                CarryMark().stroke(c.ink, style: StrokeStyle(lineWidth: 2.2, lineJoin: .round))
+                CarryHeart().fill(c.ink)
+            }
+            .frame(width: 24, height: 24)
+            Text(verbatim: name)
+                .font(.system(size: 17, weight: .semibold)).foregroundStyle(c.ink)
+                .lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .padding(.horizontal, 14)
+        .frame(maxWidth: .infinity, minHeight: 48)
+        .background(Capsule().stroke(c.line, lineWidth: 1))
     }
 }
 

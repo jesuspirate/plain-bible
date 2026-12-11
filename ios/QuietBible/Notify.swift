@@ -102,19 +102,109 @@ final class Notify: NSObject, UNUserNotificationCenterDelegate {
     }
 
     /// One arrives while the app is open: show it, and let the page light its dot.
+    /// The prayer reminder isn't shown then: you're already here.
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler done: @escaping (UNNotificationPresentationOptions) -> Void) {
+        if notification.request.identifier == PrayerNudge.id { return done([]) }
         NotificationCenter.default.post(name: Self.arrived, object: nil)
         done([.banner, .list])
     }
 
-    /// Tapped: open that circle.
+    /// Tapped: open that circle. The prayer reminder opens prayer, or
+    /// Carry me from its button.
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                 withCompletionHandler done: @escaping () -> Void) {
-        let c = response.notification.request.content.userInfo["c"] as? String ?? ""
-        pending = SharedCircles.safe(c) ? c : ""
+        if response.notification.request.identifier == PrayerNudge.id {
+            pending = response.actionIdentifier == PrayerNudge.carryAction ? PrayerNudge.toCarry : PrayerNudge.toPray
+        } else {
+            let c = response.notification.request.content.userInfo["c"] as? String ?? ""
+            pending = SharedCircles.safe(c) ? c : ""
+        }
         NotificationCenter.default.post(name: Self.opened, object: nil)
         done()
+    }
+}
+
+/// The gentle prayer reminder, only for those who turn it on (Settings, in
+/// the web app). The phone sets it by itself: once, two days after the last
+/// prayer, at the hour of that prayer, and never again until the next
+/// prayer moves it. Nothing about prayer leaves the phone, and no server
+/// is asked to send it. Its words come from the web app, in its language.
+enum PrayerNudge {
+    static let id = "prayer-nudge"
+    static let category = "prayer-nudge"
+    static let carryAction = "carry"
+    /// What a tap opens (Notify.pending; never a circle id, which has no "@").
+    static let toPray = "@pray", toCarry = "@carry"
+    private static let onKey = "nudgeOn", forKey = "nudgedFor"
+    static let gap: TimeInterval = 2 * 24 * 3600
+
+    static var on: Bool { UserDefaults.standard.bool(forKey: onKey) }
+
+    /// From the web app: on or off, when the last prayer was (ms), and the words.
+    /// Replies "on", "off", or "denied" when notifications are off for the app.
+    static func set(_ body: [String: Any], done: @escaping (Any?) -> Void) {
+        let want = body["on"] as? Bool ?? false
+        let last = (body["last"] as? Double ?? 0) / 1000
+        func clip(_ k: String, _ fallback: String) -> String {
+            let w = (body[k] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            return w.isEmpty || w.count > 120 ? fallback : w
+        }
+        let words = (title: clip("title", "A quiet moment to pray?"), text: clip("text", "Whenever you’re ready, He’s listening."),
+                     carry: body["carry"] is String ? clip("carry", "Carry me") : nil)
+        let center = UNUserNotificationCenter.current()
+        guard want else {
+            UserDefaults.standard.set(false, forKey: onKey)
+            center.removePendingNotificationRequests(withIdentifiers: [id])
+            return DispatchQueue.main.async { done("off") }
+        }
+        center.getNotificationSettings { s in
+            let go = {
+                UserDefaults.standard.set(true, forKey: onKey)
+                schedule(last: last, words: words)
+                DispatchQueue.main.async { done("on") }
+            }
+            switch s.authorizationStatus {
+            case .denied:
+                DispatchQueue.main.async { done("denied") }
+            case .notDetermined:
+                guard body["ask"] as? Bool ?? false else { return DispatchQueue.main.async { done("off") } }
+                // Quiet, as circle notifications: a banner, no sound, no number on the icon.
+                center.requestAuthorization(options: [.alert]) { ok, _ in ok ? go() : DispatchQueue.main.async { done("denied") } }
+            default:
+                go()
+            }
+        }
+    }
+
+    private static func schedule(last: TimeInterval, words: (title: String, text: String, carry: String?)) {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: [id])
+        guard last > 0 else { return } // never prayed here yet: nothing to come back to
+        let now = Date().timeIntervalSince1970
+        var when = last + gap
+        if when <= now {
+            // Turned on long after the last prayer: once, at that hour, from
+            // tomorrow on at the latest. Already reminded for it: never again.
+            if UserDefaults.standard.double(forKey: forKey) == last { return }
+            when = last
+            while when <= now + 3600 { when += 24 * 3600 }
+        }
+        UserDefaults.standard.set(last, forKey: forKey)
+
+        var actions: [UNNotificationAction] = []
+        if let carry = words.carry { actions.append(UNNotificationAction(identifier: carryAction, title: carry, options: [.foreground])) }
+        // Only the reminder uses a category, so it's the only one set.
+        center.setNotificationCategories([UNNotificationCategory(identifier: category, actions: actions, intentIdentifiers: [])])
+
+        let content = UNMutableNotificationContent()
+        content.title = words.title
+        content.body = words.text
+        content.categoryIdentifier = category
+        content.threadIdentifier = id
+        let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: Date(timeIntervalSince1970: when))
+        center.add(UNNotificationRequest(identifier: id, content: content,
+                                         trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)))
     }
 }
 
@@ -138,7 +228,7 @@ final class NotifyBridge: NSObject, WKScriptMessageHandlerWithReply {
                 SharedCircles.names = names.filter { SharedCircles.safe($0.key) && $0.value.count <= 80 }
             }
             if let words = body["words"] as? [String: String] {
-                SharedCircles.words = words.filter { ["title", "other"].contains($0.key) && $0.value.count <= 200 }
+                SharedCircles.words = words.filter { ["title", "other", "carry"].contains($0.key) && $0.value.count <= 200 }
             }
             SharedCircles.refreshWidgets()
             replyHandler(true, nil)
@@ -157,6 +247,9 @@ final class NotifyBridge: NSObject, WKScriptMessageHandlerWithReply {
             // The verse of the day and your saved verses, for the widget (SharedVerses.swift).
             SharedVerses.save(SharedVerses.from(body))
             replyHandler(true, nil)
+        case "nudge":
+            // The gentle prayer reminder (PrayerNudge, above).
+            PrayerNudge.set(body) { replyHandler($0, nil) }
         case "shortcut":
             // "Pray" on the app icon, in the app's language.
             if let word = body["pray"] as? String { PrayShortcut.name(word) }

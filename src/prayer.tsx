@@ -271,6 +271,8 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
           await prayers.put({ id, at: started, ...part, verse: tie[0], verses: tie, vrev: 1, vdirty: true })
         }
         markDay(PRAY, dayOf(started))
+        // The gentle reminder (if on) moves to two days from this prayer.
+        import('./lib/nudge').then(m => { if (m.nudgeOn()) m.tellNudge() }).catch(() => {})
         navigator.storage?.persist?.().catch(() => {})
         resume.current = interrupted ? { id, ms: (before?.ms ?? 0) + ms } : undefined
         if (alive.current) {
