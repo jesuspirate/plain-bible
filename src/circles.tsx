@@ -10,7 +10,7 @@ import {
   createRemnant, remnantRequests, remnantPrayed, type Remnant,
   askPrayer, askedOf, waitingFor, answeredAt, askerPrayedAt, earlierAsks, prayedBefore, editShared, withVerses, sharedVerses,
 } from './lib/circles'
-import { streaks } from './lib/streaks'
+import { CARRY_SENT, streaks } from './lib/streaks'
 import { useDays } from './streaks'
 import { duration, partsOf, Prayer, prayers } from './lib/prayers'
 import { circlesWithAll, loadShared, SHARED_EVENT, SharedIn } from './lib/prayerShared'
@@ -30,7 +30,7 @@ import { canShare, copyText } from './lib/native'
 import { ASK_PRAYED, go, openCircles, openSettings, pickVerses, prayFor, takeCircleBack, type CircleSpot, prayedNowFor, prayerPrayedNowFor, readPath, Route, ShareRequest, useApp } from './state'
 import { hasNews, leadNews, leadSeen, markSeen, seenAt, useCircleNews } from './lib/circleNews'
 import { byDay, dayOf } from './lib/circleDays'
-import { BackIcon, BellIcon, BookIcon, BookmarkIcon, CircleIcon, CloseIcon, NoteIcon, PauseIcon, PlayIcon, ReturnIcon } from './icons'
+import { AskIcon, BackIcon, BellIcon, BookIcon, BookmarkIcon, CircleIcon, CloseIcon, NoteIcon, PauseIcon, PlayIcon, ReturnIcon } from './icons'
 import { keepSpot, playParts, spotOf, tapPlayer, type PartsPlayer } from './lib/parts'
 import { SeekBar } from './seekbar'
 import { blockedHelp, clearNotifications, prepareKey, pushOn, pushSupport, turnOff, turnOn } from './lib/push'
@@ -1493,14 +1493,6 @@ function KindSign({ k, tone, size = 22 }: { k: Shared['k']; tone: string; size?:
     : k === 'bookmark' ? <BookmarkIcon size={size - 2} class="c-sign c-sign-bm" /> : k === 'note' ? <NoteIcon size={size} class="c-sign" /> : <BookIcon size={size} class="c-sign" />
 }
 
-/** A prayer request: a speech bubble with a heart in it. */
-const AskIcon = ({ size, class: c }: { size: number; class?: string }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} class={c} aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z" />
-    <path d="M12 12.6s-3-1.8-3-3.7c0-1 .8-1.7 1.6-1.7.6 0 1.1.3 1.4.8.3-.5.8-.8 1.4-.8.8 0 1.6.7 1.6 1.7 0 1.9-3 3.7-3 3.7z" fill="currentColor" stroke-width="1.2" />
-  </svg>
-)
-
 /** Who prayed for a prayer request: a quiet bar and "2 of 3 prayed", and
  *  one big button. Nobody is named for not praying. Only the one who asked
  *  marks it answered, and once it is, they can ask again. */
@@ -1656,6 +1648,7 @@ function CarryMe({ circles }: { circles: CircleInfo[] }) {
     try {
       for (const c of chosen) await askPrayer(c.id, said, false, [], true)
       setSent(true); setOpen(false)
+      try { localStorage.setItem(CARRY_SENT, String(Date.now())) } catch { /* private mode */ }
     } catch (e) { setMsg(navigator.onLine === false ? t('You’re offline. Try again once you’re connected.') : message(e)) } finally { setBusy(false) }
   }
   if (sent) return <p class="c-carry-sent" role="status">✓ {t('Sent. They’ll carry you in prayer.')}</p>

@@ -16,7 +16,8 @@ import type { PageResponse, PageVerse, SearchResponse } from './search.worker'
 import { go, inCircles, openCircles, openPrayer, readHere, readPath, SEARCH_EVENT, TONES, trips, useApp } from './state'
 import { circlesWithNews, useCircleNews } from './lib/circleNews'
 import { SYNC_URL } from './lib/sync'
-import { CircleIcon, CloseIcon, HistoryIcon, ReadIcon } from './icons'
+import { AskIcon, CircleIcon, CloseIcon, HistoryIcon, ReadIcon } from './icons'
+import { carryDue, DAYS_EVENT } from './lib/streaks'
 import { VerseText, VersionPicker } from './ui'
 import type { Translation } from './lib/data'
 import { useHoldPick } from './hold'
@@ -76,6 +77,28 @@ function CirclesButton() {
       <CircleIcon size={30} />
       {news && <span class="sb-news-dot" aria-hidden="true" />}
     </button>
+  )
+}
+
+/** Pray for me, right on top of 🙏, loud, only after two days without
+ *  prayer (never for someone new): a hand to get back in the saddle. One
+ *  tap opens the Pray for me card in Circles. It goes the moment they pray
+ *  again, and rests two days after they send it. The bottom row stays as
+ *  it is. */
+function PrayForMe() {
+  const [due, setDue] = useState(() => inCircles() && carryDue())
+  useEffect(() => {
+    const weigh = () => setDue(inCircles() && carryDue())
+    const seen = () => { if (document.visibilityState === 'visible') weigh() }
+    addEventListener(DAYS_EVENT, weigh); addEventListener('storage', weigh); document.addEventListener('visibilitychange', seen)
+    return () => { removeEventListener(DAYS_EVENT, weigh); removeEventListener('storage', weigh); document.removeEventListener('visibilitychange', seen) }
+  }, [])
+  if (!due) return null
+  const open = () => import('./circles').then(m => { m.carryOnOpen(); openCircles() }).catch(() => {})
+  return (
+    <div class="sb-carry-row">
+      <button type="button" class="sb-carry" onClick={open}><AskIcon size={24} /> {t('Pray for me')}</button>
+    </div>
   )
 }
 
@@ -763,6 +786,7 @@ export function SearchBar({ here, mini, above }: {
       {open && <div class="sb-scrim" onClick={close} onWheel={e => e.stopPropagation()} />}
       <div ref={sb} class={'sb' + (open ? ' sb-open' : mini && !following ? ' sb-mini' : '') + ((aloud || following) && !open ? ' sb-reading' : '')}>
         {!open && above}
+        {!open && SYNC_URL && <PrayForMe />}
         {open && (
           // The sheet is the glass, with its rim drawn all the way round; only
           // the list inside it scrolls, so nothing slides under the rim or
