@@ -287,6 +287,37 @@ export const removeNostrKey = (token: string, pubkey: string) => api('/auth/nost
 export const renamePasskey = (token: string, id: string, name: string) => api<{ name: string | null }>('/auth/passkey', { method: 'PUT', token, body: { id, name } })
 export const removePasskey = (token: string, id: string) => api('/auth/passkey', { method: 'DELETE', token, body: { id } })
 
+/** Whether this browser can likely make or find a passkey at all. Some
+ *  can't, yet still say they can: a Mac browser that Apple hasn't let use
+ *  the passwords app (Zen, other small browsers) never opens the passkey
+ *  window and just waits. Asked once, quickly; unsure counts as yes, so
+ *  Safari and Chrome keep the passkey first, as before. */
+/** The per-PR test address (pr-N.…pages.dev), with its own test sync. Not
+ *  a test build served from a myquietbible.com address, which uses the real
+ *  sync and real passkeys. */
+export const onTestAddress = () => import.meta.env.VITE_TEST_SITE === '1' && location.hostname.endsWith('.pages.dev')
+let likely: Promise<boolean> | null = null
+export function passkeysLikely(): Promise<boolean> {
+  if (typeof PublicKeyCredential === 'undefined') return Promise.resolve(false)
+  // The test site (pr-N.…pages.dev) is another address with its own test
+  // accounts: passkeys made on myquietbible.com never show there, so its
+  // sign-in starts with the email code.
+  if (onTestAddress()) return Promise.resolve(false)
+  likely ??= (async () => {
+    const PKC = PublicKeyCredential as any
+    const ask = async () => {
+      // Newer browsers say what they have: no passkeys here and none from a
+      // phone nearby (QR code) leaves only USB security keys.
+      const caps = await PKC.getClientCapabilities?.().catch(() => null)
+      if (caps && caps.passkeyPlatformAuthenticator === false && caps.hybridTransport === false) return false
+      if (caps && (caps.passkeyPlatformAuthenticator || caps.hybridTransport)) return true
+      return PKC.isUserVerifyingPlatformAuthenticatorAvailable ? !!(await PKC.isUserVerifyingPlatformAuthenticatorAvailable()) : true
+    }
+    try { return await Promise.race([ask(), new Promise<boolean>(r => setTimeout(() => r(true), 1500))]) } catch { return true }
+  })()
+  return likely
+}
+
 /** Stop waiting for a passkey: a password manager's window that closed
  *  without an answer would otherwise leave it waiting for minutes. */
 export const stopPasskey = () => WebAuthnAbortService.cancelCeremony()
@@ -314,6 +345,25 @@ export async function checkEmailSignIn(): Promise<boolean> {
   try { localStorage.setItem(EMAIL_KEY, on ? '1' : '0') } catch { /* ignore */ }
   return on
 }
+/** An email code on its way, kept for its 15 minutes: on iPhone, going to
+ *  Mail for the code can reload the page (the Home Screen app always does,
+ *  Safari when it's short of memory), and the code box must still be there
+ *  when you come back. Only the address and when; never the code. */
+const PENDING = 'plain-bible:email-pending'
+/** `place`: where to open again after a reload: Settings → Account, or
+ *  Circles; an invite (#/join/…) keeps its own address. */
+export interface PendingEmail { email: string; at: number; adding?: boolean; place: 'settings' | 'circles' | 'page' }
+export function pendingEmail(adding = false): PendingEmail | null {
+  try {
+    const p = JSON.parse(localStorage.getItem(PENDING) || 'null') as PendingEmail | null
+    if (!p || Date.now() - p.at > 15 * 60_000) return null
+    return !!p.adding === adding ? p : null
+  } catch { return null }
+}
+export function setPendingEmail(p: PendingEmail | null) {
+  try { p ? localStorage.setItem(PENDING, JSON.stringify(p)) : localStorage.removeItem(PENDING) } catch { /* ignore */ }
+}
+
 /** Email a 6-digit code. With a token, it adds the address to that account. */
 export const sendEmailCode = (email: string, token?: string) =>
   api('/auth/email/start', { method: 'POST', token, body: { email, lang: currentLang() } })

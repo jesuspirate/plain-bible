@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import { Catalog, DataSource, refreshSaved } from './lib/data'
 import { Reader } from './reader'
 import { Search } from './search'
-import { AppContext, defaultSettings, FONTS, go, loadSettings, prayNow, PRAY_EVENT, readPath, resumePath, Route, saveSettings, Settings, SETTINGS_EVENT, PrayAt, SHARE_EVENT, ShareRequest, inCircles, useApp, useRoute, welcomeTheme, TOUR_EVENT, SHOW_VERSE_BAR, VERSE_BAR_EVENT, SHOW_SEARCH_WAYS, tourDue, parseHash, STUDY_EVENT, openStudy, PICK_EVENT, versePick, StudyBring } from './state'
+import { AppContext, defaultSettings, FONTS, go, loadSettings, prayNow, PRAY_EVENT, readPath, resumePath, Route, saveSettings, Settings, SETTINGS_EVENT, PrayAt, openSettings, openCircles, SHARE_EVENT, ShareRequest, inCircles, useApp, useRoute, welcomeTheme, TOUR_EVENT, SHOW_VERSE_BAR, VERSE_BAR_EVENT, SHOW_SEARCH_WAYS, tourDue, parseHash, STUDY_EVENT, openStudy, PICK_EVENT, versePick, StudyBring } from './state'
 import { Versions } from './versions'
 import { SearchBar } from './searchbar'
 import { followSettings, ListenPlayer } from './listen'
@@ -14,6 +14,7 @@ import { formatRef } from './lib/refs'
 import { plain } from './lib/text'
 import { loadMarks, Marks, saveMarks } from './lib/marks'
 import { LeftNote, touchSettings, useSync } from './account'
+import { loadAccount, pendingEmail, setPendingEmail } from './lib/sync'
 import { closeSettingsPage, noteSettingsFrom, SettingsSheet, SettingsView } from './settings'
 import { START_STEPS, StepsPill } from './suggest'
 import { resumeSteps, startSteps } from './lib/steps'
@@ -258,6 +259,16 @@ export function App() {
     return () => removeEventListener(SETTINGS_EVENT, on)
   }, [])
   useEffect(() => { setSettingsOpen(false) }, [route.path.join('/')])
+  // An email code on its way when the page reloaded (on iPhone, going to
+  // Mail for it can do that): back to the code box, where it was.
+  useEffect(() => {
+    const p = pendingEmail(), add = pendingEmail(true)
+    if (p && loadAccount()) setPendingEmail(null)
+    const at = (p && !loadAccount() ? p : add && loadAccount() ? add : null)?.place
+    if (!at || at === 'page') return
+    const id = setTimeout(() => at === 'settings' ? openSettings('sync') : openCircles(), 300)
+    return () => clearTimeout(id)
+  }, [])
 
   // Study mode loads only when opened (Settings, or n on a keyboard), over
   // the chapter you were reading.
