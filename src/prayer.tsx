@@ -26,10 +26,21 @@ import { deletedHere, prayerKeyCode, prayerSyncOn, syncPrayers, turnOffPrayerSyn
 import { loadAccount, SYNC_URL } from './lib/sync'
 import { slideAway, usePullDown } from './settings'
 import { DeviceLink } from './move'
-import { addDays, dayBefore, dayOf, loadDays, markDay, PRAY, prayingAgain, streak } from './lib/streaks'
+import { addDays, CARRY_SENT, dayBefore, dayOf, loadDays, markDay, PRAY, prayingAgain, streak } from './lib/streaks'
 import './prayer.css'
 import { locale, N_, t, tj, tn } from './i18n'
 import { tally } from './lib/tally'
+
+/** Prayed again within three days of sending Pray for me: counted once for
+ *  that request (lib/tally.ts), nothing else kept. */
+function countPrayedAgain() {
+  try {
+    const sent = localStorage.getItem(CARRY_SENT), at = Number(sent) || 0
+    if (!at || Date.now() - at > 3 * 864e5 || localStorage.getItem('plain-bible:carry-again') === sent) return
+    localStorage.setItem('plain-bible:carry-again', sent!)
+    tally('ga')
+  } catch { /* private mode */ }
+}
 import { loadWorld, savedWorld } from './lib/world'
 
 // paused: the phone locked, or the microphone stopped, mid-prayer. What was said is kept, and the next
@@ -167,6 +178,9 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
   // count of the days, decided as the screen opens (prayers kept on this
   // device are counted in once, the first time the list comes).
   const [welcome, setWelcome] = useState(() => prayingAgain(loadDays()))
+  // Welcome back shown: counted once each time prayer opens with it.
+  const welcomed = useRef(false)
+  useEffect(() => { if (welcome && !forAsk && !welcomed.current) { welcomed.current = true; tally('wb') } }, [welcome, forAsk])
   const weighed = useRef(false)
   const refresh = () => prayers.list().then(l => {
     addDays(Object.fromEntries(l.map(p => [dayOf(p.at), PRAY])))
@@ -260,6 +274,11 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
         if (id) await prayers.tie(id, withGiven(id, tie)).catch(() => {})
         if (!id) {
           tally('pr')
+          // Grace, counted (lib/tally.ts): prayed on a Welcome back, prayed for
+          // someone's Pray for me, prayed again within three days of asking.
+          if (welcome && !forRef.current) tally('wa')
+          if (forRef.current?.help) tally('fp')
+          countPrayedAgain()
           id = started.toString(36) + Math.random().toString(36).slice(2, 6)
           // Verses picked before praying are the prayer's verses, nothing
           // added. A prayer for someone's request gets none by itself.

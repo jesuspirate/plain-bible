@@ -1737,7 +1737,8 @@ export function isoWeek(d: Date) {
 // notifications have words in English, French and Spanish; the others read English.
 const LANGS = ['en', 'fr', 'es']
 const KEEPS = ['7', '30', '90']
-const TALLIES = ['pr', 'ch', 'sh', 'bm', 'hl', 'nt', 'se']
+// The last nine: grace when prayer falls behind (src/lib/tally.ts).
+const TALLIES = ['pr', 'ch', 'sh', 'bm', 'hl', 'nt', 'se', 'wb', 'wa', 'fs', 'fo', 'fh', 'ga', 'fp', 'rs', 'rn']
 const TURNS = ['stack', 'slide', 'off']
 const HEARD_MODES = ['listen', 'along']
 // Who reads aloud (src/lib/recordings.ts ids, the phone's voice, or nobody).
@@ -2155,6 +2156,17 @@ ${reportActs(r)}</div>`).join('')}` : ''
     ['nt', 'Wrote a note', 'note', 'notes'],
     ['se', 'Searched', 'search', 'searches'],
   ]
+  const GRACE: [string, string, string, string][] = [
+    ['wb', 'Saw Welcome back', 'time', 'times'],
+    ['wa', 'Prayed on Welcome back', 'prayer', 'prayers'],
+    ['fs', 'Saw Pray for me over 🙏', 'stretch', 'stretches'],
+    ['fo', 'Opened Pray for me', 'time', 'times'],
+    ['fh', 'Sent Pray for me', 'request', 'requests'],
+    ['ga', 'Prayed again within 3 days of asking', 'time', 'times'],
+    ['fp', 'Prayed for someone’s Pray for me', 'prayer', 'prayers'],
+    ['rs', 'Sent their prayer back', 'prayer', 'prayers'],
+    ['rn', 'Turned on the gentle reminder', 'time', 'times'],
+  ]
   const many = (x: number, one: string, more: string) => `${n(x)} ${x === 1 ? one : more}`
   const didDay: Tile[] = DID.map(([k, label, one, more]) => {
     const x = get(yesterday, `did:${k}`), total = get(yesterday, `total:${k}`)
@@ -2205,6 +2217,12 @@ ${reportActs(r)}</div>`).join('')}` : ''
       { id: 'week-door-ask', label: 'Prayer requests', value: n(sum('door:ask', since7)), sub: 'sent to Open door leaders, last 7 days' },
       { id: 'week-door-prayed', label: 'Prayed for', value: n(sum('door:prayed', since7)), sub: 'requests a leader prayed for, last 7 days' },
     ] },
+    // Grace when prayer falls behind: how many devices saw or did each, this
+    // week (each device once), and how many times. Counts only.
+    { title: 'Grace: Pray for me', tiles: GRACE.map(([k, label, one, more]) => {
+      const x = get(weekId, `did-week:${k}`)
+      return { id: `g-${k}`, label, value: n(x), sub: `devices since Monday · ${many(weekTotal(k), one, more)}` }
+    }) },
     // How people read: two pages or one on big screens, and how a page
     // turns on one page. Shares of the last 7 days' daily hellos, so a device
     // that opens every day counts every day.

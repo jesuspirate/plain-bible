@@ -4,7 +4,12 @@
 // written and searches run. Just numbers, never which prayer, chapter,
 // verse, bookmark, note or search.
 const KEY = 'plain-bible:tally'
-export const TALLY_KINDS = ['pr', 'ch', 'sh', 'bm', 'hl', 'nt', 'se'] as const
+// Grace (Pray for me): wb Welcome back shown, wa prayed on a Welcome back,
+// fs the Pray for me button over 🙏 shown (once a stretch), fo its card
+// opened, fh sent, ga prayed again within three days of sending it, fp
+// prayed for someone's Pray for me, rs a prayer sent back to who asked,
+// rn the gentle reminder turned on. Counts only, as the rest.
+export const TALLY_KINDS = ['pr', 'ch', 'sh', 'bm', 'hl', 'nt', 'se', 'wb', 'wa', 'fs', 'fo', 'fh', 'ga', 'fp', 'rs', 'rn'] as const
 export type TallyKind = typeof TALLY_KINDS[number]
 export type Tally = Partial<Record<TallyKind, number>>
 

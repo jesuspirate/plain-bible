@@ -5,6 +5,7 @@
 // you are reading. It is the whole search: no query language to learn, just
 // words as you remember them. It stays pinned while you read, showing where
 // you are.
+import { tally } from './lib/tally'
 import type { ComponentChildren } from 'preact'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { BOOKS, bookAbbr, bookName } from './lib/books'
@@ -111,6 +112,11 @@ function PrayForMe() {
     addEventListener('scroll', onScroll, { passive: true })
     return () => { clearTimeout(timer); removeEventListener('scroll', onScroll) }
   }, [due, small])
+  // Shown: counted once a stretch (lib/tally.ts).
+  useEffect(() => {
+    if (!due) return
+    try { const s = stretch(); if (localStorage.getItem('plain-bible:carry-shown') !== s) { localStorage.setItem('plain-bible:carry-shown', s); tally('fs') } } catch { /* private mode */ }
+  }, [due])
   if (!due) return null
   const open = () => import('./circles').then(m => { m.carryOnOpen(); openCircles() }).catch(() => {})
   return (
