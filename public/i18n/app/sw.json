@@ -1468,5 +1468,11 @@
 "Sign out other devices": "Toka kwenye vifaa vingine",
 "This device stays signed in. Other devices will need to sign in again.": "Kifaa hiki kitabaki kimeingia. Vifaa vingine vitahitaji kuingia tena.",
 "Other devices were signed out.": "Vifaa vingine vimetolewa.",
-"No other devices were signed in.": "Hakukuwa na vifaa vingine vilivyoingia."
+"No other devices were signed in.": "Hakukuwa na vifaa vingine vilivyoingia.",
+"Welcome back.": "Karibu tena.",
+"Carry me": "Nibebeni",
+"Hard to pray right now? Ask your circles to carry you in prayer.": "Ni vigumu kuomba sasa? Waombe vikundi vyako wakubebe katika maombi.",
+"I’m struggling to pray. Please pray for me.": "Ninapata shida kuomba. Tafadhali niombeeni.",
+"It goes as a prayer request. No one ever sees how often you pray.": "Inatumwa kama ombi la maombi. Hakuna mtu anayewahi kuona unaomba mara ngapi.",
+"Sent. They’ll carry you in prayer.": "Imetumwa. Watakubeba katika maombi."
 }

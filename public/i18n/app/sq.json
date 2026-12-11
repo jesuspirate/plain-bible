@@ -1471,5 +1471,11 @@
 "Sign out other devices": "Dil nga pajisjet e tjera",
 "This device stays signed in. Other devices will need to sign in again.": "Kjo pajisje mbetet e hyrë. Pajisjet e tjera do të duhet të hyjnë përsëri.",
 "Other devices were signed out.": "Pajisjet e tjera dolën.",
-"No other devices were signed in.": "Asnjë pajisje tjetër nuk ishte e hyrë."
+"No other devices were signed in.": "Asnjë pajisje tjetër nuk ishte e hyrë.",
+"Welcome back.": "Mirë se u ktheve.",
+"Carry me": "Më mbani",
+"Hard to pray right now? Ask your circles to carry you in prayer.": "E vështirë të lutesh tani? Kërkoju rretheve të tua të të mbajnë në lutje.",
+"I’m struggling to pray. Please pray for me.": "E kam të vështirë të lutem. Ju lutem, lutuni për mua.",
+"It goes as a prayer request. No one ever sees how often you pray.": "Dërgohet si kërkesë për lutje. Askush nuk sheh kurrë sa shpesh lutesh.",
+"Sent. They’ll carry you in prayer.": "U dërgua. Do të të mbajnë në lutje."
 }

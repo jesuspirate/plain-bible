@@ -1588,5 +1588,11 @@
 "Sign out other devices": "Wyloguj inne urządzenia",
 "This device stays signed in. Other devices will need to sign in again.": "To urządzenie pozostanie zalogowane. Inne urządzenia będą musiały zalogować się ponownie.",
 "Other devices were signed out.": "Inne urządzenia zostały wylogowane.",
-"No other devices were signed in.": "Żadne inne urządzenia nie były zalogowane."
+"No other devices were signed in.": "Żadne inne urządzenia nie były zalogowane.",
+"Welcome back.": "Dobrze, że znów tu jesteś.",
+"Carry me": "Nieście mnie",
+"Hard to pray right now? Ask your circles to carry you in prayer.": "Trudno ci teraz się modlić? Poproś swoje kręgi, by niosły cię w modlitwie.",
+"I’m struggling to pray. Please pray for me.": "Trudno mi się modlić. Proszę, módlcie się za mnie.",
+"It goes as a prayer request. No one ever sees how often you pray.": "Wysyłane jako prośba o modlitwę. Nikt nigdy nie widzi, jak często się modlisz.",
+"Sent. They’ll carry you in prayer.": "Wysłano. Poniosą cię w modlitwie."
 }

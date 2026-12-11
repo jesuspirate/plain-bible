@@ -1468,5 +1468,11 @@
 "Sign out other devices": "退出其他设备",
 "This device stays signed in. Other devices will need to sign in again.": "此设备会保持登录。其他设备需要重新登录。",
 "Other devices were signed out.": "已退出其他设备。",
-"No other devices were signed in.": "没有其他已登录的设备。"
+"No other devices were signed in.": "没有其他已登录的设备。",
+"Welcome back.": "欢迎回来。",
+"Carry me": "托住我",
+"Hard to pray right now? Ask your circles to carry you in prayer.": "现在很难祷告吗？请你的圈子在祷告中托住你。",
+"I’m struggling to pray. Please pray for me.": "我很难祷告。请为我祷告。",
+"It goes as a prayer request. No one ever sees how often you pray.": "它会作为代祷请求发出。没有人会看到你多久祷告一次。",
+"Sent. They’ll carry you in prayer.": "已发送。他们会在祷告中托住你。"
 }

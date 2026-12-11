@@ -1468,5 +1468,11 @@
 "Sign out other devices": "Phuma kwamanye amadivayisi",
 "This device stays signed in. Other devices will need to sign in again.": "Le divayisi izahlala ingenile. Amanye amadivayisi azadinga ukungena futhi.",
 "Other devices were signed out.": "Amanye amadivayisi akhutshiwe.",
-"No other devices were signed in.": "Akukho amanye amadivayisi abengenile."
+"No other devices were signed in.": "Akukho amanye amadivayisi abengenile.",
+"Welcome back.": "Wamukelekile futhi.",
+"Carry me": "Ngithwaleni",
+"Hard to pray right now? Ask your circles to carry you in prayer.": "Kunzima ukukhuleka khathesi? Cela amaqembu akho ukuthi akuthwale emthandazweni.",
+"I’m struggling to pray. Please pray for me.": "Kunzima kimi ukukhuleka. Ngicela lingikhulekele.",
+"It goes as a prayer request. No one ever sees how often you pray.": "Kuhamba njengesicelo somthandazo. Kakho ozake abone ukuthi ukhuleka kangaki.",
+"Sent. They’ll carry you in prayer.": "Kuthunyelwe. Bazakuthwala emthandazweni."
 }

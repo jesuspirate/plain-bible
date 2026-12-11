@@ -469,6 +469,7 @@ function CircleList() {
               ))}
             </ul>
             {list.length > 1 && <p class="c-paste"><button class="link small" onClick={() => setArranging(true)}>{t('Change the order')}</button></p>}
+            {!making && !joining && <CarryMe circles={list.filter(c => !c.door)} />}
           </>) : list && !busy && !locked && <p>{t('You’re not in a circle yet. Join one with a code, or make your own.')}</p>}
           {arranging ? null : making ? (
             <div class="c-card">
@@ -1587,6 +1588,55 @@ function AskCircle({ circle, name, onSent }: { circle: string; name: string; onS
           <button class="c-btn primary" disabled={busy || !said.trim()} onClick={send}>{busy ? t('Sending…') : t('Send')}</button>
         </div>
       </> : <button class="c-btn primary c-ask-btn" onClick={() => { setOpen(true); setMsg('') }}><AskIcon size={22} /> {t('Ask for prayer')}</button>}
+      {msg && <p class="note small">{msg}</p>}
+    </div>
+  )
+}
+
+/** Set by #/carry (and, later, a widget button): Circles opens with Carry me ready. */
+let carryNext = false
+export const carryOnOpen = () => { carryNext = true }
+
+/** Carry me: when praying is hard, one tap asks your circles to pray for
+ *  you. It goes as an ordinary prayer request, only when you send it;
+ *  nothing about how often anyone prays is ever counted or shown. */
+function CarryMe({ circles }: { circles: CircleInfo[] }) {
+  const [open, setOpen] = useState(() => { const n = carryNext; carryNext = false; return n && circles.length > 0 })
+  const [said, setSaid] = useState('')
+  const [picks, setPicks] = useState<string[]>([])
+  const [busy, setBusy] = useState(false)
+  const [sent, setSent] = useState(false)
+  const [msg, setMsg] = useState('')
+  const card = useRef<HTMLDivElement>(null)
+  useEffect(() => { if (open) { setSaid(t('I’m struggling to pray. Please pray for me.')); setPicks(circles.map(c => c.id)); card.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }) } }, [open])
+  if (!circles.length) return null
+  const chosen = circles.filter(c => picks.includes(c.id))
+  const toggle = (id: string) => setPicks(picks.includes(id) ? picks.filter(x => x !== id) : [...picks, id])
+  const send = async () => {
+    setBusy(true); setMsg('')
+    try {
+      for (const c of chosen) await askPrayer(c.id, said)
+      setSent(true); setOpen(false)
+    } catch (e) { setMsg(navigator.onLine === false ? t('You’re offline. Try again once you’re connected.') : message(e)) } finally { setBusy(false) }
+  }
+  if (sent) return <p class="c-carry-sent" role="status">✓ {t('Sent. They’ll carry you in prayer.')}</p>
+  if (!open) return <button class="c-btn c-carry-btn" onClick={() => { setOpen(true); setMsg('') }}><AskIcon size={22} /> {t('Carry me')}</button>
+  return (
+    <div class="c-card c-carry" ref={card}>
+      <p class="c-card-title">{t('Carry me')}</p>
+      <p class="muted small">{t('Hard to pray right now? Ask your circles to carry you in prayer.')}</p>
+      {circles.length > 1 && (
+        <div class="c-circles-pick" role="group" aria-label={t('Circles')}>
+          {circles.map(c => <button aria-pressed={picks.includes(c.id)} class={picks.includes(c.id) ? 'on' : ''} onClick={() => toggle(c.id)}>{picks.includes(c.id) && '✓ '}{c.name}</button>)}
+        </div>
+      )}
+      <textarea rows={2} maxLength={2000} value={said} aria-label={t('Carry me')} onInput={e => setSaid((e.target as HTMLTextAreaElement).value)} />
+      {chosen.length > 0 && <p class="muted small">{t('Everyone in {circle} can read it and pray.', { circle: chosen.map(c => c.name).join(', ') })}</p>}
+      <p class="muted small">{t('It goes as a prayer request. No one ever sees how often you pray.')}</p>
+      <div class="c-row c-two">
+        <button class="c-btn" onClick={() => setOpen(false)}>{t('Cancel')}</button>
+        <button class="c-btn primary" disabled={busy || !said.trim() || !chosen.length} onClick={send}>{busy ? t('Sending…') : t('Send')}</button>
+      </div>
       {msg && <p class="note small">{msg}</p>}
     </div>
   )

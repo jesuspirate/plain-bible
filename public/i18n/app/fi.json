@@ -1468,5 +1468,11 @@
 "Sign out other devices": "Kirjaa muut laitteet ulos",
 "This device stays signed in. Other devices will need to sign in again.": "Tämä laite pysyy kirjautuneena. Muiden laitteiden on kirjauduttava uudelleen.",
 "Other devices were signed out.": "Muut laitteet kirjattiin ulos.",
-"No other devices were signed in.": "Muita laitteita ei ollut kirjautuneena."
+"No other devices were signed in.": "Muita laitteita ei ollut kirjautuneena.",
+"Welcome back.": "Tervetuloa takaisin.",
+"Carry me": "Kanna minua",
+"Hard to pray right now? Ask your circles to carry you in prayer.": "Onko rukoileminen nyt vaikeaa? Pyydä piirejäsi kantamaan sinua rukouksessa.",
+"I’m struggling to pray. Please pray for me.": "Minun on vaikea rukoilla. Rukoilkaa puolestani.",
+"It goes as a prayer request. No one ever sees how often you pray.": "Se lähtee rukouspyyntönä. Kukaan ei koskaan näe, kuinka usein rukoilet.",
+"Sent. They’ll carry you in prayer.": "Lähetetty. He kantavat sinua rukouksessa."
 }

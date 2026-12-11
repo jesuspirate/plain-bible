@@ -1588,5 +1588,11 @@
 "Sign out other devices": "Odjavi druge naprave",
 "This device stays signed in. Other devices will need to sign in again.": "Ta naprava ostane prijavljena. Druge naprave se bodo morale znova prijaviti.",
 "Other devices were signed out.": "Druge naprave so bile odjavljene.",
-"No other devices were signed in.": "Nobena druga naprava ni bila prijavljena."
+"No other devices were signed in.": "Nobena druga naprava ni bila prijavljena.",
+"Welcome back.": "Lepo, da si spet tu.",
+"Carry me": "Nosite me",
+"Hard to pray right now? Ask your circles to carry you in prayer.": "Ti je zdaj težko moliti? Prosi svoje kroge, naj te nosijo v molitvi.",
+"I’m struggling to pray. Please pray for me.": "Težko molim. Prosim, molite zame.",
+"It goes as a prayer request. No one ever sees how often you pray.": "Pošlje se kot prošnja za molitev. Nihče nikoli ne vidi, kako pogosto moliš.",
+"Sent. They’ll carry you in prayer.": "Poslano. Nosili te bodo v molitvi."
 }

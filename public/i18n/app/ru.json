@@ -1588,5 +1588,11 @@
 "Sign out other devices": "Выйти на других устройствах",
 "This device stays signed in. Other devices will need to sign in again.": "Это устройство останется в аккаунте. На остальных нужно будет войти снова.",
 "Other devices were signed out.": "Выход на других устройствах выполнен.",
-"No other devices were signed in.": "Других подключённых устройств не было."
+"No other devices were signed in.": "Других подключённых устройств не было.",
+"Welcome back.": "С возвращением.",
+"Carry me": "Понесите меня",
+"Hard to pray right now? Ask your circles to carry you in prayer.": "Сейчас трудно молиться? Попросите свои круги понести вас в молитве.",
+"I’m struggling to pray. Please pray for me.": "Мне трудно молиться. Пожалуйста, помолитесь за меня.",
+"It goes as a prayer request. No one ever sees how often you pray.": "Уходит как молитвенная просьба. Никто никогда не видит, как часто вы молитесь.",
+"Sent. They’ll carry you in prayer.": "Отправлено. Они понесут вас в молитве."
 }

@@ -81,6 +81,15 @@ export function run(days: Days, what: number, today = dayOf()) {
 }
 export const streak = (days: Days, what: number, today = dayOf()) => run(days, what, today).count
 
+/** Coming back to prayer after a day or more without it: nothing prayed
+ *  today or yesterday, but something before. Only ever used to say
+ *  "Welcome back": never counted, never shown as a number, never shared. */
+export function prayingAgain(days: Days, today = dayOf()) {
+  const y = dayBefore(today)
+  if ((days[today] ?? 0) & PRAY || (days[y] ?? 0) & PRAY) return false
+  return Object.keys(days).some(d => d < y && (days[d] & PRAY))
+}
+
 export interface Streaks { read: number; pray: number; readToday: boolean; prayToday: boolean }
 export function streaks(days: Days, today = dayOf()): Streaks {
   return { read: streak(days, READ, today), pray: streak(days, PRAY, today), readToday: !!((days[today] ?? 0) & READ), prayToday: !!((days[today] ?? 0) & PRAY) }

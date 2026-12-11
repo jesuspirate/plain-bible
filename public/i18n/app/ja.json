@@ -1468,5 +1468,11 @@
 "Sign out other devices": "他のデバイスからサインアウト",
 "This device stays signed in. Other devices will need to sign in again.": "このデバイスはサインインしたままです。他のデバイスは再度サインインが必要になります。",
 "Other devices were signed out.": "他のデバイスからサインアウトしました。",
-"No other devices were signed in.": "他にサインインしているデバイスはありませんでした。"
+"No other devices were signed in.": "他にサインインしているデバイスはありませんでした。",
+"Welcome back.": "おかえりなさい。",
+"Carry me": "支えて",
+"Hard to pray right now? Ask your circles to carry you in prayer.": "今、祈るのがつらいですか？ サークルに祈りで支えてもらいましょう。",
+"I’m struggling to pray. Please pray for me.": "祈るのがつらいです。どうか私のために祈ってください。",
+"It goes as a prayer request. No one ever sees how often you pray.": "祈りのリクエストとして送られます。あなたがどれくらい祈っているかは誰にも見えません。",
+"Sent. They’ll carry you in prayer.": "送信しました。祈りで支えてくれます。"
 }

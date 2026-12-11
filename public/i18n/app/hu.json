@@ -1468,5 +1468,11 @@
 "Sign out other devices": "Más eszközök kijelentkeztetése",
 "This device stays signed in. Other devices will need to sign in again.": "Ez az eszköz bejelentkezve marad. A többi eszközön újra be kell jelentkezni.",
 "Other devices were signed out.": "A többi eszköz ki lett jelentkeztetve.",
-"No other devices were signed in.": "Nem volt más bejelentkezett eszköz."
+"No other devices were signed in.": "Nem volt más bejelentkezett eszköz.",
+"Welcome back.": "Jó, hogy újra itt vagy.",
+"Carry me": "Hordozzatok",
+"Hard to pray right now? Ask your circles to carry you in prayer.": "Nehéz most imádkoznod? Kérd meg a köreidet, hogy hordozzanak imában.",
+"I’m struggling to pray. Please pray for me.": "Nehezen tudok imádkozni. Kérlek, imádkozzatok értem.",
+"It goes as a prayer request. No one ever sees how often you pray.": "Imakérésként megy el. Soha senki nem látja, milyen gyakran imádkozol.",
+"Sent. They’ll carry you in prayer.": "Elküldve. Imában hordoznak téged."
 }

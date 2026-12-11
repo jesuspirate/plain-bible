@@ -1629,5 +1629,11 @@
 "Sign out other devices": "تسجيل الخروج من الأجهزة الأخرى",
 "This device stays signed in. Other devices will need to sign in again.": "سيبقى هذا الجهاز مسجلاً دخوله. ستحتاج الأجهزة الأخرى إلى تسجيل الدخول مجدداً.",
 "Other devices were signed out.": "تم تسجيل الخروج من الأجهزة الأخرى.",
-"No other devices were signed in.": "لم تكن هناك أجهزة أخرى مسجلة الدخول."
+"No other devices were signed in.": "لم تكن هناك أجهزة أخرى مسجلة الدخول.",
+"Welcome back.": "أهلًا بعودتك.",
+"Carry me": "احملوني",
+"Hard to pray right now? Ask your circles to carry you in prayer.": "هل الصلاة صعبة عليك الآن؟ اطلب من دوائرك أن تحملك في الصلاة.",
+"I’m struggling to pray. Please pray for me.": "أجد صعوبة في الصلاة. صلّوا من أجلي من فضلكم.",
+"It goes as a prayer request. No one ever sees how often you pray.": "تُرسل كطلب صلاة. لا أحد يرى أبدًا كم مرة تصلي.",
+"Sent. They’ll carry you in prayer.": "أُرسلت. سيحملونك في الصلاة."
 }

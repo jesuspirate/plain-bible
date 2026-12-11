@@ -1468,5 +1468,11 @@
 "Sign out other devices": "Log ud på andre enheder",
 "This device stays signed in. Other devices will need to sign in again.": "Denne enhed forbliver logget ind. Andre enheder skal logge ind igen.",
 "Other devices were signed out.": "Andre enheder blev logget ud.",
-"No other devices were signed in.": "Ingen andre enheder var logget ind."
+"No other devices were signed in.": "Ingen andre enheder var logget ind.",
+"Welcome back.": "Godt at se dig igen.",
+"Carry me": "Bær mig",
+"Hard to pray right now? Ask your circles to carry you in prayer.": "Svært at bede lige nu? Bed dine cirkler om at bære dig i bøn.",
+"I’m struggling to pray. Please pray for me.": "Jeg har svært ved at bede. Bed for mig.",
+"It goes as a prayer request. No one ever sees how often you pray.": "Det sendes som en bønneanmodning. Ingen ser nogensinde, hvor tit du beder.",
+"Sent. They’ll carry you in prayer.": "Sendt. De bærer dig i bøn."
 }

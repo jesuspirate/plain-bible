@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import { Catalog, DataSource, refreshSaved } from './lib/data'
 import { Reader } from './reader'
 import { Search } from './search'
-import { AppContext, defaultSettings, FONTS, go, loadSettings, prayNow, PRAY_EVENT, readPath, resumePath, Route, saveSettings, Settings, SETTINGS_EVENT, PrayAt, SHARE_EVENT, ShareRequest, inCircles, useApp, useRoute, welcomeTheme, TOUR_EVENT, SHOW_VERSE_BAR, VERSE_BAR_EVENT, SHOW_SEARCH_WAYS, tourDue, parseHash, STUDY_EVENT, openStudy, PICK_EVENT, versePick, StudyBring } from './state'
+import { AppContext, defaultSettings, FONTS, go, loadSettings, openCircles, prayNow, PRAY_EVENT, readPath, resumePath, Route, saveSettings, Settings, SETTINGS_EVENT, PrayAt, SHARE_EVENT, ShareRequest, inCircles, useApp, useRoute, welcomeTheme, TOUR_EVENT, SHOW_VERSE_BAR, VERSE_BAR_EVENT, SHOW_SEARCH_WAYS, tourDue, parseHash, STUDY_EVENT, openStudy, PICK_EVENT, versePick, StudyBring } from './state'
 import { Versions } from './versions'
 import { SearchBar } from './searchbar'
 import { followSettings, ListenPlayer } from './listen'
@@ -248,6 +248,12 @@ export function App() {
     if (page !== 'pray') return
     if (parseHash().path[0] === 'pray') go('read', true)
     prayNow()
+  }, [page])
+  // #/carry: Circles, with Carry me open (ready for a widget button later).
+  useEffect(() => {
+    if (page !== 'carry') return
+    go('read', true)
+    if (inCircles()) import('./circles').then(m => { m.carryOnOpen(); openCircles() }).catch(() => {})
   }, [page])
 
   // Settings rise as a sheet from the button in the top right corner.

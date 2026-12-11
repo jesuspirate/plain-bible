@@ -1468,5 +1468,11 @@
 "Sign out other devices": "I-sign out ang ibang mga device",
 "This device stays signed in. Other devices will need to sign in again.": "Mananatiling naka-sign in ang device na ito. Kakailanganing mag-sign in muli ng ibang mga device.",
 "Other devices were signed out.": "Na-sign out na ang ibang mga device.",
-"No other devices were signed in.": "Walang ibang device na naka-sign in."
+"No other devices were signed in.": "Walang ibang device na naka-sign in.",
+"Welcome back.": "Maligayang pagbabalik.",
+"Carry me": "Buhatin ako",
+"Hard to pray right now? Ask your circles to carry you in prayer.": "Mahirap manalangin ngayon? Hilingin sa iyong mga circle na buhatin ka sa panalangin.",
+"I’m struggling to pray. Please pray for me.": "Nahihirapan akong manalangin. Pakiusap, ipanalangin ninyo ako.",
+"It goes as a prayer request. No one ever sees how often you pray.": "Ipinapadala ito bilang kahilingan sa panalangin. Walang sinumang nakakakita kung gaano ka kadalas manalangin.",
+"Sent. They’ll carry you in prayer.": "Naipadala. Bubuhatin ka nila sa panalangin."
 }

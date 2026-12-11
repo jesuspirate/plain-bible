@@ -26,7 +26,7 @@ import { deletedHere, prayerKeyCode, prayerSyncOn, syncPrayers, turnOffPrayerSyn
 import { loadAccount, SYNC_URL } from './lib/sync'
 import { slideAway, usePullDown } from './settings'
 import { DeviceLink } from './move'
-import { addDays, dayBefore, dayOf, loadDays, markDay, PRAY, streak } from './lib/streaks'
+import { addDays, dayBefore, dayOf, loadDays, markDay, PRAY, prayingAgain, streak } from './lib/streaks'
 import './prayer.css'
 import { locale, N_, t, tj, tn } from './i18n'
 import { tally } from './lib/tally'
@@ -163,8 +163,14 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
   }, [])
 
   // Every prayer kept (here, or synced from another device) is a day prayed.
+  // Back after a day or more without prayer: one quiet "Welcome back", no
+  // count of the days, decided as the screen opens (prayers kept on this
+  // device are counted in once, the first time the list comes).
+  const [welcome, setWelcome] = useState(() => prayingAgain(loadDays()))
+  const weighed = useRef(false)
   const refresh = () => prayers.list().then(l => {
     addDays(Object.fromEntries(l.map(p => [dayOf(p.at), PRAY])))
+    if (!weighed.current) { weighed.current = true; if (alive.current) setWelcome(prayingAgain(loadDays())) }
     if (alive.current) setList(l)
   }, () => setList([]))
   // With sync on, bring in what was prayed on other devices, and send what's new here.
@@ -465,7 +471,7 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
             {note ? <div role="status"><p>{note}</p>
                 {chrome && <><p>{t('If it stays blocked, open My Quiet Bible in Chrome.')}</p>
                   <a class="pray-pill" href={chrome}>{t('Open in Chrome')}</a></>}</div>
-              : phase === 'recording' ? <><p class="pray-time" aria-hidden="true">{duration(elapsed)}</p><p>{t('Tap when you’re done.')}</p></>
+              : phase === 'recording' ? <>{welcome && !forAsk && <p class="pray-welcome">{t('Welcome back.')}</p>}<p class="pray-time" aria-hidden="true">{duration(elapsed)}</p><p>{t('Tap when you’re done.')}</p></>
               : phase === 'asking' ? <p aria-live="polite">…</p>
               : phase === 'paused' ? <div role="status">
                   <p class="pray-time">{duration(elapsed)}</p>
@@ -500,7 +506,7 @@ export function Prayer({ at, onClose }: { at?: PrayAt; onClose: () => void }) {
                     <CircleIcon size={22} /> <span>{t('Share with your circle')}</span>
                   </button>}
                 </>
-              : <p>{t('Tap and speak to God. Only you will hear this again.')}</p>}
+              : <>{welcome && !forAsk && <p class="pray-welcome">{t('Welcome back.')}</p>}<p>{t('Tap and speak to God. Only you will hear this again.')}</p></>}
           </div>
         </div>
       ) : view === 'world' && world ? <world.WorldCard lit={lit} onBack={() => setView('pray')} />
