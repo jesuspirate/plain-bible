@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} سىزنىڭ دۇئايىڭىزغا موھتاج",
 "Prayed for you": "سىز ئۈچۈن دۇئا قىلىندى",
 "Sent to {name}": "{name} غا ئەۋەتىلدى",
-"Send my prayer to {name}": "دۇئايىمنى {name} غا ئەۋەت"
+"Send my prayer to {name}": "دۇئايىمنى {name} غا ئەۋەت",
+"Someone in {circle} needs your prayer": "{circle} دىكى بىرەيلەن سىزنىڭ دۇئايىڭىزغا موھتاج",
+"Someone in your circle needs your prayer": "چەمبىرىڭىزدىكى بىرەيلەن سىزنىڭ دۇئايىڭىزغا موھتاج"
 }

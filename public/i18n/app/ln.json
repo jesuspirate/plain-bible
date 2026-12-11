@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} azali na mposa ya losambo na yo",
 "Prayed for you": "Basambeleli yo",
 "Sent to {name}": "Etindami epai ya {name}",
-"Send my prayer to {name}": "Tinda losambo na ngai epai ya {name}"
+"Send my prayer to {name}": "Tinda losambo na ngai epai ya {name}",
+"Someone in {circle} needs your prayer": "Moto moko na {circle} azali na mposa ya losambo na yo",
+"Someone in your circle needs your prayer": "Moto moko na lisanga na yo azali na mposa ya losambo na yo"
 }

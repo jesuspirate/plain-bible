@@ -1484,5 +1484,7 @@
 "{name} needs your prayer": "{name}-ը քո աղոթքի կարիքն ունի",
 "Prayed for you": "Աղոթել են քեզ համար",
 "Sent to {name}": "Ուղարկվեց՝ {name}",
-"Send my prayer to {name}": "Ուղարկել իմ աղոթքը՝ {name}"
+"Send my prayer to {name}": "Ուղարկել իմ աղոթքը՝ {name}",
+"Someone in {circle} needs your prayer": "{circle}-ում ինչ-որ մեկը քո աղոթքի կարիքն ունի",
+"Someone in your circle needs your prayer": "Ձեր շրջանակում ինչ-որ մեկը քո աղոթքի կարիքն ունի"
 }

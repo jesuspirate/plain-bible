@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} hiã wò gbedodoɖa",
 "Prayed for you": "Wodo gbe ɖa ɖe tawò",
 "Sent to {name}": "Wodɔe na {name}",
-"Send my prayer to {name}": "Ðo nye gbedodoɖa ɖe {name}"
+"Send my prayer to {name}": "Ðo nye gbedodoɖa ɖe {name}",
+"Someone in {circle} needs your prayer": "Ame aɖe le {circle} me hiã wò gbedodoɖa",
+"Someone in your circle needs your prayer": "Ame aɖe le wò habɔbɔ me hiã wò gbedodoɖa"
 }

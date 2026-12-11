@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} nílò àdúrà rẹ",
 "Prayed for you": "A ti gbàdúrà fún ọ",
 "Sent to {name}": "A ti fi ránṣẹ́ sí {name}",
-"Send my prayer to {name}": "Fi àdúrà mi ránṣẹ́ sí {name}"
+"Send my prayer to {name}": "Fi àdúrà mi ránṣẹ́ sí {name}",
+"Someone in {circle} needs your prayer": "Ẹnìkan nínú {circle} nílò àdúrà rẹ",
+"Someone in your circle needs your prayer": "Ẹnìkan nínú ẹgbẹ́ yín nílò àdúrà rẹ"
 }

@@ -1,7 +1,8 @@
 // Notifications for circles, added to the app's service worker (see
 // vite.config.ts). A message says only which circle has something new; the
 // name comes from this phone's own copy (src/lib/push.ts). Quiet: no sound,
-// no number on the icon, and one notification per circle at most.
+// no number on the icon, and one notification per circle at most. The one
+// exception is a Pray for me request: loud, below.
 /* eslint-env serviceworker */
 const NAMES = new URL('push/circles.json', self.registration.scope).href
 
@@ -29,6 +30,16 @@ self.addEventListener('push', event => {
     // An open app updates its dot right away.
     for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage({ t: 'circle-news' })
     // A phone must show something for every message, or it stops sending them.
+    // Pray for me (h): the one loud notice, with sound, kept on screen until
+    // seen, and not replaced by a later quiet one. Still no words from it.
+    if (data.h) {
+      const title = name ? (words.help || 'Someone in {circle} needs your prayer').replace('{circle}', name) : words.helpOther || 'Someone in your circle needs your prayer'
+      await self.registration.showNotification(title, {
+        tag: id ? `help-${id}` : 'help', renotify: true, requireInteraction: true,
+        icon: 'icon-192.png', silent: false, data: { c: id },
+      })
+      return
+    }
     const title = name ? (words.title || 'Something new in {circle}').replace('{circle}', name) : words.other || 'Something new in your circle'
     await self.registration.showNotification(title, {
       tag: id ? `circle-${id}` : 'circle',

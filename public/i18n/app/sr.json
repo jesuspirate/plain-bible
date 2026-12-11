@@ -1577,5 +1577,7 @@
 "{name} needs your prayer": "{name} треба твоју молитву",
 "Prayed for you": "Молили су се за тебе",
 "Sent to {name}": "Послато: {name}",
-"Send my prayer to {name}": "Пошаљи своју молитву: {name}"
+"Send my prayer to {name}": "Пошаљи своју молитву: {name}",
+"Someone in {circle} needs your prayer": "Неко у {circle} треба твоју молитву",
+"Someone in your circle needs your prayer": "Неко у вашем кругу треба твоју молитву"
 }

@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} imádra szorul",
 "Prayed for you": "Imádkoztak érted",
 "Sent to {name}": "Elküldve neki: {name}",
-"Send my prayer to {name}": "Imám elküldése neki: {name}"
+"Send my prayer to {name}": "Imám elküldése neki: {name}",
+"Someone in {circle} needs your prayer": "Valaki a(z) {circle} körben imádra szorul",
+"Someone in your circle needs your prayer": "Valaki a körében imádra szorul"
 }

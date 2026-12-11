@@ -1485,5 +1485,7 @@
 "{name} needs your prayer": "{name} זקוק לתפילתך",
 "Prayed for you": "התפללו עליך",
 "Sent to {name}": "נשלח אל {name}",
-"Send my prayer to {name}": "שלח את התפילה שלי אל {name}"
+"Send my prayer to {name}": "שלח את התפילה שלי אל {name}",
+"Someone in {circle} needs your prayer": "מישהו ב{circle} זקוק לתפילתך",
+"Someone in your circle needs your prayer": "מישהו במעגל שלך זקוק לתפילתך"
 }

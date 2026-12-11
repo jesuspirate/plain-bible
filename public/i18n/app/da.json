@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} har brug for din bøn",
 "Prayed for you": "Bedt for dig",
 "Sent to {name}": "Sendt til {name}",
-"Send my prayer to {name}": "Send min bøn til {name}"
+"Send my prayer to {name}": "Send min bøn til {name}",
+"Someone in {circle} needs your prayer": "Nogen i {circle} har brug for din bøn",
+"Someone in your circle needs your prayer": "Nogen i din kreds har brug for din bøn"
 }

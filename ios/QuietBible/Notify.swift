@@ -228,7 +228,7 @@ final class NotifyBridge: NSObject, WKScriptMessageHandlerWithReply {
                 SharedCircles.names = names.filter { SharedCircles.safe($0.key) && $0.value.count <= 80 }
             }
             if let words = body["words"] as? [String: String] {
-                SharedCircles.words = words.filter { ["title", "other", "carry"].contains($0.key) && $0.value.count <= 200 }
+                SharedCircles.words = words.filter { ["title", "other", "carry", "help", "helpOther"].contains($0.key) && $0.value.count <= 200 }
             }
             SharedCircles.refreshWidgets()
             replyHandler(true, nil)

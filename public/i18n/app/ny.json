@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} akufunika pemphero lanu",
 "Prayed for you": "Mwapempheredwa",
 "Sent to {name}": "Yatumizidwa kwa {name}",
-"Send my prayer to {name}": "Tumizani pemphero langa kwa {name}"
+"Send my prayer to {name}": "Tumizani pemphero langa kwa {name}",
+"Someone in {circle} needs your prayer": "Winawake mu {circle} akufunika pemphero lanu",
+"Someone in your circle needs your prayer": "Winawake m’gulu lanu akufunika pemphero lanu"
 }

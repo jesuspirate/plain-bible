@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "Mila ny vavakao i {name}",
 "Prayed for you": "Novavahana ianao",
 "Sent to {name}": "Lasa tany amin’i {name}",
-"Send my prayer to {name}": "Alefaso any amin’i {name} ny vavako"
+"Send my prayer to {name}": "Alefaso any amin’i {name} ny vavako",
+"Someone in {circle} needs your prayer": "Misy olona ao amin’ny {circle} mila ny vavakao",
+"Someone in your circle needs your prayer": "Misy olona ao amin’ny tarikao mila ny vavakao"
 }

@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} dwaro lamo mari",
 "Prayed for you": "Oselamni",
 "Sent to {name}": "Oor ne {name}",
-"Send my prayer to {name}": "Or lamo mara ne {name}"
+"Send my prayer to {name}": "Or lamo mara ne {name}",
+"Someone in {circle} needs your prayer": "Ng’ato e {circle} dwaro lamo mari",
+"Someone in your circle needs your prayer": "Ng’ato e kanyakla mari dwaro lamo mari"
 }

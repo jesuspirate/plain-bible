@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} membutuhkan doamu",
 "Prayed for you": "Didoakan untukmu",
 "Sent to {name}": "Terkirim ke {name}",
-"Send my prayer to {name}": "Kirim doaku ke {name}"
+"Send my prayer to {name}": "Kirim doaku ke {name}",
+"Someone in {circle} needs your prayer": "Seseorang di {circle} membutuhkan doamu",
+"Someone in your circle needs your prayer": "Seseorang di lingkaran Anda membutuhkan doamu"
 }

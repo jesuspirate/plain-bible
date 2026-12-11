@@ -1316,5 +1316,7 @@
 "{name} needs your prayer": "{name} a besoin de votre prière",
 "Prayed for you": "Prié pour vous",
 "Sent to {name}": "Envoyé à {name}",
-"Send my prayer to {name}": "Envoyer ma prière à {name}"
+"Send my prayer to {name}": "Envoyer ma prière à {name}",
+"Someone in {circle} needs your prayer": "Quelqu’un dans {circle} a besoin de votre prière",
+"Someone in your circle needs your prayer": "Quelqu’un dans votre cercle a besoin de votre prière"
 }

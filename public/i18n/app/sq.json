@@ -1484,5 +1484,7 @@
 "{name} needs your prayer": "{name} ka nevojë për lutjen tënde",
 "Prayed for you": "U lutën për ty",
 "Sent to {name}": "U dërgua te {name}",
-"Send my prayer to {name}": "Dërgoja lutjen time {name}"
+"Send my prayer to {name}": "Dërgoja lutjen time {name}",
+"Someone in {circle} needs your prayer": "Dikush në {circle} ka nevojë për lutjen tënde",
+"Someone in your circle needs your prayer": "Dikush në rrethin tuaj ka nevojë për lutjen tënde"
 }

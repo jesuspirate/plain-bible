@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "Kasapulan ni {name} ti kararagmo",
 "Prayed for you": "Naikararagandaka",
 "Sent to {name}": "Naipatulod ken {name}",
-"Send my prayer to {name}": "Ipatulod ti kararagko ken {name}"
+"Send my prayer to {name}": "Ipatulod ti kararagko ken {name}",
+"Someone in {circle} needs your prayer": "Adda maysa iti {circle} a mangkasapul iti kararagmo",
+"Someone in your circle needs your prayer": "Adda maysa iti bunggoy-mo a mangkasapul iti kararagmo"
 }

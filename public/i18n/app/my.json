@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} သည် သင့်ဆုတောင်းချက် လိုအပ်နေသည်",
 "Prayed for you": "သင့်အတွက် ဆုတောင်းခဲ့သည်",
 "Sent to {name}": "{name} ထံ ပို့ပြီး",
-"Send my prayer to {name}": "ကျွန်ုပ်၏ဆုတောင်းချက်ကို {name} ထံ ပို့ပါ"
+"Send my prayer to {name}": "ကျွန်ုပ်၏ဆုတောင်းချက်ကို {name} ထံ ပို့ပါ",
+"Someone in {circle} needs your prayer": "{circle} ထဲမှ တစ်စုံတစ်ယောက်သည် သင့်ဆုတောင်းချက် လိုအပ်နေသည်",
+"Someone in your circle needs your prayer": "သင့်အသိုင်းအဝိုင်းထဲမှ တစ်စုံတစ်ယောက်သည် သင့်ဆုတောင်းချက် လိုအပ်နေသည်"
 }

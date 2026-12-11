@@ -86,12 +86,13 @@ enum SharedCircles {
     }
 
     /// A notification's title: "Something new in Family".
-    static func title(for circle: String) -> String? {
+    static func title(for circle: String, help: Bool = false) -> String? {
         let w = words
         if let name = names[circle], !name.isEmpty {
-            return (w["title"] ?? "Something new in {circle}").replacingOccurrences(of: "{circle}", with: name)
+            let words = help ? (w["help"] ?? "Someone in {circle} needs your prayer") : (w["title"] ?? "Something new in {circle}")
+            return words.replacingOccurrences(of: "{circle}", with: name)
         }
-        return w["other"]
+        return help ? w["helpOther"] : w["other"]
     }
 
     /// Something arrived for this circle (from a notification).

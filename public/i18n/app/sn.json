@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} anoda munamato wako",
 "Prayed for you": "Wanamatirwa",
 "Sent to {name}": "Yatumirwa {name}",
-"Send my prayer to {name}": "Tumira {name} munamato wangu"
+"Send my prayer to {name}": "Tumira {name} munamato wangu",
+"Someone in {circle} needs your prayer": "Mumwe ari mu{circle} anoda munamato wako",
+"Someone in your circle needs your prayer": "Mumwe ari muboka renyu anoda munamato wako"
 }

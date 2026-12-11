@@ -1642,5 +1642,7 @@
 "{name} needs your prayer": "{name} يحتاج إلى صلاتك",
 "Prayed for you": "صُلّي من أجلك",
 "Sent to {name}": "أُرسلت إلى {name}",
-"Send my prayer to {name}": "أرسل صلاتي إلى {name}"
+"Send my prayer to {name}": "أرسل صلاتي إلى {name}",
+"Someone in {circle} needs your prayer": "شخص في {circle} يحتاج إلى صلاتك",
+"Someone in your circle needs your prayer": "شخص في دائرتك يحتاج إلى صلاتك"
 }

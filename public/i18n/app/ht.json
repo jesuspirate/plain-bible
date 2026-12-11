@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} bezwen lapriyè ou",
 "Prayed for you": "Yo priye pou ou",
 "Sent to {name}": "Voye bay {name}",
-"Send my prayer to {name}": "Voye lapriyè mwen bay {name}"
+"Send my prayer to {name}": "Voye lapriyè mwen bay {name}",
+"Someone in {circle} needs your prayer": "Yon moun nan {circle} bezwen lapriyè ou",
+"Someone in your circle needs your prayer": "Yon moun nan sèk ou a bezwen lapriyè ou"
 }

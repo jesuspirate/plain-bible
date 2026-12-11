@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} chọrọ ekpere gị",
 "Prayed for you": "E kpeere gị ekpere",
 "Sent to {name}": "E zigara {name}",
-"Send my prayer to {name}": "Zigara {name} ekpere m"
+"Send my prayer to {name}": "Zigara {name} ekpere m",
+"Someone in {circle} needs your prayer": "Onye nọ na {circle} chọrọ ekpere gị",
+"Someone in your circle needs your prayer": "Onye nọ n’otu gị chọrọ ekpere gị"
 }

@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "ʻOku fiemaʻu ʻe {name} hoʻo lotú",
 "Prayed for you": "Kuo lotu maʻau",
 "Sent to {name}": "Kuo ʻave kia {name}",
-"Send my prayer to {name}": "ʻAve ʻeku lotú kia {name}"
+"Send my prayer to {name}": "ʻAve ʻeku lotú kia {name}",
+"Someone in {circle} needs your prayer": "ʻOku fiemaʻu ʻe ha taha ʻi {circle} hoʻo lotú",
+"Someone in your circle needs your prayer": "ʻOku fiemaʻu ʻe ha taha ʻi ho kulupu hoʻo lotú"
 }

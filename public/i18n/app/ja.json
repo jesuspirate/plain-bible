@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name}さんにはあなたの祈りが必要です",
 "Prayed for you": "あなたのために祈りました",
 "Sent to {name}": "{name}さんに送りました",
-"Send my prayer to {name}": "私の祈りを{name}さんに送る"
+"Send my prayer to {name}": "私の祈りを{name}さんに送る",
+"Someone in {circle} needs your prayer": "{circle}の誰かがあなたの祈りを必要としています",
+"Someone in your circle needs your prayer": "サークルの誰かがあなたの祈りを必要としています"
 }

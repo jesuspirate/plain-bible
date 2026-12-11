@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} ᎤᏚᎵᎭ ᏣᏓᏙᎵᏍᏗᏍᎬᎢ",
 "Prayed for you": "ᏣᏓᏙᎵᏍᏓᏁᎸ",
 "Sent to {name}": "ᎦᏅᏒ {name}",
-"Send my prayer to {name}": "ᏫᏅᏍᏓ ᎠᏆᏓᏙᎵᏍᏗ {name}"
+"Send my prayer to {name}": "ᏫᏅᏍᏓ ᎠᏆᏓᏙᎵᏍᏗ {name}",
+"Someone in {circle} needs your prayer": "{circle} ᎩᎶ ᎤᏚᎵᎭ ᏣᏓᏙᎵᏍᏗᏍᎬᎢ",
+"Someone in your circle needs your prayer": "ᏣᏤᎵ ᏓᏓᏡᎬ ᎩᎶ ᎤᏚᎵᎭ ᏣᏓᏙᎵᏍᏗᏍᎬᎢ"
 }

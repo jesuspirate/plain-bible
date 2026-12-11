@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name}ଙ୍କୁ ଆପଣଙ୍କ ପ୍ରାର୍ଥନା ଦରକାର",
 "Prayed for you": "ଆପଣଙ୍କ ପାଇଁ ପ୍ରାର୍ଥନା କରାଗଲା",
 "Sent to {name}": "{name}ଙ୍କୁ ପଠାଗଲା",
-"Send my prayer to {name}": "ମୋ ପ୍ରାର୍ଥନା {name}ଙ୍କୁ ପଠାନ୍ତୁ"
+"Send my prayer to {name}": "ମୋ ପ୍ରାର୍ଥନା {name}ଙ୍କୁ ପଠାନ୍ତୁ",
+"Someone in {circle} needs your prayer": "{circle}ରେ କାହାକୁ ଆପଣଙ୍କ ପ୍ରାର୍ଥନା ଦରକାର",
+"Someone in your circle needs your prayer": "ଆପଣଙ୍କ ସର୍କଲରେ କାହାକୁ ଆପଣଙ୍କ ପ୍ରାର୍ଥନା ଦରକାର"
 }

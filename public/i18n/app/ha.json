@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} yana bukatar addu’arka",
 "Prayed for you": "An yi maka addu’a",
 "Sent to {name}": "An aika wa {name}",
-"Send my prayer to {name}": "Aika addu’ata ga {name}"
+"Send my prayer to {name}": "Aika addu’ata ga {name}",
+"Someone in {circle} needs your prayer": "Wani a {circle} yana bukatar addu’arka",
+"Someone in your circle needs your prayer": "Wani a ƙungiyarku yana bukatar addu’arka"
 }

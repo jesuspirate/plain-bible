@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "Nagkinahanglan si {name} sa imong pag-ampo",
 "Prayed for you": "Giampoan ka",
 "Sent to {name}": "Napadala kang {name}",
-"Send my prayer to {name}": "Ipadala ang akong pag-ampo kang {name}"
+"Send my prayer to {name}": "Ipadala ang akong pag-ampo kang {name}",
+"Someone in {circle} needs your prayer": "Adunay usa sa {circle} nga nagkinahanglan sa imong pag-ampo",
+"Someone in your circle needs your prayer": "Adunay usa sa imong pundok nga nagkinahanglan sa imong pag-ampo"
 }

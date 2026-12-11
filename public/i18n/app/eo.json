@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} bezonas vian preĝon",
 "Prayed for you": "Preĝis por vi",
 "Sent to {name}": "Sendita al {name}",
-"Send my prayer to {name}": "Sendi mian preĝon al {name}"
+"Send my prayer to {name}": "Sendi mian preĝon al {name}",
+"Someone in {circle} needs your prayer": "Iu en {circle} bezonas vian preĝon",
+"Someone in your circle needs your prayer": "Iu en via rondo bezonas vian preĝon"
 }

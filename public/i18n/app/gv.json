@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "Ta feme ec {name} er dty phadjer",
 "Prayed for you": "Padjer er dty hon",
 "Sent to {name}": "Currit gys {name}",
-"Send my prayer to {name}": "Cur my phadjer gys {name}"
+"Send my prayer to {name}": "Cur my phadjer gys {name}",
+"Someone in {circle} needs your prayer": "Ta feme ec peiagh ennagh ayns {circle} er dty phadjer",
+"Someone in your circle needs your prayer": "Ta feme ec peiagh ennagh ayns dty chiarkyl er dty phadjer"
 }

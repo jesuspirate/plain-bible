@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} heeft je gebed nodig",
 "Prayed for you": "Voor jou gebeden",
 "Sent to {name}": "Verstuurd naar {name}",
-"Send my prayer to {name}": "Mijn gebed naar {name} sturen"
+"Send my prayer to {name}": "Mijn gebed naar {name} sturen",
+"Someone in {circle} needs your prayer": "Iemand in {circle} heeft je gebed nodig",
+"Someone in your circle needs your prayer": "Iemand in je kring heeft je gebed nodig"
 }

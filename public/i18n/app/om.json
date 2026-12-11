@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} kadhannaa kee barbaada",
 "Prayed for you": "Siif kadhatame",
 "Sent to {name}": "Gara {name} ergame",
-"Send my prayer to {name}": "Kadhannaa koo gara {name} ergi"
+"Send my prayer to {name}": "Kadhannaa koo gara {name} ergi",
+"Someone in {circle} needs your prayer": "Namni {circle} keessa jiru kadhannaa kee barbaada",
+"Someone in your circle needs your prayer": "Namni garee kee keessa jiru kadhannaa kee barbaada"
 }

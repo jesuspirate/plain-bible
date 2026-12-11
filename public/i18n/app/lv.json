@@ -1577,5 +1577,7 @@
 "{name} needs your prayer": "{name} vajag tavu lūgšanu",
 "Prayed for you": "Lūdza par tevi",
 "Sent to {name}": "Nosūtīts: {name}",
-"Send my prayer to {name}": "Sūtīt manu lūgšanu: {name}"
+"Send my prayer to {name}": "Sūtīt manu lūgšanu: {name}",
+"Someone in {circle} needs your prayer": "Kādam lokā {circle} vajag tavu lūgšanu",
+"Someone in your circle needs your prayer": "Kādam jūsu lokā vajag tavu lūgšanu"
 }

@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} udinga umkhuleko wakho",
 "Prayed for you": "Ukhulekelwe",
 "Sent to {name}": "Kuthunyelwe ku-{name}",
-"Send my prayer to {name}": "Thumela umkhuleko wami ku-{name}"
+"Send my prayer to {name}": "Thumela umkhuleko wami ku-{name}",
+"Someone in {circle} needs your prayer": "Omunye ku-{circle} udinga umkhuleko wakho",
+"Someone in your circle needs your prayer": "Omunye eqenjini lenu udinga umkhuleko wakho"
 }

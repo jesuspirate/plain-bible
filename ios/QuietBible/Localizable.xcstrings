@@ -35,6 +35,23 @@
         }
       },
       "extractionState": "manual"
+    },
+    "Someone in your circle needs your prayer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quelqu’un dans votre cercle a besoin de votre prière"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alguien en tu círculo necesita tu oración"
+          }
+        }
+      },
+      "extractionState": "manual"
     }
   }
 }

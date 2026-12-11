@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} پێویستی بە نوێژی تۆیە",
 "Prayed for you": "نوێژت بۆ کرا",
 "Sent to {name}": "بۆ {name} نێردرا",
-"Send my prayer to {name}": "نوێژەکەم بۆ {name} بنێرە"
+"Send my prayer to {name}": "نوێژەکەم بۆ {name} بنێرە",
+"Someone in {circle} needs your prayer": "کەسێک لە {circle} پێویستی بە نوێژی تۆیە",
+"Someone in your circle needs your prayer": "کەسێک لە بازنەکەتدا پێویستی بە نوێژی تۆیە"
 }

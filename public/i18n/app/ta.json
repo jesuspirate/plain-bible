@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name}க்கு உங்கள் ஜெபம் தேவை",
 "Prayed for you": "உங்களுக்காக ஜெபித்தார்கள்",
 "Sent to {name}": "{name}க்கு அனுப்பப்பட்டது",
-"Send my prayer to {name}": "என் ஜெபத்தை {name}க்கு அனுப்பு"
+"Send my prayer to {name}": "என் ஜெபத்தை {name}க்கு அனுப்பு",
+"Someone in {circle} needs your prayer": "{circle}-இல் ஒருவருக்கு உங்கள் ஜெபம் தேவை",
+"Someone in your circle needs your prayer": "உங்கள் வட்டத்தில் ஒருவருக்கு உங்கள் ஜெபம் தேவை"
 }

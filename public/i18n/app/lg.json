@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} yeetaaga okusaba kwo",
 "Prayed for you": "Wasabiddwa",
 "Sent to {name}": "Kiweerezeddwa eri {name}",
-"Send my prayer to {name}": "Weereza okusaba kwange eri {name}"
+"Send my prayer to {name}": "Weereza okusaba kwange eri {name}",
+"Someone in {circle} needs your prayer": "Omuntu mu {circle} yeetaaga okusaba kwo",
+"Someone in your circle needs your prayer": "Omuntu mu kibinja kyo yeetaaga okusaba kwo"
 }

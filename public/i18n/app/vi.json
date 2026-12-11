@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} cần lời cầu nguyện của bạn",
 "Prayed for you": "Đã cầu nguyện cho bạn",
 "Sent to {name}": "Đã gửi cho {name}",
-"Send my prayer to {name}": "Gửi lời cầu nguyện của tôi cho {name}"
+"Send my prayer to {name}": "Gửi lời cầu nguyện của tôi cho {name}",
+"Someone in {circle} needs your prayer": "Có người trong {circle} cần lời cầu nguyện của bạn",
+"Someone in your circle needs your prayer": "Có người trong nhóm của bạn cần lời cầu nguyện của bạn"
 }

@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} anahitaji maombi yako",
 "Prayed for you": "Umeombewa",
 "Sent to {name}": "Imetumwa kwa {name}",
-"Send my prayer to {name}": "Tuma maombi yangu kwa {name}"
+"Send my prayer to {name}": "Tuma maombi yangu kwa {name}",
+"Someone in {circle} needs your prayer": "Mtu katika {circle} anahitaji maombi yako",
+"Someone in your circle needs your prayer": "Mtu katika kikundi chako anahitaji maombi yako"
 }

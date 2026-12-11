@@ -1601,5 +1601,7 @@
 "{name} needs your prayer": "{name} потребує вашої молитви",
 "Prayed for you": "Молилися за вас",
 "Sent to {name}": "Надіслано: {name}",
-"Send my prayer to {name}": "Надіслати мою молитву: {name}"
+"Send my prayer to {name}": "Надіслати мою молитву: {name}",
+"Someone in {circle} needs your prayer": "Хтось у «{circle}» потребує вашої молитви",
+"Someone in your circle needs your prayer": "Хтось у вашому колі потребує вашої молитви"
 }

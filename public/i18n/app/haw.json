@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "Pono ʻo {name} i kāu pule",
 "Prayed for you": "Ua pule ʻia noʻu",
 "Sent to {name}": "Ua hoʻouna ʻia iā {name}",
-"Send my prayer to {name}": "Hoʻouna i kaʻu pule iā {name}"
+"Send my prayer to {name}": "Hoʻouna i kaʻu pule iā {name}",
+"Someone in {circle} needs your prayer": "Pono kekahi ma {circle} i kāu pule",
+"Someone in your circle needs your prayer": "Pono kekahi ma kou pōʻai i kāu pule"
 }

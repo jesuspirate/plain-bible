@@ -133,7 +133,7 @@ export async function refreshPush() {
 export async function keepNames(circles: CircleInfo[]) {
   // With the notification's words in the app's language.
   // "carry": Carry me on the iPhone widget, once there's a circle you can ask in.
-  const words = { title: t('Something new in {circle}'), other: t('Something new in your circle'), ...(circles.some(c => !c.door) ? { carry: t('Pray for me') } : {}) }
+  const words = { title: t('Something new in {circle}'), other: t('Something new in your circle'), help: t('Someone in {circle} needs your prayer'), helpOther: t('Someone in your circle needs your prayer'), ...(circles.some(c => !c.door) ? { carry: t('Pray for me') } : {}) }
   // The iPhone app keeps them too, for its notifications and its widget.
   tellNative({ op: 'names', names: Object.fromEntries(circles.map(c => [c.id, c.name])), words })
   if (typeof caches === 'undefined') return

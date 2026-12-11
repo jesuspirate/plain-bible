@@ -602,7 +602,7 @@ async function send(circle: string, body: Shared, audio?: Uint8Array, up: Upload
     // Busy or failing for a moment: tried again, like the audio below.
     // (Sending it twice is harmless: the server keeps the first.)
     for (let tries = 0; ; tries++) {
-      try { await api(`/circles/${circle}/items/${id}`, { method: 'PUT', token: tok, body: { body: s.body, chunks, size: sealed?.length ?? 0 } }); break } catch (e) {
+      try { await api(`/circles/${circle}/items/${id}`, { method: 'PUT', token: tok, body: { body: s.body, chunks, size: sealed?.length ?? 0, ...(body.k === 'ask' && body.help ? { help: true } : {}) } }); break } catch (e) {
         const status = e instanceof SyncError ? e.status ?? 0 : 0
         if (tries >= WAITS.length || !(status >= 500 || status === 429) || navigator.onLine === false) throw e
         await new Promise(r => setTimeout(r, WAITS[tries]))
@@ -901,7 +901,8 @@ export async function sendRequest(circle: string, pub: string, said: string, nam
   const pair = await crypto.subtle.generateKey(EC, false, ['deriveBits']) as CryptoKeyPair
   const epk = b64url.encode(new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey)))
   const body = await sealJson(await shared(pair.privateKey, pub, `door ${circle}`), { text: said, ...(name ? { name } : {}), ...(help ? { help: true } : {}) }, askAad(circle, id))
-  await api(`/circles/${circle}/requests/${id}`, { method: 'PUT', token: token(), body: { epk, body } })
+  // help: only so the notification can be loud. Never the words.
+  await api(`/circles/${circle}/requests/${id}`, { method: 'PUT', token: token(), body: { epk, body, ...(help ? { help: true } : {}) } })
   const kept = (await meta.get<Record<string, { text: string; at: number }>>(ASKED(circle))) ?? {}
   await meta.set(ASKED(circle), { ...kept, [id]: { text: said, at: Date.now() } })
 }

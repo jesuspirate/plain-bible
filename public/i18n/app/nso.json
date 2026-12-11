@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "{name} o hloka thapelo ya gago",
 "Prayed for you": "O rapeletšwe",
 "Sent to {name}": "E rometšwe go {name}",
-"Send my prayer to {name}": "Romela thapelo ya ka go {name}"
+"Send my prayer to {name}": "Romela thapelo ya ka go {name}",
+"Someone in {circle} needs your prayer": "Motho yo mongwe go {circle} o hloka thapelo ya gago",
+"Someone in your circle needs your prayer": "Motho yo mongwe sedikologong sa gago o hloka thapelo ya gago"
 }

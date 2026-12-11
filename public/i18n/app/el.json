@@ -1484,5 +1484,7 @@
 "{name} needs your prayer": "Ο/Η {name} χρειάζεται την προσευχή σου",
 "Prayed for you": "Προσευχήθηκαν για σένα",
 "Sent to {name}": "Στάλθηκε σε: {name}",
-"Send my prayer to {name}": "Στείλε την προσευχή μου σε: {name}"
+"Send my prayer to {name}": "Στείλε την προσευχή μου σε: {name}",
+"Someone in {circle} needs your prayer": "Κάποιος στον κύκλο {circle} χρειάζεται την προσευχή σου",
+"Someone in your circle needs your prayer": "Κάποιος στον κύκλο σας χρειάζεται την προσευχή σου"
 }

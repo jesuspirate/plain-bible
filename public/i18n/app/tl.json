@@ -1481,5 +1481,7 @@
 "{name} needs your prayer": "Kailangan ni {name} ang iyong panalangin",
 "Prayed for you": "Ipinanalangin ka",
 "Sent to {name}": "Naipadala kay {name}",
-"Send my prayer to {name}": "Ipadala ang panalangin ko kay {name}"
+"Send my prayer to {name}": "Ipadala ang panalangin ko kay {name}",
+"Someone in {circle} needs your prayer": "May isa sa {circle} na nangangailangan ng iyong panalangin",
+"Someone in your circle needs your prayer": "May isa sa iyong samahan na nangangailangan ng iyong panalangin"
 }
