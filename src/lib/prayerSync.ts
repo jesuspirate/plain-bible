@@ -6,7 +6,7 @@ import { meta, partsOf, PrayerInfo, prayers } from './prayers'
 import {
   b64url, keyCode, newKey, open, packPart, parseKeyCode, prayerKey, PRF_SALT, seal, unpackPart, unwrapKey, wrapKey,
 } from './prayerCrypto'
-import { api, loadAccount, noPasskey, setNoPasskey, SYNC_URL, SyncError } from './sync'
+import { api, loadAccount, noPasskey, passkeysHere, setNoPasskey, signedInByEmail, SYNC_URL, SyncError } from './sync'
 import { cleanVerse, cleanVerses } from './prayerVerses'
 import { cleanJournal } from './prayerJournal'
 import { t } from '../i18n'
@@ -44,8 +44,11 @@ interface Remote { keyId: string | null; passkeys?: number; parts: { prayer: str
 async function passkeySecret(): Promise<{ credId: string; secret: Uint8Array } | null> {
   if (typeof PublicKeyCredential === 'undefined') return null
   let cred: PublicKeyCredential | null
+  const ask = asked = new AbortController()
+  skipped = false
   try {
     cred = await navigator.credentials.get({
+      signal: ask.signal,
       publicKey: {
         challenge: crypto.getRandomValues(new Uint8Array(32)),
         rpId: passkeyDomain(),
@@ -54,13 +57,27 @@ async function passkeySecret(): Promise<{ credId: string; secret: Uint8Array } |
       },
     }) as PublicKeyCredential | null
   } catch (e) {
+    // "Another way" picked while it waited: on to the approval and key card.
+    if (skipped) return null
     if ((e as Error).name === 'NotAllowedError' || (e as Error).name === 'AbortError') throw new SyncError('Cancelled')
     return null
-  }
+  } finally { if (asked === ask) asked = null }
   const first = (cred?.getClientExtensionResults() as { prf?: { results?: { first?: BufferSource } } })?.prf?.results?.first
   if (!cred || !first) return null
   return { credId: b64url.encode(new Uint8Array(cred.rawId)), secret: new Uint8Array(first instanceof ArrayBuffer ? first : (first as ArrayBufferView).buffer) }
 }
+
+// The passkey being asked for, so it can be given up on: a browser that
+// can't open a passkey window (Zen and other small Mac browsers) just waits.
+let asked: AbortController | null = null
+let skipped = false
+/** Stop waiting for the passkey: unlocking goes on to the other ways
+ *  (approve from another device, or type the key). */
+export function skipPasskey() { skipped = true; asked?.abort() }
+/** "Unlock with my passkey" on the approval card of a device signed in by
+ *  email: the next unlock asks the passkey after all. */
+let wantPasskey = false
+export function usePasskeyNext() { wantPasskey = true }
 
 // The passkey secret from a first try that ended up asking for the code, so
 // the code needs typing only once: after that the passkey unlocks it. Also
@@ -174,7 +191,10 @@ export async function unlockKey(code?: string): Promise<Uint8Array | 'needCode'>
   // change, and asking again would only show the same sheet for nothing.
   const kept = code === undefined ? (await meta.get<Uint8Array>('key')) ?? (await meta.get<Uint8Array>('acct')) : undefined
   const given = code === undefined && !kept ? pendingSecret : null
-  const asking = code === undefined && !kept && !given && !noPasskey()
+  // Nor where the browser said it has no passkeys at all (passkeysHere).
+  // A device signed in by email asks only when the person picks the passkey.
+  const want = wantPasskey; wantPasskey = false
+  const asking = code === undefined && !kept && !given && !noPasskey() && passkeysHere !== false && (want || !signedInByEmail())
     ? passkeySecret().then(s => ({ s }), (e: Error) => ({ e }))
     : undefined
   const remote = await api<Remote>('/prayers', { token: acct.token })

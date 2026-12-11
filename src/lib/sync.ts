@@ -191,7 +191,7 @@ export async function register(token?: string): Promise<string | undefined> {
   const secret = takeSecret(response as Answer)
   const r = await api<{ token?: string }>('/auth/register/verify', { method: 'POST', token, body: { challengeId, response } })
   if (r.token) await claim(r.token)
-  setNoPasskey(false)
+  setNoPasskey(false); setByEmail(false)
   const t = r.token ?? token
   if (t) await keepFromPasskey(t, secret)
   return r.token
@@ -221,7 +221,7 @@ export async function signIn(): Promise<string> {
   const secret = takeSecret(response as Answer)
   const { token } = await api<{ token: string }>('/auth/login/verify', { method: 'POST', body: { challengeId, response } })
   await claim(token)
-  setNoPasskey(false)
+  setNoPasskey(false); setByEmail(false)
   await keepFromPasskey(token, secret)
   return token
 }
@@ -297,12 +297,14 @@ export const removePasskey = (token: string, id: string) => api('/auth/passkey',
  *  sync and real passkeys. */
 export const onTestAddress = () => import.meta.env.VITE_TEST_SITE === '1' && location.hostname.endsWith('.pages.dev')
 let likely: Promise<boolean> | null = null
+/** What this browser said about passkeys, once asked (see passkeysLikely):
+ *  false = none here at all, so unlocking circles needn't wait for one. */
+export let passkeysHere: boolean | undefined
 export function passkeysLikely(): Promise<boolean> {
   if (typeof PublicKeyCredential === 'undefined') return Promise.resolve(false)
   // The test site (pr-N.…pages.dev) is another address with its own test
   // accounts: passkeys made on myquietbible.com never show there, so its
   // sign-in starts with the email code.
-  if (onTestAddress()) return Promise.resolve(false)
   likely ??= (async () => {
     const PKC = PublicKeyCredential as any
     const ask = async () => {
@@ -313,9 +315,12 @@ export function passkeysLikely(): Promise<boolean> {
       if (caps && (caps.passkeyPlatformAuthenticator || caps.hybridTransport)) return true
       return PKC.isUserVerifyingPlatformAuthenticatorAvailable ? !!(await PKC.isUserVerifyingPlatformAuthenticatorAvailable()) : true
     }
-    try { return await Promise.race([ask(), new Promise<boolean>(r => setTimeout(() => r(true), 1500))]) } catch { return true }
+    let yes = true
+    try { yes = await Promise.race([ask(), new Promise<boolean>(r => setTimeout(() => r(true), 1500))]) } catch { /* unsure: yes */ }
+    passkeysHere = yes
+    return yes
   })()
-  return likely
+  return onTestAddress() ? likely.then(() => false) : likely
 }
 
 /** Stop waiting for a passkey: a password manager's window that closed
@@ -370,9 +375,17 @@ export const sendEmailCode = (email: string, token?: string) =>
 /** A token to sign in with, or with a token, the address added. */
 export async function verifyEmailCode(email: string, code: string, token?: string) {
   const r = await api<{ token?: string; added?: boolean; email?: string; passkeys?: number }>('/auth/email/verify', { method: 'POST', token, body: { email, code } })
-  if (r.token) { await claim(r.token); setNoPasskey(!r.passkeys) }
+  if (r.token) { await claim(r.token); setNoPasskey(!r.passkeys); setByEmail(true) }
   return r
 }
+
+// This device signed in with an email code. Its circles and prayers then
+// unlock by approval from another device (or the typed key), not by first
+// waiting on a passkey: email is often chosen because passkeys don't work
+// here. The passkey stays one tap away on that card.
+const BY_EMAIL = 'plain-bible:signed-in-by-email'
+export const signedInByEmail = () => { try { return localStorage.getItem(BY_EMAIL) === '1' } catch { return false } }
+const setByEmail = (on: boolean) => { try { on ? localStorage.setItem(BY_EMAIL, '1') : localStorage.removeItem(BY_EMAIL) } catch { /* ignore */ } }
 
 // Whether the account has no passkey (one signed in by email), so unlocking
 // prayers and circles doesn't ask for a passkey that isn't there.
