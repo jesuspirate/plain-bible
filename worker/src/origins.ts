@@ -7,3 +7,10 @@ export function originAllowed(list: string[], origin: string): boolean {
   const m = /^https:\/\/[a-z0-9-]+\.(.+)$/.exec(origin)
   return !!m && list.includes(`https://*.${m[1]}`)
 }
+
+/** The passkey domain for a calling address: its own name, except that an
+ *  address under the main domain (the sandbox, sandbox.myquietbible.com)
+ *  uses the main domain's passkeys, the ones already on everyone's phone. */
+export function passkeyDomain(host: string, main: string): string {
+  return main && host.endsWith(`.${main}`) ? main : host
+}

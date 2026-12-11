@@ -1,6 +1,10 @@
 // The device's own features: the share sheet, the clipboard, a haptic tick.
-/** A link to `hash` (e.g. `#/KJV/JHN/3/16`) that opens in any browser. */
+import { SANDBOX } from './syncUrl'
+/** A link to `hash` (e.g. `#/KJV/JHN/3/16`) that opens in any browser.
+ *  From the sandbox it is the real app's link, so a verse or circle invite
+ *  shared while trying a pull request never sends anyone to the sandbox. */
 export function shareLink(hash: string) {
+  if (SANDBOX) return `https://myquietbible.com/${hash}`
   return `${location.origin}${location.pathname}${hash}`
 }
 

@@ -1,7 +1,8 @@
-import { useState } from 'preact/hooks'
+import { useEffect, useState } from 'preact/hooks'
 import { EmailCode } from './account'
 import { KeyIcon, MailIcon } from './icons'
 import { t } from './i18n'
+import { onTestAddress } from './lib/sync'
 
 /** Which phone or computer this is, for the fix steps below. The iPad says
  *  it's a Mac but has touch; the App Store app on a Mac is the iPad app. */
@@ -62,3 +63,27 @@ export function PasskeyHelp({ email, onEmail, onRetry, onToken }: {
     </div>
   )
 }
+
+/** How long the passkey window gets before email is offered. A browser that
+ *  can't open one (Zen and other small browsers on a Mac) never says so: it
+ *  just waits, for a minute or more. */
+export const PASSKEY_PATIENCE = 5000
+
+/** Under the button while it waits for a passkey: a bar that fills, then the
+ *  way out to email, so nobody sits there wondering. */
+export function PasskeyWait({ onEmail }: { onEmail: () => void }) {
+  const [slow, setSlow] = useState(false)
+  useEffect(() => { const id = setTimeout(() => setSlow(true), PASSKEY_PATIENCE); return () => clearTimeout(id) }, [])
+  return (
+    <div class="passkey-wait" role="status">
+      {slow ? <button class="primary" onClick={onEmail}><MailIcon size={22} />{t('Use my email instead')}</button>
+        : <div class="pw-bar" aria-hidden="true"><span style={{ animationDuration: PASSKEY_PATIENCE + 'ms' }} /></div>}
+    </div>
+  )
+}
+
+/** Only on the test site (pr-N.…pages.dev): its accounts and circles are
+ *  test ones, apart from myquietbible.com, so nobody thinks theirs are lost.
+ *  English only: nobody but the person testing ever sees it. */
+export const TestSiteNote = () => onTestAddress()
+  ? <p class="test-site-note">Test site: separate test accounts and circles. Your real ones are safe on myquietbible.com.</p> : null

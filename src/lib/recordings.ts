@@ -6,7 +6,7 @@
 // someone listens, so the highlight can follow the reader's voice.
 import { BOOK_INDEX, BOOKS } from './books'
 
-const SYNC_URL: string = (import.meta.env.VITE_SYNC_URL ?? '').replace(/\/$/, '')
+import { SYNC_URL } from './syncUrl'
 
 export interface Recording {
   /** Also the folder of its word times. */
