@@ -1321,5 +1321,7 @@
 "Someone in {circle} needs your prayer": "Alguien en {circle} necesita tu oración",
 "Someone in your circle needs your prayer": "Alguien en tu círculo necesita tu oración",
 "Button above 🙏": "Botón sobre 🙏",
-"One more round button just above 🙏, for what you use most.": "Otro botón redondo justo encima de 🙏, para lo que más usas."
+"One more round button just above 🙏, for what you use most.": "Otro botón redondo justo encima de 🙏, para lo que más usas.",
+"Fade the bars while scrolling": "Atenuar las barras al desplazarte",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "La barra de búsqueda y los botones se vuelven transparentes mientras la página se mueve, para que se vean las palabras. Vuelven cuando te detienes."
 }

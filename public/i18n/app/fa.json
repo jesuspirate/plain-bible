@@ -1486,5 +1486,7 @@
 "Someone in {circle} needs your prayer": "کسی در {circle} به دعای تو نیاز دارد",
 "Someone in your circle needs your prayer": "کسی در حلقهٔ شما به دعای تو نیاز دارد",
 "Button above 🙏": "دکمهٔ بالای 🙏",
-"One more round button just above 🙏, for what you use most.": "یک دکمهٔ گرد دیگر درست بالای 🙏، برای چیزی که بیشتر استفاده می‌کنی."
+"One more round button just above 🙏, for what you use most.": "یک دکمهٔ گرد دیگر درست بالای 🙏، برای چیزی که بیشتر استفاده می‌کنی.",
+"Fade the bars while scrolling": "کم‌رنگ شدن نوارها هنگام پیمایش",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "نوار جستجو و دکمه‌ها هنگام حرکت صفحه شفاف می‌شوند تا کلمات دیده شوند. وقتی بایستی برمی‌گردند."
 }

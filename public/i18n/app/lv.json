@@ -1582,5 +1582,7 @@
 "Someone in {circle} needs your prayer": "Kādam lokā {circle} vajag tavu lūgšanu",
 "Someone in your circle needs your prayer": "Kādam jūsu lokā vajag tavu lūgšanu",
 "Button above 🙏": "Poga virs 🙏",
-"One more round button just above 🙏, for what you use most.": "Vēl viena apaļa poga tieši virs 🙏 tam, ko lietojat visvairāk."
+"One more round button just above 🙏, for what you use most.": "Vēl viena apaļa poga tieši virs 🙏 tam, ko lietojat visvairāk.",
+"Fade the bars while scrolling": "Ritinot padarīt joslas caurspīdīgas",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Meklēšanas josla un pogas kļūst caurspīdīgas, kamēr lapa kustas, lai vārdi būtu redzami. Tās atgriežas, kad apstājaties."
 }

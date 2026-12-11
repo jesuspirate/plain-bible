@@ -1486,5 +1486,7 @@
 "Someone in {circle} needs your prayer": "{circle} 中有人需要你的祷告",
 "Someone in your circle needs your prayer": "你的小组中有人需要你的祷告",
 "Button above 🙏": "🙏 上方的按钮",
-"One more round button just above 🙏, for what you use most.": "在 🙏 正上方再加一个圆形按钮，放你最常用的功能。"
+"One more round button just above 🙏, for what you use most.": "在 🙏 正上方再加一个圆形按钮，放你最常用的功能。",
+"Fade the bars while scrolling": "滚动时淡化栏",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "页面移动时，搜索栏和按钮变得半透明，让文字透出来。停下后恢复。"
 }

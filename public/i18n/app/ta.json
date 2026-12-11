@@ -1486,5 +1486,7 @@
 "Someone in {circle} needs your prayer": "{circle}-இல் ஒருவருக்கு உங்கள் ஜெபம் தேவை",
 "Someone in your circle needs your prayer": "உங்கள் வட்டத்தில் ஒருவருக்கு உங்கள் ஜெபம் தேவை",
 "Button above 🙏": "🙏 மேலுள்ள பொத்தான்",
-"One more round button just above 🙏, for what you use most.": "🙏 க்குச் சற்று மேலே இன்னொரு வட்டப் பொத்தான், நீங்கள் அதிகம் பயன்படுத்துவதற்கு."
+"One more round button just above 🙏, for what you use most.": "🙏 க்குச் சற்று மேலே இன்னொரு வட்டப் பொத்தான், நீங்கள் அதிகம் பயன்படுத்துவதற்கு.",
+"Fade the bars while scrolling": "உருட்டும்போது பட்டைகளை மங்கச் செய்",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "பக்கம் நகரும்போது தேடல் பட்டையும் பொத்தான்களும் ஒளிபுகும், சொற்கள் தெரியும்படி. நிறுத்தியதும் திரும்பி வரும்."
 }

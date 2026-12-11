@@ -1486,5 +1486,7 @@
 "Someone in {circle} needs your prayer": "{circle} ထဲမှ တစ်စုံတစ်ယောက်သည် သင့်ဆုတောင်းချက် လိုအပ်နေသည်",
 "Someone in your circle needs your prayer": "သင့်အသိုင်းအဝိုင်းထဲမှ တစ်စုံတစ်ယောက်သည် သင့်ဆုတောင်းချက် လိုအပ်နေသည်",
 "Button above 🙏": "🙏 အပေါ်ရှိ ခလုတ်",
-"One more round button just above 🙏, for what you use most.": "🙏 ၏ အပေါ်တွင် နောက်ထပ် အဝိုင်းခလုတ်တစ်ခု၊ သင် အများဆုံးသုံးသည့်အရာအတွက်။"
+"One more round button just above 🙏, for what you use most.": "🙏 ၏ အပေါ်တွင် နောက်ထပ် အဝိုင်းခလုတ်တစ်ခု၊ သင် အများဆုံးသုံးသည့်အရာအတွက်။",
+"Fade the bars while scrolling": "လှိမ့်နေစဉ် ဘားများကို မှိန်စေရန်",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "စာမျက်နှာ ရွေ့နေစဉ် ရှာဖွေဘားနှင့် ခလုတ်များ ဖောက်ထွင်းမြင်ရပြီး စာသားများ မြင်ရသည်။ ရပ်လိုက်လျှင် ပြန်ပေါ်လာသည်။"
 }

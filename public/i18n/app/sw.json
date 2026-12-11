@@ -1486,5 +1486,7 @@
 "Someone in {circle} needs your prayer": "Mtu katika {circle} anahitaji maombi yako",
 "Someone in your circle needs your prayer": "Mtu katika kikundi chako anahitaji maombi yako",
 "Button above 🙏": "Kitufe juu ya 🙏",
-"One more round button just above 🙏, for what you use most.": "Kitufe kingine cha duara juu kabisa ya 🙏, kwa kile unachotumia zaidi."
+"One more round button just above 🙏, for what you use most.": "Kitufe kingine cha duara juu kabisa ya 🙏, kwa kile unachotumia zaidi.",
+"Fade the bars while scrolling": "Fifisha upau unaposogeza",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Upau wa kutafuta na vitufe huwa angavu ukurasa unaposogea, ili maneno yaonekane. Hurudi unaposimama."
 }

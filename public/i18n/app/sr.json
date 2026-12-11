@@ -1582,5 +1582,7 @@
 "Someone in {circle} needs your prayer": "Неко у {circle} треба твоју молитву",
 "Someone in your circle needs your prayer": "Неко у вашем кругу треба твоју молитву",
 "Button above 🙏": "Дугме изнад 🙏",
-"One more round button just above 🙏, for what you use most.": "Још једно округло дугме одмах изнад 🙏, за оно што највише користите."
+"One more round button just above 🙏, for what you use most.": "Још једно округло дугме одмах изнад 🙏, за оно што највише користите.",
+"Fade the bars while scrolling": "Провидне траке при померању",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Трака за претрагу и дугмад постају провидни док се страница помера, да би се виделе речи. Враћају се кад станете."
 }

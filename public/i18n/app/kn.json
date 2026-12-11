@@ -1486,5 +1486,7 @@
 "Someone in {circle} needs your prayer": "{circle} ನಲ್ಲಿ ಯಾರಿಗೋ ನಿಮ್ಮ ಪ್ರಾರ್ಥನೆ ಬೇಕು",
 "Someone in your circle needs your prayer": "ನಿಮ್ಮ ಬಳಗದಲ್ಲಿ ಯಾರಿಗೋ ನಿಮ್ಮ ಪ್ರಾರ್ಥನೆ ಬೇಕು",
 "Button above 🙏": "🙏 ಮೇಲಿನ ಬಟನ್",
-"One more round button just above 🙏, for what you use most.": "🙏 ಮೇಲೆಯೇ ಇನ್ನೊಂದು ದುಂಡು ಬಟನ್, ನೀವು ಹೆಚ್ಚು ಬಳಸುವುದಕ್ಕಾಗಿ."
+"One more round button just above 🙏, for what you use most.": "🙏 ಮೇಲೆಯೇ ಇನ್ನೊಂದು ದುಂಡು ಬಟನ್, ನೀವು ಹೆಚ್ಚು ಬಳಸುವುದಕ್ಕಾಗಿ.",
+"Fade the bars while scrolling": "ಸ್ಕ್ರಾಲ್ ಮಾಡುವಾಗ ಬಾರ್‌ಗಳನ್ನು ಮಸುಕು ಮಾಡಿ",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "ಪುಟ ಚಲಿಸುವಾಗ ಹುಡುಕು ಬಾರ್ ಮತ್ತು ಬಟನ್‌ಗಳು ಪಾರದರ್ಶಕವಾಗುತ್ತವೆ, ಪದಗಳು ಕಾಣುವಂತೆ. ನಿಲ್ಲಿಸಿದಾಗ ಮರಳಿ ಬರುತ್ತವೆ."
 }

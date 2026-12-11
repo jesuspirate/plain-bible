@@ -471,7 +471,7 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
 
   // Grouped like the Settings page itself: a small heading over each kind of
   // choice. A tick box has a short bold name, and what it does in quiet words under it.
-  const check = (k: 'spreadUpright' | 'hideClock' | 'penSlow' | 'noteReminders' | 'streaks' | 'chaptersRead' | 'worldMap' | 'strongs' | 'strongsNumbers' | 'searchBar', label: string, note?: string) => (
+  const check = (k: 'spreadUpright' | 'fadeBars' | 'hideClock' | 'penSlow' | 'noteReminders' | 'streaks' | 'chaptersRead' | 'worldMap' | 'strongs' | 'strongsNumbers' | 'searchBar', label: string, note?: string) => (
     <label class="check"><input type="checkbox" checked={settings[k]} onChange={e => update({ [k]: (e.target as HTMLInputElement).checked } as Partial<Settings>)} />
       <span class="check-text"><span class={note ? "check-name" : undefined}>{label}</span>{note && <span class="muted small">{note}</span>}</span></label>
   )
@@ -560,6 +560,7 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
         <span class="muted small">{t('One more round button just above 🙏, for what you use most.')}</span>
       </div>
     </div>
+    <div class="field">{check('fadeBars', t('Fade the bars while scrolling'), t('The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.'))}</div>
     <div class="field"><label class="check"><input type="checkbox" checked={settings.alongPill} onChange={e => update({ alongPill: (e.target as HTMLInputElement).checked })} />
       <span class="check-text"><span class="check-name">{t('Read along')}</span><span class="muted small">{t('Show the Read along icon in the search bar')}</span></span></label></div>
     <div class="field">{check('noteReminders', t('Notes'), t('Under each chapter title, show how many notes you have on it, including notes elsewhere that mention it (like “see John 3:16”) or share a #tag with one here.'))}</div>

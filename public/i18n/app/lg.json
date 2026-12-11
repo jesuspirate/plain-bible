@@ -1486,5 +1486,7 @@
 "Someone in {circle} needs your prayer": "Omuntu mu {circle} yeetaaga okusaba kwo",
 "Someone in your circle needs your prayer": "Omuntu mu kibinja kyo yeetaaga okusaba kwo",
 "Button above 🙏": "Eppeesa waggulu wa 🙏",
-"One more round button just above 🙏, for what you use most.": "Eppeesa endala eyekulungirivu waggulu ddala wa 🙏, ku ekyo ky’okozesa ennyo."
+"One more round button just above 🙏, for what you use most.": "Eppeesa endala eyekulungirivu waggulu ddala wa 🙏, ku ekyo ky’okozesa ennyo.",
+"Fade the bars while scrolling": "Fuula ebbaala nga oseeyeeya",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Ebbaala ery’okunoonya n’eppeesa bifuuka ebitangaavu ng’olupapula lutambula, ebigambo bisobole okulabika. Bikomawo bw’oyimirira."
 }

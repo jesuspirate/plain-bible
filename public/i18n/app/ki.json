@@ -1486,5 +1486,7 @@
 "Someone in {circle} needs your prayer": "Mũndũ ũmwe thĩinĩ wa {circle} nĩ abataire mahooya maku",
 "Someone in your circle needs your prayer": "Mũndũ ũmwe thĩinĩ wa gĩkundi gĩaku nĩ abataire mahooya maku",
 "Button above 🙏": "Gĩtũrũmo igũrũ rĩa 🙏",
-"One more round button just above 🙏, for what you use most.": "Gĩtũrũmo kĩngĩ kĩa kĩrigiicũ igũrũ rĩa 🙏, nĩ ũndũ wa kĩrĩa ũhũthagĩra mũno."
+"One more round button just above 🙏, for what you use most.": "Gĩtũrũmo kĩngĩ kĩa kĩrigiicũ igũrũ rĩa 🙏, nĩ ũndũ wa kĩrĩa ũhũthagĩra mũno.",
+"Fade the bars while scrolling": "Tũria mbaa irĩ na ũtheri ũgĩthiĩ na igũrũ",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Mbaa ya gũcaria na tũrũmo igĩtuĩka cia kwonekera rĩrĩa ihũa rĩrathiĩ, nĩguo ciugo cionekane. Nĩ icokaga ũngĩrũgama."
 }

@@ -1489,5 +1489,7 @@
 "Someone in {circle} needs your prayer": "Dikush në {circle} ka nevojë për lutjen tënde",
 "Someone in your circle needs your prayer": "Dikush në rrethin tuaj ka nevojë për lutjen tënde",
 "Button above 🙏": "Butoni mbi 🙏",
-"One more round button just above 🙏, for what you use most.": "Edhe një buton i rrumbullakët pikërisht mbi 🙏, për atë që përdorni më shumë."
+"One more round button just above 🙏, for what you use most.": "Edhe një buton i rrumbullakët pikërisht mbi 🙏, për atë që përdorni më shumë.",
+"Fade the bars while scrolling": "Zbeh shiritat gjatë lëvizjes",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Shiriti i kërkimit dhe butonat bëhen të tejdukshëm ndërsa faqja lëviz, që të shihen fjalët. Kthehen kur ndaloni."
 }

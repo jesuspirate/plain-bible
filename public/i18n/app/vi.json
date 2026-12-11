@@ -1486,5 +1486,7 @@
 "Someone in {circle} needs your prayer": "Có người trong {circle} cần lời cầu nguyện của bạn",
 "Someone in your circle needs your prayer": "Có người trong nhóm của bạn cần lời cầu nguyện của bạn",
 "Button above 🙏": "Nút phía trên 🙏",
-"One more round button just above 🙏, for what you use most.": "Thêm một nút tròn ngay phía trên 🙏, cho điều bạn dùng nhiều nhất."
+"One more round button just above 🙏, for what you use most.": "Thêm một nút tròn ngay phía trên 🙏, cho điều bạn dùng nhiều nhất.",
+"Fade the bars while scrolling": "Làm mờ các thanh khi cuộn",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Thanh tìm kiếm và các nút trở nên trong suốt khi trang di chuyển, để chữ hiện rõ. Chúng trở lại khi bạn dừng."
 }

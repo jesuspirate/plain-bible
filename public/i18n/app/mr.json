@@ -1486,5 +1486,7 @@
 "Someone in {circle} needs your prayer": "{circle} मधील कोणाला तुमच्या प्रार्थनेची गरज आहे",
 "Someone in your circle needs your prayer": "तुमच्या गटातील कोणाला तुमच्या प्रार्थनेची गरज आहे",
 "Button above 🙏": "🙏 वरचे बटण",
-"One more round button just above 🙏, for what you use most.": "🙏 च्या अगदी वर आणखी एक गोल बटण, तुम्ही सर्वाधिक वापरता त्यासाठी."
+"One more round button just above 🙏, for what you use most.": "🙏 च्या अगदी वर आणखी एक गोल बटण, तुम्ही सर्वाधिक वापरता त्यासाठी.",
+"Fade the bars while scrolling": "स्क्रोल करताना बार फिकट करा",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "पान हलत असताना शोध बार आणि बटणे पारदर्शक होतात, म्हणजे शब्द दिसतात. थांबल्यावर ती परत येतात."
 }

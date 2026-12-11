@@ -1486,5 +1486,7 @@
 "Someone in {circle} needs your prayer": "{circle}ত কোনোবাক আপোনাৰ প্ৰাৰ্থনাৰ প্ৰয়োজন",
 "Someone in your circle needs your prayer": "আপোনাৰ ছাৰ্কলত কোনোবাক আপোনাৰ প্ৰাৰ্থনাৰ প্ৰয়োজন",
 "Button above 🙏": "🙏 ৰ ওপৰৰ বুটাম",
-"One more round button just above 🙏, for what you use most.": "🙏 ৰ ঠিক ওপৰত আৰু এটা ঘূৰণীয়া বুটাম, আপুনি বেছিকৈ ব্যৱহাৰ কৰাটোৰ বাবে।"
+"One more round button just above 🙏, for what you use most.": "🙏 ৰ ঠিক ওপৰত আৰু এটা ঘূৰণীয়া বুটাম, আপুনি বেছিকৈ ব্যৱহাৰ কৰাটোৰ বাবে।",
+"Fade the bars while scrolling": "স্ক্ৰ’ল কৰোঁতে বাৰবোৰ ম্লান কৰক",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "পৃষ্ঠা চলি থাকোঁতে সন্ধান বাৰ আৰু বুটামবোৰ স্বচ্ছ হয়, যাতে শব্দবোৰ দেখা যায়। ৰখিলে সেইবোৰ ঘূৰি আহে।"
 }

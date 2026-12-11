@@ -1486,5 +1486,7 @@
 "Someone in {circle} needs your prayer": "{circle}లో ఎవరికో మీ ప్రార్థన అవసరం",
 "Someone in your circle needs your prayer": "మీ సర్కిల్‌లో ఎవరికో మీ ప్రార్థన అవసరం",
 "Button above 🙏": "🙏 పైన బటన్",
-"One more round button just above 🙏, for what you use most.": "🙏 కి సరిగ్గా పైన మరో గుండ్రని బటన్, మీరు ఎక్కువగా వాడే దాని కోసం."
+"One more round button just above 🙏, for what you use most.": "🙏 కి సరిగ్గా పైన మరో గుండ్రని బటన్, మీరు ఎక్కువగా వాడే దాని కోసం.",
+"Fade the bars while scrolling": "స్క్రోల్ చేస్తున్నప్పుడు బార్లను మసకబార్చు",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "పేజీ కదులుతున్నప్పుడు శోధన బార్ మరియు బటన్లు పారదర్శకంగా మారతాయి, పదాలు కనిపించేలా. ఆగినప్పుడు తిరిగి వస్తాయి."
 }

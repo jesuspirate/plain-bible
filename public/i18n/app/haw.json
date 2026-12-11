@@ -1486,5 +1486,7 @@
 "Someone in {circle} needs your prayer": "Pono kekahi ma {circle} i kāu pule",
 "Someone in your circle needs your prayer": "Pono kekahi ma kou pōʻai i kāu pule",
 "Button above 🙏": "Pihi ma luna o 🙏",
-"One more round button just above 🙏, for what you use most.": "Hoʻokahi pihi poepoe hou ma luna pono o 🙏, no ka mea āu e hoʻohana pinepine ai."
+"One more round button just above 🙏, for what you use most.": "Hoʻokahi pihi poepoe hou ma luna pono o 🙏, no ka mea āu e hoʻohana pinepine ai.",
+"Fade the bars while scrolling": "Hoʻopouli i nā pahu i ka holo ʻana",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Lilo ka pahu huli a me nā pihi i aniani ke neʻe ka ʻaoʻao, i ʻike ʻia nā hua ʻōlelo. Hoʻi mai lākou ke kū ʻoe."
 }

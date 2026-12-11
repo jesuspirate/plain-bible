@@ -1489,5 +1489,7 @@
 "Someone in {circle} needs your prayer": "{circle}-ում ինչ-որ մեկը քո աղոթքի կարիքն ունի",
 "Someone in your circle needs your prayer": "Ձեր շրջանակում ինչ-որ մեկը քո աղոթքի կարիքն ունի",
 "Button above 🙏": "Կոճակ 🙏-ի վերևում",
-"One more round button just above 🙏, for what you use most.": "Եվս մեկ կլոր կոճակ հենց 🙏-ի վերևում՝ այն բանի համար, ինչ ամենաշատն եք օգտագործում։"
+"One more round button just above 🙏, for what you use most.": "Եվս մեկ կլոր կոճակ հենց 🙏-ի վերևում՝ այն բանի համար, ինչ ամենաշատն եք օգտագործում։",
+"Fade the bars while scrolling": "Գոտիների թափանցիկություն ոլորելիս",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Որոնման գոտին և կոճակները թափանցիկ են դառնում, երբ էջը շարժվում է, որպեսզի բառերը երևան։ Կանգնելիս վերադառնում են։"
 }

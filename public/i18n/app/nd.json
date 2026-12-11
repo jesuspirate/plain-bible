@@ -1486,5 +1486,7 @@
 "Someone in {circle} needs your prayer": "Omunye ku-{circle} udinga umkhuleko wakho",
 "Someone in your circle needs your prayer": "Omunye eqenjini lenu udinga umkhuleko wakho",
 "Button above 🙏": "Inkinobho ngaphezu kuka 🙏",
-"One more round button just above 🙏, for what you use most.": "Enye inkinobho eyindingilizi ngaphezu kuka 🙏, yalokho okusebenzisa kakhulu."
+"One more round button just above 🙏, for what you use most.": "Enye inkinobho eyindingilizi ngaphezu kuka 🙏, yalokho okusebenzisa kakhulu.",
+"Fade the bars while scrolling": "Fiphaza amabha lapho uskrola",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Ibha yokudinga lezinkinobho kuyacaca lapho ikhasi linyakaza, ukuze amazwi abonakale. Kuyabuya lapho umisa."
 }

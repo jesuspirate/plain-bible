@@ -1486,5 +1486,7 @@
 "Someone in {circle} needs your prayer": "{circle}의 누군가에게 당신의 기도가 필요해요",
 "Someone in your circle needs your prayer": "내 모임의 누군가에게 당신의 기도가 필요해요",
 "Button above 🙏": "🙏 위 버튼",
-"One more round button just above 🙏, for what you use most.": "🙏 바로 위에 둥근 버튼 하나 더. 가장 많이 쓰는 기능에."
+"One more round button just above 🙏, for what you use most.": "🙏 바로 위에 둥근 버튼 하나 더. 가장 많이 쓰는 기능에.",
+"Fade the bars while scrolling": "스크롤할 때 바 흐리게",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "페이지가 움직이는 동안 검색창과 버튼이 투명해져 글이 보여요. 멈추면 다시 나타나요."
 }
