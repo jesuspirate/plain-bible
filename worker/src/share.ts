@@ -112,7 +112,9 @@ export async function answer(req: Request, get: Fetcher, cards = ''): Promise<Re
   const vs = s.last > s.first ? `${s.first}-${s.last}` : `${s.first}`
   const to = `${APP}/?r=${[s.version, s.book, s.chapter, vs].join('/')}`
   // People go straight on; only link previews need the page.
-  if (!PREVIEW.test(req.headers.get('User-Agent') ?? '')) return Response.redirect(to, 302)
+  if (!PREVIEW.test(req.headers.get('User-Agent') ?? '')) {
+    return new Response(null, { status: 302, headers: { Location: to, 'Cache-Control': 'private, no-store', Vary: 'User-Agent' } })
+  }
   let words: string | undefined, lang = 'en'
   try {
     const [bible, catalog] = await Promise.all([get(`${APP}/data/bibles/${s.version}.json`), get(`${APP}/data/catalog.json`)])
@@ -128,6 +130,6 @@ export async function answer(req: Request, get: Fetcher, cards = ''): Promise<Re
   const picture = cards && PICTURE.test(p) ? `${cards.replace(/\/$/, '')}/card/${p}.png` : undefined
   const self = `${url.origin}/?r=${[s.version, s.book, s.chapter, vs].join('/')}${/^\d{1,3}$/.test(url.searchParams.get('c') ?? '') ? `&c=${url.searchParams.get('c')}` : ''}${picture ? `&p=${p}` : ''}`
   return new Response(pageFor(s, words, lang, self, picture), {
-    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=86400', 'X-Robots-Tag': 'noindex' },
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=86400', Vary: 'User-Agent', 'X-Robots-Tag': 'noindex' },
   })
 }

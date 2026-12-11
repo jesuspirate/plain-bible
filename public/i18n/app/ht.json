@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Paj ou a nan {day}",
 "Start a new page instead": "Kòmanse yon nouvo paj pito",
 "Open the quick note": "Louvri nòt rapid la",
-"Write a quick note": "Ekri yon nòt rapid"
+"Write a quick note": "Ekri yon nòt rapid",
+"Sleep timer": "Minutri dòmi",
+"End of chapter": "Fen chapit la",
+"{n} min": "{n} min",
+"Sign out other devices": "Dekonekte lòt aparèy yo",
+"This device stays signed in. Other devices will need to sign in again.": "Aparèy sa a ap rete konekte. Lòt aparèy yo ap bezwen konekte ankò.",
+"Other devices were signed out.": "Lòt aparèy yo dekonekte.",
+"No other devices were signed in.": "Pa t gen lòt aparèy ki konekte."
 }

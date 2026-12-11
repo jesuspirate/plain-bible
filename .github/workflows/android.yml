@@ -107,7 +107,7 @@ jobs:
           ANDROID_VERSION_CODE: ${{ github.run_number }}
           TASK: ${{ github.event_name == 'pull_request' && 'bundleRelease assembleNochrome' || inputs.task == 'Build for Amazon and Huawei' && 'assembleNochrome' || 'bundleRelease' }}
         run: ./gradlew --no-daemon $TASK
-      - if: github.event_name == 'workflow_dispatch'
+      - if: always() && github.event_name == 'workflow_dispatch'
         run: rm -f "$RUNNER_TEMP/upload.keystore"
       # A pull request's Amazon/Huawei build, signed with Android's test key,
       # to try on a Fire tablet or an emulator (kept a week).

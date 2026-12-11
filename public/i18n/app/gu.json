@@ -1461,5 +1461,12 @@
 "Your page from {day}": "{day}નું તમારું પાનું",
 "Start a new page instead": "તેના બદલે નવું પાનું શરૂ કરો",
 "Open the quick note": "ઝડપી નોંધ ખોલો",
-"Write a quick note": "ઝડપી નોંધ લખો"
+"Write a quick note": "ઝડપી નોંધ લખો",
+"Sleep timer": "સ્લીપ ટાઇમર",
+"End of chapter": "અધ્યાયનો અંત",
+"{n} min": "{n} મિનિટ",
+"Sign out other devices": "અન્ય ઉપકરણોમાંથી સાઇન આઉટ કરો",
+"This device stays signed in. Other devices will need to sign in again.": "આ ઉપકરણ સાઇન ઇન રહેશે. અન્ય ઉપકરણોને ફરીથી સાઇન ઇન કરવું પડશે.",
+"Other devices were signed out.": "અન્ય ઉપકરણો સાઇન આઉટ થઈ ગયા છે.",
+"No other devices were signed in.": "અન્ય કોઈ ઉપકરણ સાઇન ઇન નહોતું."
 }

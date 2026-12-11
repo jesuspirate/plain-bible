@@ -1461,5 +1461,12 @@
 "Your page from {day}": "{day} دىكى بېتىڭىز",
 "Start a new page instead": "ئۇنىڭ ئورنىغا يېڭى بەت باشلاش",
 "Open the quick note": "تېز خاتىرىنى ئېچىش",
-"Write a quick note": "تېز خاتىرە يېزىش"
+"Write a quick note": "تېز خاتىرە يېزىش",
+"Sleep timer": "ئۇيقۇ ۋاقىت بەلگىلىگۈچ",
+"End of chapter": "باب ئاخىرى",
+"{n} min": "{n} مىنۇت",
+"Sign out other devices": "باشقا ئۈسكۈنىلەردىن چىقىش",
+"This device stays signed in. Other devices will need to sign in again.": "بۇ ئۈسكۈنە كىرگەن ھالەتتە قالىدۇ. باشقا ئۈسكۈنىلەر قايتا كىرىشى كېرەك.",
+"Other devices were signed out.": "باشقا ئۈسكۈنىلەردىن چىقىلدى.",
+"No other devices were signed in.": "كىرگەن باشقا ئۈسكۈنە يوق ئىدى."
 }

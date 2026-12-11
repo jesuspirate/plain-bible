@@ -1464,5 +1464,12 @@
 "Your page from {day}": "Faqja jote nga {day}",
 "Start a new page instead": "Fillo një faqe të re në vend të saj",
 "Open the quick note": "Hap shënimin e shpejtë",
-"Write a quick note": "Shkruaj një shënim të shpejtë"
+"Write a quick note": "Shkruaj një shënim të shpejtë",
+"Sleep timer": "Kohëmatësi i gjumit",
+"End of chapter": "Fundi i kapitullit",
+"{n} min": "{n} min",
+"Sign out other devices": "Dil nga pajisjet e tjera",
+"This device stays signed in. Other devices will need to sign in again.": "Kjo pajisje mbetet e hyrë. Pajisjet e tjera do të duhet të hyjnë përsëri.",
+"Other devices were signed out.": "Pajisjet e tjera dolën.",
+"No other devices were signed in.": "Asnjë pajisje tjetër nuk ishte e hyrë."
 }

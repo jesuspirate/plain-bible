@@ -1581,5 +1581,12 @@
 "Your page from {day}": "Vaše stránka z {day}",
 "Start a new page instead": "Začít raději novou stránku",
 "Open the quick note": "Otevřít rychlou poznámku",
-"Write a quick note": "Napsat rychlou poznámku"
+"Write a quick note": "Napsat rychlou poznámku",
+"Sleep timer": "Časovač spánku",
+"End of chapter": "Konec kapitoly",
+"{n} min": "{n} min",
+"Sign out other devices": "Odhlásit ostatní zařízení",
+"This device stays signed in. Other devices will need to sign in again.": "Toto zařízení zůstane přihlášené. Ostatní zařízení se budou muset přihlásit znovu.",
+"Other devices were signed out.": "Ostatní zařízení byla odhlášena.",
+"No other devices were signed in.": "Žádná jiná zařízení nebyla přihlášena."
 }

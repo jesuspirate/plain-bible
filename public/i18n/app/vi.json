@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Trang của bạn từ {day}",
 "Start a new page instead": "Bắt đầu trang mới thay vào đó",
 "Open the quick note": "Mở ghi chú nhanh",
-"Write a quick note": "Viết ghi chú nhanh"
+"Write a quick note": "Viết ghi chú nhanh",
+"Sleep timer": "Hẹn giờ ngủ",
+"End of chapter": "Hết chương",
+"{n} min": "{n} phút",
+"Sign out other devices": "Đăng xuất các thiết bị khác",
+"This device stays signed in. Other devices will need to sign in again.": "Thiết bị này vẫn đăng nhập. Các thiết bị khác sẽ cần đăng nhập lại.",
+"Other devices were signed out.": "Đã đăng xuất các thiết bị khác.",
+"No other devices were signed in.": "Không có thiết bị nào khác đang đăng nhập."
 }

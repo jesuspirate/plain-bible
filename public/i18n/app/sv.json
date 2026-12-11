@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Din sida från {day}",
 "Start a new page instead": "Börja en ny sida i stället",
 "Open the quick note": "Öppna snabbanteckningen",
-"Write a quick note": "Skriv en snabbanteckning"
+"Write a quick note": "Skriv en snabbanteckning",
+"Sleep timer": "Sovtimer",
+"End of chapter": "Slutet av kapitlet",
+"{n} min": "{n} min",
+"Sign out other devices": "Logga ut andra enheter",
+"This device stays signed in. Other devices will need to sign in again.": "Den här enheten förblir inloggad. Andra enheter måste logga in igen.",
+"Other devices were signed out.": "Andra enheter loggades ut.",
+"No other devices were signed in.": "Inga andra enheter var inloggade."
 }

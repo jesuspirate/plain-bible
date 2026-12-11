@@ -1581,5 +1581,12 @@
 "Your page from {day}": "Ваша страница от {day}",
 "Start a new page instead": "Начать новую страницу вместо этой",
 "Open the quick note": "Открыть быструю заметку",
-"Write a quick note": "Написать быструю заметку"
+"Write a quick note": "Написать быструю заметку",
+"Sleep timer": "Таймер сна",
+"End of chapter": "Конец главы",
+"{n} min": "{n} мин",
+"Sign out other devices": "Выйти на других устройствах",
+"This device stays signed in. Other devices will need to sign in again.": "Это устройство останется в аккаунте. На остальных нужно будет войти снова.",
+"Other devices were signed out.": "Выход на других устройствах выполнен.",
+"No other devices were signed in.": "Других подключённых устройств не было."
 }

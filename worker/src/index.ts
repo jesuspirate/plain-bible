@@ -68,12 +68,13 @@ const PRAYER_QUOTA = 300_000_000
 // and encrypted there. The whole-device moves from the old address ended,
 // so a link is a few kilobytes and lives an hour.
 const MOVE_ID = /^[A-Za-z0-9_-]{22}$/
-const MOVE_MAX_CHUNKS = 8
+const MOVE_MAX_CHUNKS = 2
+const MOVE_CHUNK_MAX = 100_000
 const LINK_HOURS = 1
 // Anyone may leave one, so keep that small: per network address, and in all.
-const MOVE_CHUNKS_PER_IP = 30
-const MOVE_BYTES_PER_IP = 5_000_000
-const MOVE_BYTES_TOTAL = 200_000_000
+const MOVE_CHUNKS_PER_IP = 10
+const MOVE_BYTES_PER_IP = 500_000
+const MOVE_BYTES_TOTAL = 20_000_000
 
 class HttpError extends Error {
   constructor(public status: number, message: string, public extra?: object) { super(message) }
@@ -97,9 +98,26 @@ const random = (n: number) => b64url.encode(crypto.getRandomValues(new Uint8Arra
 async function sha256(s: string) {
   return b64url.encode(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))))
 }
-/** Who's asking, for limits only: a fingerprint of the network address,
+/** Group IPv6 addresses by their /64 prefix so privacy-extension rotations
+ *  share one rate-limit bucket. */
+function normIp(raw: string): string {
+  if (!raw.includes(':')) return raw
+  const [head, tail] = raw.toLowerCase().split('::')
+  const h = head ? head.split(':') : []
+  const t = tail !== undefined ? (tail ? tail.split(':') : []) : []
+  const groups = tail !== undefined ? [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill('0'), ...t] : h
+  return groups.slice(0, 4).map(g => g.padStart(4, '0')).join(':') + '::/64'
+}
+/** Who's asking, for limits only: a keyed fingerprint of the network address,
  *  never the address itself. */
-const ipKey = (req: Request) => sha256('ip:' + (req.headers.get('CF-Connecting-IP') ?? 'unknown')).then(h => h.slice(0, 22))
+async function ipKey(req: Request, env?: Env) {
+  const ip = normIp(req.headers.get('CF-Connecting-IP') ?? 'unknown')
+  if (env?.EMAIL_SECRET) {
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.EMAIL_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+    return b64url.encode(new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('ip:' + ip)))).slice(0, 22)
+  }
+  return (await sha256('ip:' + ip)).slice(0, 22)
+}
 
 // ---------------------------------------------------------------------------
 // HTTP plumbing
@@ -111,6 +129,7 @@ function cors(req: Request, env: Env): Record<string, string> {
     'Access-Control-Allow-Origin': origin,
     'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+    'Access-Control-Expose-Headers': 'X-Study-Time',
     'Access-Control-Max-Age': '86400',
     Vary: 'Origin',
   }
@@ -131,7 +150,10 @@ const json = (body: unknown, status = 200) =>
 async function readJson<T>(req: Request): Promise<T> {
   const text = await req.text()
   if (text.length > MAX_BODY) throw new HttpError(413, 'Too large')
-  try { return JSON.parse(text) as T } catch { throw new HttpError(400, 'Invalid JSON') }
+  let parsed: unknown
+  try { parsed = JSON.parse(text) } catch { throw new HttpError(400, 'Invalid JSON') }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new HttpError(400, 'Invalid JSON')
+  return parsed as T
 }
 
 async function session(req: Request, env: Env): Promise<string> {
@@ -175,9 +197,10 @@ const NAME_MAX = 40
 
 /** Checks a passkey's answer to a sign-in challenge, and notes its use. */
 async function assertion(env: Env, body: { challengeId: string; response: AuthenticationResponseJSON }, origin: string | string[], rpID: string) {
-  const ch = await takeChallenge(env, body.challengeId)
+  const ch = await takeChallenge(env, body.challengeId, 'webauthn')
+  if (typeof body.response?.id !== 'string' || !body.response.id) throw new HttpError(400, 'Bad request')
   const cred = await env.DB.prepare('SELECT id, user_id, public_key, counter, transports FROM credentials WHERE id = ?')
-    .bind(body.response?.id).first<{ id: string; user_id: string; public_key: string; counter: number; transports: string | null }>()
+    .bind(body.response.id).first<{ id: string; user_id: string; public_key: string; counter: number; transports: string | null }>()
   if (!cred) throw new HttpError(404, 'This passkey is not linked to an account. It may have been deleted.')
   const v = await verifyAuthenticationResponse({
     response: body.response, expectedChallenge: ch.challenge,
@@ -190,19 +213,23 @@ async function assertion(env: Env, body: { challengeId: string; response: Authen
   return cred
 }
 
-async function takeChallenge(env: Env, id: unknown) {
+const NOSTR_CHALLENGE = 'nostr:'
+async function takeChallenge(env: Env, id: unknown, kind: 'webauthn' | 'nostr' = 'webauthn') {
   if (typeof id !== 'string') throw new HttpError(400, 'Missing challenge')
   const row = await env.DB.prepare('DELETE FROM challenges WHERE id = ? RETURNING challenge, user_id, expires')
     .bind(id).first<{ challenge: string; user_id: string | null; expires: number }>()
   if (!row || row.expires < Date.now()) throw new HttpError(400, 'Challenge expired, please try again')
-  return row
+  const isNostr = row.challenge.startsWith(NOSTR_CHALLENGE)
+  if ((kind === 'nostr') !== isNostr) throw new HttpError(400, 'Bad challenge')
+  return isNostr ? { ...row, challenge: row.challenge.slice(NOSTR_CHALLENGE.length) } : row
 }
 
-async function saveChallenge(env: Env, challenge: string, userId: string | null) {
+async function saveChallenge(env: Env, challenge: string, userId: string | null, kind: 'webauthn' | 'nostr' = 'webauthn') {
   const id = random(16), now = Date.now()
+  const stored = kind === 'nostr' ? NOSTR_CHALLENGE + challenge : challenge
   await env.DB.batch([
     env.DB.prepare('DELETE FROM challenges WHERE expires < ?').bind(now),
-    env.DB.prepare('INSERT INTO challenges (id, challenge, user_id, expires) VALUES (?, ?, ?, ?)').bind(id, challenge, userId, now + CHALLENGE_MS),
+    env.DB.prepare('INSERT INTO challenges (id, challenge, user_id, expires) VALUES (?, ?, ?, ?)').bind(id, stored, userId, now + CHALLENGE_MS),
   ])
   return id
 }
@@ -236,9 +263,9 @@ async function emailHash(env: Env, email: string) {
 }
 /** On 2026-11-20 a deploy replaced EMAIL_SECRET by mistake, so addresses saved
  *  before then stopped matching, and signing in by email made a new, empty
- *  account instead. Such an account (made since then, with no passkey or Fedi
- *  key) gives its address up when the person proves the address again from
- *  their real account (Settings → Account → Change email). */
+ *  account instead. Such an account (made since then, with no passkey, Fedi
+ *  key, or saved content) gives its address up when the person proves the
+ *  address again from their real account (Settings → Account → Change email). */
 const EMAIL_SECRET_RESET = Date.UTC(2026, 10, 20, 16, 59)
 async function strayEmailAccount(env: Env, userId: string) {
   const [user, cred, nostr] = await Promise.all([
@@ -299,8 +326,14 @@ async function tellAboutReport(env: Env, what: string) {
   const text = `Someone reported this in a circle:\n\n${what}\n\nOpen the private stats page (/stats on the sync service) to remove it, take the person out of the circle, or keep it. Apple asks for an answer within 24 hours.\n\n— My Quiet Bible`
   await tellMaker(env, 'Something was reported in a circle', text)
 }
+const MAKER_MAIL_PER_DAY = 20
+let makerMail = { day: '', n: 0 }
 async function tellMaker(env: Env, subject: string, text: string) {
   if (!emailOn(env)) return
+  const day = new Date().toISOString().slice(0, 10)
+  if (makerMail.day !== day) makerMail = { day, n: 0 }
+  if (makerMail.n >= MAKER_MAIL_PER_DAY) return
+  makerMail.n++
   await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
@@ -314,12 +347,14 @@ async function tellMaker(env: Env, subject: string, text: string) {
 // address only if the person types one, then Reply in the mail answers them.
 // The app adds its version, kind of device and language, nothing else.
 
-const SUGGEST_PER_HOUR = 5
-const SUGGEST_PER_DAY = 15
-const SUGGEST_ALL_PER_DAY = 300
+const SUGGEST_PER_HOUR = 3
+const SUGGEST_PER_DAY = 5
+// Kept well below Resend's 100/day free plan so suggestions can't crowd out sign-in codes.
+const SUGGEST_ALL_PER_DAY = 20
 
 async function suggestRoute(req: Request, env: Env) {
   if (!emailOn(env)) throw new HttpError(404, 'Suggestions aren’t set up yet.')
+  if (!allowed(env, req.headers.get('Origin') ?? '')) throw new HttpError(403, 'Not from the app')
   const made = suggestionMail(await readJson(req))
   if (!made.ok) {
     if (made.why === 'empty') throw new HttpError(400, 'Write something first.')
@@ -327,7 +362,7 @@ async function suggestRoute(req: Request, env: Env) {
     throw new HttpError(400, 'That email address doesn’t look right.')
   }
   const { mail } = made
-  const db = env.DB, now = Date.now(), ip = await ipKey(req)
+  const db = env.DB, now = Date.now(), ip = await ipKey(req, env)
   const [here, all] = await Promise.all([
     db.prepare('SELECT COUNT(*) AS n, COUNT(CASE WHEN at > ? THEN 1 END) AS h FROM suggest_sends WHERE ip = ? AND at > ?').bind(now - HOUR, ip, now - DAY).first<{ n: number; h: number }>(),
     db.prepare('SELECT COUNT(*) AS n FROM suggest_sends WHERE at > ?').bind(now - DAY).first<{ n: number }>(),
@@ -359,7 +394,7 @@ async function emailStart(req: Request, env: Env) {
   const adding = req.headers.has('Authorization') ? await session(req, env) : null
   const body = await readJson<{ email: string; lang?: string }>(req)
   const email = cleanEmail(body.email)
-  const hash = await emailHash(env, email), now = Date.now(), db = env.DB, ip = await ipKey(req)
+  const hash = await emailHash(env, email), now = Date.now(), db = env.DB, ip = await ipKey(req, env)
   const [mine, all, here] = await Promise.all([
     db.prepare('SELECT COUNT(*) AS n FROM email_sends WHERE hash = ? AND at > ?').bind(hash, now - 3_600_000).first<{ n: number }>(),
     db.prepare('SELECT COUNT(*) AS n FROM email_sends WHERE at > ?').bind(now - DAY).first<{ n: number }>(),
@@ -391,10 +426,12 @@ async function emailVerify(req: Request, env: Env) {
     .bind(hash, Date.now()).first<{ code_hash: string; user_id: string | null; tries: number }>()
   const expired = 'That code has expired. Send yourself a new one.'
   if (!row || row.tries > CODE_TRIES) throw new HttpError(400, expired)
-  if (digits.length !== 6 || await sha256(`${hash}:${digits}`) !== row.code_hash) {
+  const codeHash = digits.length === 6 ? await sha256(`${hash}:${digits}`) : ''
+  if (!codeHash || codeHash !== row.code_hash) {
     throw new HttpError(400, row.tries >= CODE_TRIES ? expired : 'That code isn’t right. Check the newest email and try again.')
   }
-  await db.prepare('DELETE FROM email_codes WHERE hash = ?').bind(hash).run()
+  const used = await db.prepare('DELETE FROM email_codes WHERE hash = ? AND code_hash = ?').bind(hash, codeHash).run()
+  if (!used.meta.changes) throw new HttpError(400, expired)
   const owner = await db.prepare('SELECT user_id FROM emails WHERE hash = ?').bind(hash).first<{ user_id: string }>()
   const hint = emailHint(email), now = Date.now()
   // Adding (or changing) the address of the signed-in account.
@@ -438,7 +475,7 @@ const NOSTR_NEW_PER_HOUR = 20
 const NOSTR_NEW_PER_DAY = 50
 
 async function nostrStart(req: Request, env: Env) {
-  const db = env.DB, now = Date.now(), ip = await ipKey(req)
+  const db = env.DB, now = Date.now(), ip = await ipKey(req, env)
   const here = await db.prepare('SELECT COUNT(*) AS n FROM nostr_tries WHERE ip = ? AND at > ? AND made = 0').bind(ip, now - HOUR).first<{ n: number }>()
   if ((here?.n ?? 0) >= NOSTR_TRIES_PER_HOUR) throw new HttpError(429, 'Too many sign-ins from here. Try again later.')
   await db.batch([
@@ -446,13 +483,13 @@ async function nostrStart(req: Request, env: Env) {
     db.prepare('INSERT INTO nostr_tries (ip, at, made) VALUES (?, ?, 0)').bind(ip, now),
   ])
   const challenge = random(32)
-  return json({ challengeId: await saveChallenge(env, challenge, null), challenge })
+  return json({ challengeId: await saveChallenge(env, challenge, null, 'nostr'), challenge })
 }
 
 async function nostrVerify(req: Request, env: Env) {
   const adding = req.headers.has('Authorization') ? await session(req, env) : null
   const body = await readJson<{ challengeId: string; event: unknown }>(req)
-  const ch = await takeChallenge(env, body.challengeId)
+  const ch = await takeChallenge(env, body.challengeId, 'nostr')
   // The address the app signed for: this very route (src/lib/nostr.ts).
   const u = new URL(req.url)
   const pubkey = await checkNostrEvent(body.event, ch.challenge, Date.now(), u.origin + u.pathname, 'POST')
@@ -479,7 +516,7 @@ async function nostrVerify(req: Request, env: Env) {
     return json({ token: await newSession(env, owner.user_id), passkeys: n?.n ?? 0, pubkey })
   }
   // A key not seen before makes a new account, a limited number per address.
-  const ip = await ipKey(req)
+  const ip = await ipKey(req, env)
   const made = await db.prepare('SELECT COUNT(*) AS n, SUM(at > ?) AS h FROM nostr_tries WHERE ip = ? AND at > ? AND made = 1')
     .bind(now - HOUR, ip, now - DAY).first<{ n: number; h: number | null }>()
   if ((made?.h ?? 0) >= NOSTR_NEW_PER_HOUR || (made?.n ?? 0) >= NOSTR_NEW_PER_DAY) throw new HttpError(429, 'Too many sign-ins from here. Try again later.')
@@ -535,18 +572,20 @@ async function moveOldAudio(env: Env, most = 25) {
   const circle = await db.prepare('SELECT circle_id, item, n, data FROM circle_chunks WHERE size IS NULL LIMIT ?').bind(most)
     .all<{ circle_id: string; item: string; n: number; data: unknown }>()
   for (const r of circle.results) {
-    const b = bytes(r.data)
-    if (b.byteLength) await bucket.put(circleKey(r.circle_id, r.item, r.n), b)
-    await db.prepare("UPDATE circle_chunks SET data = X'', size = ? WHERE circle_id = ? AND item = ? AND n = ? AND size IS NULL").bind(b.byteLength, r.circle_id, r.item, r.n).run()
+    const b = bytes(r.data), key = circleKey(r.circle_id, r.item, r.n)
+    if (b.byteLength) await bucket.put(key, b)
+    const res = await db.prepare("UPDATE circle_chunks SET data = X'', size = ? WHERE circle_id = ? AND item = ? AND n = ? AND size IS NULL").bind(b.byteLength, r.circle_id, r.item, r.n).run()
+    if (!res.meta.changes && b.byteLength) await bucket.delete(key).catch(() => {})
     moved++
   }
   if (moved >= most) return moved
   const own = await db.prepare('SELECT user_id, prayer, part, n, data FROM prayer_chunks WHERE size IS NULL LIMIT ?').bind(most - moved)
     .all<{ user_id: string; prayer: string; part: number; n: number; data: unknown }>()
   for (const r of own.results) {
-    const b = bytes(r.data)
-    if (b.byteLength) await bucket.put(prayerKey(r.user_id, r.prayer, r.part, r.n), b)
-    await db.prepare("UPDATE prayer_chunks SET data = X'', size = ? WHERE user_id = ? AND prayer = ? AND part = ? AND n = ? AND size IS NULL").bind(b.byteLength, r.user_id, r.prayer, r.part, r.n).run()
+    const b = bytes(r.data), key = prayerKey(r.user_id, r.prayer, r.part, r.n)
+    if (b.byteLength) await bucket.put(key, b)
+    const res = await db.prepare("UPDATE prayer_chunks SET data = X'', size = ? WHERE user_id = ? AND prayer = ? AND part = ? AND n = ? AND size IS NULL").bind(b.byteLength, r.user_id, r.prayer, r.part, r.n).run()
+    if (!res.meta.changes && b.byteLength) await bucket.delete(key).catch(() => {})
     moved++
   }
   return moved
@@ -589,6 +628,7 @@ async function prayerRoute(req: Request, env: Env, parts: string[], ctx: Executi
       db.prepare('INSERT INTO prayer_keys (user_id, key_id, created) VALUES (?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET key_id = excluded.key_id, created = excluded.created')
         .bind(userId, keyId, Date.now()),
       db.prepare('DELETE FROM prayer_wraps WHERE user_id = ?').bind(userId),
+      db.prepare('DELETE FROM approvals WHERE user_id = ?').bind(userId),
       db.prepare('DELETE FROM prayer_chunks WHERE user_id = ?').bind(userId),
       db.prepare('DELETE FROM prayer_parts WHERE user_id = ?').bind(userId),
       db.prepare('DELETE FROM study_pages WHERE user_id = ?').bind(userId),
@@ -702,18 +742,26 @@ async function studyRoute(req: Request, env: Env, parts: string[]): Promise<Resp
     const data = await req.arrayBuffer()
     if (!data.byteLength || data.byteLength > STUDY_MAX) throw new HttpError(413, 'Chunk too large')
     // The check and the write are one statement, so pages sent side by side
-    // can't all slip under the limit.
+    // can't all slip under the limit or overwrite a newer concurrent edit.
     const stored = await db.prepare(`INSERT INTO study_pages (user_id, id, t, data, size) SELECT ?1, ?2, ?3, ?4, ?5
       WHERE (SELECT COALESCE(SUM(size), 0) FROM study_pages WHERE user_id = ?1 AND id <> ?2) + ?5 <= ?6
-      ON CONFLICT DO UPDATE SET t = excluded.t, data = excluded.data, size = excluded.size`)
+      ON CONFLICT DO UPDATE SET t = excluded.t, data = excluded.data, size = excluded.size WHERE excluded.t >= study_pages.t`)
       .bind(userId, id, t, data, data.byteLength, STUDY_QUOTA).run()
-    if (!stored.meta.changes) throw new HttpError(413, 'Your study pages have reached the storage limit')
+    if (!stored.meta.changes) {
+      const cur = await db.prepare('SELECT t FROM study_pages WHERE user_id = ? AND id = ?').bind(userId, id).first<{ t: number }>()
+      if (cur && cur.t > t) throw new HttpError(409, 'Changed on another device', { t: cur.t })
+      throw new HttpError(413, 'Your study pages have reached the storage limit')
+    }
     return json({ ok: true })
   }
   // Deleting keeps the row, empty, so other devices delete it too.
   if (req.method === 'DELETE') {
-    await db.prepare(`INSERT INTO study_pages (user_id, id, t, data, size) VALUES (?, ?, ?, NULL, 0)
-      ON CONFLICT DO UPDATE SET t = excluded.t, data = NULL, size = 0`).bind(userId, id, t).run()
+    const res = await db.prepare(`INSERT INTO study_pages (user_id, id, t, data, size) VALUES (?, ?, ?, NULL, 0)
+      ON CONFLICT DO UPDATE SET t = excluded.t, data = NULL, size = 0 WHERE excluded.t >= study_pages.t`).bind(userId, id, t).run()
+    if (!res.meta.changes) {
+      const cur = await db.prepare('SELECT t FROM study_pages WHERE user_id = ? AND id = ?').bind(userId, id).first<{ t: number }>()
+      if (cur && cur.t > t) throw new HttpError(409, 'Changed on another device', { t: cur.t })
+    }
     return json({ ok: true })
   }
   throw new HttpError(404, 'Not found')
@@ -750,8 +798,8 @@ async function moveRoute(req: Request, env: Env, parts: string[]): Promise<Respo
     const of = Number(new URL(req.url).searchParams.get('of'))
     if (!Number.isInteger(of) || of < 1 || of > MOVE_MAX_CHUNKS || n >= of) throw new HttpError(400, 'Bad chunk')
     const data = await req.arrayBuffer()
-    if (!data.byteLength || data.byteLength > CHUNK_MAX) throw new HttpError(413, 'Chunk too large')
-    const now = Date.now(), ip = await ipKey(req)
+    if (!data.byteLength || data.byteLength > MOVE_CHUNK_MAX) throw new HttpError(413, 'Chunk too large')
+    const now = Date.now(), ip = await ipKey(req, env)
     await db.prepare('DELETE FROM moves WHERE expires < ?').bind(now).run()
     const [mine, all] = await Promise.all([
       db.prepare('SELECT COUNT(*) AS c, COALESCE(SUM(size), 0) AS b FROM moves WHERE ip = ? AND expires > ?').bind(ip, now).first<{ c: number; b: number }>(),
@@ -759,8 +807,13 @@ async function moveRoute(req: Request, env: Env, parts: string[]): Promise<Respo
     ])
     if ((mine?.c ?? 0) >= MOVE_CHUNKS_PER_IP || (mine?.b ?? 0) + data.byteLength > MOVE_BYTES_PER_IP) throw new HttpError(429, 'Too many links from here. Try again in an hour.')
     if ((all?.b ?? 0) + data.byteLength > MOVE_BYTES_TOTAL) throw new HttpError(503, 'Links are busy right now. Try again in an hour.')
-    await db.prepare('INSERT INTO moves (id, n, of, data, expires, ip, size) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET of = excluded.of, data = excluded.data, size = excluded.size')
-      .bind(id, n, of, data, now + LINK_HOURS * 3_600_000, ip, data.byteLength).run()
+    const res = await db.prepare(`INSERT INTO moves (id, n, of, data, expires, ip, size) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7
+      WHERE (SELECT COUNT(*) FROM moves WHERE ip = ?6 AND expires > ?8 AND NOT (id = ?1 AND n = ?2)) < ?9
+        AND (SELECT COALESCE(SUM(size), 0) FROM moves WHERE ip = ?6 AND expires > ?8 AND NOT (id = ?1 AND n = ?2)) + ?7 <= ?10
+        AND (SELECT COALESCE(SUM(size), 0) FROM moves WHERE expires > ?8 AND NOT (id = ?1 AND n = ?2)) + ?7 <= ?11
+      ON CONFLICT DO UPDATE SET of = excluded.of, data = excluded.data, size = excluded.size`)
+      .bind(id, n, of, data, now + LINK_HOURS * 3_600_000, ip, data.byteLength, now, MOVE_CHUNKS_PER_IP, MOVE_BYTES_PER_IP, MOVE_BYTES_TOTAL).run()
+    if (!res.meta.changes) throw new HttpError(429, 'Too many links from here. Try again in an hour.')
     return json({ ok: true })
   }
   throw new HttpError(404, 'Not found')
@@ -828,6 +881,7 @@ function leaveCircle(db: D1Database, circle: string, userId: string) {
     db.prepare(`DELETE FROM circle_replies WHERE circle_id = ?1 AND (user_id = ?2 OR item IN (${mine}))`).bind(circle, userId),
     db.prepare('DELETE FROM circle_items WHERE circle_id = ?1 AND user_id = ?2').bind(circle, userId),
     db.prepare('DELETE FROM circle_invites WHERE circle_id = ?1 AND user_id = ?2').bind(circle, userId),
+    db.prepare('DELETE FROM circle_codes WHERE circle_id = ?1 AND (user_id = ?2 OR joiner = ?2)').bind(circle, userId),
     db.prepare('DELETE FROM circle_request_prayers WHERE circle_id = ?1 AND id IN (SELECT id FROM circle_requests WHERE circle_id = ?1 AND user_id = ?2)').bind(circle, userId),
     db.prepare('DELETE FROM circle_requests WHERE circle_id = ?1 AND user_id = ?2').bind(circle, userId),
     // The Open door's leader leaving its Remnant lets it go: it no longer
@@ -863,6 +917,7 @@ const isApns = (endpoint: string) => endpoint.startsWith(APNS_PREFIX)
  *  with) that something is new in this circle. At most once every two
  *  minutes per device and circle; the notification on the phone stays one
  *  per circle either way. */
+const PUSH_BATCH = 40
 async function notifyCircle(env: Env, circle: string, from: string, to?: string) {
   const v = vapid(env), a = apns(env)
   if (!v && !a) return
@@ -871,8 +926,9 @@ async function notifyCircle(env: Env, circle: string, from: string, to?: string)
     JOIN circle_members m ON m.circle_id = p.circle_id AND m.user_id = s.user_id
     WHERE p.circle_id = ?1 AND s.user_id != ?2 AND (?3 IS NULL OR s.user_id = ?3) AND (p.sent IS NULL OR p.sent < ?4)
       AND NOT EXISTS (SELECT 1 FROM circle_blocks bl JOIN circle_members bm ON bm.circle_id = bl.circle_id AND bm.mid = bl.mid
-        WHERE bl.circle_id = ?1 AND bl.user_id = s.user_id AND bm.user_id = ?2)`)
-    .bind(circle, from, to ?? null, now - PUSH_GAP).all<Subscription>()).results
+        WHERE bl.circle_id = ?1 AND bl.user_id = s.user_id AND bm.user_id = ?2)
+    ORDER BY COALESCE(p.sent, 0) ASC LIMIT ?5`)
+    .bind(circle, from, to ?? null, now - PUSH_GAP, PUSH_BATCH).all<Subscription>()).results
     .filter(r => isApns(r.endpoint) ? !!a : !!v)
   if (!rows.length) return
   await env.DB.batch(rows.map(r => env.DB.prepare('UPDATE push_circles SET sent = ? WHERE endpoint = ? AND circle_id = ?').bind(now, r.endpoint, circle)))
@@ -892,7 +948,7 @@ async function notifyCircle(env: Env, circle: string, from: string, to?: string)
 // sent a request by this server. The iPhone app's devices are only a token
 // (stored as apns:<token>); they're sent to Apple's two fixed addresses
 // (worker/src/apns.ts), which are under push.apple.com too.
-const PUSH_HOSTS = /^https:\/\/([\w-]+\.)*(googleapis\.com|push\.services\.mozilla\.com|push\.apple\.com|notify\.windows\.com)(:443)?\//
+const PUSH_HOSTS = /^https:\/\/(fcm\.googleapis\.com|android\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com|[\w-]+\.notify\.windows\.com)(:443)?\//
 const cleanSub = (v: unknown): Subscription => {
   const s = v as { endpoint?: unknown; keys?: { p256dh?: unknown; auth?: unknown }; apns?: unknown; env?: unknown } | null
   // The App Store iPhone app: its Apple push token, and which Apple server.
@@ -902,6 +958,10 @@ const cleanSub = (v: unknown): Subscription => {
   }
   const endpoint = s?.endpoint, p256dh = s?.keys?.p256dh, auth = s?.keys?.auth
   if (typeof endpoint !== 'string' || endpoint.length > 1000 || !PUSH_HOSTS.test(endpoint) || !sealedText(p256dh, 200) || !sealedText(auth, 100)) throw new HttpError(400, 'Bad request')
+  try {
+    const pub = b64url.decode(p256dh as string), secret = b64url.decode(auth as string)
+    if (pub.length !== 65 || pub[0] !== 4 || secret.length !== 16) throw new HttpError(400, 'Bad request')
+  } catch (e) { if (e instanceof HttpError) throw e; throw new HttpError(400, 'Bad request') }
   return { endpoint, p256dh: p256dh as string, auth: auth as string }
 }
 
@@ -917,6 +977,7 @@ async function pushRoute(req: Request, env: Env, parts: string[]): Promise<Respo
   // This device stops hearing about anything (signing out).
   if (!a && req.method === 'DELETE') {
     const { endpoint } = await readJson<{ endpoint: string }>(req)
+    if (typeof endpoint !== 'string' || !endpoint) throw new HttpError(400, 'Bad request')
     await db.batch([
       db.prepare('DELETE FROM push_circles WHERE endpoint = ? AND EXISTS (SELECT 1 FROM push_subs s WHERE s.endpoint = ?1 AND s.user_id = ?2)').bind(endpoint, userId),
       db.prepare('DELETE FROM push_subs WHERE endpoint = ? AND user_id = ?').bind(endpoint, userId),
@@ -933,6 +994,7 @@ async function pushRoute(req: Request, env: Env, parts: string[]): Promise<Respo
       const n = await db.prepare('SELECT COUNT(*) AS n FROM push_subs WHERE user_id = ?').bind(userId).first<{ n: number }>()
       if ((n?.n ?? 0) >= 20 && !(await db.prepare('SELECT 1 FROM push_subs WHERE endpoint = ?').bind(s.endpoint).first())) throw new HttpError(413, 'Too many devices have notifications on')
       await db.batch([
+        db.prepare('DELETE FROM push_circles WHERE endpoint = ?1 AND EXISTS (SELECT 1 FROM push_subs WHERE endpoint = ?1 AND user_id != ?2)').bind(s.endpoint, userId),
         db.prepare(`INSERT INTO push_subs (endpoint, user_id, p256dh, auth, created) VALUES (?, ?, ?, ?, ?)
           ON CONFLICT(endpoint) DO UPDATE SET user_id = excluded.user_id, p256dh = excluded.p256dh, auth = excluded.auth`).bind(s.endpoint, userId, s.p256dh, s.auth, Date.now()),
         db.prepare('INSERT INTO push_circles (endpoint, circle_id) VALUES (?, ?) ON CONFLICT DO NOTHING').bind(s.endpoint, b),
@@ -1035,6 +1097,7 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
       const circle = row.circle_id
       const already = await db.prepare('SELECT 1 FROM circle_members WHERE circle_id = ? AND user_id = ?').bind(circle, userId).first()
       if (!already) {
+        if (await db.prepare('SELECT 1 FROM circle_door_bans WHERE circle_id = ? AND user_id = ?').bind(circle, userId).first()) throw new HttpError(403, 'This circle’s leader took you out of it.')
         const [members, mine] = await Promise.all([
           db.prepare('SELECT COUNT(*) AS n FROM circle_members WHERE circle_id = ?').bind(circle).first<{ n: number }>(),
           db.prepare('SELECT COUNT(*) AS n FROM circle_members WHERE user_id = ?').bind(userId).first<{ n: number }>(),
@@ -1075,6 +1138,7 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
         return json({ ok: true, circle: inv.circle_id })
       }
       if (!sealedText(wrapped, 500) || !sealedText(me, 2000)) throw new HttpError(400, 'Bad request')
+      if (await db.prepare('SELECT 1 FROM circle_door_bans WHERE circle_id = ? AND user_id = ?').bind(inv.circle_id, userId).first()) throw new HttpError(403, 'This circle’s leader took you out of it.')
       const most = await capOf(db, inv.circle_id)
       if (inv.members >= most) throw new HttpError(413, `A circle can have up to ${most} people`)
       const n = await db.prepare('SELECT COUNT(*) AS n FROM circle_members WHERE user_id = ?').bind(userId).first<{ n: number }>()
@@ -1223,9 +1287,10 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     }
     if (d === 'prayed' && !e && req.method === 'PUT') {
       if (!leading) throw new HttpError(403, 'Only the circle’s leader can do that here.')
+      const prior = await db.prepare('SELECT 1 FROM circle_request_prayers WHERE circle_id = ? AND id = ?').bind(circle, c).first()
       const row = await db.prepare('UPDATE circle_requests SET prayed = ? WHERE circle_id = ? AND id = ? AND prayed IS NULL RETURNING user_id').bind(now, circle, c).first<{ user_id: string }>()
       if (row) await db.prepare('INSERT INTO circle_request_prayers (circle_id, id, user_id, at) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING').bind(circle, c, userId, now).run()
-      if (row) ctx.waitUntil(Promise.all([countUp(db, 'door:prayed'), notifyCircle(env, circle, userId, row.user_id)]))
+      if (row) ctx.waitUntil(Promise.all([countUp(db, 'door:prayed'), prior ? Promise.resolve() : notifyCircle(env, circle, userId, row.user_id)]))
       return json({ ok: true })
     }
     if (!d && req.method === 'DELETE') {
@@ -1586,7 +1651,7 @@ async function deviceCodeRoute(req: Request, env: Env, parts: string[]): Promise
   if (req.method === 'POST' && step === 'ask') {
     const { pub, label } = await readJson<{ pub: string; label: string }>(req)
     if (!sealedText(pub, 200) || typeof label !== 'string' || label.length > 60) throw new HttpError(400, 'Bad request')
-    const ip = await ipKey(req)
+    const ip = await ipKey(req, env)
     const misses = await db.prepare('SELECT COUNT(*) AS n FROM device_code_misses WHERE ip = ? AND at > ?').bind(ip, now - HOUR).first<{ n: number }>()
     if ((misses?.n ?? 0) >= CODE_MISSES) throw new HttpError(429, 'Too many wrong codes. Try again in an hour.')
     // The same ask again (a second tap, a retry) finds its own request.
@@ -1613,6 +1678,7 @@ async function deviceCodeRoute(req: Request, env: Env, parts: string[]): Promise
   }
   if (req.method === 'POST' && step === 'stop') {
     const { pub } = await readJson<{ pub: string }>(req)
+    if (!sealedText(pub, 200)) throw new HttpError(400, 'Bad request')
     await db.prepare('UPDATE device_codes SET pub = NULL, label = NULL WHERE code = ? AND pub = ? AND sealed IS NULL').bind(code, pub).run()
     return json({ ok: true })
   }
@@ -1674,7 +1740,7 @@ const langName = (l: string) => { try { return new Intl.DisplayNames(['en'], { t
 
 async function helloRoute(req: Request, env: Env) {
   // Only the app itself counts (a stray visit to the address doesn't).
-  if (!origins(env).includes(req.headers.get('Origin') ?? '')) throw new HttpError(403, 'Not from the app')
+  if (!allowed(env, req.headers.get('Origin') ?? '')) throw new HttpError(403, 'Not from the app')
   const q = new URL(req.url).searchParams, now = new Date()
   const day = now.toISOString().slice(0, 10)
   const counts: [string, string][] = [[day, 'day']]
@@ -1932,7 +1998,14 @@ async function statsRoute(req: Request, env: Env) {
 <button type="submit">Show the numbers</button></form>`, error ? 403 : 200)
   if (req.method === 'GET') return form()
   const ip = req.headers.get('CF-Connecting-IP') ?? '', at = Date.now()
+  if (statsMisses.size > 500) {
+    for (const [k, ts] of statsMisses) {
+      const keep = ts.filter(t => at - t < 60_000)
+      if (keep.length) statsMisses.set(k, keep); else statsMisses.delete(k)
+    }
+  }
   const recent = (statsMisses.get(ip) ?? []).filter(t => at - t < 60_000)
+  if (recent.length) statsMisses.set(ip, recent); else statsMisses.delete(ip)
   if (recent.length >= 5) return form('Too many tries. Wait a minute.')
   const sent = await req.formData().catch(() => null)
   const key = String(sent?.get('key') ?? '')
@@ -2001,8 +2074,19 @@ ${reportActs(r)}</div>`).join('')}` : ''
   ])
   const layout: Layout = new Map(hiddenRows.results.map(r => [r.id, r.how]))
   const own = Number(layout.get('own') ?? 0) || 0
-  const get = (period: string, kind: string) => rows.results.find(r => r.period === period && r.kind === kind)?.n ?? 0
-  const sum = (kind: string, from = '') => rows.results.filter(r => r.kind === kind && r.period >= from).reduce((a, r) => a + r.n, 0)
+  const byPK = new Map<string, number>()
+  const byKind = new Map<string, { period: string; n: number }[]>()
+  for (const r of rows.results) {
+    byPK.set(`${r.period}\0${r.kind}`, r.n)
+    const list = byKind.get(r.kind)
+    if (list) list.push({ period: r.period, n: r.n }); else byKind.set(r.kind, [{ period: r.period, n: r.n }])
+  }
+  const get = (period: string, kind: string) => byPK.get(`${period}\0${kind}`) ?? 0
+  const sum = (kind: string, from = '') => {
+    let total = 0
+    for (const r of byKind.get(kind) ?? []) if (r.period >= from) total += r.n
+    return total
+  }
   const ever = Math.max(0, sum('new') - own)
   const since30 = new Date(now.getTime() - 29 * DAY).toISOString().slice(0, 10)
   const since7 = new Date(now.getTime() - 6 * DAY).toISOString().slice(0, 10)
@@ -2010,9 +2094,15 @@ ${reportActs(r)}</div>`).join('')}` : ''
   const pct = (part: number, whole: number) => whole ? `${Math.round(100 * part / whole)}%` : '0%'
   // Shares of the last 30 days' hellos: kind of device, Bible, app language.
   const split = (prefix: string, name: (id: string) => string, keep = 6, unit = 'daily hello', from = since30): Tile[] => {
-    const ids = [...new Set(rows.results.filter(r => r.kind.startsWith(prefix) && r.period >= from && !r.period.includes('W')).map(r => r.kind.slice(prefix.length)))]
-    const list = ids.map(id => [id, sum(prefix + id, from)] as const).filter(([, x]) => x > 0).sort((a, b) => b[1] - a[1]).slice(0, keep)
-    const all = ids.reduce((a, id) => a + sum(prefix + id, from), 0)
+    const totals = new Map<string, number>()
+    let all = 0
+    for (const [kind, list] of byKind) {
+      if (!kind.startsWith(prefix)) continue
+      let x = 0
+      for (const r of list) if (r.period >= from && !r.period.includes('W')) x += r.n
+      if (x > 0) { totals.set(kind.slice(prefix.length), x); all += x }
+    }
+    const list = [...totals.entries()].sort((a, b) => b[1] - a[1]).slice(0, keep)
     return list.map(([id, x]) => ({ id: '', label: name(id), value: pct(x, all), sub: `${n(x)} ${unit}${x === 1 ? '' : 's'}` }))
   }
   // The busiest hour and day of the week for opening the app, last 30 days.
@@ -2022,13 +2112,20 @@ ${reportActs(r)}</div>`).join('')}` : ''
     return best
   }
   const hour = busiest('hour:', 24), weekday = busiest('wd:', 7)
-  const mapRows = [...new Set(rows.results.filter(r => r.kind.startsWith('prayedin:') && r.period >= since7).map(r => r.kind))].map(kind => ({ kind, n: sum(kind, since7) }))
-  const mapLit = litCountries(mapRows), mapAny = mapRows.filter(r => r.n > 0).length
+  const mapRows: { kind: string; n: number }[] = []
+  for (const [kind, list] of byKind) {
+    if (!kind.startsWith('prayedin:')) continue
+    let total = 0
+    for (const r of list) if (r.period >= since7) total += r.n
+    if (total > 0) mapRows.push({ kind, n: total })
+  }
+  const mapLit = litCountries(mapRows), mapAny = mapRows.length
   // Still opening N days after a device's first day under this count, out of
   // the devices whose first day is at least N days ago.
   const kept = (days: number, label: string): Tile => {
     const before = new Date(now.getTime() - days * DAY).toISOString().slice(0, 10)
-    const old = rows.results.filter(r => r.kind === 'start' && r.period <= before).reduce((a, r) => a + r.n, 0)
+    let old = 0
+    for (const r of byKind.get('start') ?? []) if (r.period <= before) old += r.n
     const still = sum(`kept:${days}`)
     return { id: `kept${days}`, label, value: pct(still, old), sub: `${n(still)} of ${n(old)} devices still opening it`, zero: !still }
   }
@@ -2206,8 +2303,13 @@ async function moderate(env: Env, act: string, id: string) {
     if (own) await db.batch(['circle_chunks', 'circle_amens', 'circle_reacts', 'circle_replies'].map(t => db.prepare(`DELETE FROM ${t} WHERE circle_id = ? AND item = ?`).bind(r.circle_id, r.item))
       .concat(db.prepare('DELETE FROM circle_items WHERE circle_id = ? AND id = ?').bind(r.circle_id, r.item)))
     if (own) await dropAudio(env, circleKey(r.circle_id, r.item))
-  } else if (act === 'out') await leave(env, r.circle_id, r.about)
-  else if (act !== 'keep') return
+  } else if (act === 'out') {
+    const door = await db.prepare('SELECT leader FROM circles WHERE id = ?').bind(r.circle_id).first<{ leader: string | null }>()
+    const ban = door?.leader && door.leader !== r.about
+      ? [db.prepare('INSERT INTO circle_door_bans (circle_id, user_id, at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING').bind(r.circle_id, r.about, Date.now())]
+      : []
+    await leave(env, r.circle_id, r.about, ban)
+  } else if (act !== 'keep') return
   await db.prepare('UPDATE circle_reports SET done = ? WHERE id = ?').bind(Date.now(), id).run()
 }
 
@@ -2216,6 +2318,19 @@ async function moderate(env: Env, act: string, id: string) {
  *  does, to start a chapter at a verse). Files never change once there. */
 async function audioRoute(req: Request, env: Env, key: string): Promise<Response> {
   if (!env.AUDIO || !/^[a-z]+\/[1-3]?[A-Za-z]+\/\d{1,3}\.mp3$/.test(key)) throw new HttpError(404, 'Not found')
+  if (req.method === 'HEAD') {
+    const head = await env.AUDIO.head(key)
+    if (!head) throw new HttpError(404, 'Not found')
+    const headers = new Headers()
+    head.writeHttpMetadata(headers)
+    headers.set('Content-Type', 'audio/mpeg')
+    headers.set('ETag', head.httpEtag)
+    headers.set('Accept-Ranges', 'bytes')
+    headers.set('Cache-Control', 'public, max-age=31536000, immutable')
+    headers.set('Access-Control-Allow-Origin', '*')
+    headers.set('Content-Length', String(head.size))
+    return new Response(null, { status: 200, headers })
+  }
   const obj = await env.AUDIO.get(key, { range: req.headers, onlyIf: req.headers })
   if (!obj) throw new HttpError(404, 'Not found')
   const headers = new Headers()
@@ -2229,13 +2344,17 @@ async function audioRoute(req: Request, env: Env, key: string): Promise<Response
   let status = 200
   const r = obj.range as { offset?: number; length?: number; suffix?: number } | undefined
   if (r && req.headers.has('Range')) {
-    const start = r.suffix !== undefined ? obj.size - r.suffix : r.offset ?? 0
-    const length = r.suffix !== undefined ? r.suffix : r.length ?? obj.size - start
+    const length = r.suffix !== undefined ? Math.min(r.suffix, obj.size) : r.length ?? Math.max(0, obj.size - (r.offset ?? 0))
+    const start = r.suffix !== undefined ? obj.size - length : r.offset ?? 0
+    if (start < 0 || start >= obj.size || length <= 0 || start + length > obj.size) {
+      headers.set('Content-Range', `bytes */${obj.size}`)
+      return new Response(null, { status: 416, headers })
+    }
     headers.set('Content-Range', `bytes ${start}-${start + length - 1}/${obj.size}`)
     headers.set('Content-Length', String(length))
     status = 206
   } else headers.set('Content-Length', String(obj.size))
-  return new Response(req.method === 'HEAD' ? null : obj.body, { status, headers })
+  return new Response(obj.body, { status, headers })
 }
 
 // Verse pictures for shared links' cards (card.ts): sent once from a Mac or
@@ -2246,10 +2365,9 @@ const CARDS_ALL_PER_DAY = 3000
 
 async function cardSend(req: Request, env: Env): Promise<Response> {
   if (!env.AUDIO) throw new HttpError(404, 'Not found')
+  if (!allowed(env, req.headers.get('Origin') ?? '')) throw new HttpError(403, 'Not from the app')
   if (Number(req.headers.get('Content-Length') ?? 0) > CARD_MAX) throw new HttpError(413, 'Too large')
-  const body = new Uint8Array(await req.arrayBuffer())
-  if (!isCard(body)) throw new HttpError(400, 'Bad request')
-  const db = env.DB, now = Date.now(), ip = await ipKey(req)
+  const db = env.DB, now = Date.now(), ip = await ipKey(req, env)
   const [here, all] = await Promise.all([
     db.prepare('SELECT COUNT(*) AS n, COUNT(CASE WHEN at > ? THEN 1 END) AS h FROM card_sends WHERE ip = ? AND at > ?').bind(now - 3_600_000, ip, now - DAY).first<{ n: number; h: number }>(),
     db.prepare('SELECT COUNT(*) AS n FROM card_sends WHERE at > ?').bind(now - DAY).first<{ n: number }>(),
@@ -2257,6 +2375,9 @@ async function cardSend(req: Request, env: Env): Promise<Response> {
   if ((here?.h ?? 0) >= CARDS_PER_HOUR || (here?.n ?? 0) >= CARDS_PER_DAY || (all?.n ?? 0) >= CARDS_ALL_PER_DAY) {
     throw new HttpError(429, 'Too many links from here. Try again in an hour.')
   }
+  const body = new Uint8Array(await req.arrayBuffer())
+  if (body.byteLength > CARD_MAX) throw new HttpError(413, 'Too large')
+  if (!isCard(body)) throw new HttpError(400, 'Bad request')
   const id = await cardId(body), key = `cards/${id}.png`
   // The same verse in the same look is the same picture: kept once.
   if (!await env.AUDIO.head(key)) {
@@ -2272,13 +2393,18 @@ async function cardSend(req: Request, env: Env): Promise<Response> {
 async function cardGet(req: Request, env: Env, name: string): Promise<Response> {
   const id = name.replace(/\.png$/, '')
   if (!env.AUDIO || !CARD_ID.test(id)) throw new HttpError(404, 'Not found')
-  const obj = await env.AUDIO.get(`cards/${id}.png`)
+  const key = `cards/${id}.png`
+  const obj = req.method === 'HEAD' ? await env.AUDIO.head(key) : await env.AUDIO.get(key)
   if (!obj) throw new HttpError(404, 'Not found')
-  return new Response(req.method === 'HEAD' ? null : obj.body, { headers: {
+  const body = req.method === 'HEAD' ? null : (obj as R2ObjectBody).body
+  return new Response(body, { headers: {
     'Content-Type': 'image/png', 'Content-Length': String(obj.size), ETag: obj.httpEtag,
     'Cache-Control': 'public, max-age=31536000, immutable', 'Access-Control-Allow-Origin': '*',
+    'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'",
   } })
 }
+
+const decodeSeg = (s: string) => { try { return decodeURIComponent(s) } catch { throw new HttpError(400, 'Bad request') } }
 
 async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const { pathname } = new URL(req.url)
@@ -2288,7 +2414,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     return moveRoute(req, env, pathname.split('/').slice(2).filter(Boolean))
   }
   if (pathname === '/prayers' || pathname.startsWith('/prayers/')) {
-    return prayerRoute(req, env, pathname.split('/').slice(2).filter(Boolean).map(decodeURIComponent), ctx)
+    return prayerRoute(req, env, pathname.split('/').slice(2).filter(Boolean).map(decodeSeg), ctx)
   }
   if (pathname === '/study' || pathname.startsWith('/study/')) {
     return studyRoute(req, env, pathname.split('/').slice(2).filter(Boolean))
@@ -2300,7 +2426,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     return approveRoute(req, env, pathname.split('/').slice(2).filter(Boolean))
   }
   if (pathname === '/circles' || pathname.startsWith('/circles/')) {
-    return circleRoute(req, env, pathname.split('/').slice(2).filter(Boolean).map(decodeURIComponent), ctx)
+    return circleRoute(req, env, pathname.split('/').slice(2).filter(Boolean).map(decodeSeg), ctx)
   }
   if (pathname === '/push' || pathname.startsWith('/push/')) {
     return pushRoute(req, env, pathname.split('/').slice(2).filter(Boolean))
@@ -2309,7 +2435,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     return cardGet(req, env, pathname.slice(6))
   }
   if (pathname.startsWith('/audio/') && (req.method === 'GET' || req.method === 'HEAD')) {
-    return audioRoute(req, env, decodeURIComponent(pathname.slice(7)))
+    return audioRoute(req, env, decodeSeg(pathname.slice(7)))
   }
 
   switch (key) {
@@ -2425,9 +2551,12 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
       ])
       if (!keys.results.some(k => k.id === id)) throw new HttpError(404, 'Not your passkey')
       if (keys.results.length === 1 && !mail && !nostr) throw new HttpError(400, 'This is your only way to sign in. Add another passkey or an email first.')
+      const curHash = await sha256(bearer(req)!)
       await env.DB.batch([
         env.DB.prepare('DELETE FROM credentials WHERE id = ? AND user_id = ?').bind(id, userId),
         env.DB.prepare('DELETE FROM prayer_wraps WHERE cred_id = ? AND user_id = ?').bind(id, userId),
+        // Revoke other devices' sessions made with this passkey, while keeping the caller's own active session.
+        env.DB.prepare('DELETE FROM sessions WHERE cred_id = ? AND user_id = ? AND token_hash != ?').bind(id, userId, curHash),
         env.DB.prepare('UPDATE sessions SET cred_id = NULL WHERE cred_id = ? AND user_id = ?').bind(id, userId),
       ])
       return json({ ok: true })
@@ -2464,6 +2593,23 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
       const token = bearer(req)
       if (token) await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await sha256(token)).run()
       return json({ ok: true })
+    }
+
+    case 'POST /auth/logout/others': {
+      const userId = await session(req, env)
+      const curHash = await sha256(bearer(req)!)
+      // This device's own notification address, if it has one: the others'
+      // stop too, or a lost phone would still hear about the circles.
+      const sent = req.headers.get('Content-Type')?.includes('json') ? await readJson<{ keep?: unknown }>(req) : {}
+      const keep = typeof sent.keep === 'string' && sent.keep.length <= 1000 ? sent.keep : ''
+      const res = await env.DB.prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash != ?').bind(userId, curHash).run()
+      await env.DB.batch([
+        env.DB.prepare('DELETE FROM approvals WHERE user_id = ?').bind(userId),
+        env.DB.prepare('DELETE FROM device_codes WHERE user_id = ?').bind(userId),
+        env.DB.prepare('DELETE FROM push_circles WHERE endpoint IN (SELECT endpoint FROM push_subs WHERE user_id = ?1 AND endpoint != ?2)').bind(userId, keep),
+        env.DB.prepare('DELETE FROM push_subs WHERE user_id = ? AND endpoint != ?').bind(userId, keep),
+      ])
+      return json({ ok: true, count: res.meta.changes ?? 0 })
     }
 
     case 'GET /account': {
@@ -2541,8 +2687,9 @@ export default {
     return res
   },
   async scheduled(event: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
-    ctx.waitUntil(startDailyPost(env, new Date(event.scheduledTime)))
+    ctx.waitUntil(startDailyPost(env, new Date(event.scheduledTime)).catch(e => console.error(e)))
     // Old prayer audio, a few pieces at a time, out of the database into R2.
     ctx.waitUntil(moveOldAudio(env, 10).catch(e => console.error(e)))
+    ctx.waitUntil(env.DB.prepare('DELETE FROM sessions WHERE expires < ?').bind(Date.now()).run().catch(e => console.error(e)))
   },
 }

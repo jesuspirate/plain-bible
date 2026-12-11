@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Letlakala la gago la {day}",
 "Start a new page instead": "Thoma letlakala le lefsa go e na le moo",
 "Open the quick note": "Bula ngwalo ye kopana",
-"Write a quick note": "Ngwala ngwalo ye kopana"
+"Write a quick note": "Ngwala ngwalo ye kopana",
+"Sleep timer": "Sebali sa boroko",
+"End of chapter": "Mafelelo a kgaolo",
+"{n} min": "metsotso ye {n}",
+"Sign out other devices": "Tšwa didirišweng tše dingwe",
+"This device stays signed in. Other devices will need to sign in again.": "Sedirišwa se se tla dula se tsene. Didirišwa tše dingwe di tla swanelwa ke go tsena gape.",
+"Other devices were signed out.": "Didirišwa tše dingwe di ntšhitšwe.",
+"No other devices were signed in.": "Go be go se na didirišwa tše dingwe tše di tsenego."
 }

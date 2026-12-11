@@ -1465,5 +1465,12 @@
 "Your page from {day}": "הדף שלך מ{day}",
 "Start a new page instead": "להתחיל דף חדש במקום",
 "Open the quick note": "פתיחת ההערה המהירה",
-"Write a quick note": "כתיבת הערה מהירה"
+"Write a quick note": "כתיבת הערה מהירה",
+"Sleep timer": "טיימר שינה",
+"End of chapter": "סוף הפרק",
+"{n} min": "{n} דק׳",
+"Sign out other devices": "התנתקות ממכשירים אחרים",
+"This device stays signed in. Other devices will need to sign in again.": "המכשיר הזה יישאר מחובר. מכשירים אחרים יצטרכו להתחבר מחדש.",
+"Other devices were signed out.": "המכשירים האחרים נותקו.",
+"No other devices were signed in.": "לא היו מכשירים אחרים מחוברים."
 }

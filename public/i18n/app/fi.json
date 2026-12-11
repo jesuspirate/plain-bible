@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Sivusi päivältä {day}",
 "Start a new page instead": "Aloita sen sijaan uusi sivu",
 "Open the quick note": "Avaa pikamuistiinpano",
-"Write a quick note": "Kirjoita pikamuistiinpano"
+"Write a quick note": "Kirjoita pikamuistiinpano",
+"Sleep timer": "Uniajastin",
+"End of chapter": "Luvun loppu",
+"{n} min": "{n} min",
+"Sign out other devices": "Kirjaa muut laitteet ulos",
+"This device stays signed in. Other devices will need to sign in again.": "Tämä laite pysyy kirjautuneena. Muiden laitteiden on kirjauduttava uudelleen.",
+"Other devices were signed out.": "Muut laitteet kirjattiin ulos.",
+"No other devices were signed in.": "Muita laitteita ei ollut kirjautuneena."
 }

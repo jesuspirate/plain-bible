@@ -49,6 +49,7 @@ case "${1:-}" in
     out=$(cd "$(mktemp -d)" && wr pages deploy "$dist" --project-name "$PROJECT" --branch "pr-$pr" --commit-dirty=true 2>&1) || { echo "$out" >&2; exit 1; }
     echo "$out" >&2
     sub=$(cf "" | field subdomain)
+    [ -n "$sub" ] || { echo "No Pages project $PROJECT." >&2; exit 1; }
     echo "url=https://pr-$pr.$sub"
     ;;
   *) echo "usage: $0 sync | site <pr>" >&2; exit 2 ;;

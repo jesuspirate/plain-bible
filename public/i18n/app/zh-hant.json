@@ -1461,5 +1461,12 @@
 "Your page from {day}": "你在{day}的頁面",
 "Start a new page instead": "改為新增一頁",
 "Open the quick note": "開啟快速筆記",
-"Write a quick note": "寫快速筆記"
+"Write a quick note": "寫快速筆記",
+"Sleep timer": "定時關閉",
+"End of chapter": "本章結束",
+"{n} min": "{n} 分鐘",
+"Sign out other devices": "登出其他裝置",
+"This device stays signed in. Other devices will need to sign in again.": "此裝置會保持登入。其他裝置需要重新登入。",
+"Other devices were signed out.": "已登出其他裝置。",
+"No other devices were signed in.": "沒有其他已登入的裝置。"
 }

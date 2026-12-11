@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Tsamba lanu la {day}",
 "Start a new page instead": "Yambani tsamba latsopano m'malo mwake",
 "Open the quick note": "Tsegulani kalata yachidule",
-"Write a quick note": "Lembani kalata yachidule"
+"Write a quick note": "Lembani kalata yachidule",
+"Sleep timer": "Nthaŵi yogona",
+"End of chapter": "Mapeto a mutu",
+"{n} min": "mphindi {n}",
+"Sign out other devices": "Tulukani pa zipangizo zina",
+"This device stays signed in. Other devices will need to sign in again.": "Chipangizo chino chikhalabe cholowa. Zipangizo zina zidzafunika kulowanso.",
+"Other devices were signed out.": "Zipangizo zina zatulutsidwa.",
+"No other devices were signed in.": "Panalibe zipangizo zina zolowa."
 }

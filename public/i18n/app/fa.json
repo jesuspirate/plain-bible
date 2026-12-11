@@ -1461,5 +1461,12 @@
 "Your page from {day}": "صفحهٔ شما از {day}",
 "Start a new page instead": "به‌جایش صفحهٔ تازه‌ای شروع کنید",
 "Open the quick note": "باز کردن یادداشت کوتاه",
-"Write a quick note": "نوشتن یادداشت کوتاه"
+"Write a quick note": "نوشتن یادداشت کوتاه",
+"Sleep timer": "زمان‌سنج خواب",
+"End of chapter": "پایان باب",
+"{n} min": "{n} دقیقه",
+"Sign out other devices": "خروج از دستگاه‌های دیگر",
+"This device stays signed in. Other devices will need to sign in again.": "این دستگاه وارد حساب می‌ماند. دستگاه‌های دیگر باید دوباره وارد شوند.",
+"Other devices were signed out.": "از دستگاه‌های دیگر خارج شدید.",
+"No other devices were signed in.": "دستگاه دیگری وارد حساب نبود."
 }

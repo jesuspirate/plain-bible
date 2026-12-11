@@ -1461,5 +1461,12 @@
 "Your page from {day}": "Via paĝo de {day}",
 "Start a new page instead": "Komenci novan paĝon anstataŭe",
 "Open the quick note": "Malfermi la rapidan noton",
-"Write a quick note": "Skribi rapidan noton"
+"Write a quick note": "Skribi rapidan noton",
+"Sleep timer": "Dormtempigilo",
+"End of chapter": "Fino de ĉapitro",
+"{n} min": "{n} min",
+"Sign out other devices": "Elsaluti aliajn aparatojn",
+"This device stays signed in. Other devices will need to sign in again.": "Ĉi tiu aparato restas ensalutinta. Aliaj aparatoj devos ensaluti denove.",
+"Other devices were signed out.": "Aliaj aparatoj estis elsalutitaj.",
+"No other devices were signed in.": "Neniuj aliaj aparatoj estis ensalutintaj."
 }

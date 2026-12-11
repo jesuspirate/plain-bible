@@ -1557,5 +1557,12 @@
 "Your page from {day}": "Jūsu lapa no {day}",
 "Start a new page instead": "Labāk sākt jaunu lapu",
 "Open the quick note": "Atvērt ātro piezīmi",
-"Write a quick note": "Rakstīt ātro piezīmi"
+"Write a quick note": "Rakstīt ātro piezīmi",
+"Sleep timer": "Miega taimeris",
+"End of chapter": "Nodaļas beigas",
+"{n} min": "{n} min",
+"Sign out other devices": "Izrakstīt citas ierīces",
+"This device stays signed in. Other devices will need to sign in again.": "Šī ierīce paliks pierakstījusies. Citām ierīcēm būs jāpierakstās vēlreiz.",
+"Other devices were signed out.": "Citas ierīces tika izrakstītas.",
+"No other devices were signed in.": "Citas ierīces nebija pierakstījušās."
 }
