@@ -20,8 +20,8 @@ import { MAX_TIED, PrayerVerse, verseLabel, versesOf } from './lib/prayerVerses'
 import { chapterSize, inYourBible, readerVersions, Shown } from './lib/passage'
 import { renumbered, toStandard } from './lib/versification'
 import { EmailCode } from './account'
-import { emailSignInOn, isPasskeyFail, loadAccount, noPasskey, passkeysLikely, prepareSignIn, register, signIn, stopPasskey, SYNC_URL } from './lib/sync'
-import { PasskeyHelp, PasskeyWait } from './passkeyhelp'
+import { emailSignInOn, isPasskeyFail, loadAccount, noPasskey, passkeysLikely, pendingEmail, prepareSignIn, register, signIn, stopPasskey, SYNC_URL } from './lib/sync'
+import { PasskeyHelp, PasskeyWait, TestSiteNote } from './passkeyhelp'
 import { inFedi, nostrSignIn } from './lib/nostr'
 import { AskApproval } from './approve'
 import { startOver } from './lib/prayerSync'
@@ -30,7 +30,7 @@ import { canShare, copyText } from './lib/native'
 import { ASK_PRAYED, go, openCircles, openSettings, pickVerses, prayFor, takeCircleBack, type CircleSpot, prayedNowFor, readPath, Route, ShareRequest, useApp } from './state'
 import { hasNews, leadNews, leadSeen, markSeen, seenAt, useCircleNews } from './lib/circleNews'
 import { byDay, dayOf } from './lib/circleDays'
-import { BackIcon, BellIcon, BookIcon, BookmarkIcon, CircleIcon, CloseIcon, NoteIcon, PauseIcon, PlayIcon, ReturnIcon } from './icons'
+import { BackIcon, BellIcon, BookIcon, BookmarkIcon, CircleIcon, CloseIcon, NoteIcon, PauseIcon, PlayIcon, ReturnIcon, CheckIcon } from './icons'
 import { keepSpot, playParts, spotOf, tapPlayer, type PartsPlayer } from './lib/parts'
 import { SeekBar } from './seekbar'
 import { blockedHelp, clearNotifications, prepareKey, pushOn, pushSupport, turnOff, turnOn } from './lib/push'
@@ -174,14 +174,19 @@ export function CirclesPage({ route }: { route: Route }) {
 }
 
 /** Make an account or sign in, here, with a passkey. No email, no password. */
+/** Set by a sign-in here: the list opens with "You're signed in". */
+let justSignedIn = false
+
 function SignIn({ joining }: { joining?: boolean }) {
   const { sync } = useApp()
+  // Signed in: Circles say so first (see CircleList), not just swap the page.
+  const welcome = (token: string) => { justSignedIn = true; sync.signedIn(token) }
   const [working, setWorking] = useState('')
   const [msg, setMsg] = useState('')
   const [failed, setFailed] = useState<'' | 'create' | 'login'>('')
   // The email code goes right here: an invite stays open, and nobody is sent
   // off to Settings.
-  const [byEmail, setByEmail] = useState(false)
+  const [byEmail, setByEmail] = useState(() => !!pendingEmail())
   // A browser that can't make passkeys (a Mac browser Apple hasn't let use
   // the passwords app) starts with the email code; the passkey is a tap away.
   const [likely, setLikely] = useState(true)
@@ -197,14 +202,15 @@ function SignIn({ joining }: { joining?: boolean }) {
     if (!emailSignInOn()) return <p class="note">{t('This browser can’t use passkeys, which circles need. Try Safari or Chrome.')}</p>
     return (
       <div class="c-card">
+      <TestSiteNote />
         <p class="small">{t('No password: we email you a code. New here? The same code makes your account.')}</p>
-        <EmailCode onToken={sync.signedIn} />
+        <EmailCode onToken={welcome} />
       </div>
     )
   }
   const act = (label: 'create' | 'login', fn: () => Promise<string | undefined>) => async () => {
     setWorking(label); setMsg(''); setFailed(''); setByEmail(false); gaveUp.current = false
-    try { const token = await fn(); if (token) sync.signedIn(token) } catch (e) {
+    try { const token = await fn(); if (token) welcome(token) } catch (e) {
       // "Canceled" is all the phone says, also when it can't make a passkey
       // (passwords app off or removed): show why, how to fix it, and email.
       if (gaveUp.current) { /* went to email */ }
@@ -226,13 +232,15 @@ function SignIn({ joining }: { joining?: boolean }) {
   }
   if (email && !likely && !tryPasskey) return (
     <div class="c-card">
+      <TestSiteNote />
       <p class="small">{t('No password: we email you a code. New here? The same code makes your account.')}</p>
-      <EmailCode onToken={sync.signedIn} />
+      <EmailCode onToken={welcome} />
       <button class="link c-email" onClick={() => setTryPasskey(true)}>{t('Use a passkey instead')}</button>
     </div>
   )
   return (
     <div class="c-card">
+      <TestSiteNote />
       <p class="small">{email ? t('Circles need a free account. Easiest with a passkey: Face ID, a fingerprint or your screen lock. No password.')
         : joining ? t('To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.')
         : t('Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.')}</p>
@@ -241,10 +249,10 @@ function SignIn({ joining }: { joining?: boolean }) {
         <button class="c-btn" disabled={!!working} onClick={login}>{working === 'login' ? t('Waiting for passkey…') : t('I have one: sign in')}</button>
       </div>
       {working ? email && <PasskeyWait onEmail={toEmail} />
-        : failed ? <PasskeyHelp email={email} onRetry={failed === 'create' ? create : login} onToken={sync.signedIn} />
+        : failed ? <PasskeyHelp email={email} onRetry={failed === 'create' ? create : login} onToken={welcome} />
         : byEmail ? <div class="c-by-email">
           <p class="small">{t('We email you a 6-digit code. New here? It makes your account.')}</p>
-          <EmailCode onToken={sync.signedIn} />
+          <EmailCode onToken={welcome} />
         </div>
         /* An email code works for circles too, right here. */
         : email && <button class="link c-email" onClick={toEmail}>{t('No passkey? Use your email')}</button>}
@@ -339,6 +347,8 @@ export const warmList = () => lastList ? Promise.resolve() : keptCircles().then(
 
 function CircleList() {
   const nav = useNav()
+  // Just signed in: a clear yes before anything else, once.
+  const [welcomed] = useState(() => { const w = justSignedIn; justSignedIn = false; return w })
   const { settings, update } = useApp()
   // Change the order: moves stay a draft until Save; ‹ back leaves them.
   const [arrangingHere, setArrangingHere] = useState(false)
@@ -453,6 +463,8 @@ function CircleList() {
       {!nav.sheet && (arranging
         ? <h1><button class="settings-back" onClick={() => setArranging(false)}><BackIcon class="back-ico" /> {t('Change the order')}</button></h1>
         : <h1 class="title-with-icon"><CircleIcon size="1.3em" /> {t('Circles')}</h1>)}
+      <TestSiteNote />
+      {welcomed && !arranging && <p class="c-welcome" role="status"><CheckIcon size={24} />{t('Signed in')}</p>}
       {!arranging && <p class="muted">{t('Share verses and prayers with a few people you choose. Everything is encrypted on your device; only your circle can read or hear it.')}</p>}
       {needCode
         ? <CodeEntry busy={busy} onCode={c => needCode === 'create' ? create(c) : load(true, c)} onCancel={() => setNeedCode('')}

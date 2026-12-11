@@ -1762,6 +1762,10 @@ body.selecting .continue { display: none; }
 /* Inside a circle card it is part of that card, not a card in a card. */
 .c-card .passkey-help { margin-top: 14px; padding: 14px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
 .c-by-email { margin-top: 10px; }
+.test-site-note { margin: 0 0 12px; padding: 8px 12px; border-radius: 12px; border: 1px dashed var(--accent); color: var(--accent); font: 600 14px/1.35 var(--sans); }
+/* Just signed in: a clear yes at the top of Circles. */
+.c-welcome { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 12px 14px; border-radius: 16px; background: var(--chip); font: 600 18px/1.25 var(--sans); animation: quiet-in .3s ease-out both; }
+.c-welcome svg { color: var(--accent); flex: none; }
 /* While a passkey window is awaited: a thin bar fills, then email is offered. */
 .passkey-wait { margin: 12px 0 0; }
 .passkey-wait .pw-bar { height: 6px; border-radius: 3px; background: var(--chip); overflow: hidden; }

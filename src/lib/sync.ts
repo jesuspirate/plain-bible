@@ -340,6 +340,25 @@ export async function checkEmailSignIn(): Promise<boolean> {
   try { localStorage.setItem(EMAIL_KEY, on ? '1' : '0') } catch { /* ignore */ }
   return on
 }
+/** An email code on its way, kept for its 15 minutes: on iPhone, going to
+ *  Mail for the code can reload the page (the Home Screen app always does,
+ *  Safari when it's short of memory), and the code box must still be there
+ *  when you come back. Only the address and when; never the code. */
+const PENDING = 'plain-bible:email-pending'
+/** `place`: where to open again after a reload: Settings → Account, or
+ *  Circles; an invite (#/join/…) keeps its own address. */
+export interface PendingEmail { email: string; at: number; adding?: boolean; place: 'settings' | 'circles' | 'page' }
+export function pendingEmail(adding = false): PendingEmail | null {
+  try {
+    const p = JSON.parse(localStorage.getItem(PENDING) || 'null') as PendingEmail | null
+    if (!p || Date.now() - p.at > 15 * 60_000) return null
+    return !!p.adding === adding ? p : null
+  } catch { return null }
+}
+export function setPendingEmail(p: PendingEmail | null) {
+  try { p ? localStorage.setItem(PENDING, JSON.stringify(p)) : localStorage.removeItem(PENDING) } catch { /* ignore */ }
+}
+
 /** Email a 6-digit code. With a token, it adds the address to that account. */
 export const sendEmailCode = (email: string, token?: string) =>
   api('/auth/email/start', { method: 'POST', token, body: { email, lang: currentLang() } })

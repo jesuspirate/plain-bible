@@ -6,7 +6,7 @@ import { Marks, saveMarks } from './lib/marks'
 import {
   Account, accountInfo, changedAt, checkPasskey, stopPasskey, passkeysLikely, PasskeyInfo, NostrKeyInfo, removePasskey, removeNostrKey, renamePasskey, checkEmailSignIn, deleteAccount, docKey, emailSignInOn, loadAccount, mergeDocs, register,
   noteOwner, removeEmail, saveAccount, prepareSignIn, sendEmailCode, signIn, signOut, signOutOthers, SYNC_URL, SyncDoc, SyncError, syncNow, takeSwitched,
-  verifyEmailCode, isPasskeyFail,
+  verifyEmailCode, isPasskeyFail, pendingEmail, setPendingEmail,
 } from './lib/sync'
 import { go, Settings, useApp } from './state'
 import { addDays, DAYS_EVENT, loadDays } from './lib/streaks'
@@ -15,7 +15,7 @@ import { latestPlace, ownPlace, PLACE_EVENT, takePlace } from './lib/place'
 import { DeviceLink, PasteMove } from './move'
 import { EnterDeviceCode } from './devicecode'
 import { showTapHints } from './taphint'
-import { PasskeyHelp, PasskeyWait } from './passkeyhelp'
+import { PasskeyHelp, PasskeyWait, TestSiteNote } from './passkeyhelp'
 import { KeyBackup } from './approve'
 import { DownloadEverything } from './exporter'
 import { inFedi, nostrPubkey, nostrSignIn } from './lib/nostr'
@@ -288,8 +288,12 @@ export function LeftNote() {
  *  to that account. A code rather than a link: on iPhone a link would open
  *  Safari, not the Home Screen app, and the two keep separate storage. */
 export function EmailCode({ token, onToken, onAdded }: { token?: string; onToken?: (t: string) => void; onAdded?: (hint: string) => void }) {
-  const [email, setEmail] = useState('')
-  const [sent, setSent] = useState(false)
+  // A code already on its way (the page reloaded while you were in Mail):
+  // straight back to the code box.
+  const [pending] = useState(() => pendingEmail(!!token))
+  const [email, setEmail] = useState(pending?.email ?? '')
+  const [sent, setSent] = useState(!!pending)
+  const box = useRef<HTMLDivElement>(null)
   const [code, setCode] = useState('')
   const [working, setWorking] = useState('')
   const [msg, setMsg] = useState('')
@@ -298,16 +302,23 @@ export function EmailCode({ token, onToken, onAdded }: { token?: string; onToken
     setWorking(label); setMsg('')
     try { await fn() } catch (e) { setMsg((e as Error).message) } finally { setWorking('') }
   }
-  const send = act('send', async () => { await sendEmailCode(email.trim(), token); setSent(true); setCode('') })
+  const send = act('send', async () => {
+    await sendEmailCode(email.trim(), token); setSent(true); setCode('')
+    // Opened again where it was after a reload (see app.tsx); an invite's
+    // address brings it back by itself.
+    const place = box.current?.closest('.settings-sheet') ? 'settings' : /^#\/?(circles|join)/.test(location.hash) ? 'page' : 'circles'
+    setPendingEmail({ email: email.trim(), at: Date.now(), adding: !!token, place })
+  })
   const check = (c: string) => act('check', async () => {
     const r = await verifyEmailCode(email.trim(), c, token)
+    setPendingEmail(null)
     if (r.token) onToken?.(r.token)
     else if (r.added) onAdded?.(r.email ?? '')
   })()
   const submit = (fn: () => void) => (e: Event) => { e.preventDefault(); fn() }
 
   if (!sent) return (
-    <div class="email-code">
+    <div class="email-code" ref={box}>
       <form class="row wrap" onSubmit={submit(send)}>
         <input class="move-input" type="email" inputMode="email" autoComplete="email" placeholder={t('Your email')} value={email}
           onInput={e => setEmail((e.target as HTMLInputElement).value)} />
@@ -332,7 +343,7 @@ export function EmailCode({ token, onToken, onAdded }: { token?: string; onToken
       </form>
       <div class="row wrap">
         <button class="link" disabled={!!working} onClick={send}>{working === 'send' ? t('Sending…') : t('Send a new code')}</button>
-        <button class="link" disabled={!!working} onClick={() => { setSent(false); setMsg('') }}>{t('Use another email')}</button>
+        <button class="link" disabled={!!working} onClick={() => { setSent(false); setMsg(''); setPendingEmail(null) }}>{t('Use another email')}</button>
       </div>
       {msg && <p class="note">{msg}</p>}
       {/* A new sending domain is sometimes held back or binned by mail services. */}
@@ -476,7 +487,7 @@ export function AccountSection() {
   const [working, setWorking] = useState('')
   const [info, setInfo] = useState<{ passkeys: number; list?: PasskeyInfo[]; created: number; email: string | null; nostr?: boolean; nostrKeys?: NostrKeyInfo[] }>()
   const [email, setEmailOn] = useState(emailSignInOn)
-  const [addEmail, setAddEmail] = useState(false)
+  const [addEmail, setAddEmail] = useState(() => !!pendingEmail(true))
   // A passkey sheet that failed: which button, for Try again (see PasskeyHelp).
   const [failed, setFailed] = useState<'' | 'create' | 'login'>('')
   // A browser that can't make passkeys lists email first (see passkeysLikely).
@@ -622,6 +633,7 @@ export function AccountSection() {
     // Fedi signs in with its Nostr key: the plain page, as it was.
     if (email && fedi) return (
       <div class="account">
+        <TestSiteNote />
         <p class="muted">{t('Optional. Keep your highlights, notes, settings and prayers the same on all your devices.')}{' '}
           {passkeys ? t('Easiest with a passkey: Face ID, a fingerprint or your screen lock. No password.')
             : t('No password: we email you a code. New here? The same code makes your account.')}</p>
@@ -657,6 +669,7 @@ export function AccountSection() {
     </>
     if (email) return (
       <div class="account">
+        <TestSiteNote />
         <p class="muted">{t('Free and optional. Sign in to join Circles, and keep your highlights, notes, settings and prayers on all your devices.')}</p>
         <ol class="signin-steps">
           <li><span class="step-n">1</span><span class="step-body">
@@ -682,6 +695,7 @@ export function AccountSection() {
     )
     return (
       <div class="account">
+        <TestSiteNote />
         <p class="muted">{t('Optional. Keep your highlights, notes, settings and prayers the same on all your devices.')}{' '}
           {t('No email, no password: Face ID, a fingerprint or your screen lock unlocks it.')}</p>
         {fediButton}
@@ -710,6 +724,7 @@ export function AccountSection() {
   const keys = info?.passkeys ?? 0
   return (
     <div class="account account-page">
+      <TestSiteNote />
       <div class="set-list">
         <div class="set-row set-static">
           <span class="set-icon" aria-hidden="true"><CheckIcon size={24} /></span>

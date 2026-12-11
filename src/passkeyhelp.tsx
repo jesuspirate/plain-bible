@@ -80,3 +80,9 @@ export function PasskeyWait({ onEmail }: { onEmail: () => void }) {
     </div>
   )
 }
+
+/** Only on the test site (pr-N.…pages.dev): its accounts and circles are
+ *  test ones, apart from myquietbible.com, so nobody thinks theirs are lost.
+ *  English only: nobody but the person testing ever sees it. */
+export const TestSiteNote = () => import.meta.env.VITE_TEST_SITE === '1'
+  ? <p class="test-site-note">Test site: separate test accounts and circles. Your real ones are safe on myquietbible.com.</p> : null
