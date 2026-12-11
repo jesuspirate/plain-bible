@@ -262,15 +262,14 @@ function NostrSignIn() {
 /** The account key typed in, for a device whose passkey can't unlock it. */
 function CodeEntry({ busy, onCode, onCancel, onApproved }: { busy: boolean; onCode: (code: string) => void; onCancel: () => void; onApproved: () => void }) {
   const [code, setCode] = useState('')
-  // While the 4 digits wait for the other device, the key box stays folded
-  // away: open, it looked like the place to type them.
-  const [waiting, setWaiting] = useState(false)
+  // The key box stays folded away until asked for: open, it looked like the
+  // place to type the 4 digits.
   const [typing, setTyping] = useState(false)
   return (
     <div class="c-card">
-      <p class="muted">{t('This device can’t unlock your circles by itself yet. Let one where they already open allow it:')}</p>
-      <AskApproval onDone={onApproved} onWaiting={setWaiting} />
-      {waiting && !typing ? <div class="c-row">
+      <p class="muted">{t('Circles are locked on this device.')}</p>
+      <AskApproval onDone={onApproved} />
+      {!typing ? <div class="c-row">
         <button class="c-btn" onClick={() => setTyping(true)}>{t('Type my key instead')}</button>
         <button class="c-btn" onClick={onCancel}>{t('Cancel')}</button>
       </div> : <>

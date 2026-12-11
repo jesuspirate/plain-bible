@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Nsakraeɛ foforo awie. Mia na sesa no seesei, anyɛ saa a ɛbɛsesa ankasa simma baako akyi",
 "New version ready: tap to update now, or it updates by itself in a minute": "Nsakraeɛ foforo awie: mia na sesa no seesei, anyɛ saa a ɛbɛsesa ankasa simma baako akyi",
 "Allow": "Ma kwan",
-"Waiting… this unlocks here by itself.": "Ɛretwɛn… ɛbɛbue ha ankasa.",
 "Asking…": "Ɛrebisa…",
 "Approve from my other phone": "Ma kwan fi me fon foforo no so",
 "Done. Your {device} can open your prayers and circles now.": "Ewie. Afei wo {device} betumi abue wo mpaebɔ ne wo akuw.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Sɛ wobɛka ho a, bɔ akawnt a ɛyɛ kwa a ɛwɔ passkey: wo fon de Face ID, wo nsateaa anaa wo screen ano krado na ebue. Email biara nni hɔ, password biara nni hɔ.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Akuw hia akawnt a ɛyɛ kwa a ɛwɔ passkey: wo fon de Face ID, wo nsateaa anaa wo screen ano krado na ebue. Email biara nni hɔ, password biara nni hɔ.",
 "I have one: sign in": "Mewɔ bi: kɔ mu",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Saa afidie yi ntumi mmue wo akuw ankasa ɛnnɛ. Ma afidie foforo a ɛbue wɔ so dedaw no mma kwan:",
 "Or type your key from there (Circles → Show my key):": "Anaa kyerɛw wo safoa a ɛwɔ hɔ (Akuw → Kyerɛ me safoa):",
 "Your key": "Wo safoa",
 "Unlocking…": "Ɛrebue…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Fi kratafa foforo ase mmom",
 "Open the quick note": "Bue nsɛm tiawa a woakyerɛw no",
 "Write a quick note": "Kyerɛw nsɛm tiawa",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} faako a wo mpaebɔ ne wo kuw abue dedaw: fon foforo, kɔmputa, anaa web browser wɔ fon yi so. Kaad bi wɔ hɔ bɛbisa saa nɔma 4 yi:",
-"Open My Quiet Bible": "Bue My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Kaad biara nni hɔ? San hyɛ krataafa no ma, anaa to app no mu na san bue.",
 "Type my key instead": "Kyerɛw me safe no mmom",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Saa nɔma 4 yi, wokyerɛw no wo mfiri foforo no so, ɛnyɛ ha. Bue My Quiet Bible wɔ hɔ: kaad bi bɛbisa."
+"Circles are locked on this device.": "Wɔato kuw no mu wɔ mfiri yi so.",
+"Open My Quiet Bible where your circles already open, and type:": "Bue My Quiet Bible faako a wo kuw abue dedaw, na kyerɛw:",
+"Type these 4 digits on your other device.": "Kyerɛw saa nɔma 4 yi wɔ wo mfiri foforo no so."
 }

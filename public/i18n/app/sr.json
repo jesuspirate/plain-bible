@@ -68,7 +68,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Нова верзија је спремна. Додирните да ажурирате сада или ће се сама ажурирати за минут",
 "New version ready: tap to update now, or it updates by itself in a minute": "Нова верзија је спремна: додирните да ажурирате сада или ће се сама ажурирати за минут",
 "Allow": "Дозволи",
-"Waiting… this unlocks here by itself.": "Чекање… ово ће се овде само откључати.",
 "Asking…": "Тражење дозволе…",
 "Approve from my other phone": "Одобри са мог другог телефона",
 "Done. Your {device} can open your prayers and circles now.": "Готово. Уређај {device} сада може да отвори ваше молитве и кругове.",
@@ -93,7 +92,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Да бисте се придружили, направите бесплатан налог са приступним кључем: телефон га откључава помоћу Face ID-а, отиска прста или закључавања екрана. Без имејла, без лозинке.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "За кругове је потребан бесплатан налог са приступним кључем: телефон га откључава помоћу Face ID-а, отиска прста или закључавања екрана. Без имејла, без лозинке.",
 "I have one: sign in": "Имам налог: пријава",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Овај уређај још не може сам да откључа ваше кругове. Нека то одобри уређај на коме се они већ отварају:",
 "Or type your key from there (Circles → Show my key):": "Или унесите свој кључ са тог уређаја (Кругови → Прикажи мој кључ):",
 "Your key": "Ваш кључ",
 "Unlocking…": "Откључавање…",
@@ -1556,9 +1554,8 @@
 "Start a new page instead": "Уместо тога започни нову страну",
 "Open the quick note": "Отвори брзу белешку",
 "Write a quick note": "Напиши брзу белешку",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} тамо где се ваше молитве и кругови већ отварају: на другом телефону, рачунару или у веб-прегледачу на овом телефону. Тамо ће картица тражити ове 4 цифре:",
-"Open My Quiet Bible": "Отворите My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Нема картице? Поново учитајте страницу или затворите апликацију и поново је отворите.",
 "Type my key instead": "Радије унети мој кључ",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Ове 4 цифре се уносе на другом уређају, не овде. Тамо отворите My Quiet Bible: картица ће их тражити."
+"Circles are locked on this device.": "Кругови су закључани на овом уређају.",
+"Open My Quiet Bible where your circles already open, and type:": "Отворите My Quiet Bible тамо где се ваши кругови већ отварају и унесите:",
+"Type these 4 digits on your other device.": "Унесите ове 4 цифре на другом уређају."
 }

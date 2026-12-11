@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "ᎢᏤ ᎤᏛᏅᎢᏍᏔᏅ. ᎪᎯ ᎯᏯᏏᎳᏛ ᎢᏤ ᎢᏳᏩᏁᏗ, ᎠᎴ ᏑᏟᎶᏛ ᎤᏩᏒ ᏓᏓᏁᏟᏴᏍᏔᏂ",
 "New version ready: tap to update now, or it updates by itself in a minute": "ᎢᏤ ᎤᏛᏅᎢᏍᏔᏅ: ᎪᎯ ᎯᏯᏏᎳᏛ ᎢᏤ ᎢᏳᏩᏁᏗ, ᎠᎴ ᏑᏟᎶᏛ ᎤᏩᏒ ᏓᏓᏁᏟᏴᏍᏔᏂ",
 "Allow": "ᎯᏁᏗ",
-"Waiting… this unlocks here by itself.": "ᎠᎦᏘᏰᏍᎬ… ᎯᎠ ᎠᏂ ᎤᏩᏒ ᏓᏍᏚᎢᏍᏔᏂ.",
 "Asking…": "ᎠᏔᏲᎯᎲ…",
 "Approve from my other phone": "ᏐᎢ ᎠᏆᏤᎵ ᏗᎦᏬᏂᎯᏍᏗ ᎯᏁᏗ",
 "Done. Your {device} can open your prayers and circles now.": "ᎤᏍᏆᏛ. ᏣᏤᎵ {device} ᎪᎯ ᏰᎵ ᏓᏍᏚᎢᏍᏔᏂ ᏣᏤᎵ ᎠᏓᏙᎵᏍᏙᏗ ᎠᎴ ᏓᏓᏡᎬ.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "ᏫᏣᏴᎸᎢ, ᎠᎧᎤᏂ ᎯᏲᏢ passkey ᎬᏗ, Ꮭ ᎠᏓᏴᏗ: ᏣᏤᎵ ᏗᎦᏬᏂᎯᏍᏗ ᏓᏍᏚᎢᏍᎪ Face ID, ᏧᏰᏌᏛ, ᎠᎴ ᎦᎶᎯᏍᏗ ᎠᏍᏚᏗ. Ꮭ ᎢᎺᎵ, Ꮭ ᎦᏁᎦ ᏚᏙᎥ.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "ᏓᏓᏡᎬ ᎤᏚᎵᏍᎪ ᎠᎧᎤᏂ passkey ᎬᏗ, Ꮭ ᎠᏓᏴᏗ: ᏣᏤᎵ ᏗᎦᏬᏂᎯᏍᏗ ᏓᏍᏚᎢᏍᎪ Face ID, ᏧᏰᏌᏛ, ᎠᎴ ᎦᎶᎯᏍᏗ ᎠᏍᏚᏗ. Ꮭ ᎢᎺᎵ, Ꮭ ᎦᏁᎦ ᏚᏙᎥ.",
 "I have one: sign in": "ᎠᎩᎭ: ᏫᏥᏴᎵ",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "ᎯᎠ ᏗᎦᏬᏂᎯᏍᏗ ᎠᏏ Ꮭ ᎤᏩᏒ ᏰᎵ ᏱᏓᏍᏚᎢᏍᏗ ᏣᏤᎵ ᏓᏓᏡᎬ. ᏐᎢ ᏗᎦᏬᏂᎯᏍᏗ ᎾᎿ ᏥᏓᏍᏚᎢᏍᎪ ᎤᏁᏗ:",
 "Or type your key from there (Circles → Show my key):": "ᎠᎴ ᎾᎿ ᏣᏤᎵ ᎠᏍᏚᎢᏍᏙᏗ ᎯᏬᏪᎳ (ᏓᏓᏡᎬ → ᎠᏆᏤᎵ ᎠᏍᏚᎢᏍᏙᏗ ᎾᏄᎪᏩ):",
 "Your key": "ᏣᏤᎵ ᎠᏍᏚᎢᏍᏙᏗ",
 "Unlocking…": "ᎠᏍᏚᎢᏍᏗᏍᎬ…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "ᎢᏤ ᎪᏪᎵ ᎯᎴᏅ",
 "Open the quick note": "ᎯᏍᏆᏗᏍᎩ ᎪᏪᎵ ᎯᏍᏚᎢ",
 "Write a quick note": "ᎯᏍᏆᏗᏍᎩ ᎪᏪᎵ ᎯᏬᏪᎳ",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} ᎢᏢ ᏣᏓᏙᎵᏍᏗ ᎠᎴ ᏣᏓᏟᏌᏅ ᎦᏍᎩᎶ ᏗᏍᏚᎢᏍᏗ: ᏐᎢ ᏗᎦᏬᏂᎯᏍᏗ, ᎠᏓᏬᏍᎩ, ᎠᎴ ᎾᏍᎩ ᎯᎠ ᏗᎦᏬᏂᎯᏍᏗ ᏕᎪᏪᎵ ᎠᎦᏛᏂᏙᏗ. ᎾᎿ ᎪᏪᎵ ᎯᎠ 4 ᏗᏎᏍᏗ ᏓᏛᏛᏂ:",
-"Open My Quiet Bible": "My Quiet Bible ᏍᏚᎢᎦ",
-"No card there? Reload the page, or close the app and open it again.": "ᎾᎿ ᎪᏪᎵ ᏂᎨᏒᎾ? ᏔᎵᏁ ᏍᏚᎢᎦ ᎪᏪᎵ, ᎠᎴ ᏍᏚᎲ ᎠᏓᏬᏍᎩ ᏔᎵᏁᏃ ᏍᏚᎢᎦ.",
 "Type my key instead": "ᎠᏴ ᏗᏍᏚᎢᏍᏗ ᏫᏂᎪᏪᎳ",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "ᎯᎠ 4 ᏗᏎᏍᏗ ᏐᎢ ᏗᎦᏬᏂᎯᏍᏗ ᏫᏂᎪᏪᎳ, ᎥᏝ ᎠᏂ. ᎾᎿ My Quiet Bible ᏍᏚᎢᎦ: ᎪᏪᎵ ᏓᏛᏛᏂ."
+"Circles are locked on this device.": "ᏣᏓᏟᏌᏅ ᎦᏍᎩᎶ ᎠᏍᏚᎲ ᎯᎠ ᎠᏓᏬᏍᎩ.",
+"Open My Quiet Bible where your circles already open, and type:": "My Quiet Bible ᏍᏚᎢᎦ ᎢᏢ ᏣᏓᏟᏌᏅ ᏗᏍᏚᎢᏍᏗ, ᎠᎴ ᏫᏂᎪᏪᎳ:",
+"Type these 4 digits on your other device.": "ᎯᎠ 4 ᏗᏎᏍᏗ ᏐᎢ ᏗᎦᏬᏂᎯᏍᏗ ᏫᏂᎪᏪᎳ."
 }

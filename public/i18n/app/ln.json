@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Mobongoli ya sika ezali prɛ. Finá mpo na kobongola sikawa, to ekobongwana yango moko na miniti moko",
 "New version ready: tap to update now, or it updates by itself in a minute": "Mobongoli ya sika ezali prɛ: finá mpo na kobongola sikawa, to ekobongwana yango moko na miniti moko",
 "Allow": "Pesa nzela",
-"Waiting… this unlocks here by itself.": "Ezali kozela… ekofungwama awa yango moko.",
 "Asking…": "Ezali kosɛnga…",
 "Approve from my other phone": "Ndimá uta na telefone na ngai mosusu",
 "Done. Your {device} can open your prayers and circles now.": "Esili. {device} na yo ekoki sikawa kofungola mabondeli mpe masanga na yo.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Mpo na kokɔta, salá kɔnti ya ofele na passkey: telefone na yo ekofungola yango na Face ID, elembo ya mosapi to kokanga ya ekrani. Imɛli te, mot de passe te.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Masanga esɛngaka kɔnti ya ofele na passkey: telefone na yo ekofungola yango na Face ID, elembo ya mosapi to kokanga ya ekrani. Imɛli te, mot de passe te.",
 "I have one: sign in": "Nazali na yango: kɔtá",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Esaleli oyo ekoki naino te kofungola masanga na yo yango moko. Tíka esaleli oyo masanga efungwamaka kuna epesa nzela:",
 "Or type your key from there (Circles → Show my key):": "To komá lifungola na yo uta kuna (Masanga → Monisa lifungola na ngai):",
 "Your key": "Lifungola na yo",
 "Unlocking…": "Ezali kofungola…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Banda lokasa ya sika na esika na yango",
 "Open the quick note": "Fungola makomi ya mokuse",
 "Write a quick note": "Koma makomi ya mokuse",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} esika mabondeli na yo mpe masanga na yo efungwamaka kala: telefone mosusu, ordinatɛ́r, to navigatɛ́r ya web na telefone oyo. Kaati moko kuna ekosɛnga mituya oyo 4:",
-"Open My Quiet Bible": "Fungolá My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Kaati ezali kuna te? Zongisá lokasa, to kangá app mpe fungolá yango lisusu.",
 "Type my key instead": "Kotá fungola na ngai na esika na yango",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Mituya oyo 4 ekɔtaka na aparɛyi na yo mosusu, awa te. Fungolá My Quiet Bible kuna: kaati moko ekosɛnga yango."
+"Circles are locked on this device.": "Masanga ekangami na aparɛyi oyo.",
+"Open My Quiet Bible where your circles already open, and type:": "Fungolá My Quiet Bible esika masanga na yo efungwamaka, mpe kotá:",
+"Type these 4 digits on your other device.": "Kotá mituya oyo 4 na aparɛyi na yo mosusu."
 }

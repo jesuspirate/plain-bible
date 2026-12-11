@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "புதிய பதிப்பு தயார். இப்போதே புதுப்பிக்கத் தட்டவும், இல்லையெனில் ஒரு நிமிடத்தில் தானாகவே புதுப்பிக்கப்படும்",
 "New version ready: tap to update now, or it updates by itself in a minute": "புதிய பதிப்பு தயார்: இப்போதே புதுப்பிக்கத் தட்டவும், இல்லையெனில் ஒரு நிமிடத்தில் தானாகவே புதுப்பிக்கப்படும்",
 "Allow": "அனுமதி",
-"Waiting… this unlocks here by itself.": "காத்திருக்கிறது… இது இங்கே தானாகவே திறக்கும்.",
 "Asking…": "கேட்கிறது…",
 "Approve from my other phone": "என் மற்றொரு ஃபோனிலிருந்து அங்கீகரி",
 "Done. Your {device} can open your prayers and circles now.": "முடிந்தது. உங்கள் {device} இனி உங்கள் ஜெபங்களையும் வட்டங்களையும் திறக்கலாம்.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "சேர, கடவுச்சாவியுடன் இலவசக் கணக்கை உருவாக்கவும்: உங்கள் ஃபோன் Face ID, கைரேகை அல்லது திரைப் பூட்டு மூலம் அதைத் திறக்கும். மின்னஞ்சல் இல்லை, கடவுச்சொல் இல்லை.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "வட்டங்களுக்குக் கடவுச்சாவியுடன் கூடிய இலவசக் கணக்கு தேவை: உங்கள் ஃபோன் Face ID, கைரேகை அல்லது திரைப் பூட்டு மூலம் அதைத் திறக்கும். மின்னஞ்சல் இல்லை, கடவுச்சொல் இல்லை.",
 "I have one: sign in": "என்னிடம் உள்ளது: உள்நுழை",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "இந்தச் சாதனத்தால் இன்னும் தானாக உங்கள் வட்டங்களைத் திறக்க முடியாது. அவை ஏற்கெனவே திறக்கும் சாதனத்திலிருந்து அனுமதிக்கவும்:",
 "Or type your key from there (Circles → Show my key):": "அல்லது அங்கிருந்து உங்கள் சாவியைத் தட்டச்சு செய்யவும் (வட்டங்கள் → என் சாவியைக் காட்டு):",
 "Your key": "உங்கள் சாவி",
 "Unlocking…": "திறக்கிறது…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "பதிலாகப் புதிய பக்கம் தொடங்கு",
 "Open the quick note": "விரைவுக் குறிப்பைத் திற",
 "Write a quick note": "விரைவுக் குறிப்பு எழுது",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "உங்கள் ஜெபங்களும் வட்டங்களும் ஏற்கெனவே திறக்கும் இடத்தில் {open}: வேறு ஒரு ஃபோன், கணினி, அல்லது இந்த ஃபோனில் உள்ள வலை உலாவி. அங்கே ஒரு அட்டை இந்த 4 இலக்கங்களைக் கேட்கும்:",
-"Open My Quiet Bible": "My Quiet Bible-ஐத் திறக்கவும்",
-"No card there? Reload the page, or close the app and open it again.": "அங்கே அட்டை இல்லையா? பக்கத்தை மீண்டும் ஏற்றவும், அல்லது ஆப்பை மூடி மீண்டும் திறக்கவும்.",
 "Type my key instead": "பதிலாக என் சாவியைத் தட்டச்சு செய்",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "இந்த 4 இலக்கங்களை இங்கே அல்ல, உங்கள் மற்ற சாதனத்தில் இட வேண்டும். அங்கே My Quiet Bible-ஐத் திறக்கவும்: ஒரு அட்டை அவற்றைக் கேட்கும்."
+"Circles are locked on this device.": "இந்தச் சாதனத்தில் வட்டங்கள் பூட்டப்பட்டுள்ளன.",
+"Open My Quiet Bible where your circles already open, and type:": "உங்கள் வட்டங்கள் ஏற்கெனவே திறக்கும் இடத்தில் My Quiet Bible-ஐத் திறந்து தட்டச்சு செய்யவும்:",
+"Type these 4 digits on your other device.": "இந்த 4 இலக்கங்களை உங்கள் மற்ற சாதனத்தில் தட்டச்சு செய்யவும்."
 }

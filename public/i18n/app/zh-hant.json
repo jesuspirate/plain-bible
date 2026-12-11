@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "新版本已準備就緒。點一下立即更新，或在一分鐘後自動更新",
 "New version ready: tap to update now, or it updates by itself in a minute": "新版本已準備就緒：點一下立即更新，或在一分鐘後自動更新",
 "Allow": "允許",
-"Waiting… this unlocks here by itself.": "正在等待… 這裡會自動解鎖。",
 "Asking…": "正在請求…",
 "Approve from my other phone": "從我的另一支手機核准",
 "Done. Your {device} can open your prayers and circles now.": "完成。你的{device}現在可以打開你的禱告和小組了。",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "要加入，請使用通行密鑰建立一個免費帳號：你的手機會用 Face ID、指紋或螢幕鎖定來解鎖。不需要電子郵件，也不需要密碼。",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "使用小組需要一個有通行密鑰的免費帳號：你的手機會用 Face ID、指紋或螢幕鎖定來解鎖。不需要電子郵件，也不需要密碼。",
 "I have one: sign in": "我已有帳號：登入",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "這部裝置還不能自行解鎖你的小組。請讓已經能打開小組的裝置來允許它：",
 "Or type your key from there (Circles → Show my key):": "或輸入那部裝置上顯示的金鑰（小組 → 顯示我的金鑰）：",
 "Your key": "你的金鑰",
 "Unlocking…": "正在解鎖…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "改為新增一頁",
 "Open the quick note": "開啟快速筆記",
 "Write a quick note": "寫快速筆記",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "在你的禱告和圈子已能開啟的地方{open}：另一支手機、電腦，或這支手機上的網頁瀏覽器。那裡會有一張卡片要你輸入這 4 位數字：",
-"Open My Quiet Bible": "開啟 My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "那裡沒有卡片？請重新整理頁面，或關閉 App 後再開啟。",
 "Type my key instead": "改為輸入我的金鑰",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "這 4 位數字要輸入到你的另一台裝置上，不是這裡。在那裡開啟 My Quiet Bible：會有一張卡片請你輸入。"
+"Circles are locked on this device.": "此裝置上的圈子已鎖定。",
+"Open My Quiet Bible where your circles already open, and type:": "在你的圈子已能開啟的地方開啟 My Quiet Bible，然後輸入：",
+"Type these 4 digits on your other device.": "請在你的另一台裝置上輸入這 4 位數字。"
 }

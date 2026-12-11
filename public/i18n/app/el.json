@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Νέα έκδοση έτοιμη. Αγγίξτε για ενημέρωση τώρα, αλλιώς θα ενημερωθεί μόνη της σε ένα λεπτό",
 "New version ready: tap to update now, or it updates by itself in a minute": "Νέα έκδοση έτοιμη: αγγίξτε για ενημέρωση τώρα, αλλιώς θα ενημερωθεί μόνη της σε ένα λεπτό",
 "Allow": "Να επιτρέπεται",
-"Waiting… this unlocks here by itself.": "Αναμονή… θα ξεκλειδωθεί εδώ από μόνο του.",
 "Asking…": "Αίτημα…",
 "Approve from my other phone": "Έγκριση από το άλλο μου τηλέφωνο",
 "Done. Your {device} can open your prayers and circles now.": "Έγινε. Η συσκευή σας {device} μπορεί τώρα να ανοίξει τις προσευχές και τους κύκλους σας.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Για να συμμετάσχετε, δημιουργήστε δωρεάν λογαριασμό με κλειδί πρόσβασης: το τηλέφωνό σας το ξεκλειδώνει με Face ID, δακτυλικό αποτύπωμα ή το κλείδωμα οθόνης. Χωρίς email, χωρίς συνθηματικό.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Οι κύκλοι χρειάζονται δωρεάν λογαριασμό με κλειδί πρόσβασης: το τηλέφωνό σας το ξεκλειδώνει με Face ID, δακτυλικό αποτύπωμα ή το κλείδωμα οθόνης. Χωρίς email, χωρίς συνθηματικό.",
 "I have one: sign in": "Έχω ήδη: σύνδεση",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Αυτή η συσκευή δεν μπορεί ακόμα να ξεκλειδώσει μόνη της τους κύκλους σας. Ζητήστε έγκριση από μια συσκευή όπου ήδη ανοίγουν:",
 "Or type your key from there (Circles → Show my key):": "Ή πληκτρολογήστε το κλειδί σας από εκεί (Κύκλοι → Εμφάνιση του κλειδιού μου):",
 "Your key": "Το κλειδί σας",
 "Unlocking…": "Ξεκλείδωμα…",
@@ -1463,9 +1461,8 @@
 "Start a new page instead": "Έναρξη νέας σελίδας αντί γι' αυτό",
 "Open the quick note": "Άνοιγμα της γρήγορης σημείωσης",
 "Write a quick note": "Γράψτε μια γρήγορη σημείωση",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} εκεί όπου ανοίγουν ήδη οι προσευχές και οι κύκλοι σας: άλλο τηλέφωνο, υπολογιστής ή πρόγραμμα περιήγησης σε αυτό το τηλέφωνο. Μια κάρτα εκεί ζητά αυτά τα 4 ψηφία:",
-"Open My Quiet Bible": "Ανοίξτε το My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Δεν εμφανίζεται κάρτα; Ανανεώστε τη σελίδα ή κλείστε την εφαρμογή και ανοίξτε την ξανά.",
 "Type my key instead": "Πληκτρολόγηση κλειδιού αντί γι’ αυτό",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Αυτά τα 4 ψηφία μπαίνουν στην άλλη σας συσκευή, όχι εδώ. Ανοίξτε εκεί το My Quiet Bible: μια κάρτα τα ζητά."
+"Circles are locked on this device.": "Οι κύκλοι είναι κλειδωμένοι σε αυτή τη συσκευή.",
+"Open My Quiet Bible where your circles already open, and type:": "Ανοίξτε το My Quiet Bible εκεί όπου ανοίγουν ήδη οι κύκλοι σας και πληκτρολογήστε:",
+"Type these 4 digits on your other device.": "Πληκτρολογήστε αυτά τα 4 ψηφία στην άλλη σας συσκευή."
 }

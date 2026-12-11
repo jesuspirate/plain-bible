@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "కొత్త వెర్షన్ సిద్ధంగా ఉంది. ఇప్పుడే అప్‌డేట్ చేయడానికి నొక్కండి, లేదంటే ఒక నిమిషంలో దానంతట అదే అప్‌డేట్ అవుతుంది",
 "New version ready: tap to update now, or it updates by itself in a minute": "కొత్త వెర్షన్ సిద్ధంగా ఉంది: ఇప్పుడే అప్‌డేట్ చేయడానికి నొక్కండి, లేదంటే ఒక నిమిషంలో దానంతట అదే అప్‌డేట్ అవుతుంది",
 "Allow": "అనుమతించు",
-"Waiting… this unlocks here by itself.": "వేచి ఉంది… ఇది ఇక్కడ దానంతట అదే తెరుచుకుంటుంది.",
 "Asking…": "అడుగుతోంది…",
 "Approve from my other phone": "నా మరో ఫోన్ నుండి ఆమోదించు",
 "Done. Your {device} can open your prayers and circles now.": "పూర్తయింది. మీ {device} ఇప్పుడు మీ ప్రార్థనలను, సర్కిల్‌లను తెరవగలదు.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "చేరడానికి, పాస్-కీతో ఉచిత ఖాతాను సృష్టించండి: మీ ఫోన్ దాన్ని Face ID, వేలిముద్ర లేదా స్క్రీన్ లాక్‌తో తెరుస్తుంది. ఈమెయిల్ లేదు, పాస్‌వర్డ్ లేదు.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "సర్కిల్‌లకు పాస్-కీతో ఉచిత ఖాతా అవసరం: మీ ఫోన్ దాన్ని Face ID, వేలిముద్ర లేదా స్క్రీన్ లాక్‌తో తెరుస్తుంది. ఈమెయిల్ లేదు, పాస్‌వర్డ్ లేదు.",
 "I have one: sign in": "నాకు ఉంది: సైన్ ఇన్ చేయి",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "ఈ పరికరం ఇంకా మీ సర్కిల్‌లను తనంతట తాను తెరవలేదు. అవి ఇప్పటికే తెరుచుకునే పరికరం నుండి అనుమతించండి:",
 "Or type your key from there (Circles → Show my key):": "లేదా అక్కడి నుండి మీ కీని టైప్ చేయండి (సర్కిల్‌లు → నా కీని చూపు):",
 "Your key": "మీ కీ",
 "Unlocking…": "తెరుస్తోంది…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "బదులుగా కొత్త పేజీ ప్రారంభించండి",
 "Open the quick note": "త్వరిత గమనికను తెరవండి",
 "Write a quick note": "త్వరిత గమనిక రాయండి",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "మీ ప్రార్థనలు, వృత్తాలు ఇప్పటికే తెరుచుకునే చోట {open}: మరో ఫోన్, కంప్యూటర్, లేదా ఈ ఫోన్‌లోని వెబ్ బ్రౌజర్. అక్కడ ఒక కార్డ్ ఈ 4 అంకెలు అడుగుతుంది:",
-"Open My Quiet Bible": "My Quiet Bible తెరవండి",
-"No card there? Reload the page, or close the app and open it again.": "అక్కడ కార్డ్ లేదా? పేజీని మళ్లీ లోడ్ చేయండి, లేదా యాప్ మూసి మళ్లీ తెరవండి.",
 "Type my key instead": "బదులుగా నా కీ టైప్ చేయండి",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "ఈ 4 అంకెలు ఇక్కడ కాదు, మీ మరో పరికరంలో వేయాలి. అక్కడ My Quiet Bible తెరవండి: ఒక కార్డ్ వాటిని అడుగుతుంది."
+"Circles are locked on this device.": "ఈ పరికరంలో వృత్తాలు లాక్ అయ్యాయి.",
+"Open My Quiet Bible where your circles already open, and type:": "మీ వృత్తాలు ఇప్పటికే తెరుచుకునే చోట My Quiet Bible తెరిచి, టైప్ చేయండి:",
+"Type these 4 digits on your other device.": "ఈ 4 అంకెలను మీ మరో పరికరంలో టైప్ చేయండి."
 }

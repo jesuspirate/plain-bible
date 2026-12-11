@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "ဗားရှင်းအသစ် အသင့်ဖြစ်ပါပြီ။ ယခု အပ်ဒိတ်လုပ်ရန် တို့ပါ၊ သို့မဟုတ် တစ်မိနစ်အတွင်း အလိုအလျောက် အပ်ဒိတ်ဖြစ်ပါမည်",
 "New version ready: tap to update now, or it updates by itself in a minute": "ဗားရှင်းအသစ် အသင့်ဖြစ်ပါပြီ: ယခု အပ်ဒိတ်လုပ်ရန် တို့ပါ၊ သို့မဟုတ် တစ်မိနစ်အတွင်း အလိုအလျောက် အပ်ဒိတ်ဖြစ်ပါမည်",
 "Allow": "ခွင့်ပြုရန်",
-"Waiting… this unlocks here by itself.": "စောင့်နေသည်… ဤနေရာတွင် အလိုအလျောက် ပွင့်လာပါမည်။",
 "Asking…": "တောင်းဆိုနေသည်…",
 "Approve from my other phone": "ကျွန်ုပ်၏ အခြားဖုန်းမှ အတည်ပြုရန်",
 "Done. Your {device} can open your prayers and circles now.": "ပြီးပါပြီ။ ယခု သင့် {device} သည် သင့်ဆုတောင်းချက်များနှင့် အသိုင်းအဝိုင်းများကို ဖွင့်နိုင်ပါပြီ။",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "ပါဝင်ရန် လျှို့ဝှက်ကီးဖြင့် အခမဲ့အကောင့် ပြုလုပ်ပါ: သင့်ဖုန်းက Face ID၊ လက်ဗွေ သို့မဟုတ် ဖန်သားပြင်လော့ခ်ဖြင့် ၎င်းကို ဖွင့်ပေးပါသည်။ အီးမေးလ် မလို၊ စကားဝှက် မလိုပါ။",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "အသိုင်းအဝိုင်းများအတွက် လျှို့ဝှက်ကီးပါ အခမဲ့အကောင့် လိုအပ်ပါသည်: သင့်ဖုန်းက Face ID၊ လက်ဗွေ သို့မဟုတ် ဖန်သားပြင်လော့ခ်ဖြင့် ၎င်းကို ဖွင့်ပေးပါသည်။ အီးမေးလ် မလို၊ စကားဝှက် မလိုပါ။",
 "I have one: sign in": "ကျွန်ုပ်တွင် ရှိပြီးသား: အကောင့်ဝင်ရန်",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "ဤစက်သည် သင့်အသိုင်းအဝိုင်းများကို ကိုယ်တိုင် မဖွင့်နိုင်သေးပါ။ ၎င်းတို့ ပွင့်ပြီးသားစက်တစ်ခုမှ ခွင့်ပြုပေးပါစေ:",
 "Or type your key from there (Circles → Show my key):": "သို့မဟုတ် ထိုနေရာမှ သင့်သော့ကို ရိုက်ထည့်ပါ (အသိုင်းအဝိုင်းများ → ကျွန်ုပ်၏သော့ကို ပြရန်)-",
 "Your key": "သင့်သော့",
 "Unlocking…": "ဖွင့်နေသည်…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "ယင်းအစား စာမျက်နှာအသစ် စရန်",
 "Open the quick note": "အမြန်မှတ်စုကို ဖွင့်ရန်",
 "Write a quick note": "အမြန်မှတ်စု ရေးရန်",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "သင့်ဆုတောင်းချက်များနှင့် စက်ဝိုင်းများ ဖွင့်ပြီးသားနေရာတွင် {open}- အခြားဖုန်း၊ ကွန်ပျူတာ သို့မဟုတ် ဤဖုန်းရှိ ဝဘ်ဘရောက်ဇာ။ ထိုနေရာရှိ ကတ်တစ်ခုက ဤဂဏန်း ၄ လုံးကို တောင်းပါမည်-",
-"Open My Quiet Bible": "My Quiet Bible ကို ဖွင့်ပါ",
-"No card there? Reload the page, or close the app and open it again.": "ထိုနေရာတွင် ကတ်မရှိပါသလား။ စာမျက်နှာကို ပြန်ဖွင့်ပါ၊ သို့မဟုတ် အက်ပ်ကိုပိတ်ပြီး ပြန်ဖွင့်ပါ။",
 "Type my key instead": "အစား ကျွန်ုပ်၏ကီးကို ရိုက်ထည့်မည်",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "ဤဂဏန်း ၄ လုံးကို ဤနေရာမဟုတ်ဘဲ သင့်အခြားစက်တွင် ရိုက်ထည့်ရပါမည်။ ထိုနေရာတွင် My Quiet Bible ကို ဖွင့်ပါ- ကတ်တစ်ခုက တောင်းပါမည်။"
+"Circles are locked on this device.": "ဤစက်တွင် စက်ဝိုင်းများ လော့ခ်ချထားသည်။",
+"Open My Quiet Bible where your circles already open, and type:": "သင့်စက်ဝိုင်းများ ဖွင့်ပြီးသားနေရာတွင် My Quiet Bible ကိုဖွင့်ပြီး ရိုက်ထည့်ပါ-",
+"Type these 4 digits on your other device.": "ဤဂဏန်း ၄ လုံးကို သင့်အခြားစက်တွင် ရိုက်ထည့်ပါ။"
 }

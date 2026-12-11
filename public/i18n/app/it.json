@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Nuova versione pronta. Tocca per aggiornare ora, oppure si aggiornerà da sola tra un minuto",
 "New version ready: tap to update now, or it updates by itself in a minute": "Nuova versione pronta: tocca per aggiornare ora, oppure si aggiornerà da sola tra un minuto",
 "Allow": "Consenti",
-"Waiting… this unlocks here by itself.": "In attesa… si sbloccherà qui da solo.",
 "Asking…": "Richiesta in corso…",
 "Approve from my other phone": "Approva dall’altro mio telefono",
 "Done. Your {device} can open your prayers and circles now.": "Fatto. Il tuo {device} ora può aprire le tue preghiere e le tue cerchie.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Per entrare, crea un account gratuito con una passkey: il telefono lo sblocca con Face ID, un’impronta o il blocco schermo. Nessuna email, nessuna password.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Le cerchie richiedono un account gratuito con una passkey: il telefono lo sblocca con Face ID, un’impronta o il blocco schermo. Nessuna email, nessuna password.",
 "I have one: sign in": "Ne ho uno: accedi",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Questo dispositivo non può ancora sbloccare da solo le tue cerchie. Chiedi a un dispositivo dove si aprono già di autorizzarlo:",
 "Or type your key from there (Circles → Show my key):": "Oppure digita la chiave mostrata lì (Cerchie → Mostra la mia chiave):",
 "Your key": "La tua chiave",
 "Unlocking…": "Sblocco…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Inizia invece una nuova pagina",
 "Open the quick note": "Apri la nota rapida",
 "Write a quick note": "Scrivi una nota rapida",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} dove le tue preghiere e i tuoi cerchi si aprono già: un altro telefono, un computer o un browser su questo telefono. Lì una scheda chiede queste 4 cifre:",
-"Open My Quiet Bible": "Apri My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Nessuna scheda lì? Ricarica la pagina, oppure chiudi l’app e riaprila.",
 "Type my key instead": "Digita invece la mia chiave",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Queste 4 cifre vanno sull’altro dispositivo, non qui. Apri lì My Quiet Bible: una scheda te le chiede."
+"Circles are locked on this device.": "I cerchi sono bloccati su questo dispositivo.",
+"Open My Quiet Bible where your circles already open, and type:": "Apri My Quiet Bible dove i tuoi cerchi si aprono già, e digita:",
+"Type these 4 digits on your other device.": "Digita queste 4 cifre sull’altro dispositivo."
 }

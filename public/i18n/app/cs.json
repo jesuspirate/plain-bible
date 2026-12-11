@@ -69,7 +69,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Nová verze je připravena. Klepnutím ji aktualizujete hned, jinak se aktualizuje sama za minutu",
 "New version ready: tap to update now, or it updates by itself in a minute": "Nová verze je připravena: klepnutím ji aktualizujete hned, jinak se aktualizuje sama za minutu",
 "Allow": "Povolit",
-"Waiting… this unlocks here by itself.": "Čeká se… tady se to odemkne samo.",
 "Asking…": "Žádost se odesílá…",
 "Approve from my other phone": "Schválit z druhého telefonu",
 "Done. Your {device} can open your prayers and circles now.": "Hotovo. Zařízení ({device}) teď může otevírat vaše modlitby a kruhy.",
@@ -94,7 +93,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Chcete-li se připojit, vytvořte si bezplatný účet s přístupovým klíčem: telefon ho odemkne pomocí Face ID, otisku prstu nebo zámku obrazovky. Žádný e-mail ani heslo.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Kruhy potřebují bezplatný účet s přístupovým klíčem: telefon ho odemkne pomocí Face ID, otisku prstu nebo zámku obrazovky. Žádný e-mail ani heslo.",
 "I have one: sign in": "Účet už mám: přihlásit se",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Toto zařízení zatím nedokáže vaše kruhy odemknout samo. Nechte to povolit zařízení, kde se už otevírají:",
 "Or type your key from there (Circles → Show my key):": "Nebo zadejte klíč odtamtud (Kruhy → Zobrazit můj klíč):",
 "Your key": "Váš klíč",
 "Unlocking…": "Odemykání…",
@@ -1580,9 +1578,8 @@
 "Start a new page instead": "Začít raději novou stránku",
 "Open the quick note": "Otevřít rychlou poznámku",
 "Write a quick note": "Napsat rychlou poznámku",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} tam, kde se vaše modlitby a kruhy už otevírají: na jiném telefonu, počítači nebo ve webovém prohlížeči v tomto telefonu. Karta tam požádá o tyto 4 číslice:",
-"Open My Quiet Bible": "Otevřete My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Žádná karta? Obnovte stránku, nebo aplikaci zavřete a znovu otevřete.",
 "Type my key instead": "Raději zadat můj klíč",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Tyto 4 číslice patří na vaše druhé zařízení, ne sem. Otevřete tam My Quiet Bible: karta o ně požádá."
+"Circles are locked on this device.": "Kruhy jsou na tomto zařízení zamčené.",
+"Open My Quiet Bible where your circles already open, and type:": "Otevřete My Quiet Bible tam, kde se vaše kruhy už otevírají, a zadejte:",
+"Type these 4 digits on your other device.": "Zadejte tyto 4 číslice na svém druhém zařízení."
 }

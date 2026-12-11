@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Version i ri gati. Prekni për ta përditësuar tani, ose përditësohet vetë pas një minute",
 "New version ready: tap to update now, or it updates by itself in a minute": "Version i ri gati: prekni për ta përditësuar tani, ose përditësohet vetë pas një minute",
 "Allow": "Lejo",
-"Waiting… this unlocks here by itself.": "Në pritje… kjo do të shkyçet këtu vetë.",
 "Asking…": "Po kërkohet leje…",
 "Approve from my other phone": "Mirato nga telefoni im tjetër",
 "Done. Your {device} can open your prayers and circles now.": "U krye. Pajisja juaj {device} tani mund të hapë lutjet dhe rrethet tuaja.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Për t’u bashkuar, krijoni një llogari falas me çelës kalimi: telefoni e shkyç me Face ID, gjurmë gishti ose kyçjen e ekranit. Pa email, pa fjalëkalim.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Rrethet kërkojnë një llogari falas me çelës kalimi: telefoni e shkyç me Face ID, gjurmë gishti ose kyçjen e ekranit. Pa email, pa fjalëkalim.",
 "I have one: sign in": "Kam llogari: identifikohu",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Kjo pajisje ende nuk mund t’i shkyçë vetë rrethet tuaja. Kërkoni leje nga një pajisje ku ato hapen tashmë:",
 "Or type your key from there (Circles → Show my key):": "Ose shkruani çelësin tuaj nga ajo pajisje (Rrethet → Shfaq çelësin tim):",
 "Your key": "Çelësi juaj",
 "Unlocking…": "Po shkyçet…",
@@ -1463,9 +1461,8 @@
 "Start a new page instead": "Fillo një faqe të re në vend të saj",
 "Open the quick note": "Hap shënimin e shpejtë",
 "Write a quick note": "Shkruaj një shënim të shpejtë",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} aty ku lutjet dhe rrathët tuaj hapen tashmë: një telefon tjetër, një kompjuter ose një shfletues në këtë telefon. Atje një kartë kërkon këto 4 shifra:",
-"Open My Quiet Bible": "Hapni My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "S’ka kartë atje? Ringarkoni faqen, ose mbyllni aplikacionin dhe hapeni përsëri.",
 "Type my key instead": "Më mirë shkruaj çelësin tim",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Këto 4 shifra shkruhen në pajisjen tuaj tjetër, jo këtu. Hapni atje My Quiet Bible: një kartë do t’i kërkojë."
+"Circles are locked on this device.": "Rrathët janë të kyçur në këtë pajisje.",
+"Open My Quiet Bible where your circles already open, and type:": "Hapni My Quiet Bible aty ku rrathët tuaj hapen tashmë, dhe shkruani:",
+"Type these 4 digits on your other device.": "Shkruani këto 4 shifra në pajisjen tuaj tjetër."
 }

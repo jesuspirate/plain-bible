@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Nieuwe versie klaar. Tik om nu bij te werken, anders gebeurt het vanzelf binnen een minuut",
 "New version ready: tap to update now, or it updates by itself in a minute": "Nieuwe versie klaar: tik om nu bij te werken, anders gebeurt het vanzelf binnen een minuut",
 "Allow": "Toestaan",
-"Waiting… this unlocks here by itself.": "Wachten… dit ontgrendelt hier vanzelf.",
 "Asking…": "Vragen…",
 "Approve from my other phone": "Goedkeuren vanaf mijn andere telefoon",
 "Done. Your {device} can open your prayers and circles now.": "Klaar. Je {device} kan nu je gebeden en kringen openen.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Maak om mee te doen een gratis account met een toegangssleutel: je telefoon ontgrendelt het met Face ID, een vingerafdruk of je schermvergrendeling. Geen e-mail, geen wachtwoord.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Voor kringen is een gratis account met een toegangssleutel nodig: je telefoon ontgrendelt het met Face ID, een vingerafdruk of je schermvergrendeling. Geen e-mail, geen wachtwoord.",
 "I have one: sign in": "Ik heb er een: inloggen",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Dit apparaat kan je kringen nog niet zelf ontgrendelen. Laat een apparaat waarop ze al openen het toestaan:",
 "Or type your key from there (Circles → Show my key):": "Of typ daar je sleutel over (Kringen → Mijn sleutel tonen):",
 "Your key": "Je sleutel",
 "Unlocking…": "Ontgrendelen…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Toch een nieuwe pagina beginnen",
 "Open the quick note": "Snelle notitie openen",
 "Write a quick note": "Snelle notitie schrijven",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} waar je gebeden en kringen al opengaan: een andere telefoon, een computer of een webbrowser op deze telefoon. Daar vraagt een kaart om deze 4 cijfers:",
-"Open My Quiet Bible": "Open My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Geen kaart daar? Laad de pagina opnieuw, of sluit de app en open hem opnieuw.",
 "Type my key instead": "Liever mijn sleutel typen",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Deze 4 cijfers horen op je andere apparaat, niet hier. Open daar My Quiet Bible: een kaart vraagt erom."
+"Circles are locked on this device.": "De kringen zijn op dit apparaat vergrendeld.",
+"Open My Quiet Bible where your circles already open, and type:": "Open My Quiet Bible waar je kringen al opengaan, en typ:",
+"Type these 4 digits on your other device.": "Typ deze 4 cijfers op je andere apparaat."
 }

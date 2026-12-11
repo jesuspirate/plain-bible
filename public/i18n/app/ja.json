@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "新しいバージョンの準備ができました。タップすると今すぐ更新します。1分後には自動で更新されます",
 "New version ready: tap to update now, or it updates by itself in a minute": "新しいバージョンの準備ができました：タップで今すぐ更新。1分後には自動で更新されます",
 "Allow": "許可",
-"Waiting… this unlocks here by itself.": "待っています… ここは自動でロック解除されます。",
 "Asking…": "リクエスト中…",
 "Approve from my other phone": "もう一台の電話から承認する",
 "Done. Your {device} can open your prayers and circles now.": "完了しました。{device} で祈りとサークルを開けるようになりました。",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "参加するには、パスキーで無料のアカウントを作成してください。電話の Face ID、指紋、または画面ロックでロックを解除します。メールもパスワードも不要です。",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "サークルには、パスキーを使った無料のアカウントが必要です。電話の Face ID、指紋、または画面ロックでロックを解除します。メールもパスワードも不要です。",
 "I have one: sign in": "アカウントがある方：サインイン",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "このデバイスはまだ単独ではサークルのロックを解除できません。すでにサークルを開けるデバイスから許可してください：",
 "Or type your key from there (Circles → Show my key):": "または、そのデバイスに表示されるキーを入力してください（サークル →「キーを表示」）：",
 "Your key": "あなたのキー",
 "Unlocking…": "ロック解除中…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "代わりに新しいページを始める",
 "Open the quick note": "クイックメモを開く",
 "Write a quick note": "クイックメモを書く",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "祈りとサークルがすでに開ける場所で{open}（別の電話、コンピューター、またはこの電話のWebブラウザー）。そこでカードがこの4桁を求めます：",
-"Open My Quiet Bible": "My Quiet Bible を開いてください",
-"No card there? Reload the page, or close the app and open it again.": "カードが出ない場合は、ページを再読み込みするか、アプリを閉じてもう一度開いてください。",
 "Type my key instead": "代わりにキーを入力する",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "この4桁はここではなく、もう一方の端末に入力します。そちらで My Quiet Bible を開くと、カードが入力を求めます。"
+"Circles are locked on this device.": "この端末ではサークルがロックされています。",
+"Open My Quiet Bible where your circles already open, and type:": "サークルがすでに開ける場所で My Quiet Bible を開き、入力してください：",
+"Type these 4 digits on your other device.": "この4桁をもう一方の端末で入力してください。"
 }

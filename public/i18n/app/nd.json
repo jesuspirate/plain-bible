@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Inguqulo entsha isilungile. Thintani ukuze libuyekeze khathesi, kumbe izazibuyekeza ngemva komzuzu",
 "New version ready: tap to update now, or it updates by itself in a minute": "Inguqulo entsha isilungile: thintani ukuze libuyekeze khathesi, kumbe izazibuyekeza ngemva komzuzu",
 "Allow": "Vumela",
-"Waiting… this unlocks here by itself.": "Kulindiwe… lokhu kuzavuleka lapha ngokuzenzakalela.",
 "Asking…": "Kuyacelwa…",
 "Approve from my other phone": "Vumela kwenye ifoni yami",
 "Done. Your {device} can open your prayers and circles now.": "Kwenziwe. I-{device} yenu khathesi ingavula imikhuleko lamaqembu enu.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Ukuze lingene, yenzani i-akhawunti yamahala nge-passkey: ifoni yenu iyivula nge-Face ID, umunwe kumbe ukhiye wesikrini. Akula-imeyili, akulaphasiwedi.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Amaqembu adinga i-akhawunti yamahala nge-passkey: ifoni yenu iyivula nge-Face ID, umunwe kumbe ukhiye wesikrini. Akula-imeyili, akulaphasiwedi.",
 "I have one: sign in": "Ngilayo: ngena",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Le divayisi ayikenelisi ukuvula amaqembu enu iyodwa. Vumelani leyo esivele iwavula ukuthi iyivumele:",
 "Or type your key from there (Circles → Show my key):": "Kumbe lithayiphe ukhiye wenu ovela khona (Amaqembu → Tshengisa ukhiye wami):",
 "Your key": "Ukhiye wenu",
 "Unlocking…": "Kuyavulwa…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Qala ikhasi elitsha esikhundleni salokho",
 "Open the quick note": "Vula inothi esheshayo",
 "Write a quick note": "Bhala inothi esheshayo",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} lapho imikhuleko yakho lemibuthano yakho sekuvuleka khona: elinye ifoni, ikhompyutha, kumbe i-web browser kule foni. Ikhadi elilapho lizacela lezinombolo ezi-4:",
-"Open My Quiet Bible": "Vula i-My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Akulakhadi lapho? Layisha ikhasi futhi, kumbe uvale i-app uphinde uyivule.",
 "Type my key instead": "Bhala isikhiya sami esikhundleni",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Lezinombolo ezi-4 zibhalwa kwenye idivayisi yakho, hatshi lapha. Vula i-My Quiet Bible lapho: ikhadi lizazicela."
+"Circles are locked on this device.": "Imibuthano ivaliwe kule divayisi.",
+"Open My Quiet Bible where your circles already open, and type:": "Vula i-My Quiet Bible lapho imibuthano yakho sekuvuleka khona, ubhale:",
+"Type these 4 digits on your other device.": "Bhala lezinombolo ezi-4 kwenye idivayisi yakho."
 }

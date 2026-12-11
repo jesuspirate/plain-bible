@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Version manyien oikore. Mul mondo iket sani, kata obiro lokore kende bang’ dakika achiel",
 "New version ready: tap to update now, or it updates by itself in a minute": "Version manyien oikore: mul mondo iket sani, kata obiro lokore kende bang’ dakika achiel",
 "Allow": "Yie",
-"Waiting… this unlocks here by itself.": "Rito… ma biro yawore kende ka.",
 "Asking…": "Kwayo…",
 "Approve from my other phone": "Yie kowuok e simu mara machielo",
 "Done. Your {device} can open your prayers and circles now.": "Otieki. {device} mari koro nyalo yawo lemo mari gi kanyakla mari.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Mondo idonj, chwe akaunt ma nono gi passkey: simu mari yawe gi Face ID, lith lweti kata lock mar skrin mari. Onge email, onge password.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Kanyakla dwaro akaunt ma nono gi passkey: simu mari yawe gi Face ID, lith lweti kata lock mar skrin mari. Onge email, onge password.",
 "I have one: sign in": "An godo: donj",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Gir ni pok nyal yawo kanyakla mari kende. We gir ma kanyakla yawore e iye oyie:",
 "Or type your key from there (Circles → Show my key):": "Kata ndik rayaw mari kowuok kuno (Kanyakla → Nyisa rayaw mara):",
 "Your key": "Rayaw mari",
 "Unlocking…": "Yawo…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Chak oboke manyien kar mano",
 "Open the quick note": "Yaw ndiko machuok",
 "Write a quick note": "Ndik ndiko machuok",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} kama lamo mag-i gi gole mag-i yawore ndalo: simu machielo, kompiuta, kata web browser e simu ni. Kad moro kanyo biro kwayo namba 4-gi:",
-"Open My Quiet Bible": "Yaw My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Onge kad kanyo? Ket ite kendo, kata lor app mondo iyawe kendo.",
 "Type my key instead": "Ndik rayawa mara kar mano",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Namba 4-gi ondiki e gimani machielo, ok ka. Yaw My Quiet Bible kanyo: kad moro biro kwayogi."
+"Circles are locked on this device.": "Gole olor e gimani.",
+"Open My Quiet Bible where your circles already open, and type:": "Yaw My Quiet Bible kama gole mag-i yawore, kendo indik:",
+"Type these 4 digits on your other device.": "Ndik namba 4-gi e gimani machielo."
 }

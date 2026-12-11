@@ -12,14 +12,14 @@ const load = () => (lib ??= import('./lib/approve'))
 const spaced = (code: string) => code.split('').join(' ')
 
 /** On a device that can't unlock prayers and circles: ask another one. */
-export function AskApproval({ onDone, onWaiting, btn = 'c-btn' }: { onDone: () => void; onWaiting?: (waiting: boolean) => void; btn?: string }) {
+export function AskApproval({ onDone, btn = 'c-btn' }: { onDone: () => void; btn?: string }) {
   const [code, setCode] = useState('')
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
   const done = useRef(onDone)
   done.current = onDone
   const wait = useRef<HTMLDivElement>(null)
-  useEffect(() => { onWaiting?.(!!code); if (code) wait.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, [code])
+  useEffect(() => { if (code) wait.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, [code])
 
   const ask = async () => {
     setBusy(true); setMsg('')
@@ -41,9 +41,9 @@ export function AskApproval({ onDone, onWaiting, btn = 'c-btn' }: { onDone: () =
 
   return code ? (
     <div class="approve-wait" ref={wait}>
-      <p>{tj('{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:', { open: <strong>{t('Open My Quiet Bible')}</strong> })}</p>
-      <p class="approve-code">{spaced(code)}</p>
-      <p class="muted small">{t('Waiting… this unlocks here by itself.')} {t('No card there? Reload the page, or close the app and open it again.')}</p>
+      <p>{t('Open My Quiet Bible where your circles already open, and type:')}</p>
+      <p class="approve-code big">{spaced(code)}</p>
+      <p class="muted small">{t('Waiting…')}</p>
     </div>
   ) : <>
     <button class={btn + ' primary'} disabled={busy} onClick={ask}>{busy ? t('Asking…') : t('Approve from my other phone')}</button>

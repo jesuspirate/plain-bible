@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Handa na ang bagong bersiyon. I-tap para mag-update ngayon, o kusa itong mag-a-update sa loob ng isang minuto",
 "New version ready: tap to update now, or it updates by itself in a minute": "Handa na ang bagong bersiyon: i-tap para mag-update ngayon, o kusa itong mag-a-update sa loob ng isang minuto",
 "Allow": "Payagan",
-"Waiting… this unlocks here by itself.": "Naghihintay… kusa itong mabubuksan dito.",
 "Asking…": "Humihiling…",
 "Approve from my other phone": "Aprubahan mula sa iba kong phone",
 "Done. Your {device} can open your prayers and circles now.": "Tapos na. Mabubuksan na ng iyong {device} ang mga panalangin at samahan mo.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Para sumali, gumawa ng libreng account gamit ang passkey: binubuksan ito ng phone mo gamit ang Face ID, fingerprint o ang screen lock mo. Walang email, walang password.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Kailangan ng mga samahan ang libreng account na may passkey: binubuksan ito ng phone mo gamit ang Face ID, fingerprint o ang screen lock mo. Walang email, walang password.",
 "I have one: sign in": "Mayroon na ako: mag-sign in",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Hindi pa kayang buksan ng device na ito nang mag-isa ang mga samahan mo. Hayaang payagan ito ng isang device kung saan bukas na ang mga ito:",
 "Or type your key from there (Circles → Show my key):": "O i-type ang key mo mula roon (Mga Samahan → Ipakita ang key ko):",
 "Your key": "Iyong key",
 "Unlocking…": "Binubuksan…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Magsimula na lang ng bagong pahina",
 "Open the quick note": "Buksan ang mabilis na tala",
 "Write a quick note": "Sumulat ng mabilis na tala",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} kung saan bumubukas na ang iyong mga panalangin at bilog: ibang telepono, kompyuter, o web browser sa teleponong ito. Isang card doon ang hihingi ng 4 na numerong ito:",
-"Open My Quiet Bible": "Buksan ang My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Walang card doon? I-reload ang page, o isara ang app at buksan muli.",
 "Type my key instead": "I-type na lang ang aking susi",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Ang 4 na numerong ito ay inilalagay sa iyong ibang device, hindi dito. Buksan doon ang My Quiet Bible: isang card ang hihingi nito."
+"Circles are locked on this device.": "Naka-lock ang mga bilog sa device na ito.",
+"Open My Quiet Bible where your circles already open, and type:": "Buksan ang My Quiet Bible kung saan bumubukas na ang iyong mga bilog, at i-type:",
+"Type these 4 digits on your other device.": "I-type ang 4 na numerong ito sa iyong ibang device."
 }

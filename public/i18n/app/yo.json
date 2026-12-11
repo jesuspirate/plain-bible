@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Ẹ̀dà tuntun ti ṣetán. Ẹ tẹ̀ ẹ́ láti ṣe àfikún báyìí, tàbí yóò ṣe é fúnra rẹ̀ láàárín ìṣẹ́jú kan",
 "New version ready: tap to update now, or it updates by itself in a minute": "Ẹ̀dà tuntun ti ṣetán: ẹ tẹ̀ ẹ́ láti ṣe àfikún báyìí, tàbí yóò ṣe é fúnra rẹ̀ láàárín ìṣẹ́jú kan",
 "Allow": "Gbà á láàyè",
-"Waiting… this unlocks here by itself.": "Ó ń dúró… èyí yóò ṣí níbí fúnra rẹ̀.",
 "Asking…": "Ó ń béèrè…",
 "Approve from my other phone": "Fọwọ́ sí i láti fóònù mi mìíràn",
 "Done. Your {device} can open your prayers and circles now.": "Ó ti parí. {device} yín lè ṣí àwọn àdúrà àti ẹgbẹ́ yín báyìí.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Láti dara pọ̀, ẹ ṣí àkáǹtì ọ̀fẹ́ pẹ̀lú kọ́kọ́rọ́ ìwọlé: fóònù yín yóò ṣí i pẹ̀lú Face ID, ìka ọwọ́ tàbí títìpa ojú-ẹ̀rọ. Kò sí ímeèlì, kò sí ọ̀rọ̀ aṣínà.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Àwọn ẹgbẹ́ nílò àkáǹtì ọ̀fẹ́ pẹ̀lú kọ́kọ́rọ́ ìwọlé: fóònù yín yóò ṣí i pẹ̀lú Face ID, ìka ọwọ́ tàbí títìpa ojú-ẹ̀rọ. Kò sí ímeèlì, kò sí ọ̀rọ̀ aṣínà.",
 "I have one: sign in": "Mo ní ọ̀kan: wọlé",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Ẹ̀rọ yìí kò tíì lè ṣí àwọn ẹgbẹ́ yín fúnra rẹ̀. Ẹ jẹ́ kí ẹ̀rọ tí wọ́n ti ń ṣí lórí rẹ̀ gbà á láàyè:",
 "Or type your key from there (Circles → Show my key):": "Tàbí ẹ tẹ kọ́kọ́rọ́ yín láti ibẹ̀ (Àwọn ẹgbẹ́ → Fi kọ́kọ́rọ́ mi hàn):",
 "Your key": "Kọ́kọ́rọ́ yín",
 "Unlocking…": "Ó ń ṣí i…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Bẹ̀rẹ̀ ojú-ìwé tuntun dípò rẹ̀",
 "Open the quick note": "Ṣí àkọsílẹ̀ kíákíá náà",
 "Write a quick note": "Kọ àkọsílẹ̀ kíákíá",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} níbi tí àdúrà àti àwọn àyíká rẹ ti ń ṣí tẹ́lẹ̀: fóònù mìíràn, kọ̀ǹpútà, tàbí aṣàwákiri wẹ́ẹ̀bù lórí fóònù yìí. Káàdì kan níbẹ̀ yóò béèrè àwọn nọ́mbà 4 yìí:",
-"Open My Quiet Bible": "Ṣí My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Kò sí káàdì níbẹ̀? Tún ojú-ìwé náà gbé, tàbí pa áàpù náà kí o sì tún ṣí i.",
 "Type my key instead": "Kàkà bẹ́ẹ̀, tẹ kọ́kọ́rọ́ mi",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Orí ẹ̀rọ rẹ mìíràn ni a ti ń tẹ nọ́mbà 4 yìí, kì í ṣe ibí. Ṣí My Quiet Bible níbẹ̀: káàdì kan yóò béèrè wọn."
+"Circles are locked on this device.": "Àwọn àyíká wà ní títì lórí ẹ̀rọ yìí.",
+"Open My Quiet Bible where your circles already open, and type:": "Ṣí My Quiet Bible níbi tí àwọn àyíká rẹ ti ń ṣí tẹ́lẹ̀, kí o sì tẹ:",
+"Type these 4 digits on your other device.": "Tẹ nọ́mbà 4 yìí lórí ẹ̀rọ rẹ mìíràn."
 }

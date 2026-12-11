@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "新版本已就绪。轻点立即更新，或在一分钟后自动更新",
 "New version ready: tap to update now, or it updates by itself in a minute": "新版本已就绪：轻点立即更新，或在一分钟后自动更新",
 "Allow": "允许",
-"Waiting… this unlocks here by itself.": "正在等待… 这里会自动解锁。",
 "Asking…": "正在请求…",
 "Approve from my other phone": "从我的另一部手机批准",
 "Done. Your {device} can open your prayers and circles now.": "完成。你的{device}现在可以打开你的祷告和小组了。",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "要加入，请使用通行密钥创建一个免费账户：你的手机会用 Face ID、指纹或屏幕锁定来解锁。无需电子邮件，无需密码。",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "使用小组需要一个带通行密钥的免费账户：你的手机会用 Face ID、指纹或屏幕锁定来解锁。无需电子邮件，无需密码。",
 "I have one: sign in": "我已有账户：登录",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "这台设备还不能自行解锁你的小组。请让已经能打开小组的设备来允许它：",
 "Or type your key from there (Circles → Show my key):": "或者输入那台设备上显示的密钥（小组 → 显示我的密钥）：",
 "Your key": "你的密钥",
 "Unlocking…": "正在解锁…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "改为新建一页",
 "Open the quick note": "打开快速笔记",
 "Write a quick note": "写快速笔记",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "在你的祷告和圈子已能打开的地方{open}：另一部手机、电脑，或这部手机上的网页浏览器。那里会有一张卡片要你输入这 4 位数字：",
-"Open My Quiet Bible": "打开 My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "那里没有卡片？请刷新页面，或关闭应用后重新打开。",
 "Type my key instead": "改为输入我的密钥",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "这 4 位数字要输入到你的另一台设备上，不是这里。在那里打开 My Quiet Bible：会有一张卡片请你输入。"
+"Circles are locked on this device.": "此设备上的圈子已锁定。",
+"Open My Quiet Bible where your circles already open, and type:": "在你的圈子已能打开的地方打开 My Quiet Bible，然后输入：",
+"Type these 4 digits on your other device.": "请在你的另一台设备上输入这 4 位数字。"
 }

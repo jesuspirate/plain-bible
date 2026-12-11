@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "ନୂଆ ସଂସ୍କରଣ ପ୍ରସ୍ତୁତ। ଏବେ ଅପଡେଟ୍ କରିବାକୁ ଟାପ୍ କରନ୍ତୁ, ନଚେତ୍ ଏକ ମିନିଟରେ ଏହା ନିଜେ ଅପଡେଟ୍ ହୋଇଯିବ",
 "New version ready: tap to update now, or it updates by itself in a minute": "ନୂଆ ସଂସ୍କରଣ ପ୍ରସ୍ତୁତ: ଏବେ ଅପଡେଟ୍ କରିବାକୁ ଟାପ୍ କରନ୍ତୁ, ନଚେତ୍ ଏକ ମିନିଟରେ ଏହା ନିଜେ ଅପଡେଟ୍ ହୋଇଯିବ",
 "Allow": "ଅନୁମତି ଦିଅନ୍ତୁ",
-"Waiting… this unlocks here by itself.": "ଅପେକ୍ଷା କରାଯାଉଛି… ଏହା ଏଠାରେ ନିଜେ ଖୋଲିଯିବ।",
 "Asking…": "ଅନୁରୋଧ କରାଯାଉଛି…",
 "Approve from my other phone": "ମୋର ଅନ୍ୟ ଫୋନରୁ ଅନୁମୋଦନ କରନ୍ତୁ",
 "Done. Your {device} can open your prayers and circles now.": "ହୋଇଗଲା। ଆପଣଙ୍କ {device} ଏବେ ଆପଣଙ୍କ ପ୍ରାର୍ଥନା ଓ ସର୍କଲଗୁଡ଼ିକ ଖୋଲିପାରିବ।",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "ଯୋଗ ଦେବାକୁ, ପାସକୀ ସହିତ ଏକ ମାଗଣା ଆକାଉଣ୍ଟ ତିଆରି କରନ୍ତୁ: ଆପଣଙ୍କ ଫୋନ୍ Face ID, ଆଙ୍ଗୁଠି ଚିହ୍ନ ବା ସ୍କ୍ରିନ୍ ଲକ୍ ଦ୍ୱାରା ଏହାକୁ ଖୋଲେ। ଇମେଲ୍ ନାହିଁ, ପାସୱାର୍ଡ ନାହିଁ।",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "ସର୍କଲ ପାଇଁ ପାସକୀ ସହିତ ଏକ ମାଗଣା ଆକାଉଣ୍ଟ ଆବଶ୍ୟକ: ଆପଣଙ୍କ ଫୋନ୍ Face ID, ଆଙ୍ଗୁଠି ଚିହ୍ନ ବା ସ୍କ୍ରିନ୍ ଲକ୍ ଦ୍ୱାରା ଏହାକୁ ଖୋଲେ। ଇମେଲ୍ ନାହିଁ, ପାସୱାର୍ଡ ନାହିଁ।",
 "I have one: sign in": "ମୋର ଅଛି: ସାଇନ୍ ଇନ୍ କରନ୍ତୁ",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "ଏହି ଡିଭାଇସ୍ ଏବେ ସୁଦ୍ଧା ନିଜେ ଆପଣଙ୍କ ସର୍କଲଗୁଡ଼ିକ ଖୋଲିପାରୁନାହିଁ। ଯେଉଁ ଡିଭାଇସରେ ସେଗୁଡ଼ିକ ପୂର୍ବରୁ ଖୋଲେ, ସେଠାରୁ ଅନୁମତି ଦିଅନ୍ତୁ:",
 "Or type your key from there (Circles → Show my key):": "କିମ୍ବା ସେଠାରୁ ଆପଣଙ୍କ ଚାବି ଟାଇପ୍ କରନ୍ତୁ (ସର୍କଲ → ମୋ ଚାବି ଦେଖାନ୍ତୁ):",
 "Your key": "ଆପଣଙ୍କ ଚାବି",
 "Unlocking…": "ଖୋଲାଯାଉଛି…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "ଏହା ବଦଳରେ ନୂଆ ପୃଷ୍ଠା ଆରମ୍ଭ କରନ୍ତୁ",
 "Open the quick note": "ଶୀଘ୍ର ନୋଟ୍ ଖୋଲନ୍ତୁ",
 "Write a quick note": "ଶୀଘ୍ର ନୋଟ୍ ଲେଖନ୍ତୁ",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "ଯେଉଁଠି ଆପଣଙ୍କ ପ୍ରାର୍ଥନା ଓ ମଣ୍ଡଳୀ ଆଗରୁ ଖୋଲେ, ସେଠାରେ {open}: ଅନ୍ୟ ଏକ ଫୋନ୍, କମ୍ପ୍ୟୁଟର, କିମ୍ବା ଏହି ଫୋନ୍‌ର ୱେବ୍ ବ୍ରାଉଜର୍। ସେଠାରେ ଏକ କାର୍ଡ ଏହି 4ଟି ଅଙ୍କ ମାଗିବ:",
-"Open My Quiet Bible": "My Quiet Bible ଖୋଲନ୍ତୁ",
-"No card there? Reload the page, or close the app and open it again.": "ସେଠାରେ କାର୍ଡ ନାହିଁ? ପୃଷ୍ଠାଟି ପୁଣି ଲୋଡ୍ କରନ୍ତୁ, କିମ୍ବା ଆପ୍ ବନ୍ଦ କରି ପୁଣି ଖୋଲନ୍ତୁ।",
 "Type my key instead": "ଏହା ବଦଳରେ ମୋ କି ଟାଇପ୍ କରନ୍ତୁ",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "ଏହି 4ଟି ଅଙ୍କ ଏଠାରେ ନୁହେଁ, ଆପଣଙ୍କ ଅନ୍ୟ ଡିଭାଇସ୍‌ରେ ଦେବାକୁ ହେବ। ସେଠାରେ My Quiet Bible ଖୋଲନ୍ତୁ: ଏକ କାର୍ଡ ସେଗୁଡ଼ିକ ମାଗିବ।"
+"Circles are locked on this device.": "ଏହି ଡିଭାଇସ୍‌ରେ ମଣ୍ଡଳୀଗୁଡ଼ିକ ଲକ୍ ଅଛି।",
+"Open My Quiet Bible where your circles already open, and type:": "ଯେଉଁଠି ଆପଣଙ୍କ ମଣ୍ଡଳୀ ଆଗରୁ ଖୋଲେ ସେଠାରେ My Quiet Bible ଖୋଲନ୍ତୁ, ଏବଂ ଟାଇପ୍ କରନ୍ତୁ:",
+"Type these 4 digits on your other device.": "ଏହି 4ଟି ଅଙ୍କ ଆପଣଙ୍କ ଅନ୍ୟ ଡିଭାଇସ୍‌ରେ ଟାଇପ୍ କରନ୍ତୁ।"
 }

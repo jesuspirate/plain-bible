@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "새 버전이 준비되었습니다. 탭하여 지금 업데이트하거나, 1분 뒤에 자동으로 업데이트됩니다",
 "New version ready: tap to update now, or it updates by itself in a minute": "새 버전 준비됨: 탭하여 지금 업데이트하거나, 1분 뒤에 자동으로 업데이트됩니다",
 "Allow": "허용",
-"Waiting… this unlocks here by itself.": "기다리는 중… 여기는 자동으로 잠금 해제됩니다.",
 "Asking…": "요청하는 중…",
 "Approve from my other phone": "다른 휴대폰에서 승인하기",
 "Done. Your {device} can open your prayers and circles now.": "완료되었습니다. 이제 {device}에서 기도와 모임을 열 수 있습니다.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "참여하려면 패스키로 무료 계정을 만드세요. 휴대폰에서 Face ID, 지문 또는 화면 잠금으로 잠금을 해제합니다. 이메일도 암호도 필요 없습니다.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "모임을 사용하려면 패스키가 있는 무료 계정이 필요합니다. 휴대폰에서 Face ID, 지문 또는 화면 잠금으로 잠금을 해제합니다. 이메일도 암호도 필요 없습니다.",
 "I have one: sign in": "계정이 있습니다: 로그인",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "이 기기는 아직 혼자서 모임의 잠금을 해제할 수 없습니다. 모임이 이미 열리는 기기에서 허용해 주세요:",
 "Or type your key from there (Circles → Show my key):": "또는 그 기기에 표시된 키를 입력하세요(모임 → 내 키 보기):",
 "Your key": "내 키",
 "Unlocking…": "잠금 해제 중…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "대신 새 페이지 시작하기",
 "Open the quick note": "빠른 메모 열기",
 "Write a quick note": "빠른 메모 쓰기",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "기도와 서클이 이미 열리는 곳에서 {open}: 다른 휴대폰, 컴퓨터, 또는 이 휴대폰의 웹 브라우저. 그곳의 카드가 이 4자리 숫자를 물어봅니다:",
-"Open My Quiet Bible": "My Quiet Bible을 여세요",
-"No card there? Reload the page, or close the app and open it again.": "카드가 안 보이나요? 페이지를 새로 고치거나, 앱을 닫았다가 다시 여세요.",
 "Type my key instead": "대신 내 키 입력하기",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "이 4자리 숫자는 여기가 아니라 다른 기기에 입력합니다. 그곳에서 My Quiet Bible을 열면 카드가 물어봅니다."
+"Circles are locked on this device.": "이 기기에서는 서클이 잠겨 있습니다.",
+"Open My Quiet Bible where your circles already open, and type:": "서클이 이미 열리는 곳에서 My Quiet Bible을 열고 입력하세요:",
+"Type these 4 digits on your other device.": "이 4자리 숫자를 다른 기기에 입력하세요."
 }

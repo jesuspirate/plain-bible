@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Tɔtrɔ yeye le klalo. Zi edzi nàwɔe yeye fifia, alo awɔ eɖokui yeye le aɖabaƒoƒo ɖeka me",
 "New version ready: tap to update now, or it updates by itself in a minute": "Tɔtrɔ yeye le klalo: zi edzi nàwɔe yeye fifia, alo awɔ eɖokui yeye le aɖabaƒoƒo ɖeka me",
 "Allow": "Ɖe mɔ",
-"Waiting… this unlocks here by itself.": "Ele lalam… esia aʋu le afi sia le eɖokui si.",
 "Asking…": "Ele biabiam…",
 "Approve from my other phone": "Lɔ̃ ɖe edzi tso nye kalẽtefonu bubu dzi",
 "Done. Your {device} can open your prayers and circles now.": "Wòvɔ. Wò {device} ate ŋu aʋu wò gbedodoɖawo kple habɔbɔwo fifia.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Be nàge ɖe eme la, wɔ akɔnta femaxee kple safui ɣaɣla: wò kalẽtefonu ʋunɛ kple Face ID, asibidɛ ƒe dzesi alo ŋkume ƒe safuinu. Email meli o, nya ɣaɣla meli o.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Habɔbɔwo hiã akɔnta femaxee kple safui ɣaɣla: wò kalẽtefonu ʋunɛ kple Face ID, asibidɛ ƒe dzesi alo ŋkume ƒe safuinu. Email meli o, nya ɣaɣla meli o.",
 "I have one: sign in": "Mele esi: ge ɖe eme",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Dɔwɔnu sia mate ŋu aʋu wò habɔbɔwo le eɖokui si haɖe o. Na dɔwɔnu si dzi woʋuna le xoxo la naɖe mɔ nɛ:",
 "Or type your key from there (Circles → Show my key):": "Alo ŋlɔ wò safui tso afima (Habɔbɔwo → Fia nye safui):",
 "Your key": "Wò safui",
 "Unlocking…": "Ele ʋuʋum…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Dze axa yeye gɔme le esia teƒe",
 "Open the quick note": "Ʋu nuŋɔŋlɔ kpui la",
 "Write a quick note": "Ŋlɔ nuŋɔŋlɔ kpui aɖe",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} afi si wò gbedodoɖawo kple ƒuƒoƒewo vuna xoxo: fon bubu, kɔmpiuta, alo web browser le fon sia dzi. Kard aɖe afima abia xexlẽdzesi 4 siawo:",
-"Open My Quiet Bible": "Ʋu My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Kard aɖeke mele afima o? Gbugbɔ axa la ɖo, alo tu app la eye nàgaʋui.",
 "Type my key instead": "Ŋlɔ nye safui boŋ",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Xexlẽdzesi 4 siawo le na wò mɔ̃ bubu, menye afi sia o. Ʋu My Quiet Bible le afima: kard aɖe abia wo."
+"Circles are locked on this device.": "Woɖe ƒuƒoƒewo nu le mɔ̃ sia dzi.",
+"Open My Quiet Bible where your circles already open, and type:": "Ʋu My Quiet Bible afi si wò ƒuƒoƒewo vuna xoxo, eye nàŋlɔ:",
+"Type these 4 digits on your other device.": "Ŋlɔ xexlẽdzesi 4 siawo ɖe wò mɔ̃ bubu dzi."
 }

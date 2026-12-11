@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Ụdị ọhụrụ adịla njikere. Pịa ka imelite ugbu a, ma ọ bụ ọ ga-emelite onwe ya n’ime otu nkeji",
 "New version ready: tap to update now, or it updates by itself in a minute": "Ụdị ọhụrụ adịla njikere: pịa ka imelite ugbu a, ma ọ bụ ọ ga-emelite onwe ya n’ime otu nkeji",
 "Allow": "Kwe",
-"Waiting… this unlocks here by itself.": "Na-echere… nke a ga-emeghe ebe a n’onwe ya.",
 "Asking…": "Na-arịọ…",
 "Approve from my other phone": "Kwado ya site n’ekwentị m nke ọzọ",
 "Done. Your {device} can open your prayers and circles now.": "Emechaala. {device} gị nwere ike imeghe ekpere gị na otu gị ugbu a.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Iji sonye, mepụta akaụntụ n’efu nwere igodo nbanye: ekwentị gị na-emeghe ya site na Face ID, mkpịsị aka ma ọ bụ mkpọchi ihuenyo gị. Enweghị email, enweghị okwuntughe.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Otu chọrọ akaụntụ n’efu nwere igodo nbanye: ekwentị gị na-emeghe ya site na Face ID, mkpịsị aka ma ọ bụ mkpọchi ihuenyo gị. Enweghị email, enweghị okwuntughe.",
 "I have one: sign in": "Enwere m otu: banye",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Ngwaọrụ a enwebeghị ike imeghe otu gị n’onwe ya. Mee ka ngwaọrụ ebe ha na-emeghe ugbu a kwe ya:",
 "Or type your key from there (Circles → Show my key):": "Ma ọ bụ pịnye igodo gị site n’ebe ahụ (Otu → Gosi igodo m):",
 "Your key": "Igodo gị",
 "Unlocking…": "Na-emeghe…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Malite peeji ọhụrụ kama",
 "Open the quick note": "Mepee ndetu ngwa ngwa ahụ",
 "Write a quick note": "Dee ndetu ngwa ngwa",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} ebe ekpere gị na okirikiri gị na-emeghe ugbu a: ekwentị ọzọ, kọmputa, ma ọ bụ ihe nchọgharị weebụ na ekwentị a. Kaadị nọ ebe ahụ ga-arịọ maka ọnụọgụ 4 ndị a:",
-"Open My Quiet Bible": "Mepee My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Enweghị kaadị ebe ahụ? Bugharịa ibe ahụ ọzọ, ma ọ bụ mechie ngwa ahụ ma mepee ya ọzọ.",
 "Type my key instead": "Kama, pịnye mkpịsị igodo m",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "A na-ede ọnụọgụ 4 ndị a na ngwaọrụ gị ọzọ, ọ bụghị ebe a. Mepee My Quiet Bible ebe ahụ: kaadị ga-arịọ ha."
+"Circles are locked on this device.": "Ekpọchiri okirikiri na ngwaọrụ a.",
+"Open My Quiet Bible where your circles already open, and type:": "Mepee My Quiet Bible ebe okirikiri gị na-emeghe ugbu a, ma pịnye:",
+"Type these 4 digits on your other device.": "Pịnye ọnụọgụ 4 ndị a na ngwaọrụ gị ọzọ."
 }

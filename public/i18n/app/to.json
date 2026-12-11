@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Kuo mateuteu ha pulusi foʻou. Lomiʻi ke fakafoʻou he taimí ni, pe te ne fakafoʻou pē ia ʻi ha miniti ʻe taha",
 "New version ready: tap to update now, or it updates by itself in a minute": "Kuo mateuteu ha pulusi foʻou: lomiʻi ke fakafoʻou he taimí ni, pe te ne fakafoʻou pē ia ʻi ha miniti ʻe taha",
 "Allow": "Fakangofua",
-"Waiting… this unlocks here by itself.": "ʻOku tatali… ʻe ava pē ia heni.",
 "Asking…": "ʻOku kole…",
 "Approve from my other phone": "Fakangofua mei heʻeku telefoni ʻe tahá",
 "Done. Your {device} can open your prayers and circles now.": "Kuo ʻosi. ʻE lava ʻe hoʻo {device} ʻo fakaava hoʻo ngaahi lotu mo e kulupu he taimí ni.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Ke kau mai, ngaohi ha ʻakauni taʻetotongi ʻaki ha kī hū: ʻoku fakaava ia ʻe hoʻo telefoni ʻaki ʻa e Face ID, ha tāmuʻa tuhu pe ko e loka ʻo e sikalini. ʻIkai ha ʻīmeili, ʻikai ha lea fufū.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "ʻOku fiemaʻu ʻe he ngaahi kulupu ha ʻakauni taʻetotongi mo ha kī hū: ʻoku fakaava ia ʻe hoʻo telefoni ʻaki ʻa e Face ID, ha tāmuʻa tuhu pe ko e loka ʻo e sikalini. ʻIkai ha ʻīmeili, ʻikai ha lea fufū.",
 "I have one: sign in": "ʻOku ʻi ai ʻeku: hū ki loto",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "ʻOku teʻeki lava ʻe he meʻangāue ko ʻení ʻo fakaava toko taha pē hoʻo ngaahi kulupu. Tuku ke fakangofua ia ʻe ha meʻangāue ʻoku ʻosi ava ai:",
 "Or type your key from there (Circles → Show my key):": "Pe hiki hoʻo kī mei ai (Ngaahi Kulupu → Fakahā ʻeku kī):",
 "Your key": "Hoʻo kī",
 "Unlocking…": "ʻOku fakaava…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Kamata ha peesi foʻou ka ko ia",
 "Open the quick note": "Fakaava ʻa e fakamatala nounou",
 "Write a quick note": "Tohi ha fakamatala nounou",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} ʻi he feituʻu ʻoku ʻosi lava ke fakaava ai hoʻo ngaahi lotu mo e ngaahi kulupu: ha telefoni kehe, komipiuta, pe ko ha web browser ʻi he telefoni ko ʻeni. ʻE kole ʻe ha kaati ʻi ai ʻa e ngaahi fika ʻe 4 ko ʻeni:",
-"Open My Quiet Bible": "Fakaava ʻa e My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "ʻIkai ha kaati ʻi ai? Toe fakahū ʻa e peesi, pe tāpuni ʻa e app pea toe fakaava.",
 "Type my key instead": "Tohi ʻeku kī ʻi hono fetongi",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "ʻOku tohi ʻa e ngaahi fika ʻe 4 ko ʻeni ʻi hoʻo naunau ʻe taha, ʻikai ko heni. Fakaava ʻa e My Quiet Bible ʻi ai: ʻe kole ia ʻe ha kaati."
+"Circles are locked on this device.": "ʻOku loka ʻa e ngaahi kulupu ʻi he naunau ko ʻeni.",
+"Open My Quiet Bible where your circles already open, and type:": "Fakaava ʻa e My Quiet Bible ʻi he feituʻu ʻoku fakaava ai hoʻo ngaahi kulupu, pea tohi:",
+"Type these 4 digits on your other device.": "Tohi ʻa e ngaahi fika ʻe 4 ko ʻeni ʻi hoʻo naunau ʻe taha."
 }

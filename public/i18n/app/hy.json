@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Նոր տարբերակը պատրաստ է։ Հպեք՝ հիմա թարմացնելու համար, կամ այն ինքնիրեն կթարմացվի մեկ րոպեից",
 "New version ready: tap to update now, or it updates by itself in a minute": "Նոր տարբերակը պատրաստ է․ հպեք՝ հիմա թարմացնելու համար, կամ այն ինքնիրեն կթարմացվի մեկ րոպեից",
 "Allow": "Թույլատրել",
-"Waiting… this unlocks here by itself.": "Սպասում ենք… այստեղ այն ինքնիրեն կբացվի։",
 "Asking…": "Հարցվում է…",
 "Approve from my other phone": "Հաստատել իմ մյուս հեռախոսից",
 "Done. Your {device} can open your prayers and circles now.": "Պատրաստ է։ Ձեր {device} սարքն այժմ կարող է բացել ձեր աղոթքներն ու շրջանակները։",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Միանալու համար ստեղծեք անվճար հաշիվ մուտքի բանալիով․ ձեր հեռախոսը այն բացում է Face ID-ով, մատնահետքով կամ էկրանի կողպումով։ Առանց էլ. փոստի, առանց գաղտնաբառի։",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Շրջանակների համար անհրաժեշտ է անվճար հաշիվ մուտքի բանալիով․ ձեր հեռախոսը այն բացում է Face ID-ով, մատնահետքով կամ էկրանի կողպումով։ Առանց էլ. փոստի, առանց գաղտնաբառի։",
 "I have one: sign in": "Ունեմ՝ մուտք գործել",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Այս սարքը դեռ չի կարող ինքնուրույն բացել ձեր շրջանակները։ Թող այն սարքը, որտեղ դրանք արդեն բացվում են, թույլատրի․",
 "Or type your key from there (Circles → Show my key):": "Կամ մուտքագրեք ձեր բանալին այնտեղից (Շրջանակներ → Ցույց տալ իմ բանալին)․",
 "Your key": "Ձեր բանալին",
 "Unlocking…": "Բացվում է…",
@@ -1463,9 +1461,8 @@
 "Start a new page instead": "Փոխարենը սկսել նոր էջ",
 "Open the quick note": "Բացել արագ նշումը",
 "Write a quick note": "Գրել արագ նշում",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} այնտեղ, որտեղ ձեր աղոթքներն ու շրջանակներն արդեն բացվում են՝ մեկ այլ հեռախոս, համակարգիչ կամ այս հեռախոսի վեբ դիտարկիչ։ Այնտեղ քարտը կխնդրի այս 4 թվանշանները՝",
-"Open My Quiet Bible": "Բացեք My Quiet Bible-ը",
-"No card there? Reload the page, or close the app and open it again.": "Քարտ չկա՞։ Թարմացրեք էջը կամ փակեք հավելվածը և նորից բացեք։",
 "Type my key instead": "Փոխարենը մուտքագրել իմ բանալին",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Այս 4 թվանշանները մուտքագրվում են ձեր մյուս սարքում, ոչ այստեղ։ Բացեք My Quiet Bible-ն այնտեղ՝ քարտը կխնդրի դրանք։"
+"Circles are locked on this device.": "Շրջանակները կողպված են այս սարքում։",
+"Open My Quiet Bible where your circles already open, and type:": "Բացեք My Quiet Bible-ը այնտեղ, որտեղ ձեր շրջանակներն արդեն բացվում են, և մուտքագրեք՝",
+"Type these 4 digits on your other device.": "Մուտքագրեք այս 4 թվանշանները ձեր մյուս սարքում։"
 }

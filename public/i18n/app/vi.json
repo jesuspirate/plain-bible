@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Đã có phiên bản mới. Chạm để cập nhật ngay, nếu không ứng dụng sẽ tự cập nhật sau một phút",
 "New version ready: tap to update now, or it updates by itself in a minute": "Đã có phiên bản mới: chạm để cập nhật ngay, nếu không ứng dụng sẽ tự cập nhật sau một phút",
 "Allow": "Cho phép",
-"Waiting… this unlocks here by itself.": "Đang chờ… chỗ này sẽ tự mở khóa.",
 "Asking…": "Đang yêu cầu…",
 "Approve from my other phone": "Chấp thuận từ điện thoại kia của tôi",
 "Done. Your {device} can open your prayers and circles now.": "Xong. {device} của bạn giờ đã có thể mở lời cầu nguyện và nhóm của bạn.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Để tham gia, hãy tạo một tài khoản miễn phí với mã khóa: điện thoại của bạn mở khóa bằng Face ID, vân tay hoặc khóa màn hình. Không cần email, không cần mật khẩu.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Tính năng nhóm cần một tài khoản miễn phí với mã khóa: điện thoại của bạn mở khóa bằng Face ID, vân tay hoặc khóa màn hình. Không cần email, không cần mật khẩu.",
 "I have one: sign in": "Tôi đã có tài khoản: đăng nhập",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Thiết bị này chưa thể tự mở khóa các nhóm của bạn. Hãy để một thiết bị đã mở được nhóm cho phép thiết bị này:",
 "Or type your key from there (Circles → Show my key):": "Hoặc nhập khóa của bạn từ thiết bị đó (Nhóm → Hiện khóa của tôi):",
 "Your key": "Khóa của bạn",
 "Unlocking…": "Đang mở khóa…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Bắt đầu trang mới thay vào đó",
 "Open the quick note": "Mở ghi chú nhanh",
 "Write a quick note": "Viết ghi chú nhanh",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} ở nơi lời cầu nguyện và vòng tròn của bạn đã mở được: một điện thoại khác, máy tính, hoặc trình duyệt web trên điện thoại này. Ở đó một thẻ sẽ hỏi 4 chữ số này:",
-"Open My Quiet Bible": "Mở My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Không thấy thẻ? Tải lại trang, hoặc đóng ứng dụng rồi mở lại.",
 "Type my key instead": "Nhập khóa của tôi thay vào đó",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "4 chữ số này nhập trên thiết bị kia của bạn, không phải ở đây. Mở My Quiet Bible ở đó: một thẻ sẽ hỏi chúng."
+"Circles are locked on this device.": "Các vòng tròn đang bị khóa trên thiết bị này.",
+"Open My Quiet Bible where your circles already open, and type:": "Mở My Quiet Bible ở nơi vòng tròn của bạn đã mở được, và nhập:",
+"Type these 4 digits on your other device.": "Nhập 4 chữ số này trên thiết bị kia của bạn."
 }

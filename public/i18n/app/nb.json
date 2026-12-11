@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Ny versjon klar. Trykk for å oppdatere nå, ellers oppdateres den av seg selv om et minutt",
 "New version ready: tap to update now, or it updates by itself in a minute": "Ny versjon klar: Trykk for å oppdatere nå, ellers oppdateres den av seg selv om et minutt",
 "Allow": "Tillat",
-"Waiting… this unlocks here by itself.": "Venter… dette låses opp her av seg selv.",
 "Asking…": "Spør…",
 "Approve from my other phone": "Godkjenn fra den andre telefonen min",
 "Done. Your {device} can open your prayers and circles now.": "Ferdig. {device} kan nå åpne bønnene og kretsene dine.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "For å bli med må du opprette en gratis konto med en passnøkkel: Telefonen din låser den opp med Face ID, et fingeravtrykk eller skjermlåsen. Ingen e-post, ingen passord.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Kretser krever en gratis konto med en passnøkkel: Telefonen din låser den opp med Face ID, et fingeravtrykk eller skjermlåsen. Ingen e-post, ingen passord.",
 "I have one: sign in": "Jeg har en: logg på",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Denne enheten kan ikke låse opp kretsene dine selv ennå. La en enhet der de allerede åpnes, gi tillatelse:",
 "Or type your key from there (Circles → Show my key):": "Eller skriv inn nøkkelen din derfra (Kretser → Vis nøkkelen min):",
 "Your key": "Nøkkelen din",
 "Unlocking…": "Låser opp…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Start en ny side i stedet",
 "Open the quick note": "Åpne hurtignotatet",
 "Write a quick note": "Skriv et hurtignotat",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} der bønnene og sirklene dine allerede åpnes: en annen telefon, en datamaskin eller en nettleser på denne telefonen. Et kort der ber om disse 4 sifrene:",
-"Open My Quiet Bible": "Åpne My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Ikke noe kort der? Last inn siden på nytt, eller lukk appen og åpne den igjen.",
 "Type my key instead": "Skriv inn nøkkelen min i stedet",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Disse 4 sifrene skal skrives på den andre enheten din, ikke her. Åpne My Quiet Bible der: et kort ber om dem."
+"Circles are locked on this device.": "Sirklene er låst på denne enheten.",
+"Open My Quiet Bible where your circles already open, and type:": "Åpne My Quiet Bible der sirklene dine allerede åpnes, og skriv:",
+"Type these 4 digits on your other device.": "Skriv disse 4 sifrene på den andre enheten din."
 }

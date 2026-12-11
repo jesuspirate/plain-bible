@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Mtundu watsopano wakonzeka. Dinani kuti musinthe tsopano, kapena usintha wokha pakatha mphindi imodzi",
 "New version ready: tap to update now, or it updates by itself in a minute": "Mtundu watsopano wakonzeka: dinani kuti musinthe tsopano, kapena usintha wokha pakatha mphindi imodzi",
 "Allow": "Lolani",
-"Waiting… this unlocks here by itself.": "Tikudikira… izi zidzatseguka pano zokha.",
 "Asking…": "Tikupempha…",
 "Approve from my other phone": "Vomerezani kuchokera pa foni yanga ina",
 "Done. Your {device} can open your prayers and circles now.": "Zatha. {device} yanu tsopano ingatsegule mapemphero ndi magulu anu.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Kuti mulowe, pangani akaunti yaulere ndi passkey: foni yanu imaitsegula ndi Face ID, chala kapena loko ya sikirini. Palibe imelo, palibe mawu achinsinsi.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Magulu amafuna akaunti yaulere ndi passkey: foni yanu imaitsegula ndi Face ID, chala kapena loko ya sikirini. Palibe imelo, palibe mawu achinsinsi.",
 "I have one: sign in": "Ndili nayo: lowani",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Chipangizo ichi sichingatsegulebe magulu anu pachokha. Lolani chomwe magulu amatseguka kale kuti chichilole:",
 "Or type your key from there (Circles → Show my key):": "Kapena lembani kiyi yanu kuchokera kumeneko (Magulu → Onetsani kiyi yanga):",
 "Your key": "Kiyi yanu",
 "Unlocking…": "Tikutsegula…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Yambani tsamba latsopano m'malo mwake",
 "Open the quick note": "Tsegulani kalata yachidule",
 "Write a quick note": "Lembani kalata yachidule",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} komwe mapemphero anu ndi magulu anu amatseguka kale: foni ina, kompyuta, kapena msakatuli pa foni iyi. Khadi kumeneko lidzapempha manambala 4 awa:",
-"Open My Quiet Bible": "Tsegulani My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Palibe khadi kumeneko? Tsitsaninso tsambalo, kapena tsekani pulogalamuyo ndi kuitsegulanso.",
 "Type my key instead": "M'malo mwake lembani kiyi yanga",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Manambala 4 awa amalembedwa pa chipangizo chanu china, osati pano. Tsegulani My Quiet Bible kumeneko: khadi lidzawapempha."
+"Circles are locked on this device.": "Magulu atsekedwa pa chipangizo ichi.",
+"Open My Quiet Bible where your circles already open, and type:": "Tsegulani My Quiet Bible komwe magulu anu amatseguka kale, ndipo lembani:",
+"Type these 4 digits on your other device.": "Lembani manambala 4 awa pa chipangizo chanu china."
 }

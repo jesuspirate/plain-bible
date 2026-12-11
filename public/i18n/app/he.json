@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "גרסה חדשה מוכנה. אפשר להקיש לעדכון עכשיו, או שהיא תתעדכן מעצמה בעוד דקה",
 "New version ready: tap to update now, or it updates by itself in a minute": "גרסה חדשה מוכנה: אפשר להקיש לעדכון עכשיו, או שהיא תתעדכן מעצמה בעוד דקה",
 "Allow": "אישור",
-"Waiting… this unlocks here by itself.": "ממתין… זה ייפתח כאן מעצמו.",
 "Asking…": "מבקש…",
 "Approve from my other phone": "אישור מהטלפון השני שלי",
 "Done. Your {device} can open your prayers and circles now.": "בוצע. ה{device} שלך יכול עכשיו לפתוח את התפילות והמעגלים שלך.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "כדי להצטרף, יש ליצור חשבון חינמי עם מפתח גישה: הטלפון פותח אותו עם Face ID, טביעת אצבע או נעילת המסך. בלי דוא״ל ובלי סיסמה.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "מעגלים דורשים חשבון חינמי עם מפתח גישה: הטלפון פותח אותו עם Face ID, טביעת אצבע או נעילת המסך. בלי דוא״ל ובלי סיסמה.",
 "I have one: sign in": "יש לי חשבון: התחברות",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "המכשיר הזה עדיין לא יכול לפתוח את המעגלים שלך בעצמו. מכשיר שבו הם כבר נפתחים יכול לאשר אותו:",
 "Or type your key from there (Circles → Show my key):": "או להקליד משם את המפתח שלך (מעגלים ← הצגת המפתח שלי):",
 "Your key": "המפתח שלך",
 "Unlocking…": "פותח…",
@@ -1464,9 +1462,8 @@
 "Start a new page instead": "להתחיל דף חדש במקום",
 "Open the quick note": "פתיחת ההערה המהירה",
 "Write a quick note": "כתיבת הערה מהירה",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} במקום שבו התפילות והמעגלים שלך כבר נפתחים: טלפון אחר, מחשב או דפדפן אינטרנט בטלפון הזה. שם כרטיס יבקש את 4 הספרות האלה:",
-"Open My Quiet Bible": "פתחו את My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "אין שם כרטיס? טענו מחדש את הדף, או סגרו את האפליקציה ופתחו אותה שוב.",
 "Type my key instead": "להקליד את המפתח שלי במקום",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "את 4 הספרות האלה מקלידים במכשיר האחר, לא כאן. פתחו שם את My Quiet Bible: כרטיס יבקש אותן."
+"Circles are locked on this device.": "המעגלים נעולים במכשיר הזה.",
+"Open My Quiet Bible where your circles already open, and type:": "פתחו את My Quiet Bible במקום שבו המעגלים שלכם כבר נפתחים, והקלידו:",
+"Type these 4 digits on your other device.": "הקלידו את 4 הספרות האלה במכשיר האחר."
 }

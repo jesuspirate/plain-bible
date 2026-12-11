@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Versi baru siap. Ketuk untuk memperbarui sekarang, atau akan diperbarui sendiri dalam satu menit",
 "New version ready: tap to update now, or it updates by itself in a minute": "Versi baru siap: ketuk untuk memperbarui sekarang, atau akan diperbarui sendiri dalam satu menit",
 "Allow": "Izinkan",
-"Waiting… this unlocks here by itself.": "Menunggu… ini akan terbuka sendiri di sini.",
 "Asking…": "Meminta…",
 "Approve from my other phone": "Setujui dari ponsel saya yang lain",
 "Done. Your {device} can open your prayers and circles now.": "Selesai. {device} Anda sekarang bisa membuka doa dan lingkaran Anda.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Untuk bergabung, buat akun gratis dengan kunci sandi: ponsel Anda membukanya dengan Face ID, sidik jari, atau kunci layar. Tanpa email, tanpa kata sandi.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Lingkaran memerlukan akun gratis dengan kunci sandi: ponsel Anda membukanya dengan Face ID, sidik jari, atau kunci layar. Tanpa email, tanpa kata sandi.",
 "I have one: sign in": "Saya sudah punya: masuk",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Perangkat ini belum bisa membuka lingkaran Anda sendiri. Minta perangkat yang sudah bisa membukanya untuk mengizinkan:",
 "Or type your key from there (Circles → Show my key):": "Atau ketik kunci Anda dari sana (Lingkaran → Tampilkan kunci saya):",
 "Your key": "Kunci Anda",
 "Unlocking…": "Membuka…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Mulai halaman baru saja",
 "Open the quick note": "Buka catatan singkat",
 "Write a quick note": "Tulis catatan singkat",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} di tempat doa dan lingkaran Anda sudah terbuka: ponsel lain, komputer, atau peramban web di ponsel ini. Sebuah kartu di sana akan meminta 4 angka ini:",
-"Open My Quiet Bible": "Buka My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Tidak ada kartu di sana? Muat ulang halaman, atau tutup aplikasi lalu buka lagi.",
 "Type my key instead": "Ketik kunci saya saja",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "4 angka itu diketik di perangkat Anda yang lain, bukan di sini. Buka My Quiet Bible di sana: sebuah kartu akan memintanya."
+"Circles are locked on this device.": "Lingkaran terkunci di perangkat ini.",
+"Open My Quiet Bible where your circles already open, and type:": "Buka My Quiet Bible di tempat lingkaran Anda sudah terbuka, lalu ketik:",
+"Type these 4 digits on your other device.": "Ketik 4 angka ini di perangkat Anda yang lain."
 }

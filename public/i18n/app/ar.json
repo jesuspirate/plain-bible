@@ -71,7 +71,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "إصدار جديد جاهز. اضغط للتحديث الآن، أو سيتحدّث تلقائيًا خلال دقيقة",
 "New version ready: tap to update now, or it updates by itself in a minute": "إصدار جديد جاهز: اضغط للتحديث الآن، أو سيتحدّث تلقائيًا خلال دقيقة",
 "Allow": "سماح",
-"Waiting… this unlocks here by itself.": "في الانتظار… سيُفتح هنا تلقائيًا.",
 "Asking…": "جارٍ الطلب…",
 "Approve from my other phone": "الموافقة من هاتفي الآخر",
 "Done. Your {device} can open your prayers and circles now.": "تم. يستطيع {device} الآن فتح صلواتك ودوائرك.",
@@ -96,7 +95,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "للانضمام، أنشئ حسابًا مجانيًا بمفتاح مرور: يفتحه هاتفك بـ Face ID أو بصمة الإصبع أو قفل الشاشة. بلا بريد ولا كلمة سر.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "تحتاج الدوائر إلى حساب مجاني بمفتاح مرور: يفتحه هاتفك بـ Face ID أو بصمة الإصبع أو قفل الشاشة. بلا بريد ولا كلمة سر.",
 "I have one: sign in": "لدي حساب: تسجيل الدخول",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "لا يستطيع هذا الجهاز فتح دوائرك بنفسه بعد. اطلب من جهاز تُفتح عليه دوائرك أن يسمح له:",
 "Or type your key from there (Circles → Show my key):": "أو اكتب مفتاحك المعروض هناك (الدوائر ← إظهار مفتاحي):",
 "Your key": "مفتاحك",
 "Unlocking…": "جارٍ الفتح…",
@@ -1621,9 +1619,8 @@
 "Start a new page instead": "ابدأ صفحة جديدة بدلًا منها",
 "Open the quick note": "افتح الملاحظة السريعة",
 "Write a quick note": "اكتب ملاحظة سريعة",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} حيث تُفتح صلواتك ودوائرك بالفعل: هاتف آخر، أو حاسوب، أو متصفح ويب على هذا الهاتف. ستطلب منك بطاقة هناك هذه الأرقام الأربعة:",
-"Open My Quiet Bible": "افتح My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "لا توجد بطاقة هناك؟ أعد تحميل الصفحة، أو أغلق التطبيق وافتحه من جديد.",
 "Type my key instead": "اكتب مفتاحي بدلاً من ذلك",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "هذه الأرقام الأربعة تُكتب على جهازك الآخر، لا هنا. افتح My Quiet Bible هناك: ستطلبها منك بطاقة."
+"Circles are locked on this device.": "الدوائر مقفلة على هذا الجهاز.",
+"Open My Quiet Bible where your circles already open, and type:": "افتح My Quiet Bible حيث تُفتح دوائرك بالفعل، واكتب:",
+"Type these 4 digits on your other device.": "اكتب هذه الأرقام الأربعة على جهازك الآخر."
 }

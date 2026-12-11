@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Toleo jipya liko tayari. Gusa ili kusasisha sasa, au litajisasisha lenyewe baada ya dakika moja",
 "New version ready: tap to update now, or it updates by itself in a minute": "Toleo jipya liko tayari: gusa ili kusasisha sasa, au litajisasisha lenyewe baada ya dakika moja",
 "Allow": "Ruhusu",
-"Waiting… this unlocks here by itself.": "Inasubiri… hii itafunguka hapa yenyewe.",
 "Asking…": "Inaomba…",
 "Approve from my other phone": "Idhinisha kutoka kwenye simu yangu nyingine",
 "Done. Your {device} can open your prayers and circles now.": "Imekamilika. Sasa {device} yako inaweza kufungua maombi na vikundi vyako.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Ili kujiunga, fungua akaunti ya bure kwa ufunguo wa siri: simu yako huifungua kwa Face ID, alama ya kidole au kufuli ya skrini yako. Hakuna barua pepe, hakuna nenosiri.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Vikundi vinahitaji akaunti ya bure yenye ufunguo wa siri: simu yako huifungua kwa Face ID, alama ya kidole au kufuli ya skrini yako. Hakuna barua pepe, hakuna nenosiri.",
 "I have one: sign in": "Ninayo: ingia",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Kifaa hiki bado hakiwezi kufungua vikundi vyako chenyewe. Acha kifaa ambacho tayari vinafunguka kikiruhusu:",
 "Or type your key from there (Circles → Show my key):": "Au andika ufunguo wako kutoka huko (Vikundi → Onyesha ufunguo wangu):",
 "Your key": "Ufunguo wako",
 "Unlocking…": "Inafungua…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Anza ukurasa mpya badala yake",
 "Open the quick note": "Fungua dokezo fupi",
 "Write a quick note": "Andika dokezo fupi",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} mahali ambapo maombi na vikundi vyako tayari vinafunguka: simu nyingine, kompyuta, au kivinjari kwenye simu hii. Kadi huko itaomba tarakimu hizi 4:",
-"Open My Quiet Bible": "Fungua My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Hakuna kadi huko? Pakia upya ukurasa, au funga programu kisha uifungue tena.",
 "Type my key instead": "Andika ufunguo wangu badala yake",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Tarakimu hizi 4 zinaandikwa kwenye kifaa chako kingine, si hapa. Fungua My Quiet Bible huko: kadi itaziomba."
+"Circles are locked on this device.": "Vikundi vimefungwa kwenye kifaa hiki.",
+"Open My Quiet Bible where your circles already open, and type:": "Fungua My Quiet Bible mahali vikundi vyako tayari vinafunguka, kisha andika:",
+"Type these 4 digits on your other device.": "Andika tarakimu hizi 4 kwenye kifaa chako kingine."
 }

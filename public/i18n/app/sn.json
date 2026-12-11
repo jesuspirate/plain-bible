@@ -64,7 +64,6 @@
 "New version ready. Tap to update now, or it updates by itself in a minute": "Vhezheni itsva yagadzirira. Bayai kuti mugadzirise izvozvi, kana kuti ichazvigadzirisa yega mushure meminiti",
 "New version ready: tap to update now, or it updates by itself in a minute": "Vhezheni itsva yagadzirira: bayai kuti mugadzirise izvozvi, kana kuti ichazvigadzirisa yega mushure meminiti",
 "Allow": "Bvumira",
-"Waiting… this unlocks here by itself.": "Kumirira… izvi zvichavhurika pano zvega.",
 "Asking…": "Kukumbira…",
 "Approve from my other phone": "Bvumira kubva pane imwe foni yangu",
 "Done. Your {device} can open your prayers and circles now.": "Zvaitwa. {device} yenyu yave kugona kuvhura minamato nemapoka enyu.",
@@ -89,7 +88,6 @@
 "To join, make a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Kuti mupinde, gadzirai akaundi yemahara nepasskey: foni yenyu inoivhura neFace ID, munwe kana kiyi yechidzitiro. Hapana email, hapana pasiwedhi.",
 "Circles need a free account with a passkey: your phone unlocks it with Face ID, a fingerprint or your screen lock. No email, no password.": "Mapoka anoda akaundi yemahara nepasskey: foni yenyu inoivhura neFace ID, munwe kana kiyi yechidzitiro. Hapana email, hapana pasiwedhi.",
 "I have one: sign in": "Ndinayo: pinda",
-"This device can’t unlock your circles by itself yet. Let one where they already open allow it:": "Mudziyo uyu haugoni kuvhura mapoka enyu woga parizvino. Regai mudziyo unoavhura kare uubvumire:",
 "Or type your key from there (Circles → Show my key):": "Kana nyorai kiyi yenyu kubva ikoko (Mapoka → Ratidza kiyi yangu):",
 "Your key": "Kiyi yenyu",
 "Unlocking…": "Kuvhura…",
@@ -1460,9 +1458,8 @@
 "Start a new page instead": "Tanga peji itsva pachinzvimbo",
 "Open the quick note": "Vhura chinyorwa chipfupi",
 "Write a quick note": "Nyora chinyorwa chipfupi",
-"{open} where your prayers and circles already open: another phone, a computer, or a web browser on this phone. A card there asks for these 4 digits:": "{open} panovhurwa minamato yako nemadenderedzwa ako kare: imwe foni, komputa, kana web browser pafoni ino. Kadhi ikoko ichakumbira nhamba idzi 4:",
-"Open My Quiet Bible": "Vhura My Quiet Bible",
-"No card there? Reload the page, or close the app and open it again.": "Hapana kadhi ikoko? Rodha peji zvakare, kana vhara app wozoivhura zvakare.",
 "Type my key instead": "Panzvimbo pacho nyora kiyi yangu",
-"Those 4 digits go on your other device, not here. Open My Quiet Bible there: a card asks for them.": "Nhamba idzi 4 dzinonyorwa pane imwe mudziyo wako, kwete pano. Vhura My Quiet Bible ikoko: kadhi richadzikumbira."
+"Circles are locked on this device.": "Madenderedzwa akakiyiwa pamudziyo uyu.",
+"Open My Quiet Bible where your circles already open, and type:": "Vhura My Quiet Bible panovhurwa madenderedzwa ako kare, wonyora:",
+"Type these 4 digits on your other device.": "Nyora nhamba idzi 4 pane imwe mudziyo wako."
 }
