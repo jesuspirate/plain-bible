@@ -129,6 +129,15 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: bash scripts/deploy_share.sh
+      # sandbox.myquietbible.com: a pull request's test site with the real
+      # account (scripts/deploy_sandbox.sh). Never blocks the main site.
+      - name: Deploy sandbox address
+        if: github.event_name != 'pull_request' && env.HAS_SYNC_SECRETS == 'true'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: bash scripts/deploy_sandbox.sh
       # Puts this pull request at its own test address, shown on the pull
       # request as "View deployment". Only with its own test sync service.
       - name: Test site
@@ -141,6 +150,7 @@ jobs:
         run: |
           bash scripts/deploy_test_site.sh site ${{ github.event.pull_request.number }} >> "$GITHUB_OUTPUT"
           grep '^url=' "$GITHUB_OUTPUT" | tail -1 | sed 's/^url=/Test site: /' >> "$GITHUB_STEP_SUMMARY"
+          echo "Sandbox, real account: https://sandbox.myquietbible.com/pr/${{ github.event.pull_request.number }}" >> "$GITHUB_STEP_SUMMARY"
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:

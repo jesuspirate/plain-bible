@@ -4,7 +4,7 @@
 // stored, only a fingerprint of them. The app works fully without it.
 import { startDailyPost } from './daily'
 import { APP_VERSION, byVersion } from './versions'
-import { originAllowed } from './origins'
+import { originAllowed, passkeyDomain } from './origins'
 import {
   generateAuthenticationOptions, generateRegistrationOptions,
   verifyAuthenticationResponse, verifyRegistrationResponse,
@@ -142,7 +142,7 @@ const allowed = (env: Env, origin: string) => originAllowed(origins(env), origin
 function site(req: Request, env: Env) {
   const origin = req.headers.get('Origin') ?? ''
   if (!allowed(env, origin)) return { origin: origins(env), rpID: env.RP_ID }
-  return { origin, rpID: new URL(origin).hostname }
+  return { origin, rpID: passkeyDomain(new URL(origin).hostname, env.RP_ID) }
 }
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })

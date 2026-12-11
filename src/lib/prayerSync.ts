@@ -10,6 +10,7 @@ import { api, loadAccount, noPasskey, setNoPasskey, SYNC_URL, SyncError } from '
 import { cleanVerse, cleanVerses } from './prayerVerses'
 import { cleanJournal } from './prayerJournal'
 import { t } from '../i18n'
+import { passkeyDomain } from './syncUrl'
 
 /** Set on a device whose prayers sync: the fingerprint of the key it holds. */
 const ON = 'plain-bible:prayer-sync'
@@ -47,7 +48,7 @@ async function passkeySecret(): Promise<{ credId: string; secret: Uint8Array } |
     cred = await navigator.credentials.get({
       publicKey: {
         challenge: crypto.getRandomValues(new Uint8Array(32)),
-        rpId: location.hostname,
+        rpId: passkeyDomain(),
         userVerification: 'preferred',
         extensions: { prf: { eval: { first: PRF_SALT } } } as AuthenticationExtensionsClientInputs,
       },

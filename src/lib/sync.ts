@@ -9,7 +9,8 @@ import { PRF_SALT } from './prayerCrypto'
 import { currentLang, t } from '../i18n'
 import { newerPlace, parseSynced, type SyncedPlace } from './place'
 
-export const SYNC_URL: string = (import.meta.env.VITE_SYNC_URL ?? '').replace(/\/$/, '')
+export { SYNC_URL } from './syncUrl'
+import { SYNC_URL } from './syncUrl'
 
 export interface SyncDoc {
   v: 1
