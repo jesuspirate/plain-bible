@@ -147,6 +147,8 @@ export function App() {
   // names it in its own three languages; this hands it the word in yours.
   useEffect(() => {
     if (inStoreApp()) tellNative({ op: 'shortcut', pray: t('Pray') })
+    // The gentle prayer reminder, if turned on: its words in your language.
+    if (inStoreApp()) import('./lib/nudge').then(m => { if (m.nudgeOn()) m.tellNudge() }).catch(() => {})
   }, [language, words])
 
   // Settings > Extras > Hide the clock when upright: the App Store app on an
@@ -249,6 +251,12 @@ export function App() {
     if (page !== 'pray') return
     if (parseHash().path[0] === 'pray') go('read', true)
     prayNow()
+  }, [page])
+  // #/carry: Circles, with Carry me open (ready for a widget button later).
+  useEffect(() => {
+    if (page !== 'carry') return
+    go('read', true)
+    if (inCircles()) import('./circles').then(m => { m.carryOnOpen(); openCircles() }).catch(() => {})
   }, [page])
 
   // Settings rise as a sheet from the button in the top right corner.

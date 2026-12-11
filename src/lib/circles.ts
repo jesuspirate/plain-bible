@@ -39,11 +39,11 @@ export type Shared =
   /** a note of yours: `note` is the note itself, `text` the verses it's on */
   | { k: 'note'; verse: PrayerVerse; version: string; text: string; size?: number; note: string }
   /** `prayed`: when it was prayed, which can be long before it was shared */
-  | { k: 'prayer'; ms: number; parts: { ms: number; type: string; size: number }[]; verse?: PrayerVerse; verses?: PrayerVerse[]; note?: string; prayed?: number; edited?: number }
+  | { k: 'prayer'; ms: number; parts: { ms: number; type: string; size: number }[]; verse?: PrayerVerse; verses?: PrayerVerse[]; note?: string; prayed?: number; edited?: number; re?: string }
   /** a prayer request, in a few words, for the whole circle to pray for.
    *  Each one who prays taps 🙏 (`amens`); nobody marks it answered.
    *  `again`: asked once more, after everyone had prayed. */
-  | { k: 'ask'; note: string; again?: boolean; verses?: PrayerVerse[]; edited?: number }
+  | { k: 'ask'; note: string; again?: boolean; verses?: PrayerVerse[]; edited?: number; help?: boolean }
 /* `edited`: when the one who shared it last changed its words or verses. */
 
 /** `door`: an Open door circle, which you lead or are a member of. */
@@ -447,7 +447,7 @@ export function cleanShared(v: unknown): Shared | undefined {
   const edited = Number.isFinite(x.edited) && (x.edited as number) > 0 ? { edited: x.edited as number } : {}
   if (x.k === 'ask') {
     const verses = cleanVerses(x.verses)
-    return note ? { k: 'ask', note, ...(x.again === true ? { again: true } : {}), ...(verses.length ? { verses } : {}), ...edited } : undefined
+    return note ? { k: 'ask', note, ...(x.again === true ? { again: true } : {}), ...(x.help === true ? { help: true } : {}), ...(verses.length ? { verses } : {}), ...edited } : undefined
   }
   if (x.k === 'prayer' && Array.isArray(x.parts)) {
     const parts = x.parts.filter(p => p && Number.isInteger(p.size) && p.size > 0 && typeof p.type === 'string')
@@ -455,7 +455,9 @@ export function cleanShared(v: unknown): Shared | undefined {
     if (!parts.length) return
     const prayed = Number.isFinite(x.prayed) && (x.prayed as number) > 0 ? x.prayed as number : undefined
     const verses = cleanVerses(x.verses)
-    return { k: 'prayer', ms: Number(x.ms) || 0, parts, verse: cleanVerse(x.verse), ...(verses.length > 1 ? { verses } : {}), note, ...(prayed ? { prayed } : {}), ...edited }
+    // `re`: prayed for this prayer request, and sent back to the one who asked.
+    const re = typeof x.re === 'string' && /^[\w-]{1,64}$/.test(x.re) ? { re: x.re } : {}
+    return { k: 'prayer', ms: Number(x.ms) || 0, parts, verse: cleanVerse(x.verse), ...(verses.length > 1 ? { verses } : {}), note, ...(prayed ? { prayed } : {}), ...re, ...edited }
   }
 }
 
@@ -600,7 +602,7 @@ async function send(circle: string, body: Shared, audio?: Uint8Array, up: Upload
     // Busy or failing for a moment: tried again, like the audio below.
     // (Sending it twice is harmless: the server keeps the first.)
     for (let tries = 0; ; tries++) {
-      try { await api(`/circles/${circle}/items/${id}`, { method: 'PUT', token: tok, body: { body: s.body, chunks, size: sealed?.length ?? 0 } }); break } catch (e) {
+      try { await api(`/circles/${circle}/items/${id}`, { method: 'PUT', token: tok, body: { body: s.body, chunks, size: sealed?.length ?? 0, ...(body.k === 'ask' && body.help ? { help: true } : {}) } }); break } catch (e) {
         const status = e instanceof SyncError ? e.status ?? 0 : 0
         if (tries >= WAITS.length || !(status >= 500 || status === 429) || navigator.onLine === false) throw e
         await new Promise(r => setTimeout(r, WAITS[tries]))
@@ -669,7 +671,7 @@ export function shareVerse(circle: string, k: 'verse' | 'bookmark' | 'note', ver
 
 /** `standard`: the prayer's verses as everyone numbers them (see versification).
  *  `verse` is the first, for apps that show only one; `verses` all of them. */
-export async function sharePrayer(circle: string, prayerId: string, note?: string, standard = (v: PrayerVerse) => v, up?: Upload, only?: PrayerVerse[]) {
+export async function sharePrayer(circle: string, prayerId: string, note?: string, standard = (v: PrayerVerse) => v, up?: Upload, only?: PrayerVerse[], re?: string) {
   const p = await prayers.get(prayerId)
   if (!p) throw new SyncError('That prayer is no longer on this device.')
   const parts = partsOf(p)
@@ -678,7 +680,7 @@ export async function sharePrayer(circle: string, prayerId: string, note?: strin
   const verses = (only ?? versesOf(p)).map(standard)
   const id = await send(circle, {
     k: 'prayer', ms: p.ms, verse: verses[0], ...(verses.length > 1 ? { verses } : {}), note: note || undefined, prayed: p.at,
-    parts: parts.map(x => ({ ms: x.ms, type: x.type, size: x.audio.byteLength })),
+    parts: parts.map(x => ({ ms: x.ms, type: x.type, size: x.audio.byteLength })), ...(re ? { re } : {}),
   }, audio, up)
   // So it shows as shared there, even before the circle is opened again.
   await keepPrayerSent(circle, p.at).catch(() => {})
@@ -754,8 +756,9 @@ export async function react(circle: string, item: string, mid: string, e: Reacti
 
 /** A prayer request for the whole circle: everyone in it reads it and
  *  prays. `again`: the same request once more, after everyone prayed. */
-export const askPrayer = (circle: string, note: string, again = false, verses: PrayerVerse[] = []) =>
-  send(circle, { k: 'ask', note: note.trim().slice(0, 2000), ...(again ? { again: true } : {}), ...(verses.length ? { verses } : {}) })
+/** `help`: sent with Pray for me, when praying is hard: it stands out for everyone. */
+export const askPrayer = (circle: string, note: string, again = false, verses: PrayerVerse[] = [], help = false) =>
+  send(circle, { k: 'ask', note: note.trim().slice(0, 2000), ...(again ? { again: true } : {}), ...(help ? { help: true } : {}), ...(verses.length ? { verses } : {}) })
 
 /** The same prayer request asked before, by the same person, in the same
  *  words: Ask again is a new request, and these are the earlier rounds. */
@@ -885,19 +888,21 @@ export const removeMember = (circle: string, mid: string) => api(`/circles/${cir
 /** `n`: how many prayed for it (the leader, and anyone in its Remnant).
  *  `name`: the name the one who asked goes by, sent with newer requests.
  *  `mine`: you prayed for it (in a Remnant). */
-export interface DoorRequest { id: string; at: number; prayed?: number | null; text: string; by?: string; n?: number; name?: string; mine?: boolean }
+export interface DoorRequest { id: string; at: number; prayed?: number | null; text: string; by?: string; n?: number; name?: string; mine?: boolean; help?: boolean }
 const askAad = (circle: string, id: string) => `${circle}/request/${id}`
 const ASKED = (circle: string) => `door-asks:${circle}`
 
 /** A prayer request to the leader, sealed to the leader's key: nobody else
  *  can read it, not even others in the circle. A copy stays on this device. */
-export async function sendRequest(circle: string, pub: string, said: string, name = '') {
+/** `help`: sent with Pray for me, when praying is hard: it stands out for whoever prays. */
+export async function sendRequest(circle: string, pub: string, said: string, name = '', help = false) {
   const { EC, shared } = await import('./approve')
   const id = newId()
   const pair = await crypto.subtle.generateKey(EC, false, ['deriveBits']) as CryptoKeyPair
   const epk = b64url.encode(new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey)))
-  const body = await sealJson(await shared(pair.privateKey, pub, `door ${circle}`), { text: said, ...(name ? { name } : {}) }, askAad(circle, id))
-  await api(`/circles/${circle}/requests/${id}`, { method: 'PUT', token: token(), body: { epk, body } })
+  const body = await sealJson(await shared(pair.privateKey, pub, `door ${circle}`), { text: said, ...(name ? { name } : {}), ...(help ? { help: true } : {}) }, askAad(circle, id))
+  // help: only so the notification can be loud. Never the words.
+  await api(`/circles/${circle}/requests/${id}`, { method: 'PUT', token: token(), body: { epk, body, ...(help ? { help: true } : {}) } })
   const kept = (await meta.get<Record<string, { text: string; at: number }>>(ASKED(circle))) ?? {}
   await meta.set(ASKED(circle), { ...kept, [id]: { text: said, at: Date.now() } })
 }
@@ -920,9 +925,9 @@ export async function leaderRequests(circle: string, door: Door, code?: string):
   const { requests } = await api<{ requests: { id: string; mid: string; at: number; epk: string; body: string; prayed: number | null; n?: number }[] }>(`/circles/${circle}/requests`, { token: token() })
   const out: DoorRequest[] = []
   for (const r of requests) {
-    const v = await openJson(await shared(priv, r.epk, `door ${circle}`), r.body, askAad(circle, r.id)).catch(() => undefined) as { text?: unknown } | undefined
+    const v = await openJson(await shared(priv, r.epk, `door ${circle}`), r.body, askAad(circle, r.id)).catch(() => undefined) as { text?: unknown; help?: unknown } | undefined
     const said = text(v?.text, 2000)
-    if (said) out.push({ id: r.id, at: r.at, prayed: r.prayed, n: r.n ?? +!!r.prayed, text: said, by: r.mid })
+    if (said) out.push({ id: r.id, at: r.at, prayed: r.prayed, n: r.n ?? +!!r.prayed, text: said, by: r.mid, ...(v?.help === true ? { help: true } : {}) })
   }
   return out
 }
@@ -946,9 +951,9 @@ export async function remnantRequests(circle: string, remnant: Remnant): Promise
   const { requests } = await api<{ requests: { id: string; at: number; epk: string; body: string; n: number; mine: number }[] }>(`/circles/${circle}/newcomers`, { token: token() })
   const list: DoorRequest[] = []
   for (const r of requests) {
-    const o = await openJson(await shared(priv, r.epk, `door ${remnant.of}`), r.body, askAad(remnant.of, r.id)).catch(() => undefined) as { text?: unknown; name?: unknown } | undefined
+    const o = await openJson(await shared(priv, r.epk, `door ${remnant.of}`), r.body, askAad(remnant.of, r.id)).catch(() => undefined) as { text?: unknown; name?: unknown; help?: unknown } | undefined
     const said = text(o?.text, 2000)
-    if (said) list.push({ id: r.id, at: r.at, text: said, name: text(o?.name, 60), n: r.n, mine: !!r.mine })
+    if (said) list.push({ id: r.id, at: r.at, text: said, name: text(o?.name, 60), n: r.n, mine: !!r.mine, ...(o?.help === true ? { help: true } : {}) })
   }
   return { door: text(v.name, 80), list }
 }

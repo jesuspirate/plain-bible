@@ -1470,5 +1470,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "Lukatam ti My Quiet Bible iti lugar a malukatanen dagiti sirkulom, ket i-type:",
 "Type these 4 digits on your other device.": "I-type dagitoy 4 a numero iti sabali nga aparatom.",
 "Use a passkey instead": "Passkey laengen ti usarek",
-"Unlock another way": "Lukatan iti sabali a wagas"
+"Unlock another way": "Lukatan iti sabali a wagas",
+"Welcome back.": "Naragsak a panagsubli.",
+"I’m struggling to pray. Please pray for me.": "Narigatanak nga agkararag. Pangngaasiyo ta ikararagandak.",
+"Sent. They’ll carry you in prayer.": "Naipatulod. Awitendaka ida iti kararag.",
+"A quiet moment to pray?": "Maysa a natalna a kanito nga agkararag?",
+"Whenever you’re ready, He’s listening.": "No sisasaganaka, dumdumngeg Isuna.",
+"A gentle reminder to pray": "Maysa a naalumamay a palagip nga agkararag",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Kalpasan laeng ti dua nga aldaw nga awan kararag, maminsan, iti oras ti naudi a panagkararagmo. Ti teleponom ti mangikabil; awan ti maipatulod iti sadinoman.",
+"Pray for me": "Ikararagandak",
+"{name} needs your prayer": "Kasapulan ni {name} ti kararagmo",
+"Prayed for you": "Naikararagandaka",
+"Sent to {name}": "Naipatulod ken {name}",
+"Send my prayer to {name}": "Ipatulod ti kararagko ken {name}",
+"Someone in {circle} needs your prayer": "Adda maysa iti {circle} a mangkasapul iti kararagmo",
+"Someone in your circle needs your prayer": "Adda maysa iti bunggoy-mo a mangkasapul iti kararagmo"
 }

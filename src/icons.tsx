@@ -253,3 +253,11 @@ export const WhatsAppIcon = ({ size, class: c }: P) => (
     <path d="M12 5.3a6.7 6.7 0 0 0-5.8 10.05L5.3 18.7l3.42-.88A6.7 6.7 0 1 0 12 5.3Z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" />
     <path d="M9.75 8.9c.15-.35.32-.36.47-.36h.4c.13 0 .3.05.46.38l.5 1.2c.05.13.08.27 0 .42l-.22.36-.3.33c-.1.1-.2.21-.08.41.12.2.52.86 1.12 1.39.77.69 1.42.9 1.62 1 .2.1.32.08.44-.05l.6-.7c.14-.18.27-.15.45-.09l1.17.56c.2.1.32.14.37.22.05.08.05.47-.11.93-.17.46-.96.88-1.32.92-.34.04-.66.16-2.2-.46-1.88-.74-3.06-2.66-3.16-2.78-.09-.13-.75-1-.75-1.9 0-.91.47-1.36.64-1.54Z" fill="#fff" /></svg>
 )
+
+/** A prayer request: a speech bubble with a heart in it. */
+export const AskIcon = ({ size, class: c }: P) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} class={c} aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z" />
+    <path d="M12 12.6s-3-1.8-3-3.7c0-1 .8-1.7 1.6-1.7.6 0 1.1.3 1.4.8.3-.5.8-.8 1.4-.8.8 0 1.6.7 1.6 1.7 0 1.9-3 3.7-3 3.7z" fill="currentColor" stroke-width="1.2" />
+  </svg>
+)

@@ -16,7 +16,9 @@ final class NotificationService: UNNotificationServiceExtension {
         }
         best = content
         if let circle = content.userInfo["c"] as? String, SharedCircles.safe(circle) {
-            if let title = SharedCircles.title(for: circle) {
+            // Pray for me (h): "Someone in Family needs your prayer", loud.
+            let help = (content.userInfo["h"] as? Int) == 1
+            if let title = SharedCircles.title(for: circle, help: help) {
                 // One line, as on the website: the words are the whole notice.
                 content.title = ""
                 content.body = title

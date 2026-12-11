@@ -1470,5 +1470,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "Ʋu My Quiet Bible afi si wò ƒuƒoƒewo vuna xoxo, eye nàŋlɔ:",
 "Type these 4 digits on your other device.": "Ŋlɔ xexlẽdzesi 4 siawo ɖe wò mɔ̃ bubu dzi.",
 "Use a passkey instead": "Zã safui ɣaɣla boŋ",
-"Unlock another way": "Ʋu eme le mɔ bubu nu"
+"Unlock another way": "Ʋu eme le mɔ bubu nu",
+"Welcome back.": "Woezɔ ake.",
+"I’m struggling to pray. Please pray for me.": "Esesẽ nam be mado gbe ɖa. Meɖe kuku, mido gbe ɖa ɖe tanye.",
+"Sent. They’ll carry you in prayer.": "Wodɔe ɖa. Woatsɔ wò le gbedodoɖa me.",
+"A quiet moment to pray?": "Ɣeyiɣi fafa aɖe be nàdo gbe ɖa?",
+"Whenever you’re ready, He’s listening.": "Ɣesiaɣi si nèle klalo la, Ele to ɖom.",
+"A gentle reminder to pray": "Ŋkuɖodzinya bɔbɔe be nàdo gbe ɖa",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Ŋkeke eve si me mèdo gbe ɖa o megbe ko, zi ɖeka, le gaƒoƒo si nèdo gbe ɖa mamlɛtɔ. Wò fon ŋutɔ ɖoe ɖi; womeɖoa naneke ɖe afiaɖeke o.",
+"Pray for me": "Mido gbe ɖa ɖe tanye",
+"{name} needs your prayer": "{name} hiã wò gbedodoɖa",
+"Prayed for you": "Wodo gbe ɖa ɖe tawò",
+"Sent to {name}": "Wodɔe na {name}",
+"Send my prayer to {name}": "Ðo nye gbedodoɖa ɖe {name}",
+"Someone in {circle} needs your prayer": "Ame aɖe le {circle} me hiã wò gbedodoɖa",
+"Someone in your circle needs your prayer": "Ame aɖe le wò habɔbɔ me hiã wò gbedodoɖa"
 }

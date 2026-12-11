@@ -11,7 +11,7 @@ import {
 } from '@simplewebauthn/server'
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from '@simplewebauthn/server'
 import { send, vapidPublic, type Subscription, type Vapid } from './push'
-import { APNS_PREFIX, APNS_TOKEN, isApnsEnv, sendApns, type Apns } from './apns'
+import { APNS_PREFIX, APNS_TOKEN, isApnsEnv, sendApns, type Apns, apnsBody } from './apns'
 import { checkNostrEvent, NOSTR_WRAP } from './nostr'
 import { plainBookName } from '../../src/lib/bookList'
 import { suggestionMail } from './suggest'
@@ -904,6 +904,12 @@ function leaveCircle(db: D1Database, circle: string, userId: string) {
 // Notifications: "something new in <circle>", on the devices that asked.
 
 const PUSH_GAP = 2 * 60_000
+/** A Pray for me request rings loud (past the two-minute gap, with a sound)
+ *  only while its sender hasn't sent much else there lately: at most three
+ *  things in six hours, so it can't be used to ring a circle over and over.
+ *  After that it is an ordinary quiet notice. */
+const helpOk = async (db: D1Database, table: 'circle_items' | 'circle_requests', circle: string, userId: string, now: number) =>
+  ((await db.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE circle_id = ? AND user_id = ? AND at > ?`).bind(circle, userId, now - 6 * 3600_000).first<{ n: number }>())?.n ?? 0) <= 3
 const vapid = (env: Env): Vapid | undefined => {
   if (!env.VAPID_KEY) return undefined
   try { return { jwk: JSON.parse(env.VAPID_KEY), subject: 'mailto:hello@myquietbible.com' } } catch { return undefined }
@@ -918,24 +924,24 @@ const isApns = (endpoint: string) => endpoint.startsWith(APNS_PREFIX)
  *  minutes per device and circle; the notification on the phone stays one
  *  per circle either way. */
 const PUSH_BATCH = 40
-async function notifyCircle(env: Env, circle: string, from: string, to?: string) {
+async function notifyCircle(env: Env, circle: string, from: string, to?: string, help = false) {
   const v = vapid(env), a = apns(env)
   if (!v && !a) return
   const now = Date.now()
   const rows = (await env.DB.prepare(`SELECT s.endpoint, s.p256dh, s.auth FROM push_circles p JOIN push_subs s ON s.endpoint = p.endpoint
     JOIN circle_members m ON m.circle_id = p.circle_id AND m.user_id = s.user_id
-    WHERE p.circle_id = ?1 AND s.user_id != ?2 AND (?3 IS NULL OR s.user_id = ?3) AND (p.sent IS NULL OR p.sent < ?4)
+    WHERE p.circle_id = ?1 AND s.user_id != ?2 AND (?3 IS NULL OR s.user_id = ?3) AND (?6 = 1 OR p.sent IS NULL OR p.sent < ?4)
       AND NOT EXISTS (SELECT 1 FROM circle_blocks bl JOIN circle_members bm ON bm.circle_id = bl.circle_id AND bm.mid = bl.mid
         WHERE bl.circle_id = ?1 AND bl.user_id = s.user_id AND bm.user_id = ?2)
     ORDER BY COALESCE(p.sent, 0) ASC LIMIT ?5`)
-    .bind(circle, from, to ?? null, now - PUSH_GAP, PUSH_BATCH).all<Subscription>()).results
+    .bind(circle, from, to ?? null, now - PUSH_GAP, PUSH_BATCH, help ? 1 : 0).all<Subscription>()).results
     .filter(r => isApns(r.endpoint) ? !!a : !!v)
   if (!rows.length) return
   await env.DB.batch(rows.map(r => env.DB.prepare('UPDATE push_circles SET sent = ? WHERE endpoint = ? AND circle_id = ?').bind(now, r.endpoint, circle)))
   const gone: string[] = []
   const one = (r: Subscription) => isApns(r.endpoint)
-    ? sendApns(r.endpoint.slice(APNS_PREFIX.length), isApnsEnv(r.p256dh) ? r.p256dh : 'production', circle, a!)
-    : send(r, { c: circle }, v!, circle)
+    ? sendApns(r.endpoint.slice(APNS_PREFIX.length), isApnsEnv(r.p256dh) ? r.p256dh : 'production', help ? `help-${circle}` : circle, a!, apnsBody(circle, help))
+    : send(r, help ? { c: circle, h: 1 } : { c: circle }, v!, help ? `help-${circle}` : circle)
   await Promise.all(rows.map(r => one(r).then(ok => { if (!ok) gone.push(r.endpoint) }, e => console.error('push', e))))
   if (gone.length) await env.DB.batch(gone.flatMap(e => [
     env.DB.prepare('DELETE FROM push_circles WHERE endpoint = ?').bind(e),
@@ -1275,14 +1281,15 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     if (!c || !CIRCLE_ID.test(c)) throw new HttpError(404, 'Not found')
     if (!d && req.method === 'PUT') {
       if (leading) throw new HttpError(400, 'Bad request')
-      const { epk, body } = await readJson<{ epk: string; body: string }>(req)
+      const { epk, body, help } = await readJson<{ epk: string; body: string; help?: unknown }>(req)
       if (!sealedText(epk, 200) || !sealedText(body, 6000)) throw new HttpError(400, 'Bad request')
       const sent = await db.prepare('SELECT COUNT(*) AS n FROM circle_requests WHERE circle_id = ? AND user_id = ? AND at > ?').bind(circle, userId, now - DAY).first<{ n: number }>()
       if ((sent?.n ?? 0) >= ASKS_PER_DAY) throw new HttpError(429, 'That’s all the prayer requests for today. Try again tomorrow.')
       const res = await db.prepare('INSERT INTO circle_requests (circle_id, id, user_id, at, epk, body) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING').bind(circle, c, userId, now, epk, body).run()
       // The leader is told, and its Remnant, if it has one ("something new", as always).
       const remnant = res.meta.changes ? (await db.prepare('SELECT id FROM circles WHERE remnant_of = ?').bind(circle).first<{ id: string }>())?.id : undefined
-      if (res.meta.changes) ctx.waitUntil(Promise.all([countUp(db, 'door:ask'), notifyCircle(env, circle, userId, room!.leader!), remnant ? notifyCircle(env, remnant, userId) : undefined]))
+      const loud = !!res.meta.changes && help === true && await helpOk(db, 'circle_requests', circle, userId, now)
+      if (res.meta.changes) ctx.waitUntil(Promise.all([countUp(db, 'door:ask'), notifyCircle(env, circle, userId, room!.leader!, loud), remnant ? notifyCircle(env, remnant, userId, undefined, loud) : undefined]))
       return json({ ok: true })
     }
     if (d === 'prayed' && !e && req.method === 'PUT') {
@@ -1438,7 +1445,9 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
   if (!d) {
     if (req.method === 'PUT') {
       leaderOnly()
-      const { body, chunks, size } = await readJson<{ body: string; chunks: number; size: number }>(req)
+      // help: a Pray for me request, so its notification is loud. Only the
+      // flag: the words stay sealed.
+      const { body, chunks, size, help } = await readJson<{ body: string; chunks: number; size: number; help?: unknown }>(req)
       if (!sealedText(body) || !Number.isInteger(chunks) || chunks < 0 || chunks > MAX_CHUNKS || !Number.isInteger(size) || size < 0 || size > MAX_CHUNKS * CHUNK_MAX) throw new HttpError(400, 'Bad request')
       const used = await db.prepare('SELECT COALESCE(SUM(size), 0) AS n FROM circle_items WHERE circle_id = ?').bind(circle).first<{ n: number }>()
       if ((used?.n ?? 0) + size > CIRCLE_QUOTA) throw new HttpError(413, 'This circle is full. Delete some older prayers to make room.')
@@ -1448,7 +1457,7 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
         .bind(circle, item, userId, now, body, chunks, size, CIRCLE_QUOTA).run()
       if (!res.meta.changes && !(await own())) throw new HttpError(409, 'Try again')
       // A prayer is news once its audio is all there (see the chunks below).
-      if (res.meta.changes && !chunks) ctx.waitUntil(notifyCircle(env, circle, userId))
+      if (res.meta.changes && !chunks) ctx.waitUntil(notifyCircle(env, circle, userId, undefined, help === true && await helpOk(db, 'circle_items', circle, userId, now)))
       return json({ ok: true })
     }
     if (req.method === 'DELETE') {

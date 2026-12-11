@@ -1473,5 +1473,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "Hapni My Quiet Bible aty ku rrathët tuaj hapen tashmë, dhe shkruani:",
 "Type these 4 digits on your other device.": "Shkruani këto 4 shifra në pajisjen tuaj tjetër.",
 "Use a passkey instead": "Më mirë me çelës kalimi",
-"Unlock another way": "Zhblloko ndryshe"
+"Unlock another way": "Zhblloko ndryshe",
+"Welcome back.": "Mirë se u ktheve.",
+"I’m struggling to pray. Please pray for me.": "E kam të vështirë të lutem. Ju lutem, lutuni për mua.",
+"Sent. They’ll carry you in prayer.": "U dërgua. Do të të mbajnë në lutje.",
+"A quiet moment to pray?": "Një çast i qetë për lutje?",
+"Whenever you’re ready, He’s listening.": "Kur të jesh gati, Ai dëgjon.",
+"A gentle reminder to pray": "Një kujtesë e butë për t’u lutur",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Vetëm pas dy ditësh pa lutje, një herë, në orën kur u lute për herë të fundit. Telefoni e cakton vetë; asgjë nuk dërgohet askund.",
+"Pray for me": "Lutuni për mua",
+"{name} needs your prayer": "{name} ka nevojë për lutjen tënde",
+"Prayed for you": "U lutën për ty",
+"Sent to {name}": "U dërgua te {name}",
+"Send my prayer to {name}": "Dërgoja lutjen time {name}",
+"Someone in {circle} needs your prayer": "Dikush në {circle} ka nevojë për lutjen tënde",
+"Someone in your circle needs your prayer": "Dikush në rrethin tuaj ka nevojë për lutjen tënde"
 }

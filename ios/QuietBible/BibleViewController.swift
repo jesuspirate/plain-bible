@@ -138,6 +138,9 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
             config.userContentController.addUserScript(WKUserScript(
                 source: "window.__qbClock = 1", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         }
+        // Tells the page this app can set the gentle prayer reminder (Notify.swift).
+        config.userContentController.addUserScript(WKUserScript(
+            source: "window.__qbNudge = 1", injectionTime: .atDocumentStart, forMainFrameOnly: true))
 
         // Behave exactly like the app on an iPhone Home Screen (no "Add to
         // Home Screen" tips, the keyboard's mic for voice search).
@@ -431,7 +434,7 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
             if SharedVerses.safePlace(place) { show(place) }
             return
         }
-        guard url.scheme == "quietbible", var page = url.host, page == "pray" || page == "circles" else { return }
+        guard url.scheme == "quietbible", var page = url.host, ["pray", "circles", "carry"].contains(page) else { return }
         // quietbible://circles/<id>: the one circle with something new.
         if page == "circles", let id = url.pathComponents.dropFirst().first, SharedCircles.safe(id) { page += "/" + id }
         show(page)
@@ -440,6 +443,9 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
     /// A tapped notification: its circle (or the list, if it named none).
     private func openTappedCircle() {
         guard let c = Notify.shared.takePending() else { return }
+        // The prayer reminder: prayer, already listening, or Pray for me.
+        if c == PrayerNudge.toPray { return show("pray") }
+        if c == PrayerNudge.toCarry { return show("carry") }
         show(c.isEmpty ? "circles" : "circles/" + c)
     }
 

@@ -183,7 +183,7 @@ button.c-btn.c-del-quiet { background: var(--surface); border: 1.5px solid #b326
 .c-door.open { border-color: var(--accent); }
 .c-door-link { margin: 8px 0; padding: 8px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); overflow-wrap: anywhere; font-size: 13px; }
 .c-ask-btn { width: 100%; }
-.c-ask textarea, .c-edit textarea, .c-lead-ask textarea { width: 100%; box-sizing: border-box; font: 400 17px/1.4 var(--sans); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); }
+.c-ask textarea, .c-edit textarea, .c-lead-ask textarea, .c-carry textarea { width: 100%; box-sizing: border-box; font: 400 17px/1.4 var(--sans); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); }
 .c-my-asks { list-style: none; margin: 14px 0 0; padding: 0; }
 .c-my-asks > li { border-top: 1px solid var(--line); padding: 10px 0 4px; }
 .c-my-asks p { margin: 0 0 4px; }
@@ -345,3 +345,24 @@ body:has(.c-arrange) header.top .done-btn { visibility: hidden; }
 .c-remnant-row > span.muted { flex: 1 1 auto; }
 .c-remnant-row .c-keep, .c-remnant-row .c-prayed { flex: 0 0 48%; }
 .c-prayed-n { margin: 4px 0 0; }
+/* Carry me: a quiet way to ask every circle for prayer when praying is hard. */
+.c-carry-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 60px; margin: 6px 0 16px; font-size: 20px; font-weight: 700; border-radius: 16px; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); }
+/* A Pray for me request: loud, for everyone in the circle, until it's answered. */
+.c-list li.c-help .c-open { border: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface, transparent)); }
+.c-help-word { font-weight: 700; color: var(--accent); }
+.c-help-item { border: 3px solid var(--accent) !important; }
+.c-help-banner { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 12px 14px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-size: 19px; font-weight: 700; line-height: 1.3; }
+.c-carry { display: grid; gap: 16px; padding: 8px 0 4px; }
+.c-carry p { margin: 0; }
+.c-carry-title { display: flex; align-items: center; gap: 10px; font: 700 26px/1.2 var(--sans); color: var(--accent); }
+.c-carry textarea { font-size: 20px; }
+.c-carry .c-carry-btn { margin: 0; }
+.c-carry-back { justify-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 46px; font-size: 17px; }
+/* Sent: one calm line, nothing else to do. */
+.c-carry-done { padding: 40px 0 16px; text-align: center; }
+.c-carry-sent { display: flex; flex-direction: column; align-items: center; gap: 12px; font: 600 22px/1.35 var(--sans); }
+.c-carry-sent svg { color: var(--accent); }
+.c-after-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; margin-top: 8px; }
+.c-after-send { display: grid; gap: 8px; margin-top: 8px; }
+.c-after-send textarea { width: 100%; box-sizing: border-box; font: 400 17px/1.4 var(--sans); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); }
+.c-after-sent { margin: 8px 0 0; font-weight: 600; }

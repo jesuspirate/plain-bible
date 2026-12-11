@@ -53,14 +53,20 @@ export async function apnsJwt(a: Apns, now = Date.now()) {
 
 /** What the phone gets. The words are a fallback, in the app's own
  *  languages; the extension replaces them with "Something new in Family".
- *  No sound and no number on the icon, as with web push. */
-export const apnsBody = (circle: string) => ({
+ *  No sound and no number on the icon, as with web push. A Pray for me
+ *  request (`help`) is the one loud notice: "Someone in Family needs your
+ *  prayer", with a sound, marked time-sensitive (Apple treats it as an
+ *  ordinary alert until the app has that permission), and never replaced
+ *  by a later quiet one. Still no words from the request itself. */
+export const apnsBody = (circle: string, help = false) => ({
   aps: {
-    alert: { 'loc-key': 'Something new in your circle' },
+    alert: { 'loc-key': help ? 'Someone in your circle needs your prayer' : 'Something new in your circle' },
     'mutable-content': 1,
     'thread-id': circle,
+    ...(help ? { sound: 'default', 'interruption-level': 'time-sensitive' } : {}),
   },
   c: circle,
+  ...(help ? { h: 1 } : {}),
 })
 
 /** Send one. False when the device has gone (app removed, notifications

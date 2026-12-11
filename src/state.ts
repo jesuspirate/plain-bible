@@ -199,9 +199,11 @@ let prayingFor: PrayFor | undefined
 export const prayFor = (ask: PrayFor) => { prayingFor = ask; prayNow() }
 export const takePrayFor = () => { const a = prayingFor; prayingFor = undefined; return a }
 /** Just prayed for a request: the circle shows it prayed at once. */
-let prayedNow: { item: string; at: number } | undefined
-export const setPrayedNow = (item: string) => { prayedNow = { item, at: Date.now() } }
+let prayedNow: { item: string; at: number; prayer?: string } | undefined
+/** `prayer`: the prayer just kept, which can be sent back to the one who asked. */
+export const setPrayedNow = (item: string, prayer?: string) => { prayedNow = { item, at: Date.now(), prayer } }
 export const prayedNowFor = (item: string) => prayedNow?.item === item && Date.now() - prayedNow.at < 30 * 60_000
+export const prayerPrayedNowFor = (item: string) => prayedNowFor(item) ? prayedNow?.prayer : undefined
 /** Sent once a request was marked prayed this way, so the circle shows it. */
 export const ASK_PRAYED = 'plain-bible:ask-prayed'
 

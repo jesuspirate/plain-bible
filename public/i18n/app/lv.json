@@ -1566,5 +1566,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "Atveriet My Quiet Bible tur, kur jūsu loki jau atveras, un ievadiet:",
 "Type these 4 digits on your other device.": "Ievadiet šos 4 ciparus citā ierīcē.",
 "Use a passkey instead": "Labāk ar piekļuves atslēgu",
-"Unlock another way": "Atbloķēt citādi"
+"Unlock another way": "Atbloķēt citādi",
+"Welcome back.": "Prieks tevi atkal redzēt.",
+"I’m struggling to pray. Please pray for me.": "Man ir grūti lūgt. Lūdzu, lūdziet par mani.",
+"Sent. They’ll carry you in prayer.": "Nosūtīts. Viņi nesīs tevi lūgšanā.",
+"A quiet moment to pray?": "Kluss brīdis lūgšanai?",
+"Whenever you’re ready, He’s listening.": "Kad būsi gatavs, Viņš klausās.",
+"A gentle reminder to pray": "Maigs atgādinājums lūgt",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Tikai pēc divām dienām bez lūgšanas, vienreiz, tavas pēdējās lūgšanas stundā. Tālrunis to iestata pats; nekas netiek nekur sūtīts.",
+"Pray for me": "Lūdziet par mani",
+"{name} needs your prayer": "{name} vajag tavu lūgšanu",
+"Prayed for you": "Lūdza par tevi",
+"Sent to {name}": "Nosūtīts: {name}",
+"Send my prayer to {name}": "Sūtīt manu lūgšanu: {name}",
+"Someone in {circle} needs your prayer": "Kādam lokā {circle} vajag tavu lūgšanu",
+"Someone in your circle needs your prayer": "Kādam jūsu lokā vajag tavu lūgšanu"
 }

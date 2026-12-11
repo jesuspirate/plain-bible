@@ -1470,5 +1470,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "Opna My Quiet Bible der sirklane dine alt opnar seg, og skriv:",
 "Type these 4 digits on your other device.": "Skriv desse 4 sifra på den andre eininga di.",
 "Use a passkey instead": "Bruk ein passnøkkel i staden",
-"Unlock another way": "Lås opp på ein annan måte"
+"Unlock another way": "Lås opp på ein annan måte",
+"Welcome back.": "Godt å sjå deg att.",
+"I’m struggling to pray. Please pray for me.": "Eg strevar med å be. Be for meg.",
+"Sent. They’ll carry you in prayer.": "Sendt. Dei ber deg i bøn.",
+"A quiet moment to pray?": "Eit stille augeblikk til bøn?",
+"Whenever you’re ready, He’s listening.": "Når du er klar, lyttar Han.",
+"A gentle reminder to pray": "Ei mild påminning om å be",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Berre etter to dagar utan bøn, éin gong, på tidspunktet du sist bad. Telefonen set henne sjølv; ingenting vert sendt nokon stad.",
+"Pray for me": "Be for meg",
+"{name} needs your prayer": "{name} treng bøna di",
+"Prayed for you": "Bede for deg",
+"Sent to {name}": "Sendt til {name}",
+"Send my prayer to {name}": "Send bøna mi til {name}",
+"Someone in {circle} needs your prayer": "Nokon i {circle} treng bøna di",
+"Someone in your circle needs your prayer": "Nokon i krinsen din treng bøna di"
 }

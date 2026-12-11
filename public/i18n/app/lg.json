@@ -1470,5 +1470,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "Ggulawo My Quiet Bible awo enkuŋŋaana zo gye zigguka, owandiike:",
 "Type these 4 digits on your other device.": "Wandiika ennamba zino 4 ku kyuma kyo ekirala.",
 "Use a passkey instead": "Kozesa passkey mu kifo ky'ekyo",
-"Unlock another way": "Ggulawo mu ngeri endala"
+"Unlock another way": "Ggulawo mu ngeri endala",
+"Welcome back.": "Tukwanirizza nate.",
+"I’m struggling to pray. Please pray for me.": "Nkaluubirirwa okusaba. Mbasaba munsabire.",
+"Sent. They’ll carry you in prayer.": "Kiweerezeddwa. Bajja kukusitula mu kusaba.",
+"A quiet moment to pray?": "Akaseera akasirifu okusaba?",
+"Whenever you’re ready, He’s listening.": "Buli lw’oba weetegese, Awuliriza.",
+"A gentle reminder to pray": "Okujjukiza okugonvu okusaba",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Oluvannyuma lw’ennaku bbiri zokka nga tosabye, omulundi gumu, ku ssaawa gye wasembayo okusaba. Essimu yo yeegatta yokka; tewali kisindikibwa wantu wonna.",
+"Pray for me": "Munsabire",
+"{name} needs your prayer": "{name} yeetaaga okusaba kwo",
+"Prayed for you": "Wasabiddwa",
+"Sent to {name}": "Kiweerezeddwa eri {name}",
+"Send my prayer to {name}": "Weereza okusaba kwange eri {name}",
+"Someone in {circle} needs your prayer": "Omuntu mu {circle} yeetaaga okusaba kwo",
+"Someone in your circle needs your prayer": "Omuntu mu kibinja kyo yeetaaga okusaba kwo"
 }

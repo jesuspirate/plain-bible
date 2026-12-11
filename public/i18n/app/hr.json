@@ -1566,5 +1566,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "Otvorite My Quiet Bible tamo gdje se vaši krugovi već otvaraju i upišite:",
 "Type these 4 digits on your other device.": "Upišite ove 4 znamenke na drugom uređaju.",
 "Use a passkey instead": "Radije pristupni ključ",
-"Unlock another way": "Otključaj drugačije"
+"Unlock another way": "Otključaj drugačije",
+"Welcome back.": "Drago nam je što si opet tu.",
+"I’m struggling to pray. Please pray for me.": "Teško mi je moliti. Molim vas, molite za mene.",
+"Sent. They’ll carry you in prayer.": "Poslano. Nosit će te u molitvi.",
+"A quiet moment to pray?": "Tihi trenutak za molitvu?",
+"Whenever you’re ready, He’s listening.": "Kad budeš spreman, On sluša.",
+"A gentle reminder to pray": "Blag podsjetnik na molitvu",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Samo nakon dva dana bez molitve, jednom, u sat tvoje zadnje molitve. Telefon ga postavlja sam; ništa se nikamo ne šalje.",
+"Pray for me": "Molite za mene",
+"{name} needs your prayer": "{name} treba tvoju molitvu",
+"Prayed for you": "Molili su za tebe",
+"Sent to {name}": "Poslano: {name}",
+"Send my prayer to {name}": "Pošalji svoju molitvu: {name}",
+"Someone in {circle} needs your prayer": "Netko u {circle} treba tvoju molitvu",
+"Someone in your circle needs your prayer": "Netko u vašem krugu treba tvoju molitvu"
 }

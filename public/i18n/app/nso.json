@@ -1470,5 +1470,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "Bula My Quiet Bible moo didikologo tša gago di šetšego di bulega, gomme o ngwale:",
 "Type these 4 digits on your other device.": "Ngwala dinomoro tše 4 sedirišweng sa gago se sengwe.",
 "Use a passkey instead": "Šomiša senotlelo sa go tsena go e na le moo",
-"Unlock another way": "Bula ka tsela ye nngwe"
+"Unlock another way": "Bula ka tsela ye nngwe",
+"Welcome back.": "O amogelwa gape.",
+"I’m struggling to pray. Please pray for me.": "Ke palelwa ke go rapela. Hle, nthapeleleng.",
+"Sent. They’ll carry you in prayer.": "E rometšwe. Ba tla go kuka thapelong.",
+"A quiet moment to pray?": "Nako ya khutšo ya go rapela?",
+"Whenever you’re ready, He’s listening.": "Nako efe goba efe ge o itokišitše, O a theeletša.",
+"A gentle reminder to pray": "Kgopotšo ye boleta ya go rapela",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Fela ka morago ga matšatši a mabedi o sa rapele, gatee, ka iri yeo o rapetšego la mafelelo. Mogala wa gago o e bea ka bowona; ga go selo seo se romelwago kae le kae.",
+"Pray for me": "Nthapeleleng",
+"{name} needs your prayer": "{name} o hloka thapelo ya gago",
+"Prayed for you": "O rapeletšwe",
+"Sent to {name}": "E rometšwe go {name}",
+"Send my prayer to {name}": "Romela thapelo ya ka go {name}",
+"Someone in {circle} needs your prayer": "Motho yo mongwe go {circle} o hloka thapelo ya gago",
+"Someone in your circle needs your prayer": "Motho yo mongwe sedikologong sa gago o hloka thapelo ya gago"
 }

@@ -1470,5 +1470,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "Fungua My Quiet Bible mahali vikundi vyako tayari vinafunguka, kisha andika:",
 "Type these 4 digits on your other device.": "Andika tarakimu hizi 4 kwenye kifaa chako kingine.",
 "Use a passkey instead": "Tumia ufunguo wa siri badala yake",
-"Unlock another way": "Fungua kwa njia nyingine"
+"Unlock another way": "Fungua kwa njia nyingine",
+"Welcome back.": "Karibu tena.",
+"I’m struggling to pray. Please pray for me.": "Ninapata shida kuomba. Tafadhali niombeeni.",
+"Sent. They’ll carry you in prayer.": "Imetumwa. Watakubeba katika maombi.",
+"A quiet moment to pray?": "Wakati wa utulivu wa kuomba?",
+"Whenever you’re ready, He’s listening.": "Wakati wowote ukiwa tayari, Yeye anasikiliza.",
+"A gentle reminder to pray": "Kikumbusho cha upole cha kuomba",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Baada tu ya siku mbili bila maombi, mara moja, saa ulipoomba mara ya mwisho. Simu yako huiweka yenyewe; hakuna kinachotumwa popote.",
+"Pray for me": "Niombeeni",
+"{name} needs your prayer": "{name} anahitaji maombi yako",
+"Prayed for you": "Umeombewa",
+"Sent to {name}": "Imetumwa kwa {name}",
+"Send my prayer to {name}": "Tuma maombi yangu kwa {name}",
+"Someone in {circle} needs your prayer": "Mtu katika {circle} anahitaji maombi yako",
+"Someone in your circle needs your prayer": "Mtu katika kikundi chako anahitaji maombi yako"
 }

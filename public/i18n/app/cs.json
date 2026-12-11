@@ -1590,5 +1590,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "Otevřete My Quiet Bible tam, kde se vaše kruhy už otevírají, a zadejte:",
 "Type these 4 digits on your other device.": "Zadejte tyto 4 číslice na svém druhém zařízení.",
 "Use a passkey instead": "Raději přístupový klíč",
-"Unlock another way": "Odemknout jinak"
+"Unlock another way": "Odemknout jinak",
+"Welcome back.": "Rádi tě zase vidíme.",
+"I’m struggling to pray. Please pray for me.": "Těžko se mi modlí. Prosím, modlete se za mě.",
+"Sent. They’ll carry you in prayer.": "Odesláno. Ponesou tě v modlitbě.",
+"A quiet moment to pray?": "Tichá chvíle k modlitbě?",
+"Whenever you’re ready, He’s listening.": "Až budeš připraven, On naslouchá.",
+"A gentle reminder to pray": "Jemná připomínka k modlitbě",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Jen po dvou dnech bez modlitby, jednou, v hodinu tvé poslední modlitby. Telefon si ji nastaví sám; nic se nikam neposílá.",
+"Pray for me": "Modlete se za mě",
+"{name} needs your prayer": "{name} potřebuje tvou modlitbu",
+"Prayed for you": "Modlili se za tebe",
+"Sent to {name}": "Odesláno: {name}",
+"Send my prayer to {name}": "Poslat mou modlitbu: {name}",
+"Someone in {circle} needs your prayer": "Někdo v {circle} potřebuje tvou modlitbu",
+"Someone in your circle needs your prayer": "Někdo ve vašem kruhu potřebuje tvou modlitbu"
 }

@@ -1470,5 +1470,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "Buɗe My Quiet Bible inda da'irorinka suke buɗewa, ka rubuta:",
 "Type these 4 digits on your other device.": "Rubuta waɗannan lambobi 4 a ɗayan na'urarka.",
 "Use a passkey instead": "Yi amfani da maɓallin shiga maimakon haka",
-"Unlock another way": "Buɗe ta wata hanya"
+"Unlock another way": "Buɗe ta wata hanya",
+"Welcome back.": "Barka da dawowa.",
+"I’m struggling to pray. Please pray for me.": "Ina fama da yin addu’a. Don Allah ku yi mini addu’a.",
+"Sent. They’ll carry you in prayer.": "An aika. Za su ɗauke ka cikin addu’a.",
+"A quiet moment to pray?": "Ɗan lokaci na natsuwa don addu’a?",
+"Whenever you’re ready, He’s listening.": "Duk lokacin da ka shirya, Yana saurare.",
+"A gentle reminder to pray": "Tunatarwa mai laushi don yin addu’a",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Sai bayan kwana biyu ba addu’a, sau ɗaya, a lokacin addu’arka ta ƙarshe. Wayarka ce ke saita ta da kanta; ba a aika komai ko’ina.",
+"Pray for me": "Ku yi mini addu’a",
+"{name} needs your prayer": "{name} yana bukatar addu’arka",
+"Prayed for you": "An yi maka addu’a",
+"Sent to {name}": "An aika wa {name}",
+"Send my prayer to {name}": "Aika addu’ata ga {name}",
+"Someone in {circle} needs your prayer": "Wani a {circle} yana bukatar addu’arka",
+"Someone in your circle needs your prayer": "Wani a ƙungiyarku yana bukatar addu’arka"
 }

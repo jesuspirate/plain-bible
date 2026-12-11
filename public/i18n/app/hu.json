@@ -1470,5 +1470,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "Nyisd meg a My Quiet Bible-t ott, ahol a köreid már megnyílnak, és írd be:",
 "Type these 4 digits on your other device.": "Írd be ezt a 4 számjegyet a másik eszközödön.",
 "Use a passkey instead": "Inkább jelkulccsal",
-"Unlock another way": "Feloldás másképp"
+"Unlock another way": "Feloldás másképp",
+"Welcome back.": "Jó, hogy újra itt vagy.",
+"I’m struggling to pray. Please pray for me.": "Nehezen tudok imádkozni. Kérlek, imádkozzatok értem.",
+"Sent. They’ll carry you in prayer.": "Elküldve. Imában hordoznak téged.",
+"A quiet moment to pray?": "Egy csendes perc az imára?",
+"Whenever you’re ready, He’s listening.": "Amikor készen állsz, Ő figyel.",
+"A gentle reminder to pray": "Szelíd emlékeztető az imára",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Csak két nap ima nélkül, egyszer, abban az órában, amikor utoljára imádkoztál. A telefonod magától állítja be; semmi nem megy sehova.",
+"Pray for me": "Imádkozzatok értem",
+"{name} needs your prayer": "{name} imádra szorul",
+"Prayed for you": "Imádkoztak érted",
+"Sent to {name}": "Elküldve neki: {name}",
+"Send my prayer to {name}": "Imám elküldése neki: {name}",
+"Someone in {circle} needs your prayer": "Valaki a(z) {circle} körben imádra szorul",
+"Someone in your circle needs your prayer": "Valaki a körében imádra szorul"
 }

@@ -1470,5 +1470,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "మీ వృత్తాలు ఇప్పటికే తెరుచుకునే చోట My Quiet Bible తెరిచి, టైప్ చేయండి:",
 "Type these 4 digits on your other device.": "ఈ 4 అంకెలను మీ మరో పరికరంలో టైప్ చేయండి.",
 "Use a passkey instead": "బదులుగా పాస్-కీ వాడండి",
-"Unlock another way": "వేరే విధంగా తెరవండి"
+"Unlock another way": "వేరే విధంగా తెరవండి",
+"Welcome back.": "మళ్ళీ స్వాగతం.",
+"I’m struggling to pray. Please pray for me.": "నాకు ప్రార్థించడం కష్టంగా ఉంది. దయచేసి నా కోసం ప్రార్థించండి.",
+"Sent. They’ll carry you in prayer.": "పంపబడింది. వారు ప్రార్థనలో మిమ్మల్ని మోస్తారు.",
+"A quiet moment to pray?": "ప్రార్థనకు ఒక నిశ్శబ్ద క్షణం?",
+"Whenever you’re ready, He’s listening.": "మీరు సిద్ధమైనప్పుడు, ఆయన వింటున్నాడు.",
+"A gentle reminder to pray": "ప్రార్థనకు ఒక మృదువైన జ్ఞాపిక",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "ప్రార్థన లేని రెండు రోజుల తర్వాత మాత్రమే, ఒకసారి, మీరు చివరిగా ప్రార్థించిన సమయానికి. మీ ఫోన్ దీన్ని తానే సెట్ చేస్తుంది; ఎక్కడికీ ఏమీ పంపబడదు.",
+"Pray for me": "నా కోసం ప్రార్థించండి",
+"{name} needs your prayer": "{name}కి మీ ప్రార్థన అవసరం",
+"Prayed for you": "మీ కోసం ప్రార్థించారు",
+"Sent to {name}": "{name}కి పంపబడింది",
+"Send my prayer to {name}": "నా ప్రార్థనను {name}కి పంపు",
+"Someone in {circle} needs your prayer": "{circle}లో ఎవరికో మీ ప్రార్థన అవసరం",
+"Someone in your circle needs your prayer": "మీ సర్కిల్‌లో ఎవరికో మీ ప్రార్థన అవసరం"
 }

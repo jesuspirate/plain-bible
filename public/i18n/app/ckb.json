@@ -1470,5 +1470,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "My Quiet Bible لەو شوێنە بکەرەوە کە بازنەکانت پێشتر تێیدا دەکرێنەوە، و بنووسە:",
 "Type these 4 digits on your other device.": "ئەم ٤ ژمارەیە لە ئامێرەکەی ترت بنووسە.",
 "Use a passkey instead": "لە جیاتی ئەوە پاسکی بەکاربهێنە",
-"Unlock another way": "بە ڕێگایەکی تر بیکەرەوە"
+"Unlock another way": "بە ڕێگایەکی تر بیکەرەوە",
+"Welcome back.": "بەخێربێیتەوە.",
+"I’m struggling to pray. Please pray for me.": "نوێژکردن بۆم قورسە. تکایە نوێژم بۆ بکەن.",
+"Sent. They’ll carry you in prayer.": "نێردرا. لە نوێژدا هەڵتدەگرن.",
+"A quiet moment to pray?": "ساتێکی هێمن بۆ نوێژ؟",
+"Whenever you’re ready, He’s listening.": "هەر کاتێک ئامادە بیت، ئەو گوێ دەگرێت.",
+"A gentle reminder to pray": "بیرخستنەوەیەکی نەرم بۆ نوێژ",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "تەنها دوای دوو ڕۆژ بێ نوێژ، یەک جار، لە کاتژمێری دوایین نوێژت. مۆبایلەکەت خۆی دایدەنێت؛ هیچ شتێک بۆ هیچ شوێنێک نانێردرێت.",
+"Pray for me": "نوێژم بۆ بکەن",
+"{name} needs your prayer": "{name} پێویستی بە نوێژی تۆیە",
+"Prayed for you": "نوێژت بۆ کرا",
+"Sent to {name}": "بۆ {name} نێردرا",
+"Send my prayer to {name}": "نوێژەکەم بۆ {name} بنێرە",
+"Someone in {circle} needs your prayer": "کەسێک لە {circle} پێویستی بە نوێژی تۆیە",
+"Someone in your circle needs your prayer": "کەسێک لە بازنەکەتدا پێویستی بە نوێژی تۆیە"
 }

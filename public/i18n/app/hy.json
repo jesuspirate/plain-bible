@@ -1473,5 +1473,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "Բացեք My Quiet Bible-ը այնտեղ, որտեղ ձեր շրջանակներն արդեն բացվում են, և մուտքագրեք՝",
 "Type these 4 digits on your other device.": "Մուտքագրեք այս 4 թվանշանները ձեր մյուս սարքում։",
 "Use a passkey instead": "Ավելի լավ է՝ մուտքի բանալիով",
-"Unlock another way": "Բացել այլ կերպ"
+"Unlock another way": "Բացել այլ կերպ",
+"Welcome back.": "Բարի վերադարձ։",
+"I’m struggling to pray. Please pray for me.": "Ինձ համար դժվար է աղոթել։ Խնդրում եմ, աղոթեք ինձ համար։",
+"Sent. They’ll carry you in prayer.": "Ուղարկված է։ Նրանք կկրեն քեզ աղոթքով։",
+"A quiet moment to pray?": "Խաղաղ պահ աղոթքի համա՞ր։",
+"Whenever you’re ready, He’s listening.": "Երբ պատրաստ լինես, Նա լսում է։",
+"A gentle reminder to pray": "Աղոթելու մեղմ հիշեցում",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Միայն աղոթքից զերծ երկու օրից հետո, մեկ անգամ, քո վերջին աղոթքի ժամին։ Հեռախոսն ինքն է այն սահմանում. ոչինչ ոչ մի տեղ չի ուղարկվում։",
+"Pray for me": "Աղոթեք ինձ համար",
+"{name} needs your prayer": "{name}-ը քո աղոթքի կարիքն ունի",
+"Prayed for you": "Աղոթել են քեզ համար",
+"Sent to {name}": "Ուղարկվեց՝ {name}",
+"Send my prayer to {name}": "Ուղարկել իմ աղոթքը՝ {name}",
+"Someone in {circle} needs your prayer": "{circle}-ում ինչ-որ մեկը քո աղոթքի կարիքն ունի",
+"Someone in your circle needs your prayer": "Ձեր շրջանակում ինչ-որ մեկը քո աղոթքի կարիքն ունի"
 }

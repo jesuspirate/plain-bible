@@ -1590,5 +1590,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "Відкрийте My Quiet Bible там, де ваші кола вже відкриваються, і введіть:",
 "Type these 4 digits on your other device.": "Введіть ці 4 цифри на іншому пристрої.",
 "Use a passkey instead": "Краще ключем доступу",
-"Unlock another way": "Відкрити іншим способом"
+"Unlock another way": "Відкрити іншим способом",
+"Welcome back.": "З поверненням.",
+"I’m struggling to pray. Please pray for me.": "Мені важко молитися. Будь ласка, помоліться за мене.",
+"Sent. They’ll carry you in prayer.": "Надіслано. Вони понесуть вас у молитві.",
+"A quiet moment to pray?": "Тиха хвилина для молитви?",
+"Whenever you’re ready, He’s listening.": "Коли будете готові, Він слухає.",
+"A gentle reminder to pray": "Лагідне нагадування про молитву",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Лише після двох днів без молитви, один раз, о годині вашої останньої молитви. Телефон ставить його сам; нічого нікуди не надсилається.",
+"Pray for me": "Помоліться за мене",
+"{name} needs your prayer": "{name} потребує вашої молитви",
+"Prayed for you": "Молилися за вас",
+"Sent to {name}": "Надіслано: {name}",
+"Send my prayer to {name}": "Надіслати мою молитву: {name}",
+"Someone in {circle} needs your prayer": "Хтось у «{circle}» потребує вашої молитви",
+"Someone in your circle needs your prayer": "Хтось у вашому колі потребує вашої молитви"
 }

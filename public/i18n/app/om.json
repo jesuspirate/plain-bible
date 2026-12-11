@@ -1470,5 +1470,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "My Quiet Bible bakka marsaan kee duraanuu itti banamanitti bani, barreessi:",
 "Type these 4 digits on your other device.": "Lakkoofsota 4 kana meeshaa kee biraa irratti barreessi.",
 "Use a passkey instead": "Iddoo sanaa passkey fayyadami",
-"Unlock another way": "Karaa biraatiin bani"
+"Unlock another way": "Karaa biraatiin bani",
+"Welcome back.": "Baga deebite.",
+"I’m struggling to pray. Please pray for me.": "Kadhachuun natti ulfaateera. Maaloo naaf kadhadhaa.",
+"Sent. They’ll carry you in prayer.": "Ergameera. Kadhannaan si baatu.",
+"A quiet moment to pray?": "Yeroo tasgabbii kadhannaaf?",
+"Whenever you’re ready, He’s listening.": "Yeroo qophoofte kamiyyuu, Inni ni dhaggeeffata.",
+"A gentle reminder to pray": "Yaadachiisa laafaa kadhannaaf",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "Guyyaa lama kadhannaa malee booda qofa, al tokko, sa’aatii yeroo dhumaaf kadhatte sanatti. Bilbilli kee ofuma isaatii qindeessa; wanti tokkollee bakka kamittuu hin ergamu.",
+"Pray for me": "Naaf kadhadhaa",
+"{name} needs your prayer": "{name} kadhannaa kee barbaada",
+"Prayed for you": "Siif kadhatame",
+"Sent to {name}": "Gara {name} ergame",
+"Send my prayer to {name}": "Kadhannaa koo gara {name} ergi",
+"Someone in {circle} needs your prayer": "Namni {circle} keessa jiru kadhannaa kee barbaada",
+"Someone in your circle needs your prayer": "Namni garee kee keessa jiru kadhannaa kee barbaada"
 }

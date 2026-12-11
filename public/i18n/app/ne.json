@@ -1470,5 +1470,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "जहाँ तपाईंका सर्कलहरू पहिले नै खुल्छन् त्यहाँ My Quiet Bible खोल्नुहोस्, र टाइप गर्नुहोस्:",
 "Type these 4 digits on your other device.": "यी ४ अङ्क तपाईंको अर्को उपकरणमा टाइप गर्नुहोस्।",
 "Use a passkey instead": "बरु पासकी प्रयोग गर्नुहोस्",
-"Unlock another way": "अर्को तरिकाले खोल्नुहोस्"
+"Unlock another way": "अर्को तरिकाले खोल्नुहोस्",
+"Welcome back.": "फेरि स्वागत छ।",
+"I’m struggling to pray. Please pray for me.": "मलाई प्रार्थना गर्न गाह्रो भइरहेको छ। कृपया मेरो लागि प्रार्थना गर्नुहोस्।",
+"Sent. They’ll carry you in prayer.": "पठाइयो। उहाँहरूले प्रार्थनामा तपाईंलाई बोक्नुहुनेछ।",
+"A quiet moment to pray?": "प्रार्थनाको लागि एउटा शान्त क्षण?",
+"Whenever you’re ready, He’s listening.": "जब तपाईं तयार हुनुहुन्छ, उहाँ सुनिरहनुभएको छ।",
+"A gentle reminder to pray": "प्रार्थनाको एउटा कोमल सम्झना",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "केवल दुई दिन प्रार्थना नगरेपछि, एक पटक, तपाईंले अन्तिम पटक प्रार्थना गरेको समयमा। तपाईंको फोनले आफैं मिलाउँछ; कतै केही पठाइँदैन।",
+"Pray for me": "मेरो लागि प्रार्थना गर्नुहोस्",
+"{name} needs your prayer": "{name} लाई तपाईंको प्रार्थना चाहिन्छ",
+"Prayed for you": "तपाईंको लागि प्रार्थना गरियो",
+"Sent to {name}": "{name} लाई पठाइयो",
+"Send my prayer to {name}": "मेरो प्रार्थना {name} लाई पठाउनुहोस्",
+"Someone in {circle} needs your prayer": "{circle} मा कसैलाई तपाईंको प्रार्थना चाहिन्छ",
+"Someone in your circle needs your prayer": "तपाईंको समूहमा कसैलाई तपाईंको प्रार्थना चाहिन्छ"
 }

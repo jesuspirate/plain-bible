@@ -1470,5 +1470,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "サークルがすでに開ける場所で My Quiet Bible を開き、入力してください：",
 "Type these 4 digits on your other device.": "この4桁をもう一方の端末で入力してください。",
 "Use a passkey instead": "パスキーを使う",
-"Unlock another way": "別の方法で解除"
+"Unlock another way": "別の方法で解除",
+"Welcome back.": "おかえりなさい。",
+"I’m struggling to pray. Please pray for me.": "祈るのがつらいです。どうか私のために祈ってください。",
+"Sent. They’ll carry you in prayer.": "送信しました。祈りで支えてくれます。",
+"A quiet moment to pray?": "静かに祈るひとときを？",
+"Whenever you’re ready, He’s listening.": "準備ができたらいつでも、神は聞いておられます。",
+"A gentle reminder to pray": "祈りのやさしいリマインダー",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "祈らない日が2日続いたときだけ、1回、最後に祈った時刻にお知らせします。電話が自分で設定し、どこにも何も送られません。",
+"Pray for me": "私のために祈って",
+"{name} needs your prayer": "{name}さんにはあなたの祈りが必要です",
+"Prayed for you": "あなたのために祈りました",
+"Sent to {name}": "{name}さんに送りました",
+"Send my prayer to {name}": "私の祈りを{name}さんに送る",
+"Someone in {circle} needs your prayer": "{circle}の誰かがあなたの祈りを必要としています",
+"Someone in your circle needs your prayer": "サークルの誰かがあなたの祈りを必要としています"
 }

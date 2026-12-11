@@ -1470,5 +1470,19 @@
 "Open My Quiet Bible where your circles already open, and type:": "যেখানে আপনার চক্র আগে থেকেই খোলে সেখানে My Quiet Bible খুলুন, এবং টাইপ করুন:",
 "Type these 4 digits on your other device.": "এই ৪টি সংখ্যা আপনার অন্য ডিভাইসে টাইপ করুন।",
 "Use a passkey instead": "এর বদলে পাসকী ব্যবহার করুন",
-"Unlock another way": "অন্যভাবে খুলুন"
+"Unlock another way": "অন্যভাবে খুলুন",
+"Welcome back.": "আবার স্বাগতম।",
+"I’m struggling to pray. Please pray for me.": "প্রার্থনা করতে আমার কষ্ট হচ্ছে। দয়া করে আমার জন্য প্রার্থনা করুন।",
+"Sent. They’ll carry you in prayer.": "পাঠানো হয়েছে। তারা প্রার্থনায় আপনাকে বয়ে নেবে।",
+"A quiet moment to pray?": "প্রার্থনার জন্য একটি শান্ত মুহূর্ত?",
+"Whenever you’re ready, He’s listening.": "যখনই আপনি প্রস্তুত, তিনি শুনছেন।",
+"A gentle reminder to pray": "প্রার্থনার একটি কোমল স্মরণ",
+"Only after two days without prayer, once, at the hour you last prayed. Your phone sets it by itself; nothing is sent anywhere.": "শুধু দুই দিন প্রার্থনা ছাড়া কাটলে, একবার, আপনার শেষ প্রার্থনার সময়ে। আপনার ফোন নিজেই এটি ঠিক করে; কোথাও কিছু পাঠানো হয় না।",
+"Pray for me": "আমার জন্য প্রার্থনা করুন",
+"{name} needs your prayer": "{name}-এর আপনার প্রার্থনা দরকার",
+"Prayed for you": "আপনার জন্য প্রার্থনা করা হয়েছে",
+"Sent to {name}": "{name}-কে পাঠানো হয়েছে",
+"Send my prayer to {name}": "আমার প্রার্থনা {name}-কে পাঠান",
+"Someone in {circle} needs your prayer": "{circle}-এ কারও আপনার প্রার্থনা দরকার",
+"Someone in your circle needs your prayer": "আপনার সার্কেলে কারও আপনার প্রার্থনা দরকার"
 }

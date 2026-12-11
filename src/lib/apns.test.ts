@@ -35,6 +35,14 @@ describe('apple push', () => {
     expect(b.aps).not.toHaveProperty('sound')
     expect(b.aps).not.toHaveProperty('badge')
   })
+  it('rings loud for Pray for me, still without its words', () => {
+    const b = apnsBody('circle-abc123', true)
+    expect(b.aps.alert['loc-key']).toBe('Someone in your circle needs your prayer')
+    expect(b.aps).toHaveProperty('sound', 'default')
+    expect(b.aps).toHaveProperty('interruption-level', 'time-sensitive')
+    expect(b).toHaveProperty('h', 1)
+    expect(Object.keys(b).sort()).toEqual(['aps', 'c', 'h'])
+  })
 
   it('takes only real device tokens and the two Apple servers', () => {
     expect(APNS_TOKEN.test('a'.repeat(64))).toBe(true)
