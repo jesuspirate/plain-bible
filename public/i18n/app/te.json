@@ -1484,5 +1484,7 @@
 "Sent to {name}": "{name}కి పంపబడింది",
 "Send my prayer to {name}": "నా ప్రార్థనను {name}కి పంపు",
 "Someone in {circle} needs your prayer": "{circle}లో ఎవరికో మీ ప్రార్థన అవసరం",
-"Someone in your circle needs your prayer": "మీ సర్కిల్‌లో ఎవరికో మీ ప్రార్థన అవసరం"
+"Someone in your circle needs your prayer": "మీ సర్కిల్‌లో ఎవరికో మీ ప్రార్థన అవసరం",
+"Button above 🙏": "🙏 పైన బటన్",
+"One more round button just above 🙏, for what you use most.": "🙏 కి సరిగ్గా పైన మరో గుండ్రని బటన్, మీరు ఎక్కువగా వాడే దాని కోసం."
 }

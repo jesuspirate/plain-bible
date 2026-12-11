@@ -1604,5 +1604,7 @@
 "Sent to {name}": "Poslano: {name}",
 "Send my prayer to {name}": "Pošlji mojo molitev: {name}",
 "Someone in {circle} needs your prayer": "Nekdo v {circle} potrebuje tvojo molitev",
-"Someone in your circle needs your prayer": "Nekdo v vašem krogu potrebuje tvojo molitev"
+"Someone in your circle needs your prayer": "Nekdo v vašem krogu potrebuje tvojo molitev",
+"Button above 🙏": "Gumb nad 🙏",
+"One more round button just above 🙏, for what you use most.": "Še en okrogel gumb tik nad 🙏, za tisto, kar najpogosteje uporabljate."
 }

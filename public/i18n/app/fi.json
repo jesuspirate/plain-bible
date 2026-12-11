@@ -1484,5 +1484,7 @@
 "Sent to {name}": "Lähetetty: {name}",
 "Send my prayer to {name}": "Lähetä rukoukseni: {name}",
 "Someone in {circle} needs your prayer": "Joku piirissä {circle} tarvitsee rukoustasi",
-"Someone in your circle needs your prayer": "Joku piirissäsi tarvitsee rukoustasi"
+"Someone in your circle needs your prayer": "Joku piirissäsi tarvitsee rukoustasi",
+"Button above 🙏": "Painike 🙏:n yllä",
+"One more round button just above 🙏, for what you use most.": "Yksi pyöreä painike lisää heti 🙏:n yläpuolelle, siihen mitä käytät eniten."
 }

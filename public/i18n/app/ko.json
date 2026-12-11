@@ -1484,5 +1484,7 @@
 "Sent to {name}": "{name}님에게 보냈어요",
 "Send my prayer to {name}": "내 기도를 {name}님에게 보내기",
 "Someone in {circle} needs your prayer": "{circle}의 누군가에게 당신의 기도가 필요해요",
-"Someone in your circle needs your prayer": "내 모임의 누군가에게 당신의 기도가 필요해요"
+"Someone in your circle needs your prayer": "내 모임의 누군가에게 당신의 기도가 필요해요",
+"Button above 🙏": "🙏 위 버튼",
+"One more round button just above 🙏, for what you use most.": "🙏 바로 위에 둥근 버튼 하나 더. 가장 많이 쓰는 기능에."
 }

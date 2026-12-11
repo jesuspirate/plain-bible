@@ -1484,5 +1484,7 @@
 "Sent to {name}": "{name}க்கு அனுப்பப்பட்டது",
 "Send my prayer to {name}": "என் ஜெபத்தை {name}க்கு அனுப்பு",
 "Someone in {circle} needs your prayer": "{circle}-இல் ஒருவருக்கு உங்கள் ஜெபம் தேவை",
-"Someone in your circle needs your prayer": "உங்கள் வட்டத்தில் ஒருவருக்கு உங்கள் ஜெபம் தேவை"
+"Someone in your circle needs your prayer": "உங்கள் வட்டத்தில் ஒருவருக்கு உங்கள் ஜெபம் தேவை",
+"Button above 🙏": "🙏 மேலுள்ள பொத்தான்",
+"One more round button just above 🙏, for what you use most.": "🙏 க்குச் சற்று மேலே இன்னொரு வட்டப் பொத்தான், நீங்கள் அதிகம் பயன்படுத்துவதற்கு."
 }

@@ -1484,5 +1484,7 @@
 "Sent to {name}": "Elküldve neki: {name}",
 "Send my prayer to {name}": "Imám elküldése neki: {name}",
 "Someone in {circle} needs your prayer": "Valaki a(z) {circle} körben imádra szorul",
-"Someone in your circle needs your prayer": "Valaki a körében imádra szorul"
+"Someone in your circle needs your prayer": "Valaki a körében imádra szorul",
+"Button above 🙏": "Gomb a 🙏 felett",
+"One more round button just above 🙏, for what you use most.": "Még egy kerek gomb közvetlenül a 🙏 felett, ahhoz, amit a legtöbbet használ."
 }

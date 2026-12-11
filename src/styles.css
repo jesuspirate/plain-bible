@@ -444,24 +444,12 @@ main.with-bar { padding-bottom: 120px; }
 @keyframes hold-in { from { opacity: 0; transform: translateY(6px) scale(.96); } }
 @media (prefers-reduced-motion: reduce) { .hold-pick { animation: none; } }
 .sb-bar { display: flex; align-items: center; gap: 10px; }
-/* Pray for me, right on top of 🙏 after two days without prayer: solid,
-   bold, big enough that nobody sinking quietly can miss it. Its end lines
-   up with 🙏's, and the bar below stays as it was. */
-.sb-carry-row { display: flex; justify-content: flex-end; margin-bottom: 12px; pointer-events: none; }
-.sb-carry {
-  all: unset; pointer-events: auto; cursor: pointer; box-sizing: border-box; display: flex; align-items: center; gap: 10px;
-  min-height: 56px; padding: 0 22px 0 18px; border-radius: 28px; max-width: 100%;
-  background: var(--accent); color: var(--accent-ink, #fff); font: 700 19px/1.2 var(--sans);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent), 0 10px 26px rgba(0,0,0,.24);
-  -webkit-tap-highlight-color: transparent; animation: sb-carry-in .5s cubic-bezier(.2, .8, .2, 1) both;
-}
-.sb-carry svg { flex: none; }
-/* Seen once: the round mark alone, the size of 🙏, centred over it. */
-.sb-carry.small { width: 58px; min-height: 58px; padding: 0; justify-content: center; border-radius: 50%; animation: sb-carry-in .35s cubic-bezier(.2, .8, .2, 1) both; }
-.sb-carry:active { transform: scale(.96); }
-.sb-carry:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 3px; }
-@keyframes sb-carry-in { from { opacity: 0; transform: translateY(10px); } }
-@media (prefers-reduced-motion: reduce) { .sb-carry { animation: none; } }
+/* The button above 🙏 picked in Extras (Saved, Study mode, Read along):
+   Circles' own look (it carries .sb-circles), centred over 🙏; the bar
+   below unchanged. */
+.sb-extra-row { display: flex; justify-content: flex-end; margin-bottom: 12px; padding-inline-end: 3px; pointer-events: none; }
+:root[dir='rtl'] .sb-extra-row { direction: ltr; }
+.sb-extra { pointer-events: auto; } /* drawn as Circles: .sb-circles */
 .sb-bar .sb-field { flex: 1; min-width: 0; }
 /* Right-to-left languages keep Circles and 🙏 at the right, as in the others (Jet, 2026-11-17); their words still read right to left. */
 :root[dir='rtl'] .sb-bar { direction: ltr; }
@@ -1559,12 +1547,12 @@ body.selecting .spread-turn { display: none; }
    frosted glass redraw on every frame and stutter on iPhones), the same
    speed both ways, eased like iOS sheets. Each piece is kept on its own
    layer while bars can slide, so the first move doesn't hitch either. */
-header.top, .sb-field, .listen, .sb-circles, .sb-pray, .sb-carry { transition: translate .42s cubic-bezier(.32, .72, 0, 1); }
+header.top, .sb-field, .listen, .sb-circles, .sb-pray { transition: translate .42s cubic-bezier(.32, .72, 0, 1); }
 :root.away-always :is(header.top, .sb-field, .listen, .sb-circles, .sb-pray) { will-change: translate; }
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) {
   :root.away-top header.top { translate: 0 calc(-100% - 8px); pointer-events: none; }
   :root.away-search .sb:not(.sb-open) :is(.sb-field, .listen),
-  :root.away-pray .sb:not(.sb-open) :is(.sb-circles, .sb-pray, .sb-carry) {
+  :root.away-pray .sb:not(.sb-open) :is(.sb-circles, .sb-pray) {
     translate: 0 calc(100% + 110px + env(safe-area-inset-bottom)); pointer-events: none;
   }
 }
@@ -1572,7 +1560,7 @@ header.top, .sb-field, .listen, .sb-circles, .sb-pray, .sb-carry { transition: t
    the phone is held. */
 :root.away-always.away-top header.top { translate: 0 calc(-100% - 8px); pointer-events: none; }
 :root.away-always.away-search .sb:not(.sb-open) :is(.sb-field, .listen),
-:root.away-always.away-pray .sb:not(.sb-open) :is(.sb-circles, .sb-pray, .sb-carry) {
+:root.away-always.away-pray .sb:not(.sb-open) :is(.sb-circles, .sb-pray) {
   translate: 0 calc(100% + 110px + env(safe-area-inset-bottom)); pointer-events: none;
 }
 

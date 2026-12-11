@@ -1484,5 +1484,7 @@
 "Sent to {name}": "Yatumirwa {name}",
 "Send my prayer to {name}": "Tumira {name} munamato wangu",
 "Someone in {circle} needs your prayer": "Mumwe ari mu{circle} anoda munamato wako",
-"Someone in your circle needs your prayer": "Mumwe ari muboka renyu anoda munamato wako"
+"Someone in your circle needs your prayer": "Mumwe ari muboka renyu anoda munamato wako",
+"Button above 🙏": "Bhatani pamusoro pe 🙏",
+"One more round button just above 🙏, for what you use most.": "Imwe bhatani yakatenderera pamusoro pe 🙏, yezvaunonyanya kushandisa."
 }

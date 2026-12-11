@@ -1604,5 +1604,7 @@
 "Sent to {name}": "Wysłano do: {name}",
 "Send my prayer to {name}": "Wyślij moją modlitwę do: {name}",
 "Someone in {circle} needs your prayer": "Ktoś w {circle} potrzebuje twojej modlitwy",
-"Someone in your circle needs your prayer": "Ktoś w twoim kręgu potrzebuje twojej modlitwy"
+"Someone in your circle needs your prayer": "Ktoś w twoim kręgu potrzebuje twojej modlitwy",
+"Button above 🙏": "Przycisk nad 🙏",
+"One more round button just above 🙏, for what you use most.": "Jeszcze jeden okrągły przycisk tuż nad 🙏, do tego, czego używasz najczęściej."
 }

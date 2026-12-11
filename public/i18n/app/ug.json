@@ -1484,5 +1484,7 @@
 "Sent to {name}": "{name} غا ئەۋەتىلدى",
 "Send my prayer to {name}": "دۇئايىمنى {name} غا ئەۋەت",
 "Someone in {circle} needs your prayer": "{circle} دىكى بىرەيلەن سىزنىڭ دۇئايىڭىزغا موھتاج",
-"Someone in your circle needs your prayer": "چەمبىرىڭىزدىكى بىرەيلەن سىزنىڭ دۇئايىڭىزغا موھتاج"
+"Someone in your circle needs your prayer": "چەمبىرىڭىزدىكى بىرەيلەن سىزنىڭ دۇئايىڭىزغا موھتاج",
+"Button above 🙏": "🙏 ئۈستىدىكى كۇنۇپكا",
+"One more round button just above 🙏, for what you use most.": "🙏 نىڭ دەل ئۈستىدە يەنە بىر يۇمىلاق كۇنۇپكا، ئەڭ كۆپ ئىشلىتىدىغىنىڭىز ئۈچۈن."
 }

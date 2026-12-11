@@ -2165,7 +2165,6 @@ ${reportActs(r)}</div>`).join('')}` : ''
   const GRACE: [string, string, string, string][] = [
     ['wb', 'Saw Welcome back', 'time', 'times'],
     ['wa', 'Prayed on Welcome back', 'prayer', 'prayers'],
-    ['fs', 'Saw Pray for me over 🙏', 'stretch', 'stretches'],
     ['fo', 'Opened Pray for me', 'time', 'times'],
     ['fh', 'Sent Pray for me', 'request', 'requests'],
     ['ga', 'Prayed again within 3 days of asking', 'time', 'times'],

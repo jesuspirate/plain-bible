@@ -1484,5 +1484,7 @@
 "Sent to {name}": "Kuthunyelwe ku-{name}",
 "Send my prayer to {name}": "Thumela umkhuleko wami ku-{name}",
 "Someone in {circle} needs your prayer": "Omunye ku-{circle} udinga umkhuleko wakho",
-"Someone in your circle needs your prayer": "Omunye eqenjini lenu udinga umkhuleko wakho"
+"Someone in your circle needs your prayer": "Omunye eqenjini lenu udinga umkhuleko wakho",
+"Button above 🙏": "Inkinobho ngaphezu kuka 🙏",
+"One more round button just above 🙏, for what you use most.": "Enye inkinobho eyindingilizi ngaphezu kuka 🙏, yalokho okusebenzisa kakhulu."
 }

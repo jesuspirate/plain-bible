@@ -554,6 +554,12 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
         <span class="muted small">{t('How 🙏 and Circles look at the bottom of the screen, in Light and Sepia.')}</span>
       </div>
     </div>
+    <div class="field"><span>{t('Button above 🙏')}</span>
+      <div class="col">
+        {sel('extraButton', [['none', t('None')], ['saved', t('Saved')], ['study', t('Study mode')], ['along', t('Read along')]])}
+        <span class="muted small">{t('One more round button just above 🙏, for what you use most.')}</span>
+      </div>
+    </div>
     <div class="field"><label class="check"><input type="checkbox" checked={settings.alongPill} onChange={e => update({ alongPill: (e.target as HTMLInputElement).checked })} />
       <span class="check-text"><span class="check-name">{t('Read along')}</span><span class="muted small">{t('Show the Read along icon in the search bar')}</span></span></label></div>
     <div class="field">{check('noteReminders', t('Notes'), t('Under each chapter title, show how many notes you have on it, including notes elsewhere that mention it (like “see John 3:16”) or share a #tag with one here.'))}</div>

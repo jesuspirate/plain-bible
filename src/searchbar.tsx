@@ -5,7 +5,6 @@
 // you are reading. It is the whole search: no query language to learn, just
 // words as you remember them. It stays pinned while you read, showing where
 // you are.
-import { tally } from './lib/tally'
 import type { ComponentChildren } from 'preact'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { BOOKS, bookAbbr, bookName } from './lib/books'
@@ -14,11 +13,10 @@ import { clearRecent, loadRecent, rememberSearch } from './lib/recentSearch'
 import { plain } from './lib/text'
 import { call } from './searchClient'
 import type { PageResponse, PageVerse, SearchResponse } from './search.worker'
-import { go, inCircles, openCircles, openPrayer, readHere, readPath, SEARCH_EVENT, TONES, trips, useApp } from './state'
+import { go, inCircles, openCircles, openPrayer, openSettings, openStudy, readHere, readPath, SEARCH_EVENT, TONES, trips, useApp } from './state'
 import { circlesWithNews, useCircleNews } from './lib/circleNews'
 import { SYNC_URL } from './lib/sync'
-import { AskIcon, CircleIcon, CloseIcon, HistoryIcon, ReadIcon } from './icons'
-import { carryDue, DAYS_EVENT, lastPrayDay, loadDays } from './lib/streaks'
+import { BookmarkIcon, CircleIcon, CloseIcon, HistoryIcon, ReadIcon, StudyIcon } from './icons'
 import { VerseText, VersionPicker } from './ui'
 import type { Translation } from './lib/data'
 import { useHoldPick } from './hold'
@@ -81,49 +79,19 @@ function CirclesButton() {
   )
 }
 
-/** Pray for me, right on top of 🙏, loud, only after two days without
- *  prayer (never for someone new): a hand to get back in the saddle. One
- *  tap opens the Pray for me card in Circles. It goes the moment they pray
- *  again, and rests two days after they send it. Once they've seen it (a
- *  few seconds on screen, then reading on), it shrinks to its round icon,
- *  still loud, still there, for the rest of that stretch; the next stretch
- *  brings the words back. The bottom row stays as it is. */
-const CARRY_SEEN = 'plain-bible:carry-seen'
-function PrayForMe() {
-  const [due, setDue] = useState(() => inCircles() && carryDue())
-  const stretch = () => lastPrayDay(loadDays())
-  const [small, setSmall] = useState(() => { try { return localStorage.getItem(CARRY_SEEN) === stretch() } catch { return false } })
-  useEffect(() => {
-    const weigh = () => setDue(inCircles() && carryDue())
-    const seen = () => { if (document.visibilityState === 'visible') weigh() }
-    addEventListener(DAYS_EVENT, weigh); addEventListener('storage', weigh); document.addEventListener('visibilitychange', seen)
-    return () => { removeEventListener(DAYS_EVENT, weigh); removeEventListener('storage', weigh); document.removeEventListener('visibilitychange', seen) }
-  }, [])
-  // Seen: on screen three seconds, then the page scrolled on a little.
-  useEffect(() => {
-    if (!due || small) return
-    let ready = false, from = 0
-    const timer = setTimeout(() => { ready = true; from = scrollY }, 3000)
-    const onScroll = () => {
-      if (!ready || Math.abs(scrollY - from) < 120) return
-      try { localStorage.setItem(CARRY_SEEN, stretch()) } catch { /* private mode */ }
-      setSmall(true)
-    }
-    addEventListener('scroll', onScroll, { passive: true })
-    return () => { clearTimeout(timer); removeEventListener('scroll', onScroll) }
-  }, [due, small])
-  // Shown: counted once a stretch (lib/tally.ts).
-  useEffect(() => {
-    if (!due) return
-    try { const s = stretch(); if (localStorage.getItem('plain-bible:carry-shown') !== s) { localStorage.setItem('plain-bible:carry-shown', s); tally('fs') } } catch { /* private mode */ }
-  }, [due])
-  if (!due) return null
-  const open = () => import('./circles').then(m => { m.carryOnOpen(); openCircles() }).catch(() => {})
+/** One more round button just above 🙏, for what this person uses most
+ *  (Settings → Font and layout → Extras): Saved, Study mode or Read along.
+ *  None by default, so the bar stays as it always was. */
+function ExtraButton() {
+  const { settings } = useApp()
+  const which = settings.extraButton
+  if (!which || which === 'none') return null
+  const [label, icon, act] = which === 'saved' ? [t('Saved'), <BookmarkIcon size={26} filled={false} />, () => openSettings('saved')]
+    : which === 'study' ? [t('Study mode'), <StudyIcon size={26} />, () => openStudy()]
+    : [t('Read along'), <ReadIcon size={26} />, readHere]
   return (
-    <div class="sb-carry-row">
-      <button type="button" class={'sb-carry' + (small ? ' small' : '')} onClick={open} aria-label={t('Pray for me')} title={t('Pray for me')}>
-        <AskIcon size={small ? 28 : 24} />{!small && <span>{t('Pray for me')}</span>}
-      </button>
+    <div class="sb-extra-row">
+      <button type="button" class={'sb-circles sb-extra' + discClass(settings.discs)} onClick={act} aria-label={label} title={label}>{icon}</button>
     </div>
   )
 }
@@ -812,7 +780,7 @@ export function SearchBar({ here, mini, above }: {
       {open && <div class="sb-scrim" onClick={close} onWheel={e => e.stopPropagation()} />}
       <div ref={sb} class={'sb' + (open ? ' sb-open' : mini && !following ? ' sb-mini' : '') + ((aloud || following) && !open ? ' sb-reading' : '')}>
         {!open && above}
-        {!open && SYNC_URL && <PrayForMe />}
+        {!open && <ExtraButton />}
         {open && (
           // The sheet is the glass, with its rim drawn all the way round; only
           // the list inside it scrolls, so nothing slides under the rim or

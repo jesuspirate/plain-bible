@@ -1484,5 +1484,7 @@
 "Sent to {name}": "{name}-কে পাঠানো হয়েছে",
 "Send my prayer to {name}": "আমার প্রার্থনা {name}-কে পাঠান",
 "Someone in {circle} needs your prayer": "{circle}-এ কারও আপনার প্রার্থনা দরকার",
-"Someone in your circle needs your prayer": "আপনার সার্কেলে কারও আপনার প্রার্থনা দরকার"
+"Someone in your circle needs your prayer": "আপনার সার্কেলে কারও আপনার প্রার্থনা দরকার",
+"Button above 🙏": "🙏-এর উপরের বোতাম",
+"One more round button just above 🙏, for what you use most.": "🙏-এর ঠিক উপরে আরেকটি গোল বোতাম, আপনি যা সবচেয়ে বেশি ব্যবহার করেন তার জন্য।"
 }

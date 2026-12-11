@@ -1484,5 +1484,7 @@
 "Sent to {name}": "已傳送給 {name}",
 "Send my prayer to {name}": "把我的禱告傳給 {name}",
 "Someone in {circle} needs your prayer": "{circle} 中有人需要你的禱告",
-"Someone in your circle needs your prayer": "你的小組中有人需要你的禱告"
+"Someone in your circle needs your prayer": "你的小組中有人需要你的禱告",
+"Button above 🙏": "🙏 上方的按鈕",
+"One more round button just above 🙏, for what you use most.": "在 🙏 正上方再加一個圓形按鈕，放你最常用的功能。"
 }

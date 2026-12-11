@@ -1484,5 +1484,7 @@
 "Sent to {name}": "{name}さんに送りました",
 "Send my prayer to {name}": "私の祈りを{name}さんに送る",
 "Someone in {circle} needs your prayer": "{circle}の誰かがあなたの祈りを必要としています",
-"Someone in your circle needs your prayer": "サークルの誰かがあなたの祈りを必要としています"
+"Someone in your circle needs your prayer": "サークルの誰かがあなたの祈りを必要としています",
+"Button above 🙏": "🙏 の上のボタン",
+"One more round button just above 🙏, for what you use most.": "🙏 のすぐ上にもう一つ丸いボタン。いちばんよく使うものに。"
 }

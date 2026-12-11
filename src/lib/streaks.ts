@@ -81,28 +81,10 @@ export function run(days: Days, what: number, today = dayOf()) {
 }
 export const streak = (days: Days, what: number, today = dayOf()) => run(days, what, today).count
 
-/** A stretch without prayer: none today, yesterday or the day before, but
- *  some prayer before that (someone who prayed and fell behind, never a
- *  newcomer). That's when "Pray for me" floats over 🙏, a hand to hold
- *  until they pray again, the same two days as the phone's gentle reminder. */
-export function fallenBehind(days: Days, today = dayOf()) {
-  const edge = dayBefore(today, 2)
-  for (let n = 0; n <= 2; n++) if ((days[dayBefore(today, n)] ?? 0) & PRAY) return false
-  return Object.keys(days).some(d => d < edge && (days[d] & PRAY))
-}
 
-/** When "Pray for me" was last sent from this device: the button over 🙏
- *  rests two days after, so it asks once and doesn't nag. */
+/** When "Pray for me" was last sent from this device (prayed again soon
+ *  after is counted, see prayer.tsx). */
 export const CARRY_SENT = 'plain-bible:carry-sent'
-/** The last day prayed: names one stretch without prayer, so "Pray for me"
- *  can shrink to its icon once seen, and come back whole after the next. */
-export const lastPrayDay = (days: Days) => Object.keys(days).filter(d => days[d] & PRAY).sort().pop() ?? ''
-export function carryDue(days = loadDays(), now = Date.now()) {
-  if (!fallenBehind(days, dayOf(now))) return false
-  let sent = 0
-  try { sent = Number(localStorage.getItem(CARRY_SENT)) || 0 } catch { /* private mode */ }
-  return !(now - sent < 2 * 864e5)
-}
 
 /** Coming back to prayer after a day or more without it: nothing prayed
  *  today or yesterday, but something before. Only ever used to say

@@ -1604,5 +1604,7 @@
 "Sent to {name}": "Надіслано: {name}",
 "Send my prayer to {name}": "Надіслати мою молитву: {name}",
 "Someone in {circle} needs your prayer": "Хтось у «{circle}» потребує вашої молитви",
-"Someone in your circle needs your prayer": "Хтось у вашому колі потребує вашої молитви"
+"Someone in your circle needs your prayer": "Хтось у вашому колі потребує вашої молитви",
+"Button above 🙏": "Кнопка над 🙏",
+"One more round button just above 🙏, for what you use most.": "Ще одна кругла кнопка просто над 🙏 — для того, чим ви користуєтеся найчастіше."
 }
