@@ -329,13 +329,18 @@ export function SearchBar({ here, mini, above }: {
       () => { if (lensOf.current === v) lensOf.current = '' })
   }, [open, version, !here])
   useEffect(() => { if (!open) { setBrowse(undefined); setTab(undefined) } else showBook.current = true }, [open])
-  const browseBook = browse ?? here?.book ?? 'Gen'
+  // No book is opened by itself: you know where you are, and search opens
+  // to go somewhere else, so your recent searches come first. Your book is
+  // only marked lightly in the grid (its testament's tab is the one shown);
+  // tap it to open its chapters.
+  const browseBook = browse ?? ''
+  const homeBook = browse || here?.book || 'Gen'
   // Old Testament, New Testament, and the Deuterocanon (with the Ethiopian
   // books) when this Bible has them. Empty groups get no tab.
   const groups = ([[t('Old Testament'), 0, 39], [t('New Testament'), 39, 66], [t('Deuterocanon'), 66, Infinity]] as const)
     .map(([label, from, to]) => ({ label, list: BOOKS.filter((b, i) => i >= from && i < to && lens[b.id]) }))
     .filter(g => g.list.length > 0)
-  const homeTab = Math.max(0, groups.findIndex(g => g.list.some(b => b.id === browseBook)))
+  const homeTab = Math.max(0, groups.findIndex(g => g.list.some(b => b.id === homeBook)))
   const shownTab = tab !== undefined && tab < groups.length ? tab : homeTab
 
   // "/" or Cmd/Ctrl+K focuses the bar.
@@ -869,7 +874,7 @@ export function SearchBar({ here, mini, above }: {
                     <div class="sb-bookgrid" role={groups.length > 1 ? 'tabpanel' : undefined} aria-label={groups[shownTab].label}>
                       {groups[shownTab].list.map(b => (
                         <>
-                          <button class={'sb-book' + (b.id === browseBook ? ' on' : '')} title={bookName(b.id)} aria-expanded={lens[b.id] > 1 ? b.id === browseBook : undefined}
+                          <button class={'sb-book' + (b.id === browseBook ? ' on' : b.id === here?.book ? ' here' : '')} title={bookName(b.id)} aria-expanded={lens[b.id] > 1 ? b.id === browseBook : undefined}
                             onClick={() => lens[b.id] === 1 ? finish(readPath(version, b.id, 1)) : pickBook(b.id)}>{bookAbbr(b.id)}</button>
                           {b.id === browseBook && lens[b.id] > 1 && (
                             <div class="sb-chs" role="group" aria-label={bookName(b.id)}>
