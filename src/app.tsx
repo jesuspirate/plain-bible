@@ -516,7 +516,7 @@ export function App() {
     root.classList.toggle('fade-bars', fading)
     if (!fading) { root.classList.remove('scrolling'); return }
     let t = 0
-    const moved = () => { root.classList.add('scrolling'); clearTimeout(t); t = window.setTimeout(() => root.classList.remove('scrolling'), 700) }
+    const moved = () => { root.classList.add('scrolling'); clearTimeout(t); t = window.setTimeout(() => root.classList.remove('scrolling'), 160) }
     addEventListener('scroll', moved, { passive: true })
     return () => { removeEventListener('scroll', moved); clearTimeout(t); root.classList.remove('scrolling', 'fade-bars') }
   }, [fading])

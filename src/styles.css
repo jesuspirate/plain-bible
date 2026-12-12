@@ -448,8 +448,8 @@ main.with-bar { padding-bottom: 120px; }
    Circles' own look (it carries .sb-circles), centred over 🙏; the bar
    below unchanged. */
 /* Fade the bars while scrolling (Extras): see-through while the page moves. */
-:root.fade-bars :is(.sb:not(.sb-open), header.top) { transition: opacity .25s ease, transform .35s cubic-bezier(.2, .8, .2, 1); }
-:root.fade-bars.scrolling :is(.sb:not(.sb-open), header.top) { opacity: .22; }
+:root.fade-bars :is(.sb:not(.sb-open), header.top) { transition: opacity .12s ease-out, transform .35s cubic-bezier(.2, .8, .2, 1); }
+:root.fade-bars.scrolling :is(.sb:not(.sb-open), header.top) { opacity: .22; transition: opacity .2s ease, transform .35s cubic-bezier(.2, .8, .2, 1); }
 .sb-extra-row { display: flex; justify-content: flex-end; margin-bottom: 12px; padding-inline-end: 3px; pointer-events: none; }
 :root[dir='rtl'] .sb-extra-row { direction: ltr; }
 .sb-extra { pointer-events: auto; } /* drawn as Circles: .sb-circles */
