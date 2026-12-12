@@ -1484,5 +1484,9 @@
 "Sent to {name}": "Naipatulod ken {name}",
 "Send my prayer to {name}": "Ipatulod ti kararagko ken {name}",
 "Someone in {circle} needs your prayer": "Adda maysa iti {circle} a mangkasapul iti kararagmo",
-"Someone in your circle needs your prayer": "Adda maysa iti bunggoy-mo a mangkasapul iti kararagmo"
+"Someone in your circle needs your prayer": "Adda maysa iti bunggoy-mo a mangkasapul iti kararagmo",
+"Button above 🙏": "Buton iti ngato ti 🙏",
+"One more round button just above 🙏, for what you use most.": "Maysa pay a nagbukel a buton iti ngato ti 🙏, para iti kanayon nga usarem.",
+"Fade the bars while scrolling": "Palusiawen dagiti bar bayat ti panag-scroll",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Agbalin a nalawag ti search bar ken dagiti buton bayat ti panaggaraw ti panid, tapno makita dagiti sao. Agsublida no agsardengka."
 }

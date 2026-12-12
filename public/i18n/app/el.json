@@ -1487,5 +1487,9 @@
 "Sent to {name}": "Στάλθηκε σε: {name}",
 "Send my prayer to {name}": "Στείλε την προσευχή μου σε: {name}",
 "Someone in {circle} needs your prayer": "Κάποιος στον κύκλο {circle} χρειάζεται την προσευχή σου",
-"Someone in your circle needs your prayer": "Κάποιος στον κύκλο σας χρειάζεται την προσευχή σου"
+"Someone in your circle needs your prayer": "Κάποιος στον κύκλο σας χρειάζεται την προσευχή σου",
+"Button above 🙏": "Κουμπί πάνω από το 🙏",
+"One more round button just above 🙏, for what you use most.": "Ένα ακόμη στρογγυλό κουμπί ακριβώς πάνω από το 🙏, για ό,τι χρησιμοποιείς περισσότερο.",
+"Fade the bars while scrolling": "Ξεθώριασμα μπαρών κατά την κύλιση",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Η γραμμή αναζήτησης και τα κουμπιά γίνονται διάφανα όσο κινείται η σελίδα, για να φαίνονται τα λόγια. Επιστρέφουν όταν σταματάς."
 }

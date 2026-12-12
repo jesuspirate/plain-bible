@@ -1645,5 +1645,9 @@
 "Sent to {name}": "أُرسلت إلى {name}",
 "Send my prayer to {name}": "أرسل صلاتي إلى {name}",
 "Someone in {circle} needs your prayer": "شخص في {circle} يحتاج إلى صلاتك",
-"Someone in your circle needs your prayer": "شخص في دائرتك يحتاج إلى صلاتك"
+"Someone in your circle needs your prayer": "شخص في دائرتك يحتاج إلى صلاتك",
+"Button above 🙏": "زر فوق 🙏",
+"One more round button just above 🙏, for what you use most.": "زر دائري إضافي فوق 🙏 مباشرة، لما تستخدمه أكثر.",
+"Fade the bars while scrolling": "تلاشي الأشرطة أثناء التمرير",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "يصبح شريط البحث والأزرار شفافة أثناء تحرك الصفحة لتظهر الكلمات من خلالها. وتعود عندما تتوقف."
 }

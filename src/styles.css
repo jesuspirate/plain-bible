@@ -444,24 +444,25 @@ main.with-bar { padding-bottom: 120px; }
 @keyframes hold-in { from { opacity: 0; transform: translateY(6px) scale(.96); } }
 @media (prefers-reduced-motion: reduce) { .hold-pick { animation: none; } }
 .sb-bar { display: flex; align-items: center; gap: 10px; }
-/* Pray for me, right on top of 🙏 after two days without prayer: solid,
-   bold, big enough that nobody sinking quietly can miss it. Its end lines
-   up with 🙏's, and the bar below stays as it was. */
-.sb-carry-row { display: flex; justify-content: flex-end; margin-bottom: 12px; pointer-events: none; }
-.sb-carry {
-  all: unset; pointer-events: auto; cursor: pointer; box-sizing: border-box; display: flex; align-items: center; gap: 10px;
-  min-height: 56px; padding: 0 22px 0 18px; border-radius: 28px; max-width: 100%;
-  background: var(--accent); color: var(--accent-ink, #fff); font: 700 19px/1.2 var(--sans);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent), 0 10px 26px rgba(0,0,0,.24);
-  -webkit-tap-highlight-color: transparent; animation: sb-carry-in .5s cubic-bezier(.2, .8, .2, 1) both;
+/* The button above 🙏 picked in Extras (Saved, Study mode, Read along):
+   Circles' own look (it carries .sb-circles), centred over 🙏; the bar
+   below unchanged. */
+/* Fade the bars while scrolling (Extras): see-through while the page moves.
+   Jet saw the glass come back in two steps (the outline first, then the tint
+   and blur snapping in). So nothing here uses opacity on the glass: one
+   number, --fk (1 = as usual, .22 = faded), runs every part of it at once,
+   the tint, the blur, the shadow, the rim and the words, so they all move
+   together as one. At 1 each piece looks exactly as it always does. */
+@property --fk { syntax: '<number>'; inherits: true; initial-value: 1; }
+:root.fade-bars :is(.sb:not(.sb-open) :is(.sb-field, .listen, .sb-pray, .sb-circles), header.top) { --fk: 1; transition: --fk .12s ease-out, opacity .12s ease-out, transform .35s cubic-bezier(.2, .8, .2, 1), translate .42s cubic-bezier(.32, .72, 0, 1); }
+:root.fade-bars.scrolling :is(.sb:not(.sb-open) :is(.sb-field, .listen, .sb-pray, .sb-circles), header.top) { --fk: .22; transition: --fk .2s ease, opacity .2s ease, transform .35s cubic-bezier(.2, .8, .2, 1), translate .42s cubic-bezier(.32, .72, 0, 1); }
+:root.fade-bars.scrolling header.top { opacity: .22; }
+@supports not ((background: color-mix(in srgb, red 50%, transparent)) and ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)))) {
+  :root.fade-bars.scrolling .sb:not(.sb-open) :is(.sb-field, .listen, .sb-pray, .sb-circles) { opacity: .22; }
 }
-.sb-carry svg { flex: none; }
-/* Seen once: the round mark alone, the size of 🙏, centred over it. */
-.sb-carry.small { width: 58px; min-height: 58px; padding: 0; justify-content: center; border-radius: 50%; animation: sb-carry-in .35s cubic-bezier(.2, .8, .2, 1) both; }
-.sb-carry:active { transform: scale(.96); }
-.sb-carry:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 3px; }
-@keyframes sb-carry-in { from { opacity: 0; transform: translateY(10px); } }
-@media (prefers-reduced-motion: reduce) { .sb-carry { animation: none; } }
+.sb-extra-row { display: flex; justify-content: flex-end; margin-bottom: 12px; padding-inline-end: 3px; pointer-events: none; }
+:root[dir='rtl'] .sb-extra-row { direction: ltr; }
+.sb-extra { pointer-events: auto; } /* drawn as Circles: .sb-circles */
 .sb-bar .sb-field { flex: 1; min-width: 0; }
 /* Right-to-left languages keep Circles and 🙏 at the right, as in the others (Jet, 2026-11-17); their words still read right to left. */
 :root[dir='rtl'] .sb-bar { direction: ltr; }
@@ -965,6 +966,25 @@ html.sb-floor .sb.sb-open { padding-bottom: max(10px, env(safe-area-inset-bottom
     -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
     box-shadow: 0 0 14px 3px rgba(245, 190, 95, .5);
   }
+}
+/* The faded glass (see --fk above): the same look, every part scaled by one number. */
+@supports (background: color-mix(in srgb, red 50%, transparent)) and ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  :root.fade-bars .sb:not(.sb-open) :is(.sb-field, .listen, .sb-circles:not(.disc), .sb-circles:not(.disc):hover) {
+    background: color-mix(in srgb, var(--glass-tint) calc(var(--fk) * 100%), transparent);
+    -webkit-backdrop-filter: blur(calc(14px * var(--fk))) saturate(calc(1 + .6 * var(--fk))); backdrop-filter: blur(calc(14px * var(--fk))) saturate(calc(1 + .6 * var(--fk)));
+  }
+  :root.fade-bars .sb:not(.sb-open) :is(.sb-field, .listen) { box-shadow: 0 10px 30px rgba(0,0,0,calc(.14 * var(--fk))); }
+  :root.fade-bars .sb.sb-mini .sb-field { box-shadow: 0 4px 14px rgba(0,0,0,calc(.14 * var(--fk))); }
+  :root.fade-bars .sb:not(.sb-open) .sb-pray:not(.disc) {
+    background: radial-gradient(circle at 50% 40%, rgba(255,253,246,calc(.84 * var(--fk))) 0%, rgba(255,241,204,calc(.8 * var(--fk))) 55%, rgba(255,217,138,calc(.88 * var(--fk))) 100%);
+    -webkit-backdrop-filter: blur(calc(16px * var(--fk))) saturate(calc(1 + .8 * var(--fk))); backdrop-filter: blur(calc(16px * var(--fk))) saturate(calc(1 + .8 * var(--fk)));
+    box-shadow: 0 0 14px 3px rgba(245, 190, 95, calc(.5 * var(--fk)));
+  }
+  :root.fade-bars .sb:not(.sb-open) :is(.sb-field, .listen, .sb-pray:not(.disc), .sb-circles:not(.disc))::after,
+  /* No weight of its own, so a hidden input or a pressed button keeps its own. */
+  :where(:root.fade-bars .sb:not(.sb-open) :is(.sb-field, .listen, .sb-pray:not(.disc), .sb-circles:not(.disc))) > * { opacity: var(--fk); }
+  /* The solid Brown and Honey discs have no frost to lose: they fade whole. */
+  :root.fade-bars .sb:not(.sb-open) :is(.sb-pray, .sb-circles).disc { opacity: var(--fk); }
 }
 
 /* The pair at the end of the bar. By default 🙏 and Circles keep their
@@ -1559,12 +1579,12 @@ body.selecting .spread-turn { display: none; }
    frosted glass redraw on every frame and stutter on iPhones), the same
    speed both ways, eased like iOS sheets. Each piece is kept on its own
    layer while bars can slide, so the first move doesn't hitch either. */
-header.top, .sb-field, .listen, .sb-circles, .sb-pray, .sb-carry { transition: translate .42s cubic-bezier(.32, .72, 0, 1); }
+header.top, .sb-field, .listen, .sb-circles, .sb-pray { transition: translate .42s cubic-bezier(.32, .72, 0, 1); }
 :root.away-always :is(header.top, .sb-field, .listen, .sb-circles, .sb-pray) { will-change: translate; }
 @media (orientation: landscape) and (max-height: 500px) and (hover: none) {
   :root.away-top header.top { translate: 0 calc(-100% - 8px); pointer-events: none; }
   :root.away-search .sb:not(.sb-open) :is(.sb-field, .listen),
-  :root.away-pray .sb:not(.sb-open) :is(.sb-circles, .sb-pray, .sb-carry) {
+  :root.away-pray .sb:not(.sb-open) :is(.sb-circles, .sb-pray) {
     translate: 0 calc(100% + 110px + env(safe-area-inset-bottom)); pointer-events: none;
   }
 }
@@ -1572,7 +1592,7 @@ header.top, .sb-field, .listen, .sb-circles, .sb-pray, .sb-carry { transition: t
    the phone is held. */
 :root.away-always.away-top header.top { translate: 0 calc(-100% - 8px); pointer-events: none; }
 :root.away-always.away-search .sb:not(.sb-open) :is(.sb-field, .listen),
-:root.away-always.away-pray .sb:not(.sb-open) :is(.sb-circles, .sb-pray, .sb-carry) {
+:root.away-always.away-pray .sb:not(.sb-open) :is(.sb-circles, .sb-pray) {
   translate: 0 calc(100% + 110px + env(safe-area-inset-bottom)); pointer-events: none;
 }
 

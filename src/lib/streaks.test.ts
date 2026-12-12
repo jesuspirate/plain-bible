@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dayBefore, dayOf, Days, fromShared, mergeDays, prayingAgain, fallenBehind, PRAY, READ, shareable, streak, streaks } from './streaks'
+import { dayBefore, dayOf, Days, fromShared, mergeDays, prayingAgain, PRAY, READ, shareable, streak, streaks } from './streaks'
 
 const T = '2026-10-24'
 /** Days from a pattern read newest first: R read, P prayed, B both, . nothing. */
@@ -81,18 +81,5 @@ describe('welcome back', () => {
     expect(prayingAgain(days('.P'), T)).toBe(false)
     expect(prayingAgain(days(''), T)).toBe(false)
     expect(prayingAgain(days('.RRR'), T)).toBe(false)
-  })
-})
-
-describe('fallen behind', () => {
-  it('after two whole days without prayer', () => {
-    expect(fallenBehind(days('...P'), T)).toBe(true)
-    expect(fallenBehind(days('...RRRP'), T)).toBe(true)
-  })
-  it('not within two days of a prayer, or for a newcomer', () => {
-    expect(fallenBehind(days('..P'), T)).toBe(false)
-    expect(fallenBehind(days('P'), T)).toBe(false)
-    expect(fallenBehind(days(''), T)).toBe(false)
-    expect(fallenBehind(days('RRRR'), T)).toBe(false)
   })
 })

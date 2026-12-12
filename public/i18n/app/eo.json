@@ -1484,5 +1484,9 @@
 "Sent to {name}": "Sendita al {name}",
 "Send my prayer to {name}": "Sendi mian preĝon al {name}",
 "Someone in {circle} needs your prayer": "Iu en {circle} bezonas vian preĝon",
-"Someone in your circle needs your prayer": "Iu en via rondo bezonas vian preĝon"
+"Someone in your circle needs your prayer": "Iu en via rondo bezonas vian preĝon",
+"Button above 🙏": "Butono super 🙏",
+"One more round button just above 🙏, for what you use most.": "Plia ronda butono tuj super 🙏, por tio, kion vi plej uzas.",
+"Fade the bars while scrolling": "Paligi la stangojn dum rulumado",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "La serĉa stango kaj la butonoj travideblas dum la paĝo moviĝas, por ke la vortoj videblu. Ili revenas kiam vi haltas."
 }

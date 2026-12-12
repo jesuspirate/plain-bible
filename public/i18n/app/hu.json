@@ -1484,5 +1484,9 @@
 "Sent to {name}": "Elküldve neki: {name}",
 "Send my prayer to {name}": "Imám elküldése neki: {name}",
 "Someone in {circle} needs your prayer": "Valaki a(z) {circle} körben imádra szorul",
-"Someone in your circle needs your prayer": "Valaki a körében imádra szorul"
+"Someone in your circle needs your prayer": "Valaki a körében imádra szorul",
+"Button above 🙏": "Gomb a 🙏 felett",
+"One more round button just above 🙏, for what you use most.": "Még egy kerek gomb közvetlenül a 🙏 felett, ahhoz, amit a legtöbbet használ.",
+"Fade the bars while scrolling": "Sávok halványítása görgetés közben",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "A keresősáv és a gombok átlátszóvá válnak, amíg az oldal mozog, hogy látszódjon a szöveg. Megálláskor visszatérnek."
 }

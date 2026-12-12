@@ -506,6 +506,20 @@ export function App() {
   const always = recording || !!settings?.hideBars
   useLayoutEffect(() => { document.documentElement.classList.toggle('recording', recording) }, [recording])
   useLayoutEffect(() => { document.documentElement.classList.toggle('away-always', always) }, [always])
+  // "Fade the bars while scrolling" (Extras): the search bar, its buttons and
+  // the top bar go see-through while the page moves, so the words show
+  // through, and come back a moment after it stops. Only the opacity
+  // changes, at the start and the end, never on every frame.
+  const fading = page === 'read' && !!settings?.fadeBars
+  useEffect(() => {
+    const root = document.documentElement
+    root.classList.toggle('fade-bars', fading)
+    if (!fading) { root.classList.remove('scrolling'); return }
+    let t = 0
+    const moved = () => { root.classList.add('scrolling'); clearTimeout(t); t = window.setTimeout(() => root.classList.remove('scrolling'), 160) }
+    addEventListener('scroll', moved, { passive: true })
+    return () => { removeEventListener('scroll', moved); clearTimeout(t); root.classList.remove('scrolling', 'fade-bars') }
+  }, [fading])
   const sidewaysEdge = useSideways(page === 'read' && !!settings, AWAY, always)
 
   if (error) return (

@@ -1580,5 +1580,9 @@
 "Sent to {name}": "Poslano: {name}",
 "Send my prayer to {name}": "Pošalji svoju molitvu: {name}",
 "Someone in {circle} needs your prayer": "Netko u {circle} treba tvoju molitvu",
-"Someone in your circle needs your prayer": "Netko u vašem krugu treba tvoju molitvu"
+"Someone in your circle needs your prayer": "Netko u vašem krugu treba tvoju molitvu",
+"Button above 🙏": "Gumb iznad 🙏",
+"One more round button just above 🙏, for what you use most.": "Još jedan okrugli gumb odmah iznad 🙏, za ono što najviše koristite.",
+"Fade the bars while scrolling": "Prozirne trake pri pomicanju",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Traka za pretraživanje i gumbi postaju prozirni dok se stranica pomiče, da se vide riječi. Vraćaju se kad stanete."
 }

@@ -1488,5 +1488,9 @@
 "Sent to {name}": "נשלח אל {name}",
 "Send my prayer to {name}": "שלח את התפילה שלי אל {name}",
 "Someone in {circle} needs your prayer": "מישהו ב{circle} זקוק לתפילתך",
-"Someone in your circle needs your prayer": "מישהו במעגל שלך זקוק לתפילתך"
+"Someone in your circle needs your prayer": "מישהו במעגל שלך זקוק לתפילתך",
+"Button above 🙏": "כפתור מעל 🙏",
+"One more round button just above 🙏, for what you use most.": "עוד כפתור עגול ממש מעל 🙏, למה שאתה משתמש בו הכי הרבה.",
+"Fade the bars while scrolling": "הבהרת הסרגלים בזמן גלילה",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "סרגל החיפוש והכפתורים נעשים שקופים בזמן שהעמוד זז, כדי שהמילים ייראו. הם חוזרים כשעוצרים."
 }

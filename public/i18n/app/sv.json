@@ -1484,5 +1484,9 @@
 "Sent to {name}": "Skickat till {name}",
 "Send my prayer to {name}": "Skicka min bön till {name}",
 "Someone in {circle} needs your prayer": "Någon i {circle} behöver din bön",
-"Someone in your circle needs your prayer": "Någon i din krets behöver din bön"
+"Someone in your circle needs your prayer": "Någon i din krets behöver din bön",
+"Button above 🙏": "Knapp ovanför 🙏",
+"One more round button just above 🙏, for what you use most.": "Ännu en rund knapp precis ovanför 🙏, för det du använder mest.",
+"Fade the bars while scrolling": "Tona ned fälten vid rullning",
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Sökfältet och knapparna blir genomskinliga medan sidan rör sig, så att orden syns. De kommer tillbaka när du stannar."
 }
