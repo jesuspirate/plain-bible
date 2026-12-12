@@ -15,6 +15,9 @@ import { toggleVerse, verseLabel } from './lib/prayerVerses'
 import { LexiconSheet, Sheet, VerseText } from './ui'
 import { DefinePill, DefineSheet, dictLangFor, useSelectedWord } from './define'
 import { toStandard } from './lib/versification'
+import { LazyAskSheet, SparkIcon } from './askentry'
+import { useAskOn } from './lib/ask'
+import { plainBookName } from './lib/bookList'
 import { useRecording } from './lib/recordMode'
 import { BookmarkIcon, CircleIcon, CloseIcon, CompareIcon, CopyIcon, FacebookIcon, LinkIcon, NoteIcon, ReadIcon, ShareIcon, SpeakerIcon, StudyIcon, TurnIcon, WhatsAppIcon, XIcon } from './icons'
 import { canSharePicture, drawPicture, pictureName, sheetHasApps } from './lib/versePicture'
@@ -1512,7 +1515,7 @@ export function Reader({ route }: { route: Route }) {
         setDefining({ word: picked.word, lang: picked.lang ?? byId.get(version)?.lang })
         getSelection()?.removeAllRanges()
       }} />}
-      {defining && <DefineSheet word={defining.word} lang={dictLangFor(defining.lang)}
+      {defining && <DefineSheet word={defining.word} lang={dictLangFor(defining.lang)} where={`${plainBookName(book, 'en')} ${chapter}`}
         version={versions.find(v => byId.get(v)?.lang === defining.lang) ?? version} onClose={() => setDefining(undefined)} />}
       {lex && <LexiconSheet num={lex} onClose={() => setLex(undefined)} onSearch={n => { setLex(undefined); go(`search?q=${n}&v=${versions.filter(v => byId.get(v)?.strongs).join(',') || 'KJV'}`) }} />}
       {selected.length > 0 && <SelectionBar book={book} chapter={chapter} verses={selected} versions={versions} bibles={bibles} onClose={() => setSelected([])}
@@ -1608,7 +1611,7 @@ function useVerseActions(book: string, chapter: number, verses: number[], versio
     try { await copyText(s); setNote(t('Copied')) } catch { setNote(t('Copy failed')) }
   }
   const card = cardLink(SHARE_ORIGIN, version, std.book, std.chapter, Math.min(...std.verses), Math.max(...std.verses))
-  return { version, keys, ref, colors, current, allBookmarked, hasNote, apply, textOf, quote, link, card, copy, note, setNote }
+  return { version, keys, ref, std, colors, current, allBookmarked, hasNote, apply, textOf, quote, link, card, copy, note, setNote }
 }
 
 /** Tells the iPhone, iPad and Mac app which verses are picked, so its own
@@ -1626,6 +1629,9 @@ function SelectionBar({ book, chapter, verses, versions, bibles, onClose, onNote
   onStudy: (vs: number[]) => void
   onPray: (vs: number[]) => void
 }) {
+  // Ask, the maker's own AI helper (askentry.tsx): Explain, only when on for his account.
+  const askIsOn = useAskOn()
+  const [explain, setExplain] = useState(false)
   // Hold Note: straight into Study mode with these verses (a tap is the note).
   const noteHold = useRef<{ timer: number; x: number; y: number; done: boolean }>()
   const noteDown = (e: PointerEvent) => {
@@ -1657,7 +1663,7 @@ function SelectionBar({ book, chapter, verses, versions, bibles, onClose, onNote
   const [askUnmark, setAskUnmark] = useState(false)
   // Share: outside the app (the phone's share sheet), or with a circle.
   const [askShare, setAskShare] = useState(false)
-  const { version, ref, current, colors, allBookmarked, hasNote, apply, textOf, quote, link, card, copy, note, setNote } = useVerseActions(book, chapter, verses, versions, bibles)
+  const { version, ref, std, current, colors, allBookmarked, hasNote, apply, textOf, quote, link, card, copy, note, setNote } = useVerseActions(book, chapter, verses, versions, bibles)
   const spot = { version, lang: byId.get(version)?.lang ?? 'en', book, chapter, verse: Math.min(...verses) }
   // Opened on the verse being read: it is already being read, so no Listen.
   const aloud = readingAloud()
@@ -1945,6 +1951,7 @@ function SelectionBar({ book, chapter, verses, versions, bibles, onClose, onNote
                 : <><ReadIcon size={22} /><span>{t('Read along')}</span></>}</button>}
             <button onClick={() => copy(quote)}><CopyIcon size={22} /><span>{t('Copy')}</span></button>
             <button onClick={showCompare}><CompareIcon size={22} /><span>{t('Compare')}</span></button>
+            {askIsOn && <button onClick={() => setExplain(true)}><SparkIcon size={22} /><span>Explain</span></button>}
             {/* Share last: it closes the row like a button of its own. */}
             <button onClick={() => setAskShare(true)}><ShareIcon size={22} /><span>{t('Share')}</span></button>
           </div>
@@ -1956,6 +1963,8 @@ function SelectionBar({ book, chapter, verses, versions, bibles, onClose, onNote
         </>}
         {note && <p class="muted small selbar-note">{note}</p>}
       </div>
+      {explain && <LazyAskSheet title={ref} onClose={() => setExplain(false)} onOpen={p => { onClose(); go(p) }}
+        body={{ kind: 'explain', ref: `${plainBookName(std.book, 'en')} ${std.chapter}:${verseRanges(std.verses)}`, text: textOf(bibles[version]) }} />}
       {compare && (
         <Sheet title={ref} onClose={() => setCompare(undefined)}>
           <dl class="compare">

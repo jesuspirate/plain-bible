@@ -80,6 +80,11 @@ fi
 if [ -n "${STATS_EMAIL:-}" ]; then
   printf '%s' "$STATS_EMAIL" | npx wrangler secret put STATS_EMAIL >&2
 fi
+# Ask, the maker's own AI helper (worker/src/ask.ts): on once ANTHROPIC_API_KEY
+# is a repository secret. It answers only the account STATS_EMAIL signs in to.
+if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
+  printf '%s' "$ANTHROPIC_API_KEY" | npx wrangler secret put ANTHROPIC_API_KEY >&2
+fi
 # Where report notices from circles go (default hello@, which the mail
 # forwarder may hold back): on once REPORT_EMAIL is a repository secret.
 if [ -n "${REPORT_EMAIL:-}" ]; then

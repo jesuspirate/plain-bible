@@ -1,5 +1,6 @@
 // Settings → Account: optional sign-in, by email code or passkey, that keeps
 // highlights, bookmarks and settings the same on every device.
+import { checkAsk } from './lib/ask'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { holdUpdate } from './lib/update'
 import { Marks, saveMarks } from './lib/marks'
@@ -193,6 +194,8 @@ export function useSync(marks: Marks, setMarksState: (fn: (m: Marks) => Marks) =
   }, [])
 
   useEffect(() => { if (account) noteOwner(account.token) }, [account?.token])
+  // Ask, the maker's own AI helper: is it on for this account? (lib/ask.ts)
+  useEffect(() => { if (account) checkAsk(account.token) }, [account?.token])
 
   return {
     enabled: !!SYNC_URL, account, busy, error, run: () => { run() },

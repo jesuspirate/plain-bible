@@ -1923,3 +1923,19 @@ dialog.sheet[open]::backdrop { animation: sb-fade .22s ease-out; }
 /* Big enough to read and tap; "End of chapter" may take a row of its own. */
 .sleep-seg button { flex: 1 1 auto; min-height: 46px; padding: 8px 10px; font-size: 17px; }
 
+
+/* Ask, the maker's own AI helper (src/ask.tsx): shown only on his account. */
+.ask-wait { display: flex; align-items: center; gap: 10px; margin: 8px 0 16px; color: var(--muted); font-size: 18px; }
+.ask-wait svg { animation: ask-pulse 1.2s ease-in-out infinite; }
+@keyframes ask-pulse { 50% { opacity: .35; transform: scale(.85); } }
+@media (prefers-reduced-motion: reduce) { .ask-wait svg { animation: none; } }
+.ask-answer { margin: 4px 0 14px; font-size: 19px; line-height: 1.5; }
+.ask-verses { list-style: none; margin: 0; padding: 0; }
+.ask-verses li + li { margin-top: 8px; }
+.ask-verse { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 4px; width: 100%; min-height: 46px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--chip); color: var(--text); }
+.ask-verse strong { font-size: 17px; }
+.ask-words { font-family: var(--serif, inherit); font-size: 18px; line-height: 1.45; }
+.ask-why { color: var(--muted); font-size: 15px; }
+.ask-verse:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ask-note { margin: 16px 0 0; text-align: center; }
+.ask-big { gap: 10px; }

@@ -18,6 +18,7 @@ import { suggestionMail } from './suggest'
 import { CARD_ID, CARD_MAX, cardId, isCard } from './card'
 import { litCountries, MAP_DAYS, MAP_FLOOR, prayedIn } from './world'
 import { hasMarks } from './hasMarks'
+import { askModel, type AskBody } from './ask'
 
 export interface Env {
   DB: D1Database
@@ -54,6 +55,9 @@ export interface Env {
    *  account has R2 storage (scripts/deploy_sync.sh). Verse pictures for
    *  shared links' cards live there too, under cards/ (card.ts). */
   AUDIO?: R2Bucket
+  /** Ask (ask.ts), the maker's own AI helper: on when this and STATS_EMAIL
+   *  are set, and only for the account that signs in with STATS_EMAIL. */
+  ANTHROPIC_API_KEY?: string
 }
 
 const DAY = 86_400_000
@@ -2006,6 +2010,39 @@ const statsMisses = new Map<string, number[]>()
 /** The private numbers page, for the app's maker only. The word is typed in
  *  a password box and sent in the request body, never in the address, so it
  *  stays out of history, bookmarks and logs; a password manager can fill it. */
+/** The maker's account: the one STATS_EMAIL signs in to (any of the
+ *  addresses in it, typed as forgivingly as on the numbers page). */
+async function isMaker(env: Env, userId: string): Promise<boolean> {
+  if (!env.STATS_EMAIL || !env.EMAIL_SECRET) return false
+  const emails = env.STATS_EMAIL.toLowerCase().replace(/mailto:/g, '').split(/[\s,;<>"']+/).filter(e => e.includes('@'))
+  for (const e of emails) {
+    const row = await env.DB.prepare('SELECT 1 FROM emails WHERE hash = ? AND user_id = ?').bind(await emailHash(env, e), userId).first()
+    if (row) return true
+  }
+  return false
+}
+
+/** Ask (ask.ts). GET: is it on for this account? POST: one question, one
+ *  answer, nothing kept. Every other account only ever hears "off". */
+async function askRoute(req: Request, env: Env): Promise<Response> {
+  const userId = await session(req, env)
+  const on = !!env.ANTHROPIC_API_KEY && await isMaker(env, userId)
+  if (req.method === 'GET') return json({ on })
+  // Ask's words are English only (one reader), so they stay out of the
+  // translated service messages: never a string straight in HttpError here.
+  const english = (status: number, msg: string) => new HttpError(status, msg)
+  if (!on) throw english(403, 'Not available')
+  const body = await readJson<AskBody>(req)
+  try {
+    return json(await askModel(env.ANTHROPIC_API_KEY!, body))
+  } catch (e) {
+    const status = (e as { status?: number }).status
+    if (status === 400) throw new HttpError(400, (e as Error).message)
+    console.log('ask failed', status, String((e as Error).message).slice(0, 300))
+    throw english(502, status === 429 || status === 529 ? 'The AI is busy. Try again in a minute.' : status === 401 ? 'The AI key isn’t right. Check ANTHROPIC_API_KEY.' : 'The AI didn’t answer. Try again.')
+  }
+}
+
 async function statsRoute(req: Request, env: Env) {
   if (!env.STATS_KEY) throw new HttpError(404, 'Not found')
   const form = (error = '') => statsPage(`${error ? `<p class="error">${esc(error)}</p>` : ''}
@@ -2543,6 +2580,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     case 'GET /world': return worldRoute(req, env, ctx)
     case 'POST /suggest': return suggestRoute(req, env)
     case 'POST /card': return cardSend(req, env)
+    case 'GET /ask': case 'POST /ask': return askRoute(req, env)
     case 'GET /stats': case 'POST /stats': return statsRoute(req, env)
     case 'GET /': return json({ service: 'plain-bible-sync', ok: true, email: emailOn(env), push: !!vapid(env), apns: !!apns(env) })
 

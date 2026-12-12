@@ -4,6 +4,8 @@ import { Sheet } from './ui'
 import { go } from './state'
 import { currentLang, t } from './i18n'
 import { useLeave } from './motion'
+import { LazyAskSheet, SparkIcon } from './askentry'
+import { useAskOn } from './lib/ask'
 
 /** The dictionary in the Bible's own language when there is one, else in
  *  the app's language. */
@@ -102,8 +104,13 @@ export function DefineLine({ word, onDefine }: { word: string; onDefine: () => v
 }
 
 /** `inSearch`: opened from search, where the word's verses already show. */
-export function DefineSheet({ word, lang, version, onClose, inSearch }: { word: string; lang: DictLang; version?: string; onClose: () => void; inSearch?: boolean }) {
+export function DefineSheet({ word, lang, version, onClose, inSearch, where }: { word: string; lang: DictLang; version?: string; onClose: () => void; inSearch?: boolean
+  /** The chapter the word was picked in ("John 3"), for Ask. */
+  where?: string }) {
   const [state, setState] = useState<State>({ at: 'loading', first: false })
+  // Ask, the maker's own AI helper (askentry.tsx): only when on for his account.
+  const askIsOn = useAskOn()
+  const [asking, setAsking] = useState(false)
   const [retry, setRetry] = useState(0)
   useEffect(() => {
     let live = true
@@ -129,6 +136,8 @@ export function DefineSheet({ word, lang, version, onClose, inSearch }: { word: 
         </>}
         {state.at === 'done' && (state.def ? <Meaning def={state.def} /> : <p>{t('No definition found for “{word}”.', { word })}</p>)}
         {state.at !== 'offline' && !inSearch && <button class="define-big" onClick={search}>{t('Find “{word}” in the Bible', { word })}</button>}
+        {askIsOn && <button class="define-big ask-big" onClick={() => setAsking(true)}><SparkIcon size={22} /><span>Ask about “{word}”</span></button>}
+        {asking && <LazyAskSheet body={{ kind: 'word', q: word, ref: where }} title={word} onClose={() => setAsking(false)} onOpen={p => { onClose(); go(p) }} />}
         <p class="muted small define-credit">{t('Definitions from Wiktionary (CC BY-SA).')}</p>
       </div>
     </Sheet>

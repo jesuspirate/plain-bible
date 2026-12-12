@@ -27,6 +27,8 @@ import { SEARCH_TRAIL, SEARCH_TRAIL_EVENT } from './lib/place'
 import { useRecording } from './lib/recordMode'
 import { VersionSwitch } from './versionswitch'
 import { DefineLine, DefineSheet, dictLangFor } from './define'
+import { AskLine, LazyAskSheet } from './askentry'
+import { useAskOn } from './lib/ask'
 import { cleanWord, isWord } from './lib/dict'
 
 const TONE_NAMES = [N_('Yellow'), N_('Light skin tone'), N_('Medium-light skin tone'), N_('Medium skin tone'), N_('Medium-dark skin tone'), N_('Dark skin tone')]
@@ -170,6 +172,9 @@ export function SearchBar({ here, mini, above }: {
   const [preview, setPreview] = useState<{ ref: Ref; lines: [number, string][] }>()
   /** A word whose meaning is showing (the Define line atop the results). */
   const [defining, setDefining] = useState<string>()
+  // Ask, the maker's own AI helper (askentry.tsx): only when on for his account.
+  const askIsOn = useAskOn()
+  const [asking, setAsking] = useState<string>()
   const input = useRef<HTMLInputElement>(null)
   // The field's width, followed so the place shown fits it (see fitPlace).
   const [fieldW, setFieldW] = useState(0)
@@ -832,6 +837,7 @@ export function SearchBar({ here, mini, above }: {
               </div>
             )}
             {trimmed.length >= 2 && !ref && isWord(trimmed) && <DefineLine word={trimmed} onDefine={() => setDefining(cleanWord(trimmed))} />}
+            {askIsOn && trimmed.length >= 3 && !ref && <AskLine q={trimmed} onAsk={() => setAsking(trimmed)} />}
             {trimmed.length >= 2 && !ref && (
               <div class="sb-live">
                 <div class="sb-kicker">
@@ -961,6 +967,7 @@ export function SearchBar({ here, mini, above }: {
       {pickIn && <VersionPicker title={t('Search in')} multi selected={inV} onClose={() => setPickIn(false)}
         onChange={ids => ids.length && setPicked(ids)} />}
       {defining && <DefineSheet word={defining} lang={dictLangFor(sInfo?.lang)} version={sv} inSearch onClose={() => setDefining(undefined)} />}
+      {asking && <LazyAskSheet body={{ kind: 'find', q: asking }} title={asking} onClose={() => setAsking(undefined)} onOpen={finish} />}
     </>
   )
 }

@@ -57,6 +57,7 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           STATS_KEY: ${{ secrets.STATS_KEY }}
           STATS_EMAIL: ${{ secrets.STATS_EMAIL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           REPORT_EMAIL: ${{ secrets.REPORT_EMAIL }}
           APNS_KEY_ID: ${{ secrets.APNS_KEY_ID }}
           APNS_KEY_P8: ${{ secrets.APNS_KEY_P8 }}
@@ -77,6 +78,10 @@ jobs:
           REPORT_EMAIL: ${{ secrets.REPORT_EMAIL }}
           # The test numbers page (<test site>/stats/) opens with the same word.
           STATS_KEY: ${{ secrets.STATS_KEY }}
+          # Ask (worker/src/ask.ts) on the test site too, for the maker's own
+          # test account (same email) only.
+          STATS_EMAIL: ${{ secrets.STATS_EMAIL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: bash scripts/deploy_test_site.sh sync >> "$GITHUB_ENV"
       - run: npm run build
       # An easy address for the private numbers page (the MQB Observatory):
