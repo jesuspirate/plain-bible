@@ -196,3 +196,47 @@ html.studying.tap-top body { overflow: visible; position: fixed; left: 0; right:
 .st-head.tucked { opacity: 0; pointer-events: none; }
 .study::before { content: ''; position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: env(safe-area-inset-top); background: var(--bg); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .st-head { transition: none; } }
+
+/* Verses that have pages on their chapter: which page do they go to? */
+.st-choose { position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-end; justify-content: center; background: rgba(20,16,10,.4); animation: st-fade .18s ease-out; }
+.st-choose-card {
+  width: 100%; max-width: 520px; max-height: 86%; display: flex; flex-direction: column; box-sizing: border-box;
+  background: var(--surface); color: var(--text); border-radius: 26px 26px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: 0 -6px 24px rgba(0,0,0,.2); animation: st-rise .22s ease-out;
+}
+@media (min-width: 860px) { .st-choose { align-items: center; } .st-choose-card { border-radius: 26px; padding-bottom: 18px; } }
+.st-choose-top { display: flex; align-items: center; gap: 12px; margin: 0 2px 12px; }
+.st-choose-top h2 { flex: 1; min-width: 0; margin: 0; font: 650 22px/1.3 var(--serif); }
+.st-choose-list { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.st-pick {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 64px; display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px; margin: 0 0 10px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface);
+}
+.st-pick.best { border: 2px solid var(--accent); }
+.st-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.st-pick-words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.st-pick-words strong { font: 600 19px var(--serif); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-pick-words span { color: var(--muted); font: 500 15px var(--sans); }
+.st-pick-tag { flex: none; font: 650 13px var(--sans); color: var(--accent); background: var(--chip); border-radius: 12px; padding: 5px 10px; }
+button.st-pick-new { flex: none; background: transparent; color: var(--accent); border: 2px solid var(--accent); margin-top: 2px; }
+.st-pick-more { align-self: center; min-height: 46px; padding: 0 12px; margin-top: 6px; font: 600 16px var(--sans); }
+@keyframes st-fade { from { opacity: 0; } }
+@keyframes st-rise { from { transform: translateY(24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .st-choose, .st-choose-card { animation: none; } }
+
+/* Your pages, by book. */
+.st-group { margin: 16px 6px 8px; font: 700 14px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.st-join {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 46px; display: flex; align-items: center; gap: 10px;
+  padding: 8px 14px; margin: 0 0 10px; border: 2px dashed var(--accent); border-radius: 14px; color: var(--accent); font: 600 16px var(--sans);
+}
+.st-join:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.st-group button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 4px; margin: -12px -4px; }
+.st-group button svg { opacity: .55; }
+.st-group button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.st-move { margin: 0 0 10px; }
+.st-move p { margin: 0 0 8px; }
+.st-move .st-chips { margin: 0 0 12px; }
+.st-move .st-chip { min-height: 46px; }
+.st-open { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.st-hint { margin: 18px 12px 0; font: 500 14px var(--sans); }

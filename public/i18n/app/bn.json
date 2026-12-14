@@ -1488,5 +1488,16 @@
 "Button above 🙏": "🙏-এর উপরের বোতাম",
 "One more round button just above 🙏, for what you use most.": "🙏-এর ঠিক উপরে আরেকটি গোল বোতাম, আপনি যা সবচেয়ে বেশি ব্যবহার করেন তার জন্য।",
 "Fade the bars while scrolling": "স্ক্রল করার সময় বারগুলো ঝাপসা করুন",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "পৃষ্ঠা সরার সময় সার্চ বার আর বোতামগুলো স্বচ্ছ হয়ে যায়, যাতে লেখা দেখা যায়। থামলে আবার ফিরে আসে।"
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "পৃষ্ঠা সরার সময় সার্চ বার আর বোতামগুলো স্বচ্ছ হয়ে যায়, যাতে লেখা দেখা যায়। থামলে আবার ফিরে আসে।",
+"Add {ref} to…": "{ref} যোগ করুন…",
+"Next to it": "এর পাশেই",
+"Another page…": "অন্য পৃষ্ঠা…",
+"Added to your page": "আপনার পৃষ্ঠায় যোগ হয়েছে",
+"Other pages": "অন্যান্য পৃষ্ঠা",
+"Join the pages on {ref}": "{ref}-এর পৃষ্ঠাগুলো একত্র করুন",
+"Join these pages into one?": "এই পৃষ্ঠাগুলো একটিতে একত্র করবেন?",
+"Join them": "একত্র করুন",
+"Move to…": "এখানে সরান…",
+"A new name": "নতুন নাম",
+"Hold a page to move it. Tap a name to change it.": "পৃষ্ঠা সরাতে চেপে ধরুন। নাম বদলাতে তাতে আলতো চাপুন।"
 }

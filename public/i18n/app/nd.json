@@ -1488,5 +1488,16 @@
 "Button above 🙏": "Inkinobho ngaphezu kuka 🙏",
 "One more round button just above 🙏, for what you use most.": "Enye inkinobho eyindingilizi ngaphezu kuka 🙏, yalokho okusebenzisa kakhulu.",
 "Fade the bars while scrolling": "Fiphaza amabha lapho uskrola",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Ibha yokudinga lezinkinobho kuyacaca lapho ikhasi linyakaza, ukuze amazwi abonakale. Kuyabuya lapho umisa."
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Ibha yokudinga lezinkinobho kuyacaca lapho ikhasi linyakaza, ukuze amazwi abonakale. Kuyabuya lapho umisa.",
+"Add {ref} to…": "Engeza {ref} ku…",
+"Next to it": "Eduze kwakho",
+"Another page…": "Elinye ikhasi…",
+"Added to your page": "Kwengezwe ekhasini lakho",
+"Other pages": "Amanye amakhasi",
+"Join the pages on {ref}": "Hlanganisa amakhasi ka-{ref}",
+"Join these pages into one?": "Hlanganisa amakhasi la abe linye?",
+"Join them": "Hlanganisa",
+"Move to…": "Thuthela ku…",
+"A new name": "Ibizo elitsha",
+"Hold a page to move it. Tap a name to change it.": "Bamba ikhasi ukuze ulithuthe. Thinta ibizo ukuze ulitshintshe."
 }

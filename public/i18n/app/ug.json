@@ -1488,5 +1488,16 @@
 "Button above 🙏": "🙏 ئۈستىدىكى كۇنۇپكا",
 "One more round button just above 🙏, for what you use most.": "🙏 نىڭ دەل ئۈستىدە يەنە بىر يۇمىلاق كۇنۇپكا، ئەڭ كۆپ ئىشلىتىدىغىنىڭىز ئۈچۈن.",
 "Fade the bars while scrolling": "سىيرىلدۇرغاندا تاختىلارنى سۇسلاشتۇرۇش",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "بەت ھەرىكەتلىنىۋاتقاندا ئىزدەش تاختىسى ۋە كۇنۇپكىلار سۈزۈك بولىدۇ، سۆزلەر كۆرۈنسۇن دەپ. توختىسىڭىز قايتىپ كېلىدۇ."
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "بەت ھەرىكەتلىنىۋاتقاندا ئىزدەش تاختىسى ۋە كۇنۇپكىلار سۈزۈك بولىدۇ، سۆزلەر كۆرۈنسۇن دەپ. توختىسىڭىز قايتىپ كېلىدۇ.",
+"Add {ref} to…": "{ref} نى قوشۇش…",
+"Next to it": "يېنىدىلا",
+"Another page…": "باشقا بەت…",
+"Added to your page": "بېتىڭىزگە قوشۇلدى",
+"Other pages": "باشقا بەتلەر",
+"Join the pages on {ref}": "{ref} بەتلىرىنى بىرلەشتۈرۈش",
+"Join these pages into one?": "بۇ بەتلەرنى بىر بەتكە بىرلەشتۈرەمسىز؟",
+"Join them": "بىرلەشتۈرۈش",
+"Move to…": "…غا يۆتكەش",
+"A new name": "يېڭى ئىسىم",
+"Hold a page to move it. Tap a name to change it.": "بەتنى يۆتكەش ئۈچۈن بېسىپ تۇرۇڭ. ئىسىمنى ئۆزگەرتىش ئۈچۈن ئۇنى چېكىڭ."
 }

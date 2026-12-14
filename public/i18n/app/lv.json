@@ -1584,5 +1584,16 @@
 "Button above 🙏": "Poga virs 🙏",
 "One more round button just above 🙏, for what you use most.": "Vēl viena apaļa poga tieši virs 🙏 tam, ko lietojat visvairāk.",
 "Fade the bars while scrolling": "Ritinot padarīt joslas caurspīdīgas",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Meklēšanas josla un pogas kļūst caurspīdīgas, kamēr lapa kustas, lai vārdi būtu redzami. Tās atgriežas, kad apstājaties."
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Meklēšanas josla un pogas kļūst caurspīdīgas, kamēr lapa kustas, lai vārdi būtu redzami. Tās atgriežas, kad apstājaties.",
+"Add {ref} to…": "Pievienot {ref}…",
+"Next to it": "Tieši blakus",
+"Another page…": "Cita lapa…",
+"Added to your page": "Pievienots jūsu lapai",
+"Other pages": "Citas lapas",
+"Join the pages on {ref}": "Apvienot lapas par {ref}",
+"Join these pages into one?": "Apvienot šīs lapas vienā?",
+"Join them": "Apvienot",
+"Move to…": "Pārvietot uz…",
+"A new name": "Jauns nosaukums",
+"Hold a page to move it. Tap a name to change it.": "Turiet lapu, lai to pārvietotu. Pieskarieties nosaukumam, lai to mainītu."
 }

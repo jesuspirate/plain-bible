@@ -1488,5 +1488,16 @@
 "Button above 🙏": "🙏 上方的按钮",
 "One more round button just above 🙏, for what you use most.": "在 🙏 正上方再加一个圆形按钮，放你最常用的功能。",
 "Fade the bars while scrolling": "滚动时淡化栏",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "页面移动时，搜索栏和按钮变得半透明，让文字透出来。停下后恢复。"
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "页面移动时，搜索栏和按钮变得半透明，让文字透出来。停下后恢复。",
+"Add {ref} to…": "将 {ref} 添加到…",
+"Next to it": "紧挨着",
+"Another page…": "其他页面…",
+"Added to your page": "已添加到你的页面",
+"Other pages": "其他页面",
+"Join the pages on {ref}": "合并 {ref} 的页面",
+"Join these pages into one?": "将这些页面合并为一页?",
+"Join them": "合并",
+"Move to…": "移到…",
+"A new name": "新名称",
+"Hold a page to move it. Tap a name to change it.": "长按页面即可移动。轻点名称即可更改。"
 }

@@ -1488,5 +1488,16 @@
 "Button above 🙏": "Cramman erskyn 🙏",
 "One more round button just above 🙏, for what you use most.": "Cramman rouyr elley jeeragh erskyn 🙏, son ny share lhiat dy ymmydey.",
 "Fade the bars while scrolling": "Jean ny baraghyn soilshagh tra skrollal",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Ta’n barr shirrey as ny crammanyn soilshagh tra ta’n duillag gleashtey, dy vod ny focklyn ve er nyn vakin. Ta ad cheet back tra t’ou scuirr."
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Ta’n barr shirrey as ny crammanyn soilshagh tra ta’n duillag gleashtey, dy vod ny focklyn ve er nyn vakin. Ta ad cheet back tra t’ou scuirr.",
+"Add {ref} to…": "Cur {ref} gys…",
+"Next to it": "Ry-lhiattee",
+"Another page…": "Duillag elley…",
+"Added to your page": "Currit gys dty ghuillag",
+"Other pages": "Duillagyn elley",
+"Join the pages on {ref}": "Cur ry-cheilley ny duillagyn er {ref}",
+"Join these pages into one?": "Cur ny duillagyn shoh ry-cheilley ayns unnane?",
+"Join them": "Cur ry-cheilley",
+"Move to…": "Scugh gys…",
+"A new name": "Ennym noa",
+"Hold a page to move it. Tap a name to change it.": "Cum duillag dy scughey eh. Bwoaill er ennym dy chaghlaa eh."
 }

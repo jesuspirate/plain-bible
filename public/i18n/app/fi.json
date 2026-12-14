@@ -1488,5 +1488,16 @@
 "Button above 🙏": "Painike 🙏:n yllä",
 "One more round button just above 🙏, for what you use most.": "Yksi pyöreä painike lisää heti 🙏:n yläpuolelle, siihen mitä käytät eniten.",
 "Fade the bars while scrolling": "Himmennä palkit vierittäessä",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Hakupalkki ja painikkeet muuttuvat läpinäkyviksi sivun liikkuessa, jotta sanat näkyvät. Ne palaavat, kun pysähdyt."
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Hakupalkki ja painikkeet muuttuvat läpinäkyviksi sivun liikkuessa, jotta sanat näkyvät. Ne palaavat, kun pysähdyt.",
+"Add {ref} to…": "Lisää {ref} sivulle…",
+"Next to it": "Aivan vieressä",
+"Another page…": "Toinen sivu…",
+"Added to your page": "Lisätty sivullesi",
+"Other pages": "Muut sivut",
+"Join the pages on {ref}": "Yhdistä sivut kohdasta {ref}",
+"Join these pages into one?": "Yhdistetäänkö nämä sivut yhdeksi?",
+"Join them": "Yhdistä",
+"Move to…": "Siirrä kohteeseen…",
+"A new name": "Uusi nimi",
+"Hold a page to move it. Tap a name to change it.": "Siirrä sivu painamalla sitä pitkään. Muuta nimeä napauttamalla sitä."
 }

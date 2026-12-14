@@ -1488,5 +1488,16 @@
 "Button above 🙏": "🙏 माथिको बटन",
 "One more round button just above 🙏, for what you use most.": "🙏 को ठीक माथि अर्को गोलो बटन, तपाईं सबैभन्दा बढी प्रयोग गर्ने कुराका लागि।",
 "Fade the bars while scrolling": "स्क्रोल गर्दा बारहरू धमिलो पार्नुहोस्",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "पृष्ठ चल्दा खोज बार र बटनहरू पारदर्शी हुन्छन्, ताकि शब्दहरू देखिऊन्। रोकिँदा फर्किन्छन्।"
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "पृष्ठ चल्दा खोज बार र बटनहरू पारदर्शी हुन्छन्, ताकि शब्दहरू देखिऊन्। रोकिँदा फर्किन्छन्।",
+"Add {ref} to…": "{ref} थप्नुहोस्…",
+"Next to it": "ठीक छेउमा",
+"Another page…": "अर्को पृष्ठ…",
+"Added to your page": "तपाईंको पृष्ठमा थपियो",
+"Other pages": "अन्य पृष्ठहरू",
+"Join the pages on {ref}": "{ref} का पृष्ठहरू जोड्नुहोस्",
+"Join these pages into one?": "यी पृष्ठहरूलाई एउटैमा जोड्ने?",
+"Join them": "जोड्नुहोस्",
+"Move to…": "यहाँ सार्नुहोस्…",
+"A new name": "नयाँ नाम",
+"Hold a page to move it. Tap a name to change it.": "पृष्ठ सार्न थिचिराख्नुहोस्। नाम बदल्न त्यसमा ट्याप गर्नुहोस्।"
 }
