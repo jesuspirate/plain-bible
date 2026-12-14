@@ -30,12 +30,14 @@ export const inOtherApp = () => {
 export const homeScreenHelps = () => !installed() && !inOtherApp()
 
 // Opened from the Google Play app (android/): its first page load comes with
-// this referrer, and the tab keeps a note so a reload still knows. A session
+// this referrer (com.myquietbible.android since December 2026; the first
+// listing and the other stores' builds are com.myquietbible.app), and the tab keeps a note so a reload still knows. A session
 // note, not a saved one, because the Play app and Chrome share the site's storage.
 const PLAY_KEY = 'plain-bible:play-app'
+const PLAY_REFERRER = /^android-app:\/\/com\.myquietbible\.(app|android)(\/|$)/
 export const fromPlayStore = () => {
   try {
-    if (typeof document !== 'undefined' && document.referrer.startsWith('android-app://com.myquietbible.app')) sessionStorage.setItem(PLAY_KEY, '1')
+    if (typeof document !== 'undefined' && PLAY_REFERRER.test(document.referrer)) sessionStorage.setItem(PLAY_KEY, '1')
     // The Amazon and Huawei app (its own WebView, no Chrome) says so in its user agent.
     if (typeof navigator !== 'undefined' && /QuietBibleAndroid\//.test(navigator.userAgent)) return true
     return sessionStorage.getItem(PLAY_KEY) === '1'

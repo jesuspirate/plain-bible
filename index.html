@@ -45,7 +45,7 @@
       try {
         if (!location.hash && !location.search && !localStorage.getItem('plain-bible:settings') && !localStorage.getItem('plain-bible:welcomed')
           && matchMedia('(display-mode: browser)').matches && navigator.standalone !== true
-          && document.referrer.indexOf('android-app://com.myquietbible.app') !== 0) {
+          && !/^android-app:\/\/com\.myquietbible\.(app|android)(\/|$)/.test(document.referrer)) {
           // On its way: hide the page, and don't start the Bible behind it (src/main.tsx).
           window.plainBibleWelcome = true
           document.documentElement.style.visibility = 'hidden'
