@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { busy, heldAway, holdUpdate } from './update'
+import { busy, heldAway, holdUpdate, opensToSomething } from './update'
 
 // A page with nothing open, or with one thing matching `open`.
 let reading = true
@@ -53,5 +53,20 @@ describe('updating while away', () => {
       holdUpdate(why, false)
       expect(heldAway({ activeElement: null })).toBe(false)
     }
+  })
+})
+
+describe('opened to something', () => {
+  it('waits when opened to one verse or to pray', () => {
+    expect(opensToSomething('#/read/KJV/Ps/119?v=105')).toBe(true)
+    expect(opensToSomething('#/read/BSB/John/3?shared=1&v=16&e=18')).toBe(true)
+    expect(opensToSomething('#/pray')).toBe(true)
+    expect(opensToSomething('#/carry')).toBe(true)
+  })
+  it('switches right away on a plain opening', () => {
+    expect(opensToSomething('')).toBe(false)
+    expect(opensToSomething('#/read')).toBe(false)
+    expect(opensToSomething('#/read/KJV/Ps/119')).toBe(false)
+    expect(opensToSomething('#/circles')).toBe(false)
   })
 })

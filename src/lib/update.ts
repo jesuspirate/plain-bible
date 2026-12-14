@@ -163,10 +163,17 @@ export function holdUpdate(why: string, on: boolean) {
 }
 
 // Whether you've touched the app since it opened (a scroll alone may be the
-// reader placing its verse), and whether it was opened to pray (the 🙏 on
-// the widget, or Pray on the app icon), which a reload would forget.
+// reader placing its verse), and whether it was opened to somewhere a reload
+// would forget: to pray (the 🙏 on the widget, Pray on the app icon, Pray for
+// me), or to one verse (the verse of the day widget, a shared verse). The
+// switch drops the jump-to verse from the address, so the verse of the day
+// opened on the chapter's top (or the last place read) instead, and only a
+// second tap on the widget found it.
 let tapped = false
-const openedToPray = typeof location !== 'undefined' && /^#\/?pray\b/.test(location.hash)
+/** Whether this address opens on something a switch right away would lose. */
+export const opensToSomething = (hash: string) =>
+  /^#\/?(?:pray|carry)\b/.test(hash) || /^#\/?read\/[^?]*\?(?:[^#]*&)?(?:v|at)=\d/.test(hash)
+const openedTo = typeof location !== 'undefined' && opensToSomething(location.hash)
 if (typeof addEventListener === 'function') {
   const touched = (e: Event) => { lastTouch = Date.now(); if (e.type !== 'scroll') tapped = true }
   for (const e of ['pointerdown', 'keydown', 'wheel', 'scroll', 'touchmove']) addEventListener(e, touched, { capture: true, passive: true })
@@ -202,7 +209,7 @@ function whileAway() {
 const OPENING = 10 * 1000
 const TRIED = 'plain-bible:opened-update'
 function justOpened() {
-  if (holds.size || tapped || openedToPray || typeof performance === 'undefined' || performance.now() > OPENING) return false
+  if (holds.size || tapped || openedTo || typeof performance === 'undefined' || performance.now() > OPENING) return false
   if (document.visibilityState !== 'visible') return false
   try {
     const t = Number(sessionStorage.getItem(TRIED) || 0)
