@@ -22,6 +22,14 @@
     <meta name="twitter:image" content="https://myquietbible.com/share.png" />
     <meta name="twitter:image:alt" content="A lit lamp beside the words My Quiet Bible. Read, pray, share, repeat." />
     <meta name="theme-color" content="#f4ecd8" />
+    <!-- The page color before the stylesheet arrives, so opening the app
+         (above all the Android app, right after its lamp screen) never
+         flashes white. Same colors as --bg in src/styles.css. -->
+    <style>
+      html { background: #f4ecd8; }
+      html[data-theme='light'] { background: #faf8f3; }
+      html[data-theme='dark'] { background: #16161a; }
+    </style>
     <script>
       // A verse shared to Facebook comes as ?r=KJV/John/3/16-18 (Facebook drops
       // anything after a #): turn it into the passage, as any shared link
