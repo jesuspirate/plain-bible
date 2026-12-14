@@ -553,6 +553,8 @@ main.with-mini { padding-bottom: 144px; }
 .sb-bookgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); grid-auto-flow: row dense; gap: 6px; padding: 4px 6px 10px; }
 .sb-book { height: 46px; border-radius: 12px; border: none; background: var(--chip); font-size: 15px; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sb-book.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+/* The book you're reading, marked lightly (not opened): a thin accent ring. */
+.sb-book.here { box-shadow: inset 0 0 0 2px var(--accent); font-weight: 600; }
 /* A book's chapters, right under its row. */
 .sb-chs { grid-column: 1 / -1; padding: 0 6px 8px; border-radius: 14px; border: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); }
 .sb-chs .sb-kicker { padding: 8px 4px 6px; }
