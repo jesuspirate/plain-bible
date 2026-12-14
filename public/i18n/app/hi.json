@@ -1488,5 +1488,13 @@
 "Button above 🙏": "🙏 के ऊपर बटन",
 "One more round button just above 🙏, for what you use most.": "🙏 के ठीक ऊपर एक और गोल बटन, जिसका आप सबसे ज़्यादा उपयोग करते हैं उसके लिए।",
 "Fade the bars while scrolling": "स्क्रॉल करते समय बार धुंधले करें",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "पेज चलते समय खोज बार और बटन पारदर्शी हो जाते हैं, ताकि शब्द दिखें। रुकने पर वे लौट आते हैं।"
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "पेज चलते समय खोज बार और बटन पारदर्शी हो जाते हैं, ताकि शब्द दिखें। रुकने पर वे लौट आते हैं।",
+"Add {ref} to…": "{ref} जोड़ें…",
+"Next to it": "इसके ठीक पास",
+"Another page…": "कोई और पृष्ठ…",
+"Added to your page": "आपके पृष्ठ में जोड़ा गया",
+"Other pages": "अन्य पृष्ठ",
+"Join the pages on {ref}": "{ref} के पृष्ठ मिलाएँ",
+"Join these pages into one?": "इन पृष्ठों को एक में मिलाएँ?",
+"Join them": "मिलाएँ"
 }

@@ -1488,5 +1488,13 @@
 "Button above 🙏": "Buton iti ngato ti 🙏",
 "One more round button just above 🙏, for what you use most.": "Maysa pay a nagbukel a buton iti ngato ti 🙏, para iti kanayon nga usarem.",
 "Fade the bars while scrolling": "Palusiawen dagiti bar bayat ti panag-scroll",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Agbalin a nalawag ti search bar ken dagiti buton bayat ti panaggaraw ti panid, tapno makita dagiti sao. Agsublida no agsardengka."
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Agbalin a nalawag ti search bar ken dagiti buton bayat ti panaggaraw ti panid, tapno makita dagiti sao. Agsublida no agsardengka.",
+"Add {ref} to…": "Inayon ti {ref} iti…",
+"Next to it": "Iti abayna",
+"Another page…": "Sabali a panid…",
+"Added to your page": "Nainayon iti panidmo",
+"Other pages": "Dadduma a panid",
+"Join the pages on {ref}": "Pagtitiponen dagiti panid ti {ref}",
+"Join these pages into one?": "Pagtitiponen dagitoy a panid iti maymaysa?",
+"Join them": "Pagtitiponen"
 }

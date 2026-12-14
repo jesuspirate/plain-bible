@@ -1488,5 +1488,13 @@
 "Button above 🙏": "🙏 の上のボタン",
 "One more round button just above 🙏, for what you use most.": "🙏 のすぐ上にもう一つ丸いボタン。いちばんよく使うものに。",
 "Fade the bars while scrolling": "スクロール中はバーを薄くする",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "ページが動いている間、検索バーとボタンが透けて文字が見えます。止まると元に戻ります。"
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "ページが動いている間、検索バーとボタンが透けて文字が見えます。止まると元に戻ります。",
+"Add {ref} to…": "{ref} の追加先…",
+"Next to it": "すぐ隣",
+"Another page…": "ほかのページ…",
+"Added to your page": "ページに追加しました",
+"Other pages": "その他のページ",
+"Join the pages on {ref}": "{ref} のページをまとめる",
+"Join these pages into one?": "これらのページを 1 つにまとめますか?",
+"Join them": "まとめる"
 }

@@ -18,6 +18,7 @@ import { findMentions, Mention } from './lib/notelinks'
 import {
   deleted, dropDraft, insertAt, isEmpty, keepDraft, linesOf, ListKind, matches, newPage, nextMark, quote, recoverDraft, STUDY_EVENT, StudyPage, studyPages,
   toggleList, pageName, pageTime, passageKey, pageFor, carryNotes, runsOf, passageTitle,
+  addVerses, byBook, joinable, joinPages, mergeNotes, missingFrom, relatedPages,
 } from './lib/study'
 import { syncStudy } from './lib/studySync'
 import { hlVars, markKey, notesCovering, tidy } from './lib/marks'
@@ -34,6 +35,8 @@ import { isIOS } from './lib/native'
 type Place = { book: string; chapter: number }
 /** On a phone: one side at a time, the whole screen, swiped between. */
 type Mode = 'bible' | 'notes'
+/** Verses brought from the Bible, with their words and their quick notes'. */
+type Bring = { start: Place; verses: number[]; text: string[]; notes: string[] }
 
 const SPLIT = 'plain-bible:study-split', MODE = 'plain-bible:study-side'
 const readNum = (k: string, d: number) => { try { const v = Number(localStorage.getItem(k)); return v > 0 && v < 1 ? v : d } catch { return d } }
@@ -185,7 +188,66 @@ export function Study({ start, pageId, bring: brought, onClose }: {
   /** Verses sent again reopened their page: it says so, with a way to start
    *  a new page instead, until you write in it. */
   const [again, setAgain] = useState<{ before: StudyPage }>()
-  const bringing = useRef<{ start: Place; verses: number[]; text: string[]; notes: string[] }>()
+  const bringing = useRef<Bring>()
+  /** Verses that have pages on their chapter, but none of their own: a card
+   *  asks which page they go to (or a new one). */
+  const [choose, setChoose] = useState<{ b: Bring; related: { page: StudyPage; near: boolean }[]; any?: boolean }>()
+  /** They were added to a page: it says so, with Undo, until you write in it. */
+  const [added, setAdded] = useState<{ before: StudyPage }>()
+  /** Open the page the verses went to, kept at once, ready to write at its end. */
+  const land = async (p: StudyPage, b: Bring) => {
+    cur.current = p
+    setPage(p)
+    setListing(false)
+    caret.current = p.text.length
+    hist.current = { id: p.id, past: [], at: 0 }
+    setCanUndo(false)
+    keepDraft(p)
+    await within(studyPages.put(p, true)).then(() => dropDraft(p.id)).catch(() => {})
+    setSaved(true)
+    soonSync()
+    loadAll()
+    bringing.current = b
+    if (!wide) setMode('notes')
+  }
+  const addTo = async (old: StudyPage) => {
+    const b = choose?.b
+    if (!b) return
+    setChoose(undefined)
+    // As the device holds it now; never a page deleted meanwhile.
+    const kept = await within(studyPages.get(old.id)).catch(() => old) ?? old
+    if (kept.gone) return
+    const miss = missingFrom(kept, b.start.book, b.start.chapter, b.verses)
+    setAgain(undefined)
+    setAdded({ before: kept })
+    await land(addVerses(kept, b.start.book, b.start.chapter, b.verses, miss.length ? quotesOf(b.start, miss, b.text, info?.lang) : '', b.notes), b)
+  }
+  const addNew = async () => {
+    const b = choose?.b
+    if (!b) return
+    setChoose(undefined)
+    setAdded(undefined)
+    await land({ ...newPage(placeKey(b.start)), title: passageTitle(b.start.book, b.start.chapter, b.verses), v: passageKey(b.start.book, b.start.chapter, b.verses), text: fresh(b.start, b.verses, b.text, b.notes), ...(b.notes.length ? { nn: b.notes } : {}) }, b)
+  }
+  /** Undo: the page goes back to how it was, and the card asks again. */
+  const undoAdd = async () => {
+    const a = added, b = bringing.current, now = cur.current
+    setAdded(undefined)
+    if (!a || !b) return
+    clearTimeout(timer.current)
+    const kept = await within(studyPages.get(a.before.id)).catch(() => undefined)
+    if (!kept?.gone) await within(studyPages.put({ ...a.before, st: kept?.st ?? a.before.st, t: Math.max(Date.now(), (now?.t ?? 0) + 1, (kept?.t ?? 0) + 1) }, true)).catch(() => {})
+    dropDraft(a.before.id)
+    const blank = newPage(placeKey(b.start))
+    cur.current = blank
+    setPage(blank)
+    setSaved(true)
+    soonSync()
+    const list = await studyPages.list().catch(() => [] as StudyPage[])
+    setAll(list)
+    setChoose({ b, related: relatedPages(list, b.start.book, b.start.chapter, b.verses) })
+    if (!wide) setMode('bible')
+  }
   const startOver = async () => {
     const b = bringing.current, a = again
     setAgain(undefined)
@@ -237,9 +299,22 @@ export function Study({ start, pageId, bring: brought, onClose }: {
         let p: StudyPage
         if (old) {
           const text = carryNotes(old, notes)
-          const changed = text !== old.text || old.v !== key || (notes.length > 0 && notes.join('\n') !== (old.nn ?? []).join('\n'))
-          p = changed ? { ...old, text, v: key, ...(notes.length ? { nn: notes } : {}), t: Math.max(Date.now(), old.t + 1) } : old
+          const changed = text !== old.text || !old.v || (notes.length > 0 && mergeNotes(old.nn, notes).join('\n') !== (old.nn ?? []).join('\n'))
+          p = changed ? { ...old, text, v: old.v ?? key, ...(notes.length ? { nn: mergeNotes(old.nn, notes) } : {}), t: Math.max(Date.now(), old.t + 1) } : old
           setAgain({ before: old })
+        } else if (relatedPages(list, start.book, start.chapter, sorted).length) {
+          // Pages on this chapter, none with these verses: the card asks
+          // where they go, over the Bible with the verses lit.
+          const blank = newPage(placeKey(start))
+          cur.current = blank
+          setPage(blank)
+          bringing.current = { start, verses: sorted, text: vs, notes }
+          setChoose({ b: bringing.current, related: relatedPages(list, start.book, start.chapter, sorted) })
+          scrollTo.current = sorted[0]
+          setMoved(m => m + 1)
+          setLit(sorted)
+          if (!wide) setMode('bible')
+          return
         } else {
           p = { ...newPage(placeKey(start)), title, v: key, text: fresh(start, sorted, vs, notes), ...(notes.length ? { nn: notes } : {}) }
           setAgain(undefined)
@@ -988,13 +1063,17 @@ export function Study({ start, pageId, bring: brought, onClose }: {
             <span>{t('Your page from {day}', { day: day(page.c) })}</span>
             <button class="link" onClick={startOver}>{t('Start a new page instead')}</button>
           </div>}
+          {added && added.before.id === page.id && <div class="st-again" role="status">
+            <span>{t('Added to your page')}</span>
+            <button class="link" onClick={undoAdd}>{t('Undo')}</button>
+          </div>}
           {fromAt && <button class="link st-quick" onClick={toQuickNote}><NoteIcon size={20} /><span>{hasNote ? t('Open the quick note') : t('Write a quick note')}</span></button>}
           <input class="st-title" value={page.title} placeholder={name} enterKeyHint="next"
             onInput={e => change({ title: (e.target as HTMLInputElement).value })}
             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); area.current?.focus() } }} />
           <p class="st-meta">{page.title ? `${day(page.c)} · ${pageTime(page.c, locale())}` : ' '}</p>
           <AutoArea ref={area} value={page.text} placeholder={t('Write here. Tap a verse to bring it in.')}
-            onInput={v => { setAgain(undefined); change({ text: v }) }} onCaret={c => { caret.current = c }} onFocus={on => { typing.current = on }} onSel={onSel} />
+            onInput={v => { setAgain(undefined); setAdded(undefined); change({ text: v }) }} onCaret={c => { caret.current = c }} onFocus={on => { typing.current = on }} onSel={onSel} />
           {mentions.length > 0 && <div class="st-links">
             <p class="st-kicker">{t('Passages in this page')}</p>
             <div class="st-chips">
@@ -1036,6 +1115,24 @@ export function Study({ start, pageId, bring: brought, onClose }: {
         : <div class="st-body one" ref={body}>
             <div class={'st-track' + (mode === 'notes' ? ' at-notes' : '')} ref={track}>{biblePane}{pagePane}</div>
           </div>}
+      {choose && <div class="st-choose" role="dialog" aria-modal="true" aria-label={t('Add {ref} to…', { ref: passageTitle(choose.b.start.book, choose.b.start.chapter, choose.b.verses) })}>
+        <div class="st-choose-card">
+          <div class="st-choose-top">
+            <h2>{t('Add {ref} to…', { ref: passageTitle(choose.b.start.book, choose.b.start.chapter, choose.b.verses) })}</h2>
+            <button class="close-btn" onClick={() => setChoose(undefined)} aria-label={t('Close')}><CloseIcon size={24} /></button>
+          </div>
+          <div class="st-choose-list">
+            {(choose.any ? [...choose.related, ...all.filter(p => !p.gone && !isEmpty(p) && !choose.related.some(r => r.page.id === p.id)).sort((a, b) => b.t - a.t).map(page => ({ page, near: false }))] : choose.related.slice(0, 3)).map((r, i) =>
+              <button class={'st-pick' + (i === 0 ? ' best' : '')} onClick={() => addTo(r.page)}>
+                <span class="st-pick-words"><strong>{r.page.title || day(r.page.c)}</strong><span>{day(r.page.c)}</span></span>
+                {i === 0 && r.near && <span class="st-pick-tag">{t('Next to it')}</span>}
+              </button>)}
+          </div>
+          <button class="st-new st-pick-new" onClick={addNew}><PlusIcon /> {t('New page')}</button>
+          {!choose.any && all.filter(p => !p.gone && !isEmpty(p)).length > Math.min(3, choose.related.length)
+            && <button class="link st-pick-more" onClick={() => setChoose({ ...choose, any: true })}>{t('Another page…')}</button>}
+        </div>
+      </div>}
       {defining && <DefineSheet word={defining} lang={dictLangFor(info?.lang)} version={version} inSearch onClose={() => setDefining(undefined)} />}
     </div>
   )
@@ -1326,6 +1423,41 @@ function PageList({ current, onOpen, onNew }: { current?: string; onOpen: (p: St
   const load = () => { studyPages.list().then(setPages).catch(() => setPages([])) }
   useEffect(() => { load(); addEventListener(STUDY_EVENT, load); return () => removeEventListener(STUDY_EVENT, load) }, [])
   const shown = (pages ?? []).filter(p => !find.trim() || matches(p, find))
+  const groups = byBook(shown)
+  const headed = groups.some(g => g.book)
+  // Pages started from verses of one chapter can be joined into one.
+  const joins = find.trim() ? [] : joinable(pages ?? [])
+  const [joining, setJoining] = useState<string>()
+  const join = async (g: { pages: StudyPage[] }) => {
+    setJoining(undefined)
+    // As the device holds them now: nothing deleted meanwhile comes back.
+    const now = (await Promise.all(g.pages.map(p => studyPages.get(p.id).catch(() => undefined)))).filter((p): p is StudyPage => !!p && !p.gone)
+    if (now.length < 2) return load()
+    const one = joinPages(now)
+    await studyPages.put(one, true)
+    for (const p of now) if (p.id !== one.id) await studyPages.remove(p.id)
+    syncStudy()
+    if (now.some(p => p.id === current)) onOpen(one); else load()
+  }
+  const card = (p: StudyPage) => asking === p.id
+    ? <div class="confirm-card danger" role="alertdialog">
+        <p class="confirm-title"><strong>{sure ? t('Are you sure?') : t('Delete this page?')}</strong></p>
+        <p>{sure ? t('It can’t be brought back.') : <strong>{p.title || day(p.c)}</strong>}</p>
+        <div class="st-two">
+          {sure
+            ? <button class="st-del" onClick={() => { setAsking(undefined); setSure(false); studyPages.remove(p.id).then(() => { syncStudy(); if (p.id === current) onNew() }) }}>{t('Delete for good')}</button>
+            : <button class="st-del" onClick={() => setSure(true)}>{t('Delete')}</button>}
+          <button class="primary" onClick={() => { setAsking(undefined); setSure(false) }}>{t('Keep')}</button>
+        </div>
+      </div>
+    : <div class={'st-card' + (p.id === current ? ' here' : '')}>
+        <button class="st-open" onClick={() => onOpen(p)}>
+          <strong>{p.title || day(p.c)}</strong>
+          <span class="st-when">{p.title ? day(p.c) : new Date(p.t).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}</span>
+          {p.text.trim() && <span class="st-first" dir="auto">{p.text.trim().split('\n')[0].slice(0, 140)}</span>}
+        </button>
+        <button class="st-round" onClick={() => { setAsking(p.id); setSure(false) }} aria-label={t('Delete this page?')}><TrashIcon size={22} /></button>
+      </div>
   return (
     <div class="st-list">
       <div class="st-list-top">
@@ -1334,28 +1466,32 @@ function PageList({ current, onOpen, onNew }: { current?: string; onOpen: (p: St
       {(pages?.length ?? 0) > 1 && <input class="st-find" type="search" value={find} placeholder={t('Find in your pages')} aria-label={t('Find in your pages')}
         onInput={e => setFind((e.target as HTMLInputElement).value)} />}
       {pages && !shown.length && <p class="muted center">{find ? t('Nothing found.') : t('No pages yet.')}</p>}
-      {shown.map(p => asking === p.id
-        ? <div class="confirm-card danger" role="alertdialog">
-            <p class="confirm-title"><strong>{sure ? t('Are you sure?') : t('Delete this page?')}</strong></p>
-            <p>{sure ? t('It can’t be brought back.') : <strong>{p.title || day(p.c)}</strong>}</p>
-            <div class="st-two">
-              {sure
-                ? <button class="st-del" onClick={() => { setAsking(undefined); setSure(false); studyPages.remove(p.id).then(() => { syncStudy(); if (p.id === current) onNew() }) }}>{t('Delete for good')}</button>
-                : <button class="st-del" onClick={() => setSure(true)}>{t('Delete')}</button>}
-              <button class="primary" onClick={() => { setAsking(undefined); setSure(false) }}>{t('Keep')}</button>
-            </div>
-          </div>
-        : <div class={'st-card' + (p.id === current ? ' here' : '')}>
-            <button class="st-open" onClick={() => onOpen(p)}>
-              <strong>{p.title || day(p.c)}</strong>
-              <span class="st-when">{p.title ? day(p.c) : new Date(p.t).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}</span>
-              {p.text.trim() && <span class="st-first" dir="auto">{p.text.trim().split('\n')[0].slice(0, 140)}</span>}
-            </button>
-            <button class="st-round" onClick={() => { setAsking(p.id); setSure(false) }} aria-label={t('Delete this page?')}><TrashIcon size={22} /></button>
-          </div>)}
+      {groups.map(g => <>
+        {headed && <h3 class="st-group">{g.book ? bookName(g.book) : t('Other pages')}</h3>}
+        {joins.filter(j => j.book === g.book).map(j => {
+          const id = `${j.book}.${j.chapter}`, ref = formatRef({ book: j.book, chapter: j.chapter })
+          return joining === id
+            ? <div class="confirm-card" role="alertdialog">
+                <p class="confirm-title"><strong>{t('Join these pages into one?')}</strong></p>
+                <p>{j.pages.map(p => p.title || day(p.c)).join(' · ')}</p>
+                <div class="st-two">
+                  <button onClick={() => setJoining(undefined)}>{t('Not now')}</button>
+                  <button class="primary" onClick={() => join(j)}>{t('Join them')}</button>
+                </div>
+              </div>
+            : <button class="st-join" onClick={() => setJoining(id)}><JoinIcon /> <span>{t('Join the pages on {ref}', { ref })}</span></button>
+        })}
+        {g.pages.map(card)}
+      </>)}
     </div>
   )
 }
+
+/** Two pages coming together into one. */
+const JoinIcon = () => (
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 5h5a3 3 0 0 1 3 3v4M20 5h-5a3 3 0 0 0-3 3M12 12v7M8.5 15.5L12 19l3.5-3.5" /></svg>
+)
 
 /** A curved arrow going back. */
 const UndoIcon = () => (

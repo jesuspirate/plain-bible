@@ -1488,5 +1488,13 @@
 "Button above 🙏": "Knop boven 🙏",
 "One more round button just above 🙏, for what you use most.": "Nog een ronde knop vlak boven 🙏, voor wat je het meest gebruikt.",
 "Fade the bars while scrolling": "Balken vervagen tijdens het scrollen",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "De zoekbalk en de knoppen worden doorzichtig terwijl de pagina beweegt, zodat de woorden zichtbaar blijven. Ze komen terug als je stopt."
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "De zoekbalk en de knoppen worden doorzichtig terwijl de pagina beweegt, zodat de woorden zichtbaar blijven. Ze komen terug als je stopt.",
+"Add {ref} to…": "{ref} toevoegen aan…",
+"Next to it": "Er vlak naast",
+"Another page…": "Een andere pagina…",
+"Added to your page": "Toegevoegd aan je pagina",
+"Other pages": "Andere pagina's",
+"Join the pages on {ref}": "Pagina's over {ref} samenvoegen",
+"Join these pages into one?": "Deze pagina's samenvoegen tot één?",
+"Join them": "Samenvoegen"
 }

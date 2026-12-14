@@ -1488,5 +1488,13 @@
 "Button above 🙏": "Knap over 🙏",
 "One more round button just above 🙏, for what you use most.": "Endnu en rund knap lige over 🙏, til det du bruger mest.",
 "Fade the bars while scrolling": "Gør bjælkerne gennemsigtige under rulning",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Søgefeltet og knapperne bliver gennemsigtige, mens siden bevæger sig, så ordene kan ses. De kommer tilbage, når du stopper."
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Søgefeltet og knapperne bliver gennemsigtige, mens siden bevæger sig, så ordene kan ses. De kommer tilbage, når du stopper.",
+"Add {ref} to…": "Føj {ref} til…",
+"Next to it": "Lige ved siden af",
+"Another page…": "En anden side…",
+"Added to your page": "Føjet til din side",
+"Other pages": "Andre sider",
+"Join the pages on {ref}": "Saml siderne om {ref}",
+"Join these pages into one?": "Saml disse sider til én?",
+"Join them": "Saml dem"
 }

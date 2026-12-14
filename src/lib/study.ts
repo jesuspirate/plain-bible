@@ -4,6 +4,8 @@
 // sealed with the account's prayer key (see studySync). Loaded only when
 // study mode opens, so reading never pays for it.
 import { formatRef } from './refs'
+import { findMentions } from './notelinks'
+import { BOOK_INDEX } from './books'
 
 /** One study page. `t` is when it last changed here; `st` is the `t` the
  *  account holds, so a page whose `t` differs still has to be sent. A
@@ -86,14 +88,143 @@ export const runsOf = (vs: number[]) => [...vs].sort((a, b) => a - b).reduce<num
 export const passageKey = (book: string, chapter: number, verses: number[]) =>
   `${book}.${chapter}:${[...new Set(verses)].sort((a, b) => a - b).join(',')}`
 
-/** The page already started from these verses, if any: the one changed last.
- *  Pages from before pages remembered their verses are known by their name
- *  (the reference, as it was given them) and the chapter they were on. */
+const parseKey = (v?: string) => {
+  const m = v?.match(/^(\w+)\.(\d+):([\d,]+)$/)
+  return m ? { book: m[1], chapter: +m[2], verses: m[3].split(',').map(Number) } : undefined
+}
+
+/** The page these verses belong to already, if any: the one started from
+ *  exactly them, else one whose verses hold them all (verses added to it
+ *  since); the one changed last. Pages from before pages remembered their
+ *  verses are known by their name (the reference, as it was given them) and
+ *  the chapter they were on. */
 export function pageFor(pages: StudyPage[], key: string, title: string, at: string): StudyPage | undefined {
   const live = pages.filter(p => !p.gone)
+  const newest = (l: StudyPage[]) => [...l].sort((a, b) => b.t - a.t)[0]
   const found = live.filter(p => p.v === key)
-  const old = found.length ? found : live.filter(p => !p.v && p.at === at && p.title.trim() === title)
-  return old.sort((a, b) => b.t - a.t)[0]
+  if (found.length) return newest(found)
+  const old = live.filter(p => !p.v && p.at === at && p.title.trim() === title)
+  if (old.length) return newest(old)
+  const want = parseKey(key)
+  if (!want) return
+  return newest(live.filter(p => {
+    const has = parseKey(p.v)
+    return !!has && has.book === want.book && has.chapter === want.chapter && want.verses.every(v => has.verses.includes(v))
+  }))
+}
+
+/** The verses of one chapter a page is about: the ones it was started from
+ *  and the ones quoted or written in it. `whole`: the chapter is named
+ *  without a verse. Undefined when the page doesn't touch the chapter. */
+export function versesIn(p: Pick<StudyPage, 'text' | 'v'>, book: string, chapter: number): { verses: number[]; whole: boolean } | undefined {
+  const set = new Set<number>()
+  let touched = false, whole = false
+  const k = parseKey(p.v)
+  if (k && k.book === book && k.chapter === chapter) { touched = true; k.verses.forEach(v => set.add(v)) }
+  for (const m of findMentions(p.text)) {
+    if (m.book !== book || m.chapter !== chapter) continue
+    touched = true
+    if (m.from === undefined) { whole = true; continue }
+    for (let v = m.from; v <= Math.min(m.to ?? m.from, m.from + 199); v++) set.add(v)
+  }
+  return touched ? { verses: [...set].sort((a, b) => a - b), whole } : undefined
+}
+
+/** Pages on the same chapter as these verses, the closest first (sharing a
+ *  verse, then the nearest verses), then the one changed last. `near`: it
+ *  shares a verse or has the verse just before or after. */
+export function relatedPages(pages: StudyPage[], book: string, chapter: number, verses: number[]): { page: StudyPage; near: boolean }[] {
+  const out: { page: StudyPage; gap: number }[] = []
+  for (const page of pages) {
+    if (page.gone) continue
+    const has = versesIn(page, book, chapter)
+    if (!has) continue
+    let gap = has.verses.length ? Infinity : 500
+    for (const a of has.verses) for (const b of verses) gap = Math.min(gap, Math.abs(a - b))
+    out.push({ page, gap })
+  }
+  return out.sort((a, b) => a.gap - b.gap || b.page.t - a.page.t).map(x => ({ page: x.page, near: x.gap <= 1 }))
+}
+
+/** Quick notes carried into a page, with the ones just carried: a note that
+ *  grew replaces what it was. */
+export const mergeNotes = (was: string[] | undefined, notes: string[]) =>
+  [...(was ?? []).filter(w => !notes.some(n => n.trim().startsWith(w.trim()))), ...notes].slice(-50)
+
+/** A page with more verses of its chapter brought to its end: `quotes` are
+ *  the words of the ones it doesn't have yet (see `missingFrom`). It
+ *  remembers them too, so sending them again opens this page; a name that
+ *  was still the reference grows with it. */
+export function addVerses(page: StudyPage, book: string, chapter: number, verses: number[], quotes: string, notes: string[], now = Date.now()): StudyPage {
+  const body = page.text.replace(/\s*$/, '')
+  const withQuotes = quotes ? (body ? body + '\n\n' : '') + quotes + '\n' : page.text
+  const text = carryNotes({ text: withQuotes, nn: page.nn }, notes)
+  const k = parseKey(page.v)
+  const out: StudyPage = { ...page, text, t: Math.max(now, page.t + 1) }
+  if (notes.length) out.nn = mergeNotes(page.nn, notes)
+  if (k && k.book === book && k.chapter === chapter) {
+    const all = [...new Set([...k.verses, ...verses])].sort((a, b) => a - b).slice(0, 200)
+    out.v = passageKey(book, chapter, all)
+    if (page.title.trim() === passageTitle(book, chapter, k.verses)) out.title = passageTitle(book, chapter, all)
+  }
+  return out
+}
+
+/** The verses among these a page doesn't have yet. */
+export function missingFrom(page: Pick<StudyPage, 'text' | 'v'>, book: string, chapter: number, verses: number[]): number[] {
+  const has = versesIn(page, book, chapter)?.verses ?? []
+  return verses.filter(v => !has.includes(v))
+}
+
+/** The book a page is about, for the list: the one its verses are from,
+ *  else the first one written in it. */
+export function bookOf(p: Pick<StudyPage, 'text' | 'v'>): string | undefined {
+  return parseKey(p.v)?.book ?? findMentions(p.text.slice(0, 4000))[0]?.book
+}
+
+/** Pages for the list, by book in the Bible's order; pages about no book
+ *  last (`book` undefined). Each group keeps the order given. */
+export function byBook<T extends Pick<StudyPage, 'text' | 'v'>>(pages: T[]): { book?: string; pages: T[] }[] {
+  const groups = new Map<string, T[]>()
+  for (const p of pages) { const b = bookOf(p) ?? ''; groups.set(b, [...(groups.get(b) ?? []), p]) }
+  return [...groups.entries()]
+    .sort(([a], [b]) => (a ? BOOK_INDEX[a] ?? 9998 : 9999) - (b ? BOOK_INDEX[b] ?? 9998 : 9999))
+    .map(([book, pages]) => ({ ...(book ? { book } : {}), pages }))
+}
+
+/** Pages started from verses of the same chapter, where there are several:
+ *  the ones that can be joined into one. */
+export function joinable(pages: StudyPage[]): { book: string; chapter: number; pages: StudyPage[] }[] {
+  const by = new Map<string, { book: string; chapter: number; pages: StudyPage[] }>()
+  for (const p of pages) {
+    const k = parseKey(p.v)
+    if (!k || p.gone) continue
+    const id = `${k.book}.${k.chapter}`
+    by.set(id, { book: k.book, chapter: k.chapter, pages: [...(by.get(id)?.pages ?? []), p] })
+  }
+  return [...by.values()].filter(g => g.pages.length > 1)
+}
+
+/** Several pages of one chapter as one: the oldest keeps its place and
+ *  takes the words of the others after its own, oldest first. A name you
+ *  gave a page stays as a line above its words. */
+export function joinPages(pages: StudyPage[], now = Date.now()): StudyPage {
+  const [first, ...rest] = [...pages].sort((a, b) => a.c - b.c)
+  const k = parseKey(first.v)!
+  const auto = (p: StudyPage) => { const x = parseKey(p.v); return !p.title.trim() || (!!x && p.title.trim() === passageTitle(x.book, x.chapter, x.verses)) }
+  const all = [...new Set(pages.flatMap(p => parseKey(p.v)?.verses ?? []))].sort((a, b) => a - b).slice(0, 200)
+  let text = first.text.replace(/\s*$/, '')
+  for (const p of rest) {
+    const words = p.text.trim()
+    const piece = (auto(p) ? '' : p.title.trim() + '\n') + words
+    if (piece.trim() && !text.includes(words || piece)) text += (text ? '\n\n' : '') + piece
+  }
+  const nn = [...new Set(pages.flatMap(p => p.nn ?? []))].slice(-50)
+  return {
+    ...first, text: text ? text + '\n' : '', v: passageKey(k.book, k.chapter, all),
+    title: auto(first) && first.title.trim() ? passageTitle(k.book, k.chapter, all) : first.title,
+    t: Math.max(now, ...pages.map(p => p.t + 1)), ...(nn.length ? { nn } : {}),
+  }
 }
 
 /** What a quick note adds to a page it was carried into before: nothing when

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bothChanged, carryNotes, deleted, fromSealed, insertAt, isEmpty, matches, newPage, newWords, pageFor, passageKey, passageTitle, quote, toSealed, StudyPage } from './study'
+import { addVerses, byBook, joinable, joinPages, missingFrom, relatedPages, bothChanged, carryNotes, deleted, fromSealed, insertAt, isEmpty, matches, newPage, newWords, pageFor, passageKey, passageTitle, quote, toSealed, StudyPage } from './study'
 
 const page = (o: Partial<StudyPage>): StudyPage => ({ id: 'abc123', title: '', text: '', c: 1, t: 1, ...o })
 
@@ -138,5 +138,53 @@ describe('pages started from verses', () => {
     const p = page({ t: 4, v: 'Gen.37:3,4', nn: ['hi'] })
     expect(fromSealed('abc123', JSON.parse(JSON.stringify(toSealed(p))))).toMatchObject({ v: 'Gen.37:3,4', nn: ['hi'] })
     expect(fromSealed('abc123', { t: 4, title: '', text: '', v: 'bad key', nn: [1] })?.v).toBeUndefined()
+  })
+
+  it('opens the page that already holds the verses, and offers the pages on their chapter', () => {
+    const a = page({ id: 'a', title: 'Acts 7:1–2', v: 'Acts.7:1,2', t: 1 })
+    const b = page({ id: 'b', title: 'Acts 7:2–3', v: 'Acts.7:2,3', t: 2 })
+    const c = page({ id: 'c', title: 'Sunday', text: 'See Acts 7:30 and John 3:16', t: 3 })
+    const d = page({ id: 'd', title: 'Genesis 1:1', v: 'Gen.1:1', t: 4 })
+    const all = [a, b, c, d]
+    // Verses inside a page's own verses are that page's.
+    expect(pageFor(all, passageKey('Acts', 7, [3]), 'Acts 7:3', 'Acts.7')?.id).toBe('b')
+    expect(pageFor(all, passageKey('Acts', 7, [2]), 'Acts 7:2', 'Acts.7')?.id).toBe('b')
+    expect(pageFor(all, passageKey('Acts', 7, [4]), 'Acts 7:4', 'Acts.7')).toBeUndefined()
+    // The closest first; a page that only writes of the chapter counts too.
+    const rel = relatedPages(all, 'Acts', 7, [4])
+    expect(rel.map(r => r.page.id)).toEqual(['b', 'a', 'c'])
+    expect(rel.map(r => r.near)).toEqual([true, false, false])
+    expect(relatedPages([{ ...a, gone: true }, d], 'Acts', 7, [4])).toEqual([])
+  })
+
+  it('adds verses to the end of a page, which then remembers them', () => {
+    const b = page({ title: 'Acts 7:2–3', v: 'Acts.7:2,3', text: '“Brothers” (Acts 7:2–3)\n\nMine.\n', nn: ['Mine.'], t: 5 })
+    expect(missingFrom(b, 'Acts', 7, [3, 4])).toEqual([4])
+    const out = addVerses(b, 'Acts', 7, [3, 4], '“So Abraham left” (Acts 7:4)', ['New words'], 10)
+    expect(out.text).toBe('“Brothers” (Acts 7:2–3)\n\nMine.\n\n“So Abraham left” (Acts 7:4)\n\nNew words\n')
+    expect(out.v).toBe('Acts.7:2,3,4')
+    expect(out.title).toBe('Acts 7:2–4')
+    expect(out.nn).toEqual(['Mine.', 'New words'])
+    expect(out.t).toBe(10)
+    // A name you gave stays; a page about another chapter keeps its verses.
+    expect(addVerses({ ...b, title: 'Stephen' }, 'Acts', 7, [4], 'Q', []).title).toBe('Stephen')
+    const other = addVerses(page({ title: 'Sunday', text: 'Hello' }), 'Acts', 7, [4], 'Q', [])
+    expect(other.v).toBeUndefined()
+    expect(other.text).toBe('Hello\n\nQ\n')
+  })
+
+  it('lists pages by book, and joins the pages of one chapter', () => {
+    const a = page({ id: 'a', title: 'Acts 7:1–2', v: 'Acts.7:1,2', text: 'A\n', c: 1, t: 1 })
+    const b = page({ id: 'b', title: 'Stephen', v: 'Acts.7:2,3', text: 'B\n', c: 2, t: 9 })
+    const g = page({ id: 'g', title: 'Genesis 1:1', v: 'Gen.1:1', c: 3 })
+    const s = page({ id: 's', title: 'Sunday', text: 'no verses', c: 4 })
+    expect(byBook([s, b, a, g]).map(x => [x.book, x.pages.map(p => p.id).join('')])).toEqual([['Gen', 'g'], ['Acts', 'ba'], [undefined, 's']])
+    expect(joinable([s, b, a, g]).map(x => x.pages.length)).toEqual([2])
+    const one = joinPages([b, a], 20)
+    expect(one.id).toBe('a')
+    expect(one.title).toBe('Acts 7:1–3')
+    expect(one.v).toBe('Acts.7:1,2,3')
+    expect(one.text).toBe('A\n\nStephen\nB\n')
+    expect(one.t).toBe(20)
   })
 })
