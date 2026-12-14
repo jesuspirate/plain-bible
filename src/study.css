@@ -231,3 +231,12 @@ button.st-pick-new { flex: none; background: transparent; color: var(--accent); 
   padding: 8px 14px; margin: 0 0 10px; border: 2px dashed var(--accent); border-radius: 14px; color: var(--accent); font: 600 16px var(--sans);
 }
 .st-join:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.st-group button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 4px; margin: -12px -4px; }
+.st-group button svg { opacity: .55; }
+.st-group button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.st-move { margin: 0 0 10px; }
+.st-move p { margin: 0 0 8px; }
+.st-move .st-chips { margin: 0 0 12px; }
+.st-move .st-chip { min-height: 46px; }
+.st-open { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.st-hint { margin: 18px 12px 0; font: 500 14px var(--sans); }

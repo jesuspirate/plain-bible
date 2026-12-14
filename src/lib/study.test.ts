@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addVerses, byBook, joinable, joinPages, missingFrom, relatedPages, bothChanged, carryNotes, deleted, fromSealed, insertAt, isEmpty, matches, newPage, newWords, pageFor, passageKey, passageTitle, quote, toSealed, StudyPage } from './study'
+import { addVerses, grouped, inGroup, joinable, joinPages, missingFrom, relatedPages, bothChanged, carryNotes, deleted, fromSealed, insertAt, isEmpty, matches, newPage, newWords, pageFor, passageKey, passageTitle, quote, toSealed, StudyPage } from './study'
 
 const page = (o: Partial<StudyPage>): StudyPage => ({ id: 'abc123', title: '', text: '', c: 1, t: 1, ...o })
 
@@ -178,7 +178,15 @@ describe('pages started from verses', () => {
     const b = page({ id: 'b', title: 'Stephen', v: 'Acts.7:2,3', text: 'B\n', c: 2, t: 9 })
     const g = page({ id: 'g', title: 'Genesis 1:1', v: 'Gen.1:1', c: 3 })
     const s = page({ id: 's', title: 'Sunday', text: 'no verses', c: 4 })
-    expect(byBook([s, b, a, g]).map(x => [x.book, x.pages.map(p => p.id).join('')])).toEqual([['Gen', 'g'], ['Acts', 'ba'], [undefined, 's']])
+    expect(grouped([s, b, a, g]).map(x => [x.name, x.pages.map(p => p.id).join('')])).toEqual([['Genesis', 'g'], ['Acts', 'ba'], ['', 's']])
+    // Groups you named come first; a page goes back to its own group by its name.
+    const mine = inGroup(s, ' Sermons ', 50), moved = inGroup(g, 'Sermons', 50)
+    expect(mine.g).toBe('Sermons')
+    expect(mine.t).toBe(50)
+    expect(grouped([mine, b, a, moved]).map(x => [x.name, x.pages.map(p => p.id).join('')])).toEqual([['Sermons', 'sg'], ['Acts', 'ba']])
+    expect(inGroup(moved, 'Genesis').g).toBeUndefined()
+    expect(inGroup(mine, '').g).toBeUndefined()
+    expect(fromSealed('x', toSealed(mine))?.g).toBe('Sermons')
     expect(joinable([s, b, a, g]).map(x => x.pages.length)).toEqual([2])
     const one = joinPages([b, a], 20)
     expect(one.id).toBe('a')

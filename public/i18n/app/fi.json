@@ -1496,5 +1496,8 @@
 "Other pages": "Muut sivut",
 "Join the pages on {ref}": "Yhdistä sivut kohdasta {ref}",
 "Join these pages into one?": "Yhdistetäänkö nämä sivut yhdeksi?",
-"Join them": "Yhdistä"
+"Join them": "Yhdistä",
+"Move to…": "Siirrä kohteeseen…",
+"A new name": "Uusi nimi",
+"Hold a page to move it. Tap a name to change it.": "Siirrä sivu painamalla sitä pitkään. Muuta nimeä napauttamalla sitä."
 }

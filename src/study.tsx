@@ -18,12 +18,12 @@ import { findMentions, Mention } from './lib/notelinks'
 import {
   deleted, dropDraft, insertAt, isEmpty, keepDraft, linesOf, ListKind, matches, newPage, nextMark, quote, recoverDraft, STUDY_EVENT, StudyPage, studyPages,
   toggleList, pageName, pageTime, passageKey, pageFor, carryNotes, runsOf, passageTitle,
-  addVerses, byBook, joinable, joinPages, mergeNotes, missingFrom, relatedPages,
+  addVerses, grouped, groupOf, inGroup, ownGroup, joinable, joinPages, mergeNotes, missingFrom, relatedPages,
 } from './lib/study'
 import { syncStudy } from './lib/studySync'
 import { hlVars, markKey, notesCovering, tidy } from './lib/marks'
 import { tally } from './lib/tally'
-import { BookmarkIcon, CheckIcon, CloseIcon, HistoryIcon, NoteIcon, SearchIcon, TrashIcon } from './icons'
+import { BookmarkIcon, CheckIcon, CloseIcon, EditIcon, HistoryIcon, NoteIcon, SearchIcon, TrashIcon } from './icons'
 import { loadTrail, previous, STUDY_TRAIL, touch, Trail, visit, Visit } from './lib/history'
 import { recentVersions, rememberVersion, VerseText, VersionPicker } from './ui'
 import { call, searchText } from './searchClient'
@@ -1053,7 +1053,7 @@ export function Study({ start, pageId, bring: brought, onClose }: {
   const name = page ? pageName(page, all.some(p => p.id === page.id) ? all : [...all, page], locale()) : ''
   const pagePane = (
     <section class="st-side" ref={side} dir={wide ? undefined : uiDir} aria-label={t('Notes')} aria-hidden={!wide && mode !== 'notes'} inert={!wide && mode !== 'notes'}>
-      {listing ? <PageList current={page?.id} onOpen={openPage} onNew={startNew} />
+      {listing ? <PageList current={page?.id} onOpen={openPage} onNew={startNew} onMoved={p => { const c = cur.current; if (c && c.id === p.id) { const { g: _g, ...rest } = c; cur.current = { ...rest, ...(p.g ? { g: p.g } : {}), t: Math.max(c.t, p.t) }; setPage(cur.current) } }} />
         : page && <div class="st-paper">
           {page.earlier && <Earlier page={page} onSwap={() => {
             const e = page.earlier!
@@ -1414,7 +1414,7 @@ function BookPicker({ bible, place, onPick }: { bible: Bible; place: Place; onPi
   )
 }
 
-function PageList({ current, onOpen, onNew }: { current?: string; onOpen: (p: StudyPage) => void; onNew: () => void }) {
+function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpen: (p: StudyPage) => void; onNew: () => void; onMoved: (p: StudyPage) => void }) {
   const [pages, setPages] = useState<StudyPage[]>()
   const [find, setFind] = useState('')
   // Deleting asks twice: "Delete this page?", then "Are you sure?".
@@ -1423,8 +1423,39 @@ function PageList({ current, onOpen, onNew }: { current?: string; onOpen: (p: St
   const load = () => { studyPages.list().then(setPages).catch(() => setPages([])) }
   useEffect(() => { load(); addEventListener(STUDY_EVENT, load); return () => removeEventListener(STUDY_EVENT, load) }, [])
   const shown = (pages ?? []).filter(p => !find.trim() || matches(p, find))
-  const groups = byBook(shown)
-  const headed = groups.some(g => g.book)
+  const groups = grouped(shown)
+  const headed = groups.some(g => g.name)
+  // Yours to arrange: hold a page to move it to another group or one you
+  // name; tap a group's name to change it.
+  const [moving, setMoving] = useState<string>()
+  const [naming, setNaming] = useState<string>()
+  const [name, setName] = useState('')
+  const put = async (list: StudyPage[], to: string) => {
+    setMoving(undefined); setNaming(undefined); setName('')
+    for (const p of list) {
+      // As the device holds it now: nothing deleted meanwhile comes back.
+      const kept = await studyPages.get(p.id).catch(() => undefined)
+      if (!kept || kept.gone || groupOf(kept) === (to.trim() || ownGroup(kept))) continue
+      const next = inGroup(kept, to)
+      await studyPages.put(next, true)
+      onMoved(next)
+    }
+    load()
+    syncStudy()
+  }
+  const held = useRef<{ timer?: number; x: number; y: number; fired?: boolean }>({ x: 0, y: 0 })
+  const hold = (p: StudyPage) => ({
+    onPointerDown: (e: PointerEvent) => {
+      clearTimeout(held.current.timer)
+      held.current = { x: e.clientX, y: e.clientY, timer: window.setTimeout(() => { held.current.fired = true; setAsking(undefined); setNaming(undefined); setName(''); setMoving(p.id) }, 500) }
+    },
+    onPointerMove: (e: PointerEvent) => { if (Math.hypot(e.clientX - held.current.x, e.clientY - held.current.y) > 10) clearTimeout(held.current.timer) },
+    onPointerUp: () => clearTimeout(held.current.timer),
+    onPointerCancel: () => clearTimeout(held.current.timer),
+    onContextMenu: (e: Event) => { e.preventDefault(); clearTimeout(held.current.timer); setAsking(undefined); setNaming(undefined); setName(''); setMoving(p.id) },
+    onClick: () => { if (held.current.fired) { held.current.fired = false; return } onOpen(p) },
+  })
+  const places = (p: StudyPage) => [...new Set([...grouped(pages ?? []).map(g => g.name), ownGroup(p)])].filter(n => n !== groupOf(p) && (n || !ownGroup(p)))
   // Pages started from verses of one chapter can be joined into one.
   const joins = find.trim() ? [] : joinable(pages ?? [])
   const [joining, setJoining] = useState<string>()
@@ -1439,7 +1470,21 @@ function PageList({ current, onOpen, onNew }: { current?: string; onOpen: (p: St
     syncStudy()
     if (now.some(p => p.id === current)) onOpen(one); else load()
   }
-  const card = (p: StudyPage) => asking === p.id
+  const card = (p: StudyPage) => moving === p.id
+    ? <div class="confirm-card st-move" role="dialog" aria-label={t('Move to…')}>
+        <p class="confirm-title"><strong>{p.title || day(p.c)}</strong></p>
+        <p class="muted">{t('Move to…')}</p>
+        {places(p).length > 0 && <div class="st-chips">
+          {places(p).map(n => <button class="st-chip" onClick={() => put([p], n)}>{n || t('Other pages')}</button>)}
+        </div>}
+        <input class="st-find" value={name} placeholder={t('A new name')} aria-label={t('A new name')} maxLength={80} enterKeyHint="done"
+          onInput={e => setName((e.target as HTMLInputElement).value)} />
+        <div class="st-two">
+          <button onClick={() => { setMoving(undefined); setName('') }}>{t('Cancel')}</button>
+          <button class="primary" disabled={!name.trim()} onClick={() => put([p], name)}>{t('Save')}</button>
+        </div>
+      </div>
+    : asking === p.id
     ? <div class="confirm-card danger" role="alertdialog">
         <p class="confirm-title"><strong>{sure ? t('Are you sure?') : t('Delete this page?')}</strong></p>
         <p>{sure ? t('It can’t be brought back.') : <strong>{p.title || day(p.c)}</strong>}</p>
@@ -1451,7 +1496,7 @@ function PageList({ current, onOpen, onNew }: { current?: string; onOpen: (p: St
         </div>
       </div>
     : <div class={'st-card' + (p.id === current ? ' here' : '')}>
-        <button class="st-open" onClick={() => onOpen(p)}>
+        <button class="st-open" {...hold(p)}>
           <strong>{p.title || day(p.c)}</strong>
           <span class="st-when">{p.title ? day(p.c) : new Date(p.t).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}</span>
           {p.text.trim() && <span class="st-first" dir="auto">{p.text.trim().split('\n')[0].slice(0, 140)}</span>}
@@ -1467,8 +1512,19 @@ function PageList({ current, onOpen, onNew }: { current?: string; onOpen: (p: St
         onInput={e => setFind((e.target as HTMLInputElement).value)} />}
       {pages && !shown.length && <p class="muted center">{find ? t('Nothing found.') : t('No pages yet.')}</p>}
       {groups.map(g => <>
-        {headed && <h3 class="st-group">{g.book ? bookName(g.book) : t('Other pages')}</h3>}
-        {joins.filter(j => j.book === g.book).map(j => {
+        {headed && (naming === g.name
+          ? <div class="confirm-card st-move" role="dialog" aria-label={t('Rename')}>
+              <input class="st-find" value={name} placeholder={t('A new name')} aria-label={t('A new name')} maxLength={80} enterKeyHint="done"
+                ref={el => { if (el && !el.dataset.on) { el.dataset.on = '1'; el.focus() } }}
+                onInput={e => setName((e.target as HTMLInputElement).value)} />
+              <div class="st-two">
+                <button onClick={() => { setNaming(undefined); setName('') }}>{t('Cancel')}</button>
+                <button class="primary" disabled={name.trim() === g.name} onClick={() => put((pages ?? []).filter(p => groupOf(p) === g.name), name)}>{t('Save')}</button>
+              </div>
+            </div>
+          : <h3 class="st-group"><button onClick={() => { setMoving(undefined); setAsking(undefined); setName(g.name); setNaming(g.name) }} aria-label={`${t('Rename')}: ${g.name || t('Other pages')}`}>
+              <span>{g.name || t('Other pages')}</span>{!find.trim() && <EditIcon size={16} />}</button></h3>)}
+        {joins.filter(j => g.pages.some(p => p.id === j.pages[0].id)).map(j => {
           const id = `${j.book}.${j.chapter}`, ref = formatRef({ book: j.book, chapter: j.chapter })
           return joining === id
             ? <div class="confirm-card" role="alertdialog">
@@ -1483,6 +1539,7 @@ function PageList({ current, onOpen, onNew }: { current?: string; onOpen: (p: St
         })}
         {g.pages.map(card)}
       </>)}
+      {(pages?.length ?? 0) > 1 && !find.trim() && <p class="st-hint muted center">{t('Hold a page to move it. Tap a name to change it.')}</p>}
     </div>
   )
 }

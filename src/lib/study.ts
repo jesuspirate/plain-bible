@@ -5,7 +5,7 @@
 // study mode opens, so reading never pays for it.
 import { formatRef } from './refs'
 import { findMentions } from './notelinks'
-import { BOOK_INDEX } from './books'
+import { BOOKS, bookName } from './books'
 
 /** One study page. `t` is when it last changed here; `st` is the `t` the
  *  account holds, so a page whose `t` differs still has to be sent. A
@@ -31,10 +31,13 @@ export interface StudyPage {
   /** The quick notes' words already carried into the page, so sending the
    *  verses again only adds what's new in them. */
   nn?: string[]
+  /** The group you put the page in, in your list of pages: a name of your
+   *  own. Without one, the page goes with its book. */
+  g?: string
 }
 
 /** What travels, sealed: the page without its sync state. */
-export type SealedPage = Pick<StudyPage, 'title' | 'text' | 'c' | 't' | 'at' | 'v' | 'nn'> & { earlier?: StudyPage['earlier'] }
+export type SealedPage = Pick<StudyPage, 'title' | 'text' | 'c' | 't' | 'at' | 'v' | 'nn' | 'g'> & { earlier?: StudyPage['earlier'] }
 
 export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8)
 
@@ -54,7 +57,7 @@ export const deleted = (p: Pick<StudyPage, 'st'>, kept: Pick<StudyPage, 'gone'> 
 
 /** The page as it is sent. */
 export const toSealed = (p: StudyPage): SealedPage =>
-  ({ title: p.title, text: p.text, c: p.c, t: p.t, ...(p.at ? { at: p.at } : {}), ...(p.v ? { v: p.v } : {}), ...(p.nn?.length ? { nn: p.nn } : {}), ...(p.earlier ? { earlier: p.earlier } : {}) })
+  ({ title: p.title, text: p.text, c: p.c, t: p.t, ...(p.at ? { at: p.at } : {}), ...(p.v ? { v: p.v } : {}), ...(p.nn?.length ? { nn: p.nn } : {}), ...(p.g ? { g: p.g } : {}), ...(p.earlier ? { earlier: p.earlier } : {}) })
 
 /** A sealed page as it came back, checked: anything odd in it is dropped. */
 export function fromSealed(id: string, v: unknown): StudyPage | undefined {
@@ -68,6 +71,8 @@ export function fromSealed(id: string, v: unknown): StudyPage | undefined {
   if (typeof o.at === 'string' && /^[\w]+\.\d{1,3}$/.test(o.at)) page.at = o.at
   if (typeof o.v === 'string' && /^\w+\.\d{1,3}:\d{1,3}(,\d{1,3}){0,199}$/.test(o.v)) page.v = o.v
   if (Array.isArray(o.nn)) { const nn = o.nn.filter((x): x is string => typeof x === 'string').slice(0, 50).map(x => x.slice(0, 50_000)); if (nn.length) page.nn = nn }
+  const g = str(o.g, 80).trim()
+  if (g) page.g = g
   const e = o.earlier as Record<string, unknown> | undefined
   if (e && typeof e === 'object' && num(e.t)) page.earlier = { title: str(e.title, 300), text: str(e.text, 500_000), t: num(e.t) }
   return page
@@ -182,14 +187,30 @@ export function bookOf(p: Pick<StudyPage, 'text' | 'v'>): string | undefined {
   return parseKey(p.v)?.book ?? findMentions(p.text.slice(0, 4000))[0]?.book
 }
 
-/** Pages for the list, by book in the Bible's order; pages about no book
- *  last (`book` undefined). Each group keeps the order given. */
-export function byBook<T extends Pick<StudyPage, 'text' | 'v'>>(pages: T[]): { book?: string; pages: T[] }[] {
+/** The group a page goes in by itself: its book's name, or none. */
+export const ownGroup = (p: Pick<StudyPage, 'text' | 'v'>) => { const b = bookOf(p); return b ? bookName(b) : '' }
+/** The group a page is listed in: the one you chose, else its own. */
+export const groupOf = (p: Pick<StudyPage, 'text' | 'v' | 'g'>) => p.g?.trim() || ownGroup(p)
+
+/** Pages for the list, in groups: the ones you named first, by name; then
+ *  the books in the Bible's order; pages about no book last (name ''). Each
+ *  group keeps the order given. */
+export function grouped<T extends Pick<StudyPage, 'text' | 'v' | 'g'>>(pages: T[]): { name: string; pages: T[] }[] {
   const groups = new Map<string, T[]>()
-  for (const p of pages) { const b = bookOf(p) ?? ''; groups.set(b, [...(groups.get(b) ?? []), p]) }
+  for (const p of pages) { const n = groupOf(p); groups.set(n, [...(groups.get(n) ?? []), p]) }
+  const books = new Map(BOOKS.map((b, i) => [bookName(b.id), i]))
+  const rank = (n: string) => !n ? 2e6 : books.has(n) ? 1e6 + books.get(n)! : 0
   return [...groups.entries()]
-    .sort(([a], [b]) => (a ? BOOK_INDEX[a] ?? 9998 : 9999) - (b ? BOOK_INDEX[b] ?? 9998 : 9999))
-    .map(([book, pages]) => ({ ...(book ? { book } : {}), pages }))
+    .sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))
+    .map(([name, pages]) => ({ name, pages }))
+}
+
+/** A page moved to a group: a name of your own, or back to its own group
+ *  (its own name, or no name). */
+export function inGroup(p: StudyPage, name: string, now = Date.now()): StudyPage {
+  const n = name.trim().slice(0, 80)
+  const { g: _was, ...rest } = p
+  return { ...rest, ...(n && n !== ownGroup(p) ? { g: n } : {}), t: Math.max(now, p.t + 1) }
 }
 
 /** Pages started from verses of the same chapter, where there are several:
