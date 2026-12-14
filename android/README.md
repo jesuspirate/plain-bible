@@ -48,6 +48,13 @@ packages with every fingerprint. The new Play app (`com.myquietbible.android`)
 got its own app signing key from Google, so its fingerprint goes in the
 same variable next to the old ones; keep the old ones for the other stores.
 
+Every key that has ever signed an installed app is also written down in
+`android/cert-fingerprints.txt`, and the deploy always includes that list. So
+editing the variable can't drop a key by accident (in December 2026 the first
+Play app's key fell out of the variable, and that app opened with an address
+bar). Add new keys to that file too, and only remove one when no phone still
+has an app signed with it.
+
 ## Changing the app
 
 `twa-manifest.json` holds the settings. After editing it, run

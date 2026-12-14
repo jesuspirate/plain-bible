@@ -7,16 +7,26 @@
 # the site. It lists the SHA-256 fingerprints of the keys that sign the app,
 # from the repository variable ANDROID_CERT_SHA256 (Play Console → Test and
 # release → App integrity → App signing; several can be separated by spaces
-# or commas; add the new Play app's App signing key there too). Both
-# packages list every fingerprint: a fingerprint only matters for an app
-# signed with that key. Without the variable no file is written.
+# or commas; add the new Play app's App signing key there too), plus the
+# fixed list in android/cert-fingerprints.txt, which is always included so an
+# edit to the variable can never drop a key that installed apps still use.
+# Both packages list every fingerprint: a fingerprint only matters for an app
+# signed with that key.
 set -euo pipefail
-fingerprints="${ANDROID_CERT_SHA256:-}"
-[ -z "$fingerprints" ] && exit 0
 mkdir -p dist/.well-known
-FPS="$fingerprints" python3 - <<'PY'
+FPS="${ANDROID_CERT_SHA256:-}" python3 - <<'PY'
 import json, os, re
-fps = [f.upper() for f in re.split(r'[\s,]+', os.environ['FPS']) if f]
+known = []
+with open('android/cert-fingerprints.txt') as f:
+    for line in f:
+        line = line.split('#', 1)[0].strip()
+        if line:
+            known.append(line.split()[0])
+fps = []
+for f in known + re.split(r'[\s,]+', os.environ['FPS']):
+    f = f.upper()
+    if f and f not in fps:
+        fps.append(f)
 for f in fps:
     if not re.fullmatch(r'([0-9A-F]{2}:){31}[0-9A-F]{2}', f):
         raise SystemExit(f'Not a SHA-256 fingerprint: {f}')
