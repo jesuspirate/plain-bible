@@ -1,0 +1,20 @@
+# SHA-256 fingerprints of every key that has ever signed a My Quiet Bible
+# Android app. scripts/assetlinks.sh always puts these in
+# /.well-known/assetlinks.json, together with the repository variable
+# ANDROID_CERT_SHA256, so a phone keeps opening the app full screen even if
+# the variable is edited. They are public (anyone can read them from the
+# installed app), not secrets. Never remove a line while people still have an
+# app signed with that key: their app would open with an address bar.
+# One per line; text after the fingerprint is a note.
+
+# First Play app, com.myquietbible.app: Play App signing key (Nov 2026).
+# Every copy installed from the original tester link is signed with it.
+51:FC:22:DA:FC:12:AB:3E:C7:E8:A0:20:FE:70:47:78:C5:90:3D:F3:BD:DF:1D:B5:27:AD:B5:0E:B9:1E:A5:63
+# Same app, as Play App integrity showed it in Dec 2026 (classic, post-quantum).
+A5:3F:4A:85:3B:24:F7:20:63:79:38:A5:10:60:72:11:07:B3:26:E3:32:84:CA:00:22:BF:27:10:F1:8E:33:36
+8D:12:73:CD:AA:94:D1:05:27:8A:F9:39:B5:01:27:10:0A:FF:55:AC:7C:9C:F3:56:34:B2:8D:20:DD:FC:79:58
+# New Play app, com.myquietbible.android: Play App signing key (classic, post-quantum).
+60:BA:F6:A9:08:F0:75:1D:2E:CE:13:FA:53:03:BE:6E:3D:70:BB:48:75:3B:65:00:60:0D:39:7F:64:94:AD:51
+F5:1E:2F:53:D0:C5:50:AD:A5:4A:C4:08:14:7D:D6:77:FC:25:45:5E:C0:78:77:C8:D4:0E:6D:9E:69:43:A1:EA
+# Upload key (GitHub): signs the .aab, and the Zapstore, Amazon and Huawei builds.
+0E:3C:A7:ED:BA:7E:9C:E7:73:2A:C3:E4:14:BF:18:EF:6B:A0:A1:B6:D4:32:54:F3:7C:9E:F1:14:32:D0:D8:A4
