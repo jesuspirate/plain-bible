@@ -420,6 +420,8 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
     /// Open a myquietbible.com link (from a universal link).
     func open(_ url: URL) {
         guard url.host == Self.host else { return }
+        // The site's own files for Apple and Google aren't app pages: show them in Safari.
+        if Self.websiteOnly(url) { UIApplication.shared.open(url); return }
         if web == nil { start = url } else { web.load(URLRequest(url: url)) }
     }
 
@@ -462,7 +464,7 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
     /// Pages for the website's visitors (the welcome page, the privacy
     /// page): they open in Safari, like any other site.
     private static func websiteOnly(_ url: URL) -> Bool {
-        url.path.hasPrefix("/welcome") || url.path == "/privacy.html"
+        url.path.hasPrefix("/welcome") || url.path == "/privacy.html" || url.path.hasPrefix("/.well-known/")
     }
 
     private func tint(_ color: UIColor?) {

@@ -136,7 +136,10 @@ export default defineConfig({
         globIgnores: ['share.png', '**/qrcode-*.js'],
         // /welcome and /support without the slash are the site's redirects to the pages, not ones the app should answer for.
         // Nor is /stats, the easy address for the private numbers page (.github/workflows/deploy.yml).
-        navigateFallbackDenylist: [/\/welcome$/, /\/support$/, /\/stats\/?$/],
+        // Nor are the site's own files for Apple and Google (/.well-known/) or any other file
+        // opened as a page (a .json, .txt, .xml): the app answering there finds none of its
+        // own scripts (base './') and shows "didn't start properly".
+        navigateFallbackDenylist: [/\/welcome$/, /\/support$/, /\/stats\/?$/, /\/\.well-known\//, /\.(json|txt|xml|webmanifest)$/i],
         runtimeCaching: [
           {
             // Bibles you open, or save from the Versions page, stay available offline,
