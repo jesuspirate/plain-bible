@@ -8,6 +8,7 @@ import {
   leaveCircle, listCircles, renameCircle, type News, type Shared, openInvited, react, type Reaction, REACTS, makeCode, dropCode, doneWithCode, codeAsk, allowCode, typeCode, stopWaiting, joinWithCode, Typed, loadFeed, newsIn, parseInviteLink, prayerAudio, readInvite, removeReply, removeShared, reply, sharePrayer, shareStreak, shareVerse,
   type Sending, type Upload, askToLead, closeDoor, type Door, type DoorRequest, doorLink, keptLead, type Lead, leaderRequests, markPrayed, myRequests, openDoor, removeMember, removeRequest, sendRequest,
   createRemnant, remnantRequests, remnantPrayed, type Remnant,
+  graduates, type Graduates, inviteToRemnant, myRemnantInvite, type RemnantInvite, joinRemnant, declineRemnant, remnantWaiting,
   askPrayer, askedOf, waitingFor, answeredAt, askerPrayedAt, earlierAsks, prayedBefore, editShared, withVerses, sharedVerses,
 } from './lib/circles'
 import { CARRY_SENT, streaks } from './lib/streaks'
@@ -946,6 +947,7 @@ function CircleView({ id }: { id: string }) {
       </div>
       {msg && <p class="note small">{msg}</p>}
       {tab === 'requests' ? <>
+        {door?.remnant && <GraduateInvite circle={id} me={feed.me} myName={feed.members.find(m => m.mid === feed.me)?.name ?? ''} leader={leader} />}
         <p class="muted small c-door-line">{t('An Open door circle led by {name}', { name: leader })}</p>
         <AskPrayer circle={id} door={door!} leader={leader} feed={feed} />
         <Notify circle={id} name={info?.name} />
@@ -973,12 +975,13 @@ function CircleView({ id }: { id: string }) {
       {feed && leading && tab === 'people' && <>
         <DoorLink circle={id} door={door!} name={info?.name ?? ''} onChange={load} />
         <Notify circle={id} name={info?.name} />
-        <DoorPeople circle={id} feed={feed} onChange={load} />
+        <DoorPeople circle={id} door={door!} feed={feed} onChange={load} />
         <Rename circle={id} name={info?.name ?? ''} onDone={named} />
         <div class="c-foot" ref={leaveCard}>{leaveDoor}</div>
       </>}
       {feed && !door && tab === 'people' && <>
         <p class="c-members">{feed.members.map(m => m.mid === feed.me ? t('You') : m.name).join(', ')}</p>
+        {feed.remnant && <RemnantWaiting circle={id} feed={feed} />}
         <Notify circle={id} name={info?.name} />
         <StreakBoard circle={id} name={info?.name} feed={feed} onChange={load} />
         <Blocking circle={id} feed={feed} onChange={load} />
@@ -2112,27 +2115,131 @@ function DoorLink({ circle, door, name, onChange }: { circle: string; door: Door
 }
 
 /** Who came in, for the leader, who can take anyone out. */
-function DoorPeople({ circle, feed, onChange }: { circle: string; feed: Feed; onChange: () => void }) {
+function DoorPeople({ circle, door, feed, onChange }: { circle: string; door: Door; feed: Feed; onChange: () => void }) {
   const [asking, setAsking] = useState<string>()
+  const [inviting, setInviting] = useState<string>()
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
+  const [grads, setGrads] = useState<Graduates>()
+  const remnant = typeof door.remnant === 'string' ? door.remnant : undefined
+  const loadGrads = () => { if (remnant) graduates(circle).then(setGrads, () => {}) }
+  useEffect(loadGrads, [circle, remnant])
   const others = feed.members.filter(m => m.mid !== feed.me)
   const who = others.find(m => m.mid === asking)
+  const toInvite = others.find(m => m.mid === inviting)
   const out = async () => {
     setBusy(true); setErr('')
     try { await removeMember(circle, asking!); setAsking(undefined); onChange() } catch (e) { setErr(message(e)) } finally { setBusy(false) }
+  }
+  const invite = async () => {
+    setBusy(true); setErr('')
+    try { await inviteToRemnant(circle, remnant!, inviting!, toInvite!.name); setInviting(undefined); loadGrads() } catch (e) { setErr(message(e)) } finally { setBusy(false) }
+  }
+  const now = Date.now()
+  // Where each person stands with the Remnant: in it, invited, or an invite that ended.
+  const standing = (mid: string) => {
+    if (!grads) return undefined
+    if (grads.joined.includes(mid)) return { line: '✓ ' + t('In the Remnant'), done: true }
+    const g = grads.invites.find(i => i.mid === mid)
+    if (!g) return undefined
+    return g.expires > now
+      ? { line: t('Invited {day} · waiting until {end}', { day: shortDay(g.at), end: shortDay(g.expires) }), waiting: true }
+      : { line: t('Invite ended {day}, no answer', { day: shortDay(g.expires) }), ended: true }
   }
   return (
     <div class="c-card c-blocking">
       <p class="c-card-title">{others.length ? tn(others.length, '{n} person came in', '{n} people came in') : t('Nobody has come in yet')}</p>
       <p class="muted small">{t('They see only you and what you share. They never see each other.')}</p>
       {who ? <SureCard title={t('Take {name} out?', { name: who.name })} said={t('They leave the circle with their prayer requests, and the link won’t let them back in.')}
-        del={busy ? t('Taking out…') : t('Take out')} keep={t('Keep')} busy={busy} onDelete={out} onKeep={() => setAsking(undefined)} /> : others.length > 0 && (
-        <ul class="c-block-list">
-          {others.map(m => <li><span>{m.name}</span><button class="c-btn small" disabled={busy} onClick={() => setAsking(m.mid)}>{t('Take out')}</button></li>)}
+        del={busy ? t('Taking out…') : t('Take out')} keep={t('Keep')} busy={busy} onDelete={out} onKeep={() => setAsking(undefined)} />
+        : toInvite ? (
+          <div class="confirm-card c-grad-ask" role="alertdialog" aria-label={t('Invite {name} into the Remnant?', { name: toInvite.name })}>
+            <p class="confirm-title"><strong>{t('Invite {name} into the Remnant?', { name: toInvite.name })}</strong></p>
+            <p class="small">{t('{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.', { name: toInvite.name })}</p>
+            <div class="c-sure-row">
+              <button class="c-btn" disabled={busy} onClick={() => setInviting(undefined)}>{t('Not now')}</button>
+              <button class="c-btn primary c-keep" disabled={busy} onClick={invite}>{busy ? t('Inviting…') : t('Invite')}</button>
+            </div>
+          </div>
+        ) : others.length > 0 && (
+        <ul class="c-block-list c-door-people">
+          {others.map(m => {
+            const st = standing(m.mid)
+            return <li>
+              <span class="c-person"><span>{m.name}</span>{st && <span class={'muted small c-grad-line' + (st.done ? ' c-grad-in' : '')}>{st.line}</span>}</span>
+              <span class="c-person-acts">
+                {remnant && grads && !st?.done && !st?.waiting && <button class="c-btn small" disabled={busy} onClick={() => { setErr(''); setInviting(m.mid) }}>{st?.ended ? t('Invite again') : t('Invite into the Remnant')}</button>}
+                <button class="c-btn small c-del-quiet" disabled={busy} onClick={() => setAsking(m.mid)}>{t('Take out')}</button>
+              </span>
+            </li>
+          })}
         </ul>
       )}
       {err && <p class="note small">{err}</p>}
+    </div>
+  )
+}
+
+/** A day, short: "Dec 29". */
+const shortDay = (at: number) => new Date(at).toLocaleDateString(locale(), { month: 'short', day: 'numeric' })
+
+/** Someone in an Open door: the leader's invite into its Remnant, at the top
+ *  of their Requests. Only they see it, and they choose. */
+function GraduateInvite({ circle, me, myName, leader }: { circle: string; me: string; myName: string; leader: string }) {
+  const nav = useNav()
+  const [inv, setInv] = useState<RemnantInvite | null>()
+  const [name, setName] = useState(myName)
+  const [busy, setBusy] = useState(false)
+  const [needCode, setNeedCode] = useState(false)
+  const [msg, setMsg] = useState('')
+  useEffect(() => { myRemnantInvite(circle, me).then(setInv, () => setInv(null)) }, [circle, me])
+  useEffect(() => { setName(myName) }, [myName])
+  if (!inv) return null
+  const join = async (code?: string) => {
+    if (!name.trim()) return
+    setBusy(true); setMsg('')
+    try {
+      const r = await joinRemnant(circle, inv, name.trim(), code)
+      if (r === 'needCode') { setNeedCode(true); return }
+      nav.open(r)
+    } catch (e) { setMsg(message(e)) } finally { setBusy(false) }
+  }
+  const notNow = async () => {
+    setBusy(true); setMsg('')
+    try { await declineRemnant(circle); setInv(null) } catch (e) { setMsg(message(e)) } finally { setBusy(false) }
+  }
+  if (needCode) return <CodeEntry busy={busy} onCode={join} onCancel={() => setNeedCode(false)} onApproved={() => join()} />
+  const remnant = inv.name || t('The Remnant')
+  return (
+    <div class="c-card c-grad-invite">
+      <p class="c-card-title">{t('{name} invites you into {circle}', { name: leader, circle: remnant })}</p>
+      <p class="small">{t('A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.')}</p>
+      <label class="c-label">{t('Your name')}<input value={name} maxLength={40} onInput={e => setName((e.target as HTMLInputElement).value)}
+        onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); join() } }} /></label>
+      <div class="c-sure-row">
+        <button class="c-btn" disabled={busy} onClick={notNow}>{t('Not now')}</button>
+        <button class="c-btn primary c-keep" disabled={busy || !name.trim()} onClick={() => join()}>{busy ? t('Joining…') : t('Join')}</button>
+      </div>
+      <p class="muted small">{t('Only you and {name} see this. It ends {day} if you don’t answer.', { name: leader, day: shortDay(inv.expires) })}</p>
+      {msg && <p class="note small">{msg}</p>}
+    </div>
+  )
+}
+
+/** In a Remnant: the people invited from its Open door who haven't answered yet. */
+function RemnantWaiting({ circle, feed }: { circle: string; feed: Feed }) {
+  const [list, setList] = useState<{ name: string; by: string; expires: number }[]>([])
+  useEffect(() => { remnantWaiting(circle).then(setList, () => {}) }, [circle])
+  if (!list.length) return null
+  return (
+    <div class="c-card c-grad-waiting">
+      <p class="c-card-title">{t('Waiting')}</p>
+      <ul class="c-block-list">
+        {list.map(w => {
+          const by = feed.members.find(m => m.mid === w.by)?.name
+          return <li><span class="c-person"><span>{w.name}</span><span class="muted small c-grad-line">{by && t('Invited by {name} · until {day}', { name: by, day: shortDay(w.expires) })}</span></span></li>
+        })}
+      </ul>
     </div>
   )
 }
@@ -2318,13 +2425,13 @@ function NewcomerRequests({ circle, remnant }: { circle: string; remnant: Remnan
       {!list && !msg && <p class="muted">{t('Opening…')}</p>}
       <ol class="c-feed">
         {list?.map(r => (
-          <li class={'c-item c-request' + (r.mine ? '' : ' c-waiting-one') + (r.help && !r.mine ? ' c-help-item' : '')}>
-            {r.help && !r.mine && <p class="c-help-banner"><AskIcon size={24} /> {r.name ? t('{name} needs your prayer', { name: r.name }) : t('Pray for me')}</p>}
-            <p class="c-item-by"><strong>{r.name || t('Someone new')}</strong> <span class="muted small">· {when(r.at, true)}</span></p>
+          <li class={'c-item c-request' + (r.mine || r.own ? '' : ' c-waiting-one') + (r.help && !r.mine && !r.own ? ' c-help-item' : '')}>
+            {r.help && !r.mine && !r.own && <p class="c-help-banner"><AskIcon size={24} /> {r.name ? t('{name} needs your prayer', { name: r.name }) : t('Pray for me')}</p>}
+            <p class="c-item-by"><strong>{r.own ? t('You') : r.name || t('Someone new')}</strong> <span class="muted small">· {when(r.at, true)}</span></p>
             <p class="c-note c-note-main">{r.text}</p>
             <div class="c-sure-row c-remnant-row">
               <span class="muted small">{(r.n ?? 0) > 0 ? '🙏 ' + tn(r.n!, '{n} person prayed', '{n} people prayed') : ''}</span>
-              {r.mine
+              {r.own ? null : r.mine
                 ? <span class="c-prayed">✓ {t('You prayed')}</span>
                 : <button class="c-btn primary c-keep" disabled={busy} onClick={() => prayed(r.id)}>🙏 {t('I prayed')}</button>}
             </div>
