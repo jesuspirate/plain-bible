@@ -1479,6 +1479,15 @@ article.chapter.spread {
 .spread-turn.on { right: 0; }
 .spread-turn:active { transform: scale(.94); }
 body.selecting .spread-turn { display: none; }
+/* An iPad on its side or a laptop: height is what the book is short of, so
+   the gaps above and below it are closer and the lines a little nearer each
+   other (about two more lines a page). A big monitor keeps its look. */
+@media (min-width: 1000px) and (max-width: 1899.98px), (min-width: 1900px) and (max-height: 1049.98px) {
+  .spread-box { margin-top: 6px; --book-h: calc(100dvh - 140px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .spread-turn { top: calc(100% + 8px); }
+  html.spread-on .sb:not(.sb-open) { bottom: calc(8px + env(safe-area-inset-bottom)); }
+  article.chapter.spread { line-height: 1.58; }
+}
 
 /* The page turning over the spine: a copy of the pages, lying over the book
    only while it turns (lib/spread leaf). Only transform and opacity move. */
