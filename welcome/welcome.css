@@ -304,6 +304,17 @@ footer nav a { font-weight: 600; }
 .float a:active { transform: scale(.97); }
 @media (min-width: 900px) { .float { display: none; } }
 
+/* Gentle motion: welcome.ts sets .rv on <html> only when it can also bring
+   every part in, so nothing is ever left hidden. */
+.rv main > section, .rv .spot { transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.rv main > section:not(.hero):not(.spots):not(.in), .rv .spot:not(.in) { opacity: 0; transform: translateY(16px); }
+.rv .was { transition: none !important; }
+.rv .spot .spot-verse { opacity: 0; transition: opacity 1s ease .5s; }
+.rv .spot.in .spot-verse { opacity: 1; }
+.rv .m-chapter mark { background: transparent; color: inherit; transition: background 1.3s ease .6s, color 1.3s ease .6s; }
+.rv .m-chapter .in mark { background: var(--mark); color: var(--mark-ink); }
+@media print { .rv main > section, .rv .spot, .rv .spot .spot-verse { opacity: 1 !important; transform: none !important; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .lamp::before { animation: none; opacity: .8; }
