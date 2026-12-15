@@ -365,6 +365,10 @@ footer nav a { font-weight: 600; }
 .more-lang:not(.on) .more-code { display: none; }
 @media (max-width: 899px) { .compact .more-lang .more-code { display: inline; } }
 
+/* ---- the app in a minute ---- */
+#film { text-align: center; }
+.film { display: block; width: min(100%, 340px); height: auto; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 28px; border: 10px solid #0b0b0c; background: #22150b; box-shadow: 0 18px 44px rgba(0, 0, 0, .22); }
+
 /* ---- two ways in ---- */
 .ways { display: grid; gap: 16px; }
 @media (min-width: 760px) { .ways { grid-template-columns: 1fr 1fr; gap: 20px; } .way.wide { grid-column: 1 / -1; } }
@@ -375,6 +379,9 @@ footer nav a { font-weight: 600; }
 @media (min-width: 900px) { .way h3 { font-size: 30px; } }
 .way > p:not(.kicker) { margin: 0; color: var(--soft); max-width: 34em; }
 .way .rhythm { margin: 4px 0 0; }
+/* Side by side, the first card is as tall as the journal's picture: its four
+   lines share that height evenly instead of leaving it empty underneath. */
+@media (min-width: 760px) { .way .rhythm { flex: 1; align-content: space-evenly; padding: 8px 0; } .way .rhythm li { font-size: 24px; grid-template-columns: 52px 1fr; gap: 18px; } .way .rhythm li > svg, .way .rhythm .emoji { width: 46px; height: 46px; } .way .rhythm .emoji { font-size: 36px; line-height: 46px; } .way .rhythm strong { font-size: 26px; } .way .rhythm li > span { padding-top: 6px; } }
 .way picture { display: contents; }
 .way img { display: block; width: 100%; height: auto; margin-top: 20px; border-radius: 14px; border: 1px solid var(--line); }
 .way:not(.wide) img { max-width: 420px; align-self: center; }

@@ -608,12 +608,49 @@ export function SearchBar({ here, mini, above }: {
     return () => removeEventListener(SEARCH_EVENT, on)
   }, [])
 
+  // The dimmed backdrop clears in a short fade once search closes, so the page
+  // (often a new verse) doesn't snap into view.
+  const [leaving, setLeaving] = useState(false)
   const close = () => {
     // Leaving the list: remember where it was scrolled, to come back to.
     const el = panel.current, shown = live?.verses.length
     if (el) setTrail(f => f && f.q === trimmed ? { ...f, scroll: el.scrollTop, scrollAt: f.at, shown: shown ?? f.shown } : f)
+    if (open && !matchMedia('(prefers-reduced-motion: reduce)').matches) setLeaving(true)
     setOpen(false); input.current?.blur()
   }
+  useEffect(() => {
+    if (!leaving) return
+    const id = setTimeout(() => setLeaving(false), 400)
+    return () => clearTimeout(id)
+  }, [leaving])
+
+  // The panel keeps its height from the first letter until the verses are
+  // there. Without this it shrank to one small line ("Searching…") and grew
+  // back a moment later. Held as a flex basis, so it still gives way to the
+  // keyboard.
+  const liveNow = !!live && live.q === trimmed && live.key === key
+  const heldH = useRef(0), waiting = useRef(false)
+  waiting.current = !!trimmed && !ref && !liveNow
+  useLayoutEffect(() => {
+    const el = panel.current, box = sheet.current
+    if (!el || !box) { heldH.current = 0; return }
+    if (!waiting.current) { el.style.flexBasis = ''; heldH.current = box.offsetHeight; return }
+    // The whole sheet's height is held: the tabs above the list go away while typing.
+    if (heldH.current) el.style.flexBasis = Math.max(0, heldH.current - (box.offsetHeight - el.offsetHeight)) + 'px'
+    // One letter starts no search: let go if nothing more is typed.
+    if (trimmed.length >= 2) return
+    const id = setTimeout(() => { el.style.flexBasis = '' }, 900)
+    return () => clearTimeout(id)
+  }, [open, trimmed, ref, liveNow, live])
+  // The sheet also changes height with no new render (the keyboard, the books
+  // filling in), so its settled height is watched too.
+  useEffect(() => {
+    const box = sheet.current
+    if (!open || !box || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => { if (!waiting.current) heldH.current = box.offsetHeight })
+    ro.observe(box)
+    return () => ro.disconnect()
+  }, [open])
 
   // A tap only counts in the panel if the finger went down on that same
   // button and stayed put. The tap that opens search lands on the bar, but on
@@ -783,6 +820,7 @@ export function SearchBar({ here, mini, above }: {
     <>
       {/* A swipe on the dimmed page doesn't turn its chapter behind search. */}
       {open && <div class="sb-scrim" onClick={close} onWheel={e => e.stopPropagation()} />}
+      {!open && leaving && <div class="sb-scrim sb-scrim-out" onAnimationEnd={() => setLeaving(false)} />}
       <div ref={sb} class={'sb' + (open ? ' sb-open' : mini && !following ? ' sb-mini' : '') + ((aloud || following) && !open ? ' sb-reading' : '')}>
         {!open && above}
         {!open && <ExtraButton />}

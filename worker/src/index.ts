@@ -837,6 +837,8 @@ const CODE_MS = 15 * 60_000
 const CODE_MISSES = 10
 const HOUR = 3_600_000
 const INVITE_DAYS = 7
+/** How long an invite from an Open door into its Remnant waits for an answer. */
+const GRADUATE_DAYS = 14
 /** Open door circles: how many people one holds, and how many prayer
  *  requests one person may send its leader in a day. */
 const DOOR_MAX = 300
@@ -888,6 +890,7 @@ function leaveCircle(db: D1Database, circle: string, userId: string) {
     db.prepare(`DELETE FROM circle_replies WHERE circle_id = ?1 AND (user_id = ?2 OR item IN (${mine}))`).bind(circle, userId),
     db.prepare('DELETE FROM circle_items WHERE circle_id = ?1 AND user_id = ?2').bind(circle, userId),
     db.prepare('DELETE FROM circle_invites WHERE circle_id = ?1 AND user_id = ?2').bind(circle, userId),
+    db.prepare('DELETE FROM remnant_invites WHERE circle_id = ?1 AND (user_id = ?2 OR by_user = ?2)').bind(circle, userId),
     db.prepare('DELETE FROM circle_codes WHERE circle_id = ?1 AND (user_id = ?2 OR joiner = ?2)').bind(circle, userId),
     db.prepare('DELETE FROM circle_request_prayers WHERE circle_id = ?1 AND id IN (SELECT id FROM circle_requests WHERE circle_id = ?1 AND user_id = ?2)').bind(circle, userId),
     db.prepare('DELETE FROM circle_requests WHERE circle_id = ?1 AND user_id = ?2').bind(circle, userId),
@@ -899,11 +902,13 @@ function leaveCircle(db: D1Database, circle: string, userId: string) {
     db.prepare('DELETE FROM push_circles WHERE circle_id = ?1 AND endpoint IN (SELECT endpoint FROM push_subs WHERE user_id = ?2)').bind(circle, userId),
     // The leader of an Open door circle leaving closes it, for everyone.
     db.prepare('DELETE FROM circle_members WHERE circle_id = ?1 AND EXISTS (SELECT 1 FROM circles WHERE id = ?1 AND leader = ?2)').bind(circle, userId),
-    ...['circle_chunks', 'circle_amens', 'circle_reacts', 'circle_replies', 'circle_items', 'circle_invites', 'circle_blocks', 'circle_requests', 'circle_request_prayers', 'circle_door_bans', 'circle_codes', 'push_circles'].map(t =>
+    ...['circle_chunks', 'circle_amens', 'circle_reacts', 'circle_replies', 'circle_items', 'circle_invites', 'circle_blocks', 'circle_requests', 'circle_request_prayers', 'circle_door_bans', 'circle_codes', 'push_circles', 'remnant_invites'].map(t =>
       db.prepare(`DELETE FROM ${t} WHERE circle_id = ?1 AND NOT EXISTS (SELECT 1 FROM circle_members WHERE circle_id = ?1)`).bind(circle)),
     db.prepare('DELETE FROM circles WHERE id = ?1 AND NOT EXISTS (SELECT 1 FROM circle_members WHERE circle_id = ?1)').bind(circle),
     // An Open door that closed takes its Remnant's link to it along.
     db.prepare('UPDATE circles SET remnant_of = NULL, remnant_priv = NULL, remnant_since = NULL WHERE remnant_of = ?1 AND NOT EXISTS (SELECT 1 FROM circles WHERE id = ?1)').bind(circle),
+    // Invites into a Remnant that's gone, or no longer tied to its door, end with it.
+    db.prepare('DELETE FROM remnant_invites WHERE remnant_id = ?1 AND NOT EXISTS (SELECT 1 FROM circles WHERE id = ?1 AND remnant_of = remnant_invites.circle_id)').bind(circle),
   ]
 }
 
@@ -1045,9 +1050,10 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
         COALESCE((SELECT MAX(q.prayed) FROM circle_requests q WHERE q.circle_id = c.id AND q.user_id = m.user_id), 0),
         COALESCE((SELECT MAX(p.at) FROM circle_request_prayers p JOIN circle_requests q ON q.circle_id = p.circle_id AND q.id = p.id
           WHERE p.circle_id = c.id AND q.user_id = m.user_id AND p.user_id != m.user_id), 0),
-        COALESCE((SELECT MAX(q.at) FROM circle_requests q WHERE q.circle_id = c.remnant_of AND q.at >= c.remnant_since), 0)) AS latest,
+        COALESCE((SELECT MAX(q.at) FROM circle_requests q WHERE q.circle_id = c.remnant_of AND q.at >= c.remnant_since), 0),
+        COALESCE((SELECT MAX(g.at) FROM remnant_invites g WHERE g.circle_id = c.id AND g.user_id = m.user_id AND g.expires > ?2), 0)) AS latest,
       CASE WHEN c.leader IS NULL THEN NULL WHEN c.leader = m.user_id THEN 'lead' ELSE 'member' END AS door
-      FROM circle_members m JOIN circles c ON c.id = m.circle_id WHERE m.user_id = ? ORDER BY m.joined`).bind(userId).all()
+      FROM circle_members m JOIN circles c ON c.id = m.circle_id WHERE m.user_id = ?1 ORDER BY m.joined`).bind(userId, now).all()
     const lead = await db.prepare('SELECT allowed, asked FROM door_leaders WHERE user_id = ?').bind(userId).first<{ allowed: number | null; asked: number }>()
     return json({ circles: rows.results, lead: lead ? (lead.allowed ? 'yes' : 'asked') : null })
   }
@@ -1322,7 +1328,8 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     if (!doorRow?.leader) throw new HttpError(404, 'Not found')
     if (!c && req.method === 'GET') {
       const rows = await db.prepare(`SELECT q.id, q.at, q.epk, q.body, ${PRAYED_N} AS n,
-          EXISTS (SELECT 1 FROM circle_request_prayers p WHERE p.circle_id = q.circle_id AND p.id = q.id AND p.user_id = ?3) AS mine
+          EXISTS (SELECT 1 FROM circle_request_prayers p WHERE p.circle_id = q.circle_id AND p.id = q.id AND p.user_id = ?3) AS mine,
+          q.user_id = ?3 AS own
         FROM circle_requests q WHERE q.circle_id = ?1 AND q.at >= ?2 ORDER BY q.at DESC LIMIT 300`).bind(of, since, userId).all()
       return json({ requests: rows.results })
     }
@@ -1336,6 +1343,73 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
       if (res.meta.changes) ctx.waitUntil(Promise.all([countUp(db, 'door:prayed'), q.n ? Promise.resolve() : notifyCircle(env, of, userId, q.user_id)]))
       return json({ ok: true })
     }
+  }
+  // Graduation: the Open door's leader invites one person from the door into
+  // its Remnant. Only that person is ever handed the invite; it works once,
+  // ends after two weeks (or at once on Not now), and the leader, the person,
+  // and the Remnant can all see where it stands.
+  if (b === 'graduate' && door) {
+    const remnant = (await db.prepare('SELECT id FROM circles WHERE remnant_of = ?').bind(circle).first<{ id: string }>())?.id
+    if (!c && req.method === 'GET') {
+      if (leading) {
+        // Kept 60 days after ending, so "Invite ended" can show for a while.
+        const [invites, joined] = await Promise.all([
+          db.prepare(`SELECT m.mid, g.at, g.expires FROM remnant_invites g JOIN circle_members m ON m.circle_id = g.circle_id AND m.user_id = g.user_id
+            WHERE g.circle_id = ? AND g.remnant_id = ? AND g.expires > ?`).bind(circle, remnant ?? '', now - 60 * DAY).all(),
+          db.prepare(`SELECT m.mid FROM circle_members m JOIN circle_members r ON r.user_id = m.user_id AND r.circle_id = ?
+            WHERE m.circle_id = ? AND m.user_id != ?`).bind(remnant ?? '', circle, userId).all<{ mid: string }>(),
+        ])
+        return json({ remnant: remnant ?? null, invites: invites.results, joined: joined.results.map(r => r.mid) })
+      }
+      const g = remnant ? await db.prepare('SELECT g.remnant_id, g.wrapped, g.at, g.expires, c.name FROM remnant_invites g JOIN circles c ON c.id = g.remnant_id WHERE g.circle_id = ? AND g.user_id = ? AND g.remnant_id = ? AND g.expires > ?')
+        .bind(circle, userId, remnant, now).first() : null
+      const inIt = !!g && !!(await db.prepare('SELECT 1 FROM circle_members WHERE circle_id = ? AND user_id = ?').bind(remnant, userId).first())
+      return json({ invite: g && !inIt ? g : null })
+    }
+    if (c === 'join' && !d && req.method === 'POST') {
+      if (leading || !remnant) throw new HttpError(404, 'Not found')
+      const { wrapped, me } = await readJson<{ wrapped: string; me: string }>(req)
+      if (!sealedText(wrapped, 500) || !sealedText(me, 2000)) throw new HttpError(400, 'Bad request')
+      const g = await db.prepare('SELECT 1 FROM remnant_invites WHERE circle_id = ? AND user_id = ? AND remnant_id = ? AND expires > ?').bind(circle, userId, remnant, now).first()
+      if (!g) throw new HttpError(404, 'This invite has been used or has expired. Ask for a new one.')
+      const members = await db.prepare('SELECT COUNT(*) AS n FROM circle_members WHERE circle_id = ?').bind(remnant).first<{ n: number }>()
+      const most = await capOf(db, remnant)
+      if ((members?.n ?? 0) >= most) throw new HttpError(413, `A circle can have up to ${most} people`)
+      const n = await db.prepare('SELECT COUNT(*) AS n FROM circle_members WHERE user_id = ?').bind(userId).first<{ n: number }>()
+      if ((n?.n ?? 0) >= MAX_CIRCLES) throw new HttpError(413, `You can be in up to ${MAX_CIRCLES} circles`)
+      await db.batch([
+        db.prepare('INSERT INTO circle_members (circle_id, user_id, mid, wrapped, name, joined) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING').bind(remnant, userId, random(9), wrapped, me, now),
+        db.prepare('DELETE FROM remnant_invites WHERE circle_id = ? AND user_id = ?').bind(circle, userId),
+      ])
+      ctx.waitUntil(notifyCircle(env, remnant, userId))
+      return json({ ok: true, circle: remnant })
+    }
+    // Not now: the invite just ends. The leader sees "Invite ended", not why.
+    if (!c && req.method === 'DELETE') {
+      await db.prepare('UPDATE remnant_invites SET expires = ? WHERE circle_id = ? AND user_id = ? AND expires > ?').bind(now, circle, userId, now).run()
+      return json({ ok: true })
+    }
+    if (c && /^[\w-]{4,20}$/.test(c) && !d && req.method === 'PUT') {
+      if (!leading) throw new HttpError(403, 'Only the circle’s leader can do that here.')
+      if (!remnant) throw new HttpError(404, 'Not found')
+      const { wrapped, name } = await readJson<{ wrapped: string; name: string }>(req)
+      if (!sealedText(wrapped, 500) || !sealedText(name, 2000)) throw new HttpError(400, 'Bad request')
+      const who = await db.prepare('SELECT user_id FROM circle_members WHERE circle_id = ? AND mid = ?').bind(circle, c).first<{ user_id: string }>()
+      if (!who || who.user_id === userId) throw new HttpError(404, 'They’re no longer in this circle.')
+      if (await db.prepare('SELECT 1 FROM circle_members WHERE circle_id = ? AND user_id = ?').bind(remnant, who.user_id).first()) return json({ ok: true })
+      await db.prepare(`INSERT INTO remnant_invites (circle_id, remnant_id, user_id, by_user, wrapped, name, at, expires) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT DO UPDATE SET remnant_id = excluded.remnant_id, by_user = excluded.by_user, wrapped = excluded.wrapped, name = excluded.name, at = excluded.at, expires = excluded.expires`)
+        .bind(circle, remnant, who.user_id, userId, wrapped, name, now, now + GRADUATE_DAYS * DAY).run()
+      ctx.waitUntil(notifyCircle(env, circle, userId, who.user_id))
+      return json({ ok: true, expires: now + GRADUATE_DAYS * DAY })
+    }
+  }
+  // A Remnant: who has been invited from its Open door and hasn't answered
+  // yet (their names sealed with the Remnant's key), so the team knows.
+  if (b === 'waiting' && !c && req.method === 'GET' && room?.remnant_of) {
+    const rows = await db.prepare(`SELECT g.name, g.at, g.expires, m.mid AS by FROM remnant_invites g LEFT JOIN circle_members m ON m.circle_id = g.remnant_id AND m.user_id = g.by_user
+      WHERE g.remnant_id = ? AND g.circle_id = ? AND g.expires > ? ORDER BY g.at`).bind(circle, room.remnant_of, now).all()
+    return json({ waiting: rows.results })
   }
   // Joining with a code, on the member's side: make one, see who typed it,
   // and allow them by sealing the circle key to their public key.
@@ -2825,7 +2899,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
       const circles = await env.DB.prepare('SELECT circle_id FROM circle_members WHERE user_id = ?').bind(userId).all<{ circle_id: string }>()
       for (const c of circles.results) await leave(env, c.circle_id, userId)
       await env.DB.prepare('DELETE FROM push_circles WHERE endpoint IN (SELECT endpoint FROM push_subs WHERE user_id = ?)').bind(userId).run()
-      await env.DB.batch(['circle_replies', 'circle_amens', 'circle_reacts', 'circle_invites', 'circle_blocks', 'circle_requests', 'circle_request_prayers', 'door_leaders', 'prayer_chunks', 'prayer_parts', 'prayer_gone', 'study_pages', 'prayer_wraps', 'prayer_keys', 'data', 'emails', 'email_codes', 'nostr_keys', 'approvals', 'push_subs', 'sessions', 'credentials', 'challenges'].map(t =>
+      await env.DB.batch(['circle_replies', 'circle_amens', 'circle_reacts', 'circle_invites', 'remnant_invites', 'circle_blocks', 'circle_requests', 'circle_request_prayers', 'door_leaders', 'prayer_chunks', 'prayer_parts', 'prayer_gone', 'study_pages', 'prayer_wraps', 'prayer_keys', 'data', 'emails', 'email_codes', 'nostr_keys', 'approvals', 'push_subs', 'sessions', 'credentials', 'challenges'].map(t =>
         env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(userId)).concat(
         env.DB.prepare('DELETE FROM users WHERE id = ?').bind(userId)))
       await dropAudio(env, prayerKey(userId, '').slice(0, -1))
