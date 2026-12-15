@@ -26,6 +26,8 @@ function applyTheme(t: Theme, remember: boolean) {
   if (!link) { link = document.createElement('link'); link.rel = 'manifest'; document.head.appendChild(link) }
   link.href = `../manifest-${t}.webmanifest`
   for (const b of $$<HTMLButtonElement>('.themes button[data-theme]')) b.setAttribute('aria-pressed', String(b.dataset.theme === t))
+  const pick = $<HTMLSelectElement>('.theme-pick')
+  if (pick) pick.value = t
   // The Bible opens in this theme too, the first time (src/state.ts).
   if (remember) set(THEME_KEY, t)
 }
@@ -37,6 +39,8 @@ try {
   if (sessionStorage.getItem('plain-bible:play-app') === '1') for (const a of $$<HTMLAnchorElement>('a[href="../support/"]')) (a.closest('p') ?? a).remove()
 } catch { /* private mode */ }
 for (const b of $$<HTMLButtonElement>('.themes button[data-theme]')) b.addEventListener('click', () => applyTheme(b.dataset.theme as Theme, true))
+// On a phone the three are one small list, so the way in fits on the first screen.
+$<HTMLSelectElement>('.theme-pick')?.addEventListener('change', e => applyTheme((e.target as HTMLSelectElement).value as Theme, true))
 
 // ---- the way in ----
 // The old address still serves this page while devices move. Someone new
@@ -69,6 +73,23 @@ if ('IntersectionObserver' in window) {
   }
   new IntersectionObserver(([e]) => { pastFirst = !e.isIntersecting && e.boundingClientRect.top < 0; update() }).observe($('.hero .btn.primary')!)
   new IntersectionObserver(([e]) => { atLast = e.isIntersecting; update() }).observe($('.closing .btn.primary')!)
+}
+
+// ---- gentle motion ----
+// Each part fades in once as it arrives and then never moves again; the verse
+// in the drawn phone lights up as if just tapped. Without this script, or when
+// the reader asked for less motion, the page is simply all there.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // The verse's own line is watched, because its words are rewritten per language.
+  const lit = document.querySelector('.m-chapter mark')?.parentElement
+  const parts = [...document.querySelectorAll('main > section:not(.hero):not(.spots), .spot'), ...(lit ? [lit] : [])]
+  const seen = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target) }
+  }, { rootMargin: '0px 0px -10% 0px' })
+  // What is already on screen stays as it is; only what is still below waits.
+  parts.forEach((p) => { if (p !== lit && p.getBoundingClientRect().top < innerHeight) p.classList.add('in', 'was') })
+  document.documentElement.classList.add('rv')
+  parts.forEach((p) => seen.observe(p))
 }
 
 // ---- the lamp verse, in a few of the languages ----

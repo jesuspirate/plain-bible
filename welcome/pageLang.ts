@@ -39,7 +39,8 @@ export function langPicker(pick: (l: Lang) => void) {
       select.value = l
       select.setAttribute('aria-label', label)
       more.classList.toggle('on', other)
-      more.querySelector('.more-code')!.textContent = other ? l.split('-')[0].toUpperCase() : ''
+      // Always the code: on a phone the pill stands for EN, FR and ES too (hidden on wide screens unless it is another).
+      more.querySelector('.more-code')!.textContent = l.split('-')[0].toUpperCase()
     }
   }
 }
