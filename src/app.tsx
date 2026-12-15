@@ -509,17 +509,38 @@ export function App() {
   useLayoutEffect(() => { document.documentElement.classList.toggle('away-always', always) }, [always])
   // "Fade the bars while scrolling" (Extras): the search bar, its buttons and
   // the top bar go see-through while the page moves, so the words show
-  // through, and come back a moment after it stops. Only the opacity
-  // changes, at the start and the end, never on every frame.
+  // through. Only the opacity changes, at the start and the end, never on
+  // every frame.
+  // With a finger (Jet's rule): finger on the screen = they stay see-through,
+  // even if it rests a moment; finger off = they come back at once, also
+  // while the page still glides on. Scroll the finger didn't make (the glide,
+  // a jump to a verse) never fades them. A mouse wheel, trackpad or keys
+  // have no finger to follow: there they come back a moment after it stops.
   const fading = page === 'read' && !!settings?.fadeBars
   useEffect(() => {
     const root = document.documentElement
     root.classList.toggle('fade-bars', fading)
     if (!fading) { root.classList.remove('scrolling'); return }
-    let t = 0
-    const moved = () => { root.classList.add('scrolling'); clearTimeout(t); t = window.setTimeout(() => root.classList.remove('scrolling'), 160) }
+    let t = 0, fingers = 0, touch = false
+    const calm = () => { clearTimeout(t); root.classList.remove('scrolling') }
+    const moved = () => {
+      if (fingers) { clearTimeout(t); root.classList.add('scrolling'); return }
+      if (touch) return
+      root.classList.add('scrolling'); clearTimeout(t); t = window.setTimeout(calm, 160)
+    }
+    const down = (e: TouchEvent) => { touch = true; fingers = e.touches.length }
+    const up = (e: TouchEvent) => { fingers = e.touches.length; if (!fingers) calm() }
+    const other = (e: Event) => { if (!(e instanceof PointerEvent) || e.pointerType === 'mouse') touch = false }
+    const opts = { passive: true, capture: true }
     addEventListener('scroll', moved, { passive: true })
-    return () => { removeEventListener('scroll', moved); clearTimeout(t); root.classList.remove('scrolling', 'fade-bars') }
+    addEventListener('touchstart', down, opts); addEventListener('touchend', up, opts); addEventListener('touchcancel', up, opts)
+    addEventListener('wheel', other, opts); addEventListener('keydown', other, opts); addEventListener('pointerdown', other, opts)
+    return () => {
+      removeEventListener('scroll', moved)
+      removeEventListener('touchstart', down, opts); removeEventListener('touchend', up, opts); removeEventListener('touchcancel', up, opts)
+      removeEventListener('wheel', other, opts); removeEventListener('keydown', other, opts); removeEventListener('pointerdown', other, opts)
+      clearTimeout(t); root.classList.remove('scrolling', 'fade-bars')
+    }
   }, [fading])
   const sidewaysEdge = useSideways(page === 'read' && !!settings, AWAY, always)
   const bookAwayTick = useBookAwayTick()
