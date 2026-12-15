@@ -480,6 +480,8 @@ main.with-bar { padding-bottom: 120px; }
 .sb-grabber { all: unset; cursor: pointer; display: block; width: 100%; height: 18px; position: relative; flex: none; }
 .sb-grabber::before { content: ''; position: absolute; left: 50%; top: 6px; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: color-mix(in srgb, var(--muted) 45%, transparent); }
 @keyframes sb-fade { from { opacity: 0; } }
+.sb-scrim-out { pointer-events: none; animation: sb-fade-out .22s ease-out forwards; }
+@keyframes sb-fade-out { to { opacity: 0; } }
 /* The sheet is the panel's frame: its color, rim and rounded corners. It never
    scrolls; the list inside it does, so nothing ever slides over the rim or
    pokes out past a corner. */
