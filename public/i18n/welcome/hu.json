@@ -124,5 +124,10 @@
 "cmp5a": "Jegyzetei és imái az ő szervereiken",
 "cmp5b": "A telefonján, vagy olyan kulccsal lezárva, amely csak Önnél van.",
 "guilt": "Semmi bűntudat, ha kimarad egy nap. Csak nyissa meg.",
-"filmH": "Nézze meg egy perc alatt"
+"filmH": "Nézze meg egy perc alatt",
+"doorH": "Imára van szükséged?",
+"doorLong": "Gyere be a Nyitott ajtónkon, és küldj imakérést. Imádkozunk érted.",
+"doorBtn": "Ima kérése",
+"doorDiff": "Bárki beléphet, és a kérésedet csak a vezetők olvassák. Senki más nem lát téged, sem azt, amit küldesz.",
+"doorScan": "Vagy olvasd be a telefonoddal"
 }

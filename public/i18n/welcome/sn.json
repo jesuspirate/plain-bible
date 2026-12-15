@@ -124,5 +124,10 @@
 "cmp5a": "Zvinyorwa neminamato yenyu pamaseva avo",
 "cmp5b": "Pafoni yenyu, kana zvakakiyiwa nekiyi yamunayo imi moga.",
 "guilt": "Hapana mhosva kana wapotsa zuva. Ingorivhura.",
-"filmH": "Zvione muminiti imwe"
+"filmH": "Zvione muminiti imwe",
+"doorH": "Unoda munamato here?",
+"doorLong": "Pinda nepaMusuwo wedu Wakavhurika utumire chikumbiro chemunamato. Tichakunamatira.",
+"doorBtn": "Kumbira munamato",
+"doorDiff": "Chero ani zvake anogona kupinda, uye vatungamiri chete ndivo vanoverenga chikumbiro chako. Hapana mumwe anokuona kana zvaunotumira.",
+"doorScan": "Kana kuti uriskena nefoni yako"
 }

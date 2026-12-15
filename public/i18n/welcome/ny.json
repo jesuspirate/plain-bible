@@ -124,5 +124,10 @@
 "cmp5a": "Zolemba zanu ndi mapemphero anu pa maseva awo",
 "cmp5b": "Pa foni yanu, kapena zotsekedwa ndi kiyi imene muli nayo inu nokha.",
 "guilt": "Palibe kudziimba mlandu mukaphonya tsiku. Ingotsegulani.",
-"filmH": "Onani mu mphindi imodzi"
+"filmH": "Onani mu mphindi imodzi",
+"doorH": "Mukufuna pemphero?",
+"doorLong": "Lowani pa Khomo lathu Lotseguka ndipo tumizani pempho la pemphero. Tidzakupemphererani.",
+"doorBtn": "Pemphani pemphero",
+"doorDiff": "Aliyense akhoza kulowa, ndipo atsogoleri okha ndi amene amawerenga pempho lanu. Palibe wina amene amakuonani kapena kuona zimene mwatumiza.",
+"doorScan": "Kapena muisikeni ndi foni yanu"
 }

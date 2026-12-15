@@ -31,6 +31,14 @@
       html[data-theme='dark'] { background: #16161a; }
     </style>
     <script>
+      // An Open door's short address, myquietbible.com/<name> (the service
+      // worker serves this page for it; a first visit gets 404.html, which
+      // does the same): open it as #/door/<name>.
+      try {
+        var dn = location.pathname.match(/^\/([a-z0-9][a-z0-9-]{1,38}[a-z0-9])\/?$/i)
+        if (dn && dn[1].toLowerCase() !== 'index') { window.plainBibleWelcome = true; document.documentElement.style.visibility = 'hidden'; location.replace('/#/door/' + dn[1].toLowerCase()) }
+      } catch (e) {}
+
       // A verse shared to Facebook comes as ?r=KJV/John/3/16-18 (Facebook drops
       // anything after a #): turn it into the passage, as any shared link
       // (src/lib/shareTo.ts).
