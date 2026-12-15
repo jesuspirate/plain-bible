@@ -135,3 +135,54 @@ describe('circle prayer audio in R2', () => {
     expect(heard[0]).toBe(3)
   })
 })
+
+// A voice Pray for me: news once its audio is all there, and loud then, as
+// a written one is (past the two-minute gap, with a sound). It used to go
+// out as an ordinary quiet notice, which a notice just before could swallow.
+describe('a voice Pray for me', () => {
+  const VOICE = 'item-voice-01', PHONE = 'a'.repeat(64)
+  let sent: { url: string; body: { aps: { sound?: string }; h?: number } }[]
+  const realFetch = globalThis.fetch
+
+  beforeEach(async () => {
+    const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']) as CryptoKeyPair
+    const der = new Uint8Array(await crypto.subtle.exportKey('pkcs8', pair.privateKey) as ArrayBuffer)
+    env = { ...env, APNS_KEY_ID: 'KEYID12345', APNS_KEY_P8: `-----BEGIN PRIVATE KEY-----\n${btoa(String.fromCharCode(...der))}\n-----END PRIVATE KEY-----` } as Env
+    const now = Date.now()
+    // The other member, whose phone has notifications on for the circle and
+    // was told of something there a moment ago.
+    sql.prepare('INSERT INTO users (id, created) VALUES (?, ?)').run('u2', now)
+    sql.prepare('INSERT INTO circle_members (circle_id, user_id, mid, wrapped, name, joined) VALUES (?, ?, ?, ?, ?, ?)').run(CIRCLE, 'u2', 'mid2', 'wrapped', 'them', now)
+    sql.prepare('INSERT INTO push_subs (endpoint, user_id, p256dh, auth, created) VALUES (?, ?, ?, ?, ?)').run('apns:' + PHONE, 'u2', 'production', 'apns', now)
+    sql.prepare('INSERT INTO push_circles (endpoint, circle_id, sent) VALUES (?, ?, ?)').run('apns:' + PHONE, CIRCLE, now - 30_000)
+    sent = []
+    globalThis.fetch = (async (url: string, init: RequestInit) => {
+      sent.push({ url: String(url), body: JSON.parse(String(init.body)) })
+      return new Response(null, { status: 200 })
+    }) as typeof fetch
+  })
+  const restore = () => { globalThis.fetch = realFetch }
+
+  it('rings loud once its audio is all there', async () => {
+    try {
+      const made = await call('PUT', `/circles/${CIRCLE}/items/${VOICE}`, JSON.stringify({ body: 'sealed-body', chunks: 2, size: 20, help: true }))
+      expect(made.status).toBe(200)
+      expect(sent).toHaveLength(0)
+      expect((await call('PUT', `/circles/${CIRCLE}/items/${VOICE}/0`, new Uint8Array(10))).status).toBe(200)
+      expect(sent).toHaveLength(0)
+      expect((await call('PUT', `/circles/${CIRCLE}/items/${VOICE}/1`, new Uint8Array(10))).status).toBe(200)
+      expect(sent).toHaveLength(1)
+      expect(sent[0].url).toBe(`https://api.push.apple.com/3/device/${PHONE}`)
+      expect(sent[0].body.h).toBe(1)
+      expect(sent[0].body.aps.sound).toBe('default')
+    } finally { restore() }
+  })
+
+  it('a voice prayer without Pray for me stays quiet, and waits out the gap', async () => {
+    try {
+      await call('PUT', `/circles/${CIRCLE}/items/${VOICE}`, JSON.stringify({ body: 'sealed-body', chunks: 1, size: 10 }))
+      await call('PUT', `/circles/${CIRCLE}/items/${VOICE}/0`, new Uint8Array(10))
+      expect(sent).toHaveLength(0)
+    } finally { restore() }
+  })
+})

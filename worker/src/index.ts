@@ -1554,7 +1554,7 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
   }
   if (b !== 'items' || !c || !CIRCLE_ID.test(c)) throw new HttpError(404, 'Not found')
   const item = c
-  const own = () => db.prepare('SELECT chunks, size FROM circle_items WHERE circle_id = ? AND id = ? AND user_id = ?').bind(circle, item, userId).first<{ chunks: number; size: number }>()
+  const own = () => db.prepare('SELECT chunks, size, help FROM circle_items WHERE circle_id = ? AND id = ? AND user_id = ?').bind(circle, item, userId).first<{ chunks: number; size: number; help: number | null }>()
 
   if (!d) {
     if (req.method === 'PUT') {
@@ -1570,8 +1570,11 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
         WHERE (SELECT COALESCE(SUM(size), 0) FROM circle_items WHERE circle_id = ?1) + ?7 <= ?8 ON CONFLICT DO NOTHING`)
         .bind(circle, item, userId, now, body, chunks, size, CIRCLE_QUOTA).run()
       if (!res.meta.changes && !(await own())) throw new HttpError(409, 'Try again')
-      // A prayer is news once its audio is all there (see the chunks below).
-      if (res.meta.changes && !chunks) ctx.waitUntil(notifyCircle(env, circle, userId, undefined, help === true && await helpOk(db, 'circle_items', circle, userId, now)))
+      const loud = !!res.meta.changes && help === true && await helpOk(db, 'circle_items', circle, userId, now)
+      // A prayer is news once its audio is all there (see the chunks below):
+      // a voice Pray for me keeps its loudness until then.
+      if (res.meta.changes && !chunks) ctx.waitUntil(notifyCircle(env, circle, userId, undefined, loud))
+      else if (loud) await db.prepare('UPDATE circle_items SET help = 1 WHERE circle_id = ? AND id = ?').bind(circle, item).run()
       return json({ ok: true })
     }
     if (req.method === 'DELETE') {
@@ -1692,7 +1695,8 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     if (r2) ctx.waitUntil(moveOldAudio(env, 1).catch(() => {}))
     // The last piece of a prayer's audio: now the others can hear it.
     if (res.meta.changes && ((await db.prepare('SELECT COUNT(*) AS n FROM circle_chunks WHERE circle_id = ? AND item = ?').bind(circle, item).first<{ n: number }>())?.n === it.chunks)) {
-      ctx.waitUntil(notifyCircle(env, circle, userId))
+      // A voice Pray for me rings loud, as a written one does.
+      ctx.waitUntil(notifyCircle(env, circle, userId, undefined, it.help === 1))
     }
     return json({ ok: true })
   }

@@ -114,13 +114,16 @@ export async function pushAddress(): Promise<string | undefined> {
   } catch { return undefined }
 }
 
-/** A phone can quietly change its push address; tell the server again
- *  (once a day at most) so notifications keep arriving. */
+/** A phone can quietly change its push address, and the server forgets an
+ *  address a push service turned away or that "Sign out other devices" let
+ *  go, while the switch here still shows on. So tell the server again each
+ *  time the app is opened or comes back (once an hour at most), and
+ *  notifications keep arriving. */
 export async function refreshPush() {
   const on = readOn()
   if (!on.length || pushSupport() !== 'ok' || !granted() || !loadAccount() || navigator.onLine === false) return
   const last = 'plain-bible:push-checked'
-  try { if (Date.now() - +(localStorage.getItem(last) || 0) < 86_400_000) return; localStorage.setItem(last, String(Date.now())) } catch { /* ignore */ }
+  try { if (Date.now() - +(localStorage.getItem(last) || 0) < 3_600_000) return; localStorage.setItem(last, String(Date.now())) } catch { /* ignore */ }
   const sub = inStoreApp() ? await nativeSub(false) : await subscription(true).then(s => s && subJson(s), () => null)
   if (!sub) return
   for (const c of on) await api(`/push/circles/${c}`, { method: 'PUT', token: token(), body: { sub } }).catch((e: SyncError) => {
