@@ -124,5 +124,10 @@
 "cmp5a": "Jūsu piezīmes un lūgšanas viņu serveros",
 "cmp5b": "Jūsu tālrunī, vai aizslēgtas ar atslēgu, kas ir tikai jums.",
 "guilt": "Bez vainas apziņas, ja izlaižat dienu. Vienkārši atveriet to.",
-"filmH": "Apskatiet vienā minūtē"
+"filmH": "Apskatiet vienā minūtē",
+"doorH": "Vajag aizlūgumu?",
+"doorLong": "Ienāc pa mūsu Atvērtajām durvīm un nosūti lūgšanas pieprasījumu. Mēs lūgsim par tevi.",
+"doorBtn": "Lūgt aizlūgumu",
+"doorDiff": "Tas nav privāts loks ar draugiem. Ienākt var ikviens, un tavu lūgumu lasa tikai vadītāji. Neviens cits neredz ne tevi, ne to, ko tu sūti.",
+"doorScan": "Vai noskenē to ar tālruni"
 }

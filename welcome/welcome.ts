@@ -57,6 +57,8 @@ function wireLinks() {
     // Once you've gone in, the bare address opens the Bible, not this page (index.html).
     a.addEventListener('click', () => set(WELCOMED_KEY, '1'))
   }
+  // The Open door goes in too, past this page, next time.
+  for (const a of $$<HTMLAnchorElement>('#door a:not([data-wired])')) { a.dataset.wired = '1'; a.addEventListener('click', () => set(WELCOMED_KEY, '1')) }
 }
 wireLinks()
 

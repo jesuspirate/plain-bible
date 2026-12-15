@@ -124,5 +124,10 @@
 "cmp5a": "Amanothi lemikhuleko yenu kumaseva abo",
 "cmp5b": "Efonini yenu, kumbe kuhluthulelwe ngesihluthulelo eliphethe lina kuphela.",
 "guilt": "Akulacala nxa uphuthe usuku. Vula nje.",
-"filmH": "Kubone ngomzuzu owodwa"
+"filmH": "Kubone ngomzuzu owodwa",
+"doorH": "Udinga umkhuleko?",
+"doorLong": "Ngena ngeSango lethu Elivulekileyo uthumele isicelo somkhuleko. Sizakukhulekela.",
+"doorBtn": "Cela umkhuleko",
+"doorDiff": "Lokhu kayisiso isigaba esifihlakeleyo labangane bakho. Loba ngubani angangena, njalo ngabakhokheli kuphela abafunda isicelo sakho. Kakho omunye okubonayo kumbe obona okuthumelayo.",
+"doorScan": "Kumbe uyiskene ngefoni yakho"
 }

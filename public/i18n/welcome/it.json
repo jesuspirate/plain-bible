@@ -124,5 +124,10 @@
 "cmp5a": "I tuoi appunti e le tue preghiere sui loro server",
 "cmp5b": "Sul tuo telefono, o chiusi con una chiave che hai solo tu.",
 "guilt": "Nessun senso di colpa se salti un giorno. Aprila e basta.",
-"filmH": "Guardalo in un minuto"
+"filmH": "Guardalo in un minuto",
+"doorH": "Hai bisogno di preghiera?",
+"doorLong": "Entra dalla nostra Porta aperta e invia una richiesta di preghiera. Pregheremo per te.",
+"doorBtn": "Chiedi preghiera",
+"doorDiff": "Non è un cerchio privato con gli amici. Chiunque può entrare, e solo i responsabili leggono la tua richiesta. Nessun altro vede te o ciò che invii.",
+"doorScan": "Oppure inquadralo con il telefono"
 }

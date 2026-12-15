@@ -124,5 +124,10 @@
 "cmp5a": "Notatene og bønnene dine på deres servere",
 "cmp5b": "På telefonen din, eller låst med en nøkkel bare du har.",
 "guilt": "Ingen skyld om du hopper over en dag. Bare åpne den.",
-"filmH": "Se den på ett minutt"
+"filmH": "Se den på ett minutt",
+"doorH": "Trenger du forbønn?",
+"doorLong": "Kom inn gjennom vår Åpen dør og send et bønneemne. Vi ber for deg.",
+"doorBtn": "Be om forbønn",
+"doorDiff": "Dette er ikke en privat sirkel med venner. Alle kan komme inn, og bare lederne leser bønneemnet ditt. Ingen andre ser deg eller det du sender.",
+"doorScan": "Eller skann den med telefonen"
 }

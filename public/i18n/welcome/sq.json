@@ -124,5 +124,10 @@
 "cmp5a": "Shënimet dhe lutjet tuaja në serverët e tyre",
 "cmp5b": "Në telefonin tuaj, ose të kyçura me një çelës që e keni vetëm ju.",
 "guilt": "Pa faj nëse humbisni një ditë. Thjesht hapeni.",
-"filmH": "Shiheni në një minutë"
+"filmH": "Shiheni në një minutë",
+"doorH": "Ke nevojë për lutje?",
+"doorLong": "Hyr nga Dera jonë e hapur dhe dërgo një kërkesë për lutje. Do të lutemi për ty.",
+"doorBtn": "Kërko lutje",
+"doorDiff": "Ky nuk është një rreth privat me miqtë. Kushdo mund të hyjë, dhe vetëm drejtuesit e lexojnë kërkesën tënde. Askush tjetër nuk të sheh ty apo atë që dërgon.",
+"doorScan": "Ose skanoje me telefonin tënd"
 }

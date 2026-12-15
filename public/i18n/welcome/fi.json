@@ -124,5 +124,10 @@
 "cmp5a": "Muistiinpanosi ja rukouksesi heidän palvelimillaan",
 "cmp5b": "Puhelimessasi, tai lukittuna avaimella, joka on vain sinulla.",
 "guilt": "Ei syyllisyyttä, jos päivä jää väliin. Avaa se vain.",
-"filmH": "Katso minuutissa"
+"filmH": "Katso minuutissa",
+"doorH": "Tarvitsetko esirukousta?",
+"doorLong": "Tule sisään Avoimista ovistamme ja lähetä rukouspyyntö. Rukoilemme puolestasi.",
+"doorBtn": "Pyydä esirukousta",
+"doorDiff": "Tämä ei ole yksityinen piiri ystävien kanssa. Kuka tahansa voi tulla sisään, ja vain johtajat lukevat pyyntösi. Kukaan muu ei näe sinua eikä sitä, mitä lähetät.",
+"doorScan": "Tai skannaa se puhelimellasi"
 }

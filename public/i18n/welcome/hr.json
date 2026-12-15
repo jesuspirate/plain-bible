@@ -124,5 +124,10 @@
 "cmp5a": "Vaše bilješke i molitve na njihovim poslužiteljima",
 "cmp5b": "Na vašem telefonu, ili zaključane ključem koji imate samo vi.",
 "guilt": "Bez krivnje ako propustite dan. Samo je otvorite.",
-"filmH": "Pogledajte u jednoj minuti"
+"filmH": "Pogledajte u jednoj minuti",
+"doorH": "Trebate molitvu?",
+"doorLong": "Uđite kroz naša Otvorena vrata i pošaljite molitvenu nakanu. Molit ćemo za vas.",
+"doorBtn": "Zamoli za molitvu",
+"doorDiff": "Ovo nije privatni krug s prijateljima. Svatko može ući, a vašu nakanu čitaju samo voditelji. Nitko drugi ne vidi vas ni ono što pošaljete.",
+"doorScan": "Ili ga skenirajte mobitelom"
 }

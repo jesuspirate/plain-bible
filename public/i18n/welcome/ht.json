@@ -124,5 +124,10 @@
 "cmp5a": "Nòt ou ak lapriyè ou sou sèvè pa yo",
 "cmp5b": "Sou telefòn ou, oswa fèmen ak yon kle se ou sèl ki genyen l.",
 "guilt": "Pa gen kilpabilite si ou rate yon jou. Jis ouvri l.",
-"filmH": "Gade l nan yon minit"
+"filmH": "Gade l nan yon minit",
+"doorH": "Ou bezwen lapriyè?",
+"doorLong": "Antre pa Pòt louvri nou an epi voye yon demann lapriyè. N ap priye pou ou.",
+"doorBtn": "Mande lapriyè",
+"doorDiff": "Sa a se pa yon sèk prive ak zanmi. Nenpòt moun ka antre, epi se sèlman lidè yo ki li demann ou. Pèsonn lòt pa wè ou ni sa ou voye.",
+"doorScan": "Oswa eskane l ak telefòn ou"
 }

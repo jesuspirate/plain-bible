@@ -124,5 +124,10 @@
 "cmp5a": "Catatan dan doa Anda di server mereka",
 "cmp5b": "Di ponsel Anda, atau terkunci dengan kunci yang hanya Anda pegang.",
 "guilt": "Tidak perlu merasa bersalah jika terlewat sehari. Buka saja.",
-"filmH": "Lihat dalam satu menit"
+"filmH": "Lihat dalam satu menit",
+"doorH": "Butuh doa?",
+"doorLong": "Masuklah lewat Pintu Terbuka kami dan kirim permohonan doa. Kami akan mendoakanmu.",
+"doorBtn": "Minta didoakan",
+"doorDiff": "Ini bukan lingkaran pribadi dengan teman-teman. Siapa pun bisa masuk, dan hanya para pemimpin yang membaca permohonanmu. Tak ada orang lain yang melihatmu atau apa yang kamu kirim.",
+"doorScan": "Atau pindai dengan ponselmu"
 }
