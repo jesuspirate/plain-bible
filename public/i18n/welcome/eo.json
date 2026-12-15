@@ -124,5 +124,10 @@
 "cmp5a": "Viaj notoj kaj preĝoj en iliaj serviloj",
 "cmp5b": "En via telefono, aŭ ŝlositaj per ŝlosilo, kiun nur vi tenas.",
 "guilt": "Neniu kulpo, se vi maltrafas tagon. Simple malfermu ĝin.",
-"filmH": "Vidu ĝin en unu minuto"
+"filmH": "Vidu ĝin en unu minuto",
+"doorH": "Ĉu vi bezonas preĝon?",
+"doorLong": "Eniru tra nia Malfermita pordo kaj sendu preĝpeton. Ni preĝos por vi.",
+"doorBtn": "Peti preĝon",
+"doorDiff": "Ĉiu povas eniri, kaj nur la gvidantoj legas vian peton. Neniu alia vidas vin aŭ tion, kion vi sendas.",
+"doorScan": "Aŭ skanu ĝin per via telefono"
 }

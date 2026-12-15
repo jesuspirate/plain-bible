@@ -124,5 +124,10 @@
 "cmp5a": "Banoti mpe mabondeli na yo na ba-serveur na bango",
 "cmp5b": "Na telefone na yo, to ekangami na fungola oyo kaka yo nde ozali na yango.",
 "guilt": "Komipesa foti te soki mokolo moko eleki yo. Fungolá yango kaka.",
-"filmH": "Talá yango na miniti moko"
+"filmH": "Talá yango na miniti moko",
+"doorH": "Ozali na mposa ya libondeli?",
+"doorLong": "Kɔtá na Ekuke na biso efungwami mpe tinda bosɛngi ya libondeli. Tokobondela mpo na yo.",
+"doorBtn": "Sɛnga libondeli",
+"doorDiff": "Moto nyonso akoki kokɔta, mpe kaka bakambi nde batángaka bosɛngi na yo. Moto mosusu amonaka yo te, amonaka mpe oyo otindi te.",
+"doorScan": "To tánga yango na telefone na yo"
 }

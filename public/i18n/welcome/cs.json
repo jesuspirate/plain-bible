@@ -124,5 +124,10 @@
 "cmp5a": "Vaše poznámky a modlitby na jejich serverech",
 "cmp5b": "Ve vašem telefonu, nebo zamčené klíčem, který máte jen vy.",
 "guilt": "Žádná vina, když vynecháte den. Prostě ji otevřete.",
-"filmH": "Podívejte se za minutu"
+"filmH": "Podívejte se za minutu",
+"doorH": "Potřebujete modlitbu?",
+"doorLong": "Vejděte našimi Otevřenými dveřmi a pošlete prosbu o modlitbu. Budeme se za vás modlit.",
+"doorBtn": "Požádat o modlitbu",
+"doorDiff": "Vejít může kdokoli a vaši prosbu čtou jen vedoucí. Nikdo jiný nevidí vás ani to, co pošlete.",
+"doorScan": "Nebo ho naskenujte telefonem"
 }

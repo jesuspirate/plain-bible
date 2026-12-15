@@ -124,5 +124,10 @@
 "cmp5a": "Ang imong mga nota ug pag-ampo anaa sa ilang mga server",
 "cmp5b": "Sa imong telepono, o naka-lock sa yawe nga ikaw ra ang nagkupot.",
 "guilt": "Walay pagbasol kon malaktawan nimo ang usa ka adlaw. Ablihi lang.",
-"filmH": "Tan-awa sa usa ka minuto"
+"filmH": "Tan-awa sa usa ka minuto",
+"doorH": "Nagkinahanglan og pag-ampo?",
+"doorLong": "Sulod sa among Abli nga Pultahan ug ipadala ang imong hangyo sa pag-ampo. Iampo ka namo.",
+"doorBtn": "Pangayo og pag-ampo",
+"doorDiff": "Bisan kinsa makasulod, ug ang mga lider lang ang makabasa sa imong hangyo. Walay lain nga makakita kanimo o sa imong gipadala.",
+"doorScan": "O i-scan kini gamit ang imong telepono"
 }

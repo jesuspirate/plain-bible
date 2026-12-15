@@ -124,5 +124,10 @@
 "cmp5a": "Ang iyong mga tala at panalangin sa kanilang mga server",
 "cmp5b": "Nasa iyong telepono, o naka-lock sa susing ikaw lang ang may hawak.",
 "guilt": "Walang pagkakonsensiya kung makaligtaan mo ang isang araw. Buksan mo lang.",
-"filmH": "Panoorin sa isang minuto"
+"filmH": "Panoorin sa isang minuto",
+"doorH": "Kailangan mo ba ng panalangin?",
+"doorLong": "Pumasok sa aming Bukas na Pinto at magpadala ng kahilingan sa panalangin. Ipapanalangin ka namin.",
+"doorBtn": "Humingi ng panalangin",
+"doorDiff": "Kahit sino ay puwedeng pumasok, at ang mga lider lang ang nakababasa ng iyong kahilingan. Walang ibang nakakakita sa iyo o sa ipinapadala mo.",
+"doorScan": "O i-scan ito gamit ang iyong telepono"
 }
