@@ -1520,5 +1520,14 @@
 "Stop following": "လိုက်ခြင်း ရပ်ရန်",
 "Follow the live sermon {code}": "တိုက်ရိုက်တရား {code} ကို လိုက်ရန်",
 "Show this": "ဤအရာကို ပြရန်",
-"Preach this page": "ဤစာမျက်နှာကို ဟောရန်"
+"Preach this page": "ဤစာမျက်နှာကို ဟောရန်",
+"On the preacher’s device: {preach}, then {add}.": "တရားဟောသူ၏ စက်ပေါ်တွင်: {preach}၊ ထို့နောက် {add}။",
+"Follow on your phone": "သင့်ဖုန်းပေါ်တွင် လိုက်ဖတ်ပါ",
+"Add a screen": "မျက်နှာပြင် ထည့်ရန်",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "တီဗီ သို့မဟုတ် ပရိုဂျက်တာတွင် {url} ကိုဖွင့်ပါ။ ပြသည့် ဂဏန်း ၄ လုံးကို ရိုက်ထည့်ပါ။",
+"Bible on the screen": "မျက်နှာပြင်ပေါ်ရှိ သမ္မာကျမ်း",
+"A second Bible": "ဒုတိယ သမ္မာကျမ်း",
+"That code isn’t on a screen right now.": "ထိုကုဒ်သည် ယခု မည်သည့်မျက်နှာပြင်ပေါ်တွင်မျှ မရှိပါ။",
+"Screen added. Your next sermons show there by themselves.": "မျက်နှာပြင် ထည့်ပြီးပါပြီ။ သင့်နောက်တရားများ ထိုနေရာတွင် အလိုအလျောက် ပေါ်လာပါမည်။",
+"Forget the screens": "မျက်နှာပြင်များကို မေ့ရန်"
 }

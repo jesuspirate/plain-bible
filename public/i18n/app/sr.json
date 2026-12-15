@@ -1616,5 +1616,14 @@
 "Stop following": "Престани да пратиш",
 "Follow the live sermon {code}": "Прати проповед уживо {code}",
 "Show this": "Прикажи ово",
-"Preach this page": "Проповедај ову страну"
+"Preach this page": "Проповедај ову страну",
+"On the preacher’s device: {preach}, then {add}.": "На уређају проповедника: {preach}, затим {add}.",
+"Follow on your phone": "Пратите на свом телефону",
+"Add a screen": "Додај екран",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "На телевизору или пројектору отворите {url}. Унесите 4 броја која приказује.",
+"Bible on the screen": "Библија на екрану",
+"A second Bible": "Друга Библија",
+"That code isn’t on a screen right now.": "Тај код тренутно није ни на једном екрану.",
+"Screen added. Your next sermons show there by themselves.": "Екран додат. Ваше следеће проповеди појавиће се тамо саме.",
+"Forget the screens": "Заборави екране"
 }

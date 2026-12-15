@@ -1520,5 +1520,14 @@
 "Stop following": "Kwụsị iso",
 "Follow the live sermon {code}": "Soro ozizi ozugbo {code}",
 "Show this": "Gosi nke a",
-"Preach this page": "Kwusaa peeji a"
+"Preach this page": "Kwusaa peeji a",
+"On the preacher’s device: {preach}, then {add}.": "Na ngwaọrụ onye nkwusa: {preach}, wee {add}.",
+"Follow on your phone": "Soro na ekwentị gị",
+"Add a screen": "Tinye ihuenyo",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Na TV ma ọ bụ projektọ, mepee {url}. Pịnye ọnụọgụ 4 ọ na-egosi.",
+"Bible on the screen": "Baịbụl na ihuenyo",
+"A second Bible": "Baịbụl nke abụọ",
+"That code isn’t on a screen right now.": "Koodu ahụ adịghị n’ihuenyo ọ bụla ugbu a.",
+"Screen added. Your next sermons show there by themselves.": "Etinyela ihuenyo. Ozizi gị ndị na-abịa ga-apụta ebe ahụ n’onwe ha.",
+"Forget the screens": "Chefuo ihuenyo ndị ahụ"
 }

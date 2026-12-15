@@ -1520,5 +1520,14 @@
 "Stop following": "停止跟读",
 "Follow the live sermon {code}": "跟读现场讲道 {code}",
 "Show this": "显示这段",
-"Preach this page": "用这页讲道"
+"Preach this page": "用这页讲道",
+"On the preacher’s device: {preach}, then {add}.": "在讲道者的设备上：{preach}，然后{add}。",
+"Follow on your phone": "在手机上跟随",
+"Add a screen": "添加屏幕",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "在电视或投影仪上打开 {url}，输入它显示的 4 位数字。",
+"Bible on the screen": "屏幕上的圣经",
+"A second Bible": "第二本圣经",
+"That code isn’t on a screen right now.": "这个代码现在不在任何屏幕上。",
+"Screen added. Your next sermons show there by themselves.": "已添加屏幕。你以后的讲道会自动显示在那里。",
+"Forget the screens": "忘记这些屏幕"
 }

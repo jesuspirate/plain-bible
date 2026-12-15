@@ -1520,5 +1520,14 @@
 "Stop following": "Tiga kũrũmĩrĩra",
 "Follow the live sermon {code}": "Rũmĩrĩra mahunjio ma o rĩu {code}",
 "Show this": "Onania ũyũ",
-"Preach this page": "Hunjia karatathi gaka"
+"Preach this page": "Hunjia karatathi gaka",
+"On the preacher’s device: {preach}, then {add}.": "Kĩ-ndũ-inĩ kĩa mũhunjia: {preach}, thuutha ũcio {add}.",
+"Follow on your phone": "Rũmĩrĩra thimu-inĩ yaku",
+"Add a screen": "Ongerera skrini",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Kũrĩ TV kana projekita, hingũra {url}. Andĩka namba 4 ĩrĩa ĩronania.",
+"Bible on the screen": "Bibilia skrini-inĩ",
+"A second Bible": "Bibilia ya kerĩ",
+"That code isn’t on a screen right now.": "Kodi ĩyo ndĩrĩ skrini-inĩ o na ĩmwe rĩu.",
+"Screen added. Your next sermons show there by themselves.": "Skrini nĩ yongereirwo. Mahunjio maku marĩa marooka nĩmekuoneka kũu mo ene.",
+"Forget the screens": "Ũriganĩrwo nĩ skrini"
 }

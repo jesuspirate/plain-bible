@@ -1520,5 +1520,14 @@
 "Stop following": "وەستاندنی بەدواداچوون",
 "Follow the live sermon {code}": "بەدواداچوونی وتاری ڕاستەوخۆ {code}",
 "Show this": "ئەمە پیشان بدە",
-"Preach this page": "ئەم پەڕەیە وتار بدە"
+"Preach this page": "ئەم پەڕەیە وتار بدە",
+"On the preacher’s device: {preach}, then {add}.": "لەسەر ئامێری وتاربێژ: {preach}، پاشان {add}.",
+"Follow on your phone": "لەسەر مۆبایلەکەت بەدوایدا بڕۆ",
+"Add a screen": "شاشەیەک زیاد بکە",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "لەسەر تەلەفزیۆن یان پرۆجێکتەر {url} بکەرەوە. ئەو ٤ ژمارەیە بنووسە کە پیشانی دەدات.",
+"Bible on the screen": "کتێبی پیرۆز لەسەر شاشە",
+"A second Bible": "کتێبی پیرۆزی دووەم",
+"That code isn’t on a screen right now.": "ئەو کۆدە ئێستا لەسەر هیچ شاشەیەک نییە.",
+"Screen added. Your next sermons show there by themselves.": "شاشە زیاد کرا. وتارەکانی داهاتووت خۆیان لەوێ دەردەکەون.",
+"Forget the screens": "شاشەکان لەبیر بکە"
 }

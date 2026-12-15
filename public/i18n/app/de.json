@@ -1520,5 +1520,14 @@
 "Stop following": "Nicht mehr folgen",
 "Follow the live sermon {code}": "Der Live-Predigt {code} folgen",
 "Show this": "Das zeigen",
-"Preach this page": "Diese Seite predigen"
+"Preach this page": "Diese Seite predigen",
+"On the preacher’s device: {preach}, then {add}.": "Auf dem Gerät des Predigers: {preach}, dann {add}.",
+"Follow on your phone": "Auf dem Handy mitlesen",
+"Add a screen": "Bildschirm hinzufügen",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Auf dem Fernseher oder Beamer {url} öffnen. Die 4 angezeigten Ziffern eingeben.",
+"Bible on the screen": "Bibel auf dem Bildschirm",
+"A second Bible": "Eine zweite Bibel",
+"That code isn’t on a screen right now.": "Dieser Code ist gerade auf keinem Bildschirm.",
+"Screen added. Your next sermons show there by themselves.": "Bildschirm hinzugefügt. Deine nächsten Predigten erscheinen dort von selbst.",
+"Forget the screens": "Bildschirme vergessen"
 }

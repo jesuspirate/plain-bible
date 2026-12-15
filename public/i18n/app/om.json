@@ -1520,5 +1520,14 @@
 "Stop following": "Hordofuu dhaabi",
 "Follow the live sermon {code}": "Lallaba kallattii {code} hordofi",
 "Show this": "Kana agarsiisi",
-"Preach this page": "Fuula kana lallabi"
+"Preach this page": "Fuula kana lallabi",
+"On the preacher’s device: {preach}, then {add}.": "Meeshaa lallabaa irratti: {preach}, achiis {add}.",
+"Follow on your phone": "Bilbila keetiin hordofi",
+"Add a screen": "Iskiriinii dabali",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "TV ykn piroojektara irratti {url} bani. Lakkoofsota 4 inni agarsiisu barreessi.",
+"Bible on the screen": "Macaafa Qulqulluu iskiriinii irratti",
+"A second Bible": "Macaafa Qulqulluu lammaffaa",
+"That code isn’t on a screen right now.": "Koodiin sun amma iskiriinii kamiyyuu irra hin jiru.",
+"Screen added. Your next sermons show there by themselves.": "Iskiriiniin dabalameera. Lallabni kee itti aanu achitti ofumaan mul’ata.",
+"Forget the screens": "Iskiriinota irraanfadhu"
 }

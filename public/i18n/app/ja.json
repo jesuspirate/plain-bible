@@ -1520,5 +1520,14 @@
 "Stop following": "ついて読むのをやめる",
 "Follow the live sermon {code}": "ライブ説教 {code} について読む",
 "Show this": "これを表示",
-"Preach this page": "このページで説教する"
+"Preach this page": "このページで説教する",
+"On the preacher’s device: {preach}, then {add}.": "説教者の端末で：{preach}、次に{add}。",
+"Follow on your phone": "スマートフォンで一緒に読む",
+"Add a screen": "画面を追加",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "テレビやプロジェクターで {url} を開き、表示される4桁の数字を入力してください。",
+"Bible on the screen": "画面の聖書",
+"A second Bible": "2つ目の聖書",
+"That code isn’t on a screen right now.": "そのコードは今どの画面にもありません。",
+"Screen added. Your next sermons show there by themselves.": "画面を追加しました。次からの説教は自動でそこに表示されます。",
+"Forget the screens": "画面を忘れる"
 }

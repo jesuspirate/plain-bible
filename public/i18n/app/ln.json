@@ -1520,5 +1520,14 @@
 "Stop following": "Tika kolanda",
 "Follow the live sermon {code}": "Landa liteya ya mbala moko {code}",
 "Show this": "Lakisa oyo",
-"Preach this page": "Teya lokasa oyo"
+"Preach this page": "Teya lokasa oyo",
+"On the preacher’s device: {preach}, then {add}.": "Na esaleli ya mosakoli: {preach}, sima {add}.",
+"Follow on your phone": "Landa na telefone na yo",
+"Add a screen": "Bakisa ekrá",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Na TV to projecteur, fungola {url}. Kotisa mituya 4 oyo ezali komonisa.",
+"Bible on the screen": "Biblia na ekrá",
+"A second Bible": "Biblia ya mibale",
+"That code isn’t on a screen right now.": "Kode wana ezali na ekrá moko te sikawa.",
+"Screen added. Your next sermons show there by themselves.": "Ekrá ebakisami. Mateya na yo oyo ekoya ekomonana kuna yango moko.",
+"Forget the screens": "Bosana ba ekrá"
 }

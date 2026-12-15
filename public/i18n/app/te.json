@@ -1520,5 +1520,14 @@
 "Stop following": "అనుసరించడం ఆపు",
 "Follow the live sermon {code}": "ప్రత్యక్ష ప్రసంగం {code} అనుసరించు",
 "Show this": "ఇది చూపించు",
-"Preach this page": "ఈ పేజీని ప్రసంగించు"
+"Preach this page": "ఈ పేజీని ప్రసంగించు",
+"On the preacher’s device: {preach}, then {add}.": "బోధకుడి పరికరంలో: {preach}, తర్వాత {add}.",
+"Follow on your phone": "మీ ఫోన్‌లో అనుసరించండి",
+"Add a screen": "స్క్రీన్ జోడించండి",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "టీవీ లేదా ప్రొజెక్టర్‌లో {url} తెరవండి. అది చూపే 4 అంకెలను టైప్ చేయండి.",
+"Bible on the screen": "స్క్రీన్‌పై బైబిల్",
+"A second Bible": "రెండవ బైబిల్",
+"That code isn’t on a screen right now.": "ఈ కోడ్ ఇప్పుడు ఏ స్క్రీన్‌పైనా లేదు.",
+"Screen added. Your next sermons show there by themselves.": "స్క్రీన్ జోడించబడింది. మీ తదుపరి ప్రసంగాలు అక్కడ వాటంతట అవే కనిపిస్తాయి.",
+"Forget the screens": "స్క్రీన్‌లను మర్చిపో"
 }

@@ -1520,5 +1520,14 @@
 "Stop following": "Taʻofi ʻa e muimui",
 "Follow the live sermon {code}": "Muimui ʻi he malanga hangatonu {code}",
 "Show this": "Fakahā ʻeni",
-"Preach this page": "Malangaʻi ʻa e peesi ko ʻeni"
+"Preach this page": "Malangaʻi ʻa e peesi ko ʻeni",
+"On the preacher’s device: {preach}, then {add}.": "ʻI he naunau ʻa e malanga: {preach}, pea {add}.",
+"Follow on your phone": "Muimui ʻi hoʻo telefoni",
+"Add a screen": "Tānaki ha sikilini",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "ʻI he TV pe ko e pulosekita, fakaava ʻa e {url}. Hiki ʻa e fika ʻe 4 ʻoku ne fakahaaʻi.",
+"Bible on the screen": "Tohitapu ʻi he sikilini",
+"A second Bible": "Tohitapu hono ua",
+"That code isn’t on a screen right now.": "ʻOku ʻikai ʻi ha sikilini ʻa e kouti ko ia he taimí ni.",
+"Screen added. Your next sermons show there by themselves.": "Kuo tānaki ʻa e sikilini. ʻE hā ai hoʻo ngaahi malanga hoko mai ʻiate kinautolu pē.",
+"Forget the screens": "Fakangaloʻi ʻa e ngaahi sikilini"
 }

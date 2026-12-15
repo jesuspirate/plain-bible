@@ -1520,5 +1520,14 @@
 "Stop following": "Sispann swiv",
 "Follow the live sermon {code}": "Swiv prèch an dirèk {code}",
 "Show this": "Montre sa a",
-"Preach this page": "Preche paj sa a"
+"Preach this page": "Preche paj sa a",
+"On the preacher’s device: {preach}, then {add}.": "Sou aparèy predikatè a: {preach}, epi {add}.",
+"Follow on your phone": "Swiv sou telefòn ou",
+"Add a screen": "Ajoute yon ekran",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Sou televizyon an oswa pwojektè a, louvri {url}. Tape 4 chif li montre yo.",
+"Bible on the screen": "Bib sou ekran an",
+"A second Bible": "Yon dezyèm Bib",
+"That code isn’t on a screen right now.": "Kòd sa a pa sou okenn ekran kounye a.",
+"Screen added. Your next sermons show there by themselves.": "Ekran ajoute. Pwochen prèch ou yo ap parèt la poukont yo.",
+"Forget the screens": "Bliye ekran yo"
 }

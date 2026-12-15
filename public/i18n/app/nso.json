@@ -1520,5 +1520,14 @@
 "Stop following": "Tlogela go latela",
 "Follow the live sermon {code}": "Latela thero thwii {code}",
 "Show this": "Bontšha se",
-"Preach this page": "Rera letlakala le"
+"Preach this page": "Rera letlakala le",
+"On the preacher’s device: {preach}, then {add}.": "Sedirišweng sa moreri: {preach}, ke moka {add}.",
+"Follow on your phone": "Latela mogaleng wa gago",
+"Add a screen": "Oketša sekirini",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Go TV goba protšektara, bula {url}. Tlanya dinomoro tše 4 tšeo e di bontšhago.",
+"Bible on the screen": "Beibele sekirining",
+"A second Bible": "Beibele ya bobedi",
+"That code isn’t on a screen right now.": "Khoutu yeo ga e gona sekirining se sefe goba se sefe bjale.",
+"Screen added. Your next sermons show there by themselves.": "Sekirini se okeditšwe. Dithero tša gago tše di latelago di tla tšwelela moo ka botšona.",
+"Forget the screens": "Lebala disekirini"
 }

@@ -1520,5 +1520,14 @@
 "Stop following": "Scuirr jeh eiyrt",
 "Follow the live sermon {code}": "Eiyrt er y sharmane bio {code}",
 "Show this": "Soilshaghey shoh",
-"Preach this page": "Preacheil y duillag shoh"
+"Preach this page": "Preacheil y duillag shoh",
+"On the preacher’s device: {preach}, then {add}.": "Er greie y phreacheyder: {preach}, eisht {add}.",
+"Follow on your phone": "Eiyr er dty hellvane",
+"Add a screen": "Cur scrleen er",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Er y TV ny’n projector, foshil {url}. Clooie ny 4 earrooyn t’eh soilshaghey.",
+"Bible on the screen": "Bible er y scrleen",
+"A second Bible": "Nah Vible",
+"That code isn’t on a screen right now.": "Cha nel y code shen er scrleen erbee nish.",
+"Screen added. Your next sermons show there by themselves.": "Scrleen currit er. Hig dty haghteraghyn s’jerree er shen jeh hene.",
+"Forget the screens": "Jarrood ny scrleenyn"
 }

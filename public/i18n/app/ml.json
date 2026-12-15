@@ -1520,5 +1520,14 @@
 "Stop following": "പിന്തുടരുന്നത് നിർത്തുക",
 "Follow the live sermon {code}": "തത്സമയ പ്രസംഗം {code} പിന്തുടരുക",
 "Show this": "ഇത് കാണിക്കുക",
-"Preach this page": "ഈ പേജ് പ്രസംഗിക്കുക"
+"Preach this page": "ഈ പേജ് പ്രസംഗിക്കുക",
+"On the preacher’s device: {preach}, then {add}.": "പ്രസംഗകന്റെ ഉപകരണത്തിൽ: {preach}, പിന്നെ {add}.",
+"Follow on your phone": "നിങ്ങളുടെ ഫോണിൽ പിന്തുടരുക",
+"Add a screen": "സ്ക്രീൻ ചേർക്കുക",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "ടിവിയിലോ പ്രൊജക്ടറിലോ {url} തുറക്കുക. അത് കാണിക്കുന്ന 4 അക്കങ്ങൾ ടൈപ്പ് ചെയ്യുക.",
+"Bible on the screen": "സ്ക്രീനിൽ ബൈബിൾ",
+"A second Bible": "രണ്ടാമത്തെ ബൈബിൾ",
+"That code isn’t on a screen right now.": "ഈ കോഡ് ഇപ്പോൾ ഒരു സ്ക്രീനിലും ഇല്ല.",
+"Screen added. Your next sermons show there by themselves.": "സ്ക്രീൻ ചേർത്തു. നിങ്ങളുടെ അടുത്ത പ്രസംഗങ്ങൾ അവിടെ തനിയെ കാണിക്കും.",
+"Forget the screens": "സ്ക്രീനുകൾ മറക്കുക"
 }

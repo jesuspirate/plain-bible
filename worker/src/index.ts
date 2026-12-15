@@ -18,8 +18,8 @@ import { suggestionMail } from './suggest'
 import { CARD_ID, CARD_MAX, cardId, isCard } from './card'
 import { litCountries, MAP_DAYS, MAP_FLOOR, prayedIn } from './world'
 import { hasMarks } from './hasMarks'
-import { LIVE_CODE, newCode } from './live'
-export { LiveRoom } from './live'
+import { cleanVersions, LIVE_CODE, newCode, SCREEN_HANDLE } from './live'
+export { LiveRoom, LiveScreen, LivePair } from './live'
 
 export interface Env {
   DB: D1Database
@@ -58,6 +58,9 @@ export interface Env {
   AUDIO?: R2Bucket
   /** Live sermon rooms (live.ts), one per 4-digit code. */
   LIVE?: DurableObjectNamespace
+  /** Church screens (live.ts): one per screen, and the 4 digits it shows while waiting. */
+  LIVE_SCREEN?: DurableObjectNamespace
+  LIVE_PAIR?: DurableObjectNamespace
 }
 
 const DAY = 86_400_000
@@ -2510,9 +2513,52 @@ async function cardGet(req: Request, env: Env, name: string): Promise<Response> 
 
 // ---- live sermons (live.ts) ---------------------------------------------------
 const liveRoom = (env: Env, code: string) => env.LIVE!.get(env.LIVE!.idFromName('live:' + code))
+const liveScreen = (env: Env, handle: string) => env.LIVE_SCREEN!.get(env.LIVE_SCREEN!.idFromName('screen:' + handle))
+const livePair = (env: Env, pair: string) => env.LIVE_PAIR!.get(env.LIVE_PAIR!.idFromName('pair:' + pair))
+const doPost = (stub: DurableObjectStub, action: string, body: unknown) => stub.fetch(`https://live/${action}`, { method: 'POST', body: JSON.stringify(body) })
+
+/** A church screen asks for 4 digits to show; the preacher types them (Add a screen). */
+async function screenRoute(req: Request, env: Env, parts: string[]): Promise<Response> {
+  if (!env.LIVE_SCREEN || !env.LIVE_PAIR) throw new HttpError(503, 'Something went wrong')
+  if (parts.length !== 0 || req.method !== 'POST') throw new HttpError(404, 'Not found')
+  // A screen already made asks for new digits (they last half an hour) with its own key.
+  const was = await readJson<{ handle?: string; key?: string }>(req).catch(() => ({} as { handle?: string; key?: string }))
+  let handle = random(16), key = random(24)
+  if (typeof was.handle === 'string' && SCREEN_HANDLE.test(was.handle) && typeof was.key === 'string'
+    && (await doPost(liveScreen(env, was.handle), 'check', { key: was.key })).ok) { handle = was.handle; key = was.key }
+  else if (!(await doPost(liveScreen(env, handle), 'init', { key })).ok) throw new HttpError(503, 'Something went wrong')
+  for (let i = 0; i < 12; i++) {
+    const pair = newCode()
+    const res = await doPost(livePair(env, pair), 'claim', { handle, key })
+    if (res.ok) return json({ pair, handle, key, until: (await res.json<{ until: number }>()).until })
+  }
+  throw new HttpError(503, 'Something went wrong')
+}
+
+/** The preacher puts the sermon on a screen: by its 4 digits the first time,
+ *  by the key it got then every time after. */
+async function sermonOnScreen(req: Request, env: Env, code: string): Promise<Response> {
+  if (!env.LIVE_SCREEN || !env.LIVE_PAIR) throw new HttpError(503, 'Something went wrong')
+  const body = await readJson<{ key?: string; pair?: string; handle?: string; skey?: string; v?: unknown }>(req)
+  const v = cleanVersions(body.v)
+  if (!v || typeof body.key !== 'string') throw new HttpError(400, 'Bad request')
+  if (!(await doPost(liveRoom(env, code), 'check', { key: body.key })).ok) throw new HttpError(403, 'Not found')
+  let handle = body.handle, skey = body.skey
+  if (typeof body.pair === 'string') {
+    if (!LIVE_CODE.test(body.pair)) throw new HttpError(404, 'Not found')
+    const res = await doPost(livePair(env, body.pair), 'take', {})
+    if (!res.ok) throw new HttpError(404, 'Not found')
+    ;({ handle, key: skey } = await res.json<{ handle: string; key: string }>())
+  }
+  if (typeof handle !== 'string' || !SCREEN_HANDLE.test(handle) || typeof skey !== 'string') throw new HttpError(400, 'Bad request')
+  const res = await doPost(liveScreen(env, handle), 'show', { key: skey, room: code, v })
+  if (!res.ok) throw new HttpError(404, 'Not found')
+  return json({ handle, skey })
+}
 
 async function liveRoute(req: Request, env: Env, parts: string[]): Promise<Response> {
   if (!env.LIVE) throw new HttpError(503, 'Something went wrong')
+  if (parts[0] === 'screen') return screenRoute(req, env, parts.slice(1))
   // A preacher starts one: a free code and the key that moves it.
   if (parts.length === 0 && req.method === 'POST') {
     const userId = await session(req, env)
@@ -2526,6 +2572,7 @@ async function liveRoute(req: Request, env: Env, parts: string[]): Promise<Respo
   }
   const [code, action = 'get'] = parts
   if (!code || !LIVE_CODE.test(code) || parts.length > 2) throw new HttpError(404, 'Not found')
+  if (action === 'screen' && req.method === 'POST') return sermonOnScreen(req, env, code)
   if (action === 'get' && req.method !== 'GET') throw new HttpError(404, 'Not found')
   if (action !== 'get' && (req.method !== 'POST' || !['show', 'count', 'end'].includes(action))) throw new HttpError(404, 'Not found')
   const res = await liveRoom(env, code).fetch(`https://live/${action}`, { method: 'POST', body: action === 'get' ? '{}' : await req.text() })
@@ -2534,10 +2581,11 @@ async function liveRoute(req: Request, env: Env, parts: string[]): Promise<Respo
 
 /** Phones following a sermon open a WebSocket. Answered before the usual
  *  headers are added, since a 101 answer can't take them. */
-async function liveSocket(req: Request, env: Env, code: string): Promise<Response> {
-  if (!env.LIVE || !LIVE_CODE.test(code)) return json({ error: 'Not found' }, 404)
+async function liveSocket(req: Request, env: Env, code?: string, screen?: string): Promise<Response> {
   const origin = req.headers.get('Origin') ?? ''
-  if (origin && !allowed(env, origin)) return json({ error: 'Not allowed' }, 403)
+  if (origin && !allowed(env, origin)) return json({ error: 'Not found' }, 403)
+  if (screen && env.LIVE_SCREEN) return liveScreen(env, screen).fetch('https://live/ws', { headers: { Upgrade: 'websocket' } })
+  if (!code || !env.LIVE || !LIVE_CODE.test(code)) return json({ error: 'Not found' }, 404)
   return liveRoom(env, code).fetch('https://live/ws', { headers: { Upgrade: 'websocket' } })
 }
 
@@ -2814,8 +2862,9 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
 
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    const ws = /^\/live\/(\d{4})\/ws$/.exec(new URL(req.url).pathname)
-    if (ws && req.headers.get('Upgrade')?.toLowerCase() === 'websocket') return liveSocket(req, env, ws[1])
+    const wsPath = new URL(req.url).pathname
+    const ws = /^\/live\/(\d{4})\/ws$/.exec(wsPath), sws = /^\/live\/screen\/([A-Za-z0-9_-]{16,40})\/ws$/.exec(wsPath)
+    if ((ws || sws) && req.headers.get('Upgrade')?.toLowerCase() === 'websocket') return liveSocket(req, env, ws?.[1], sws?.[1])
     const headers = cors(req, env)
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers })
     let res: Response

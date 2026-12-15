@@ -1520,5 +1520,14 @@
 "Stop following": "따라가기 멈추기",
 "Follow the live sermon {code}": "실시간 설교 {code} 따라가기",
 "Show this": "이것 보여 주기",
-"Preach this page": "이 페이지로 설교하기"
+"Preach this page": "이 페이지로 설교하기",
+"On the preacher’s device: {preach}, then {add}.": "설교자의 기기에서: {preach}, 그다음 {add}.",
+"Follow on your phone": "휴대폰으로 따라 읽기",
+"Add a screen": "화면 추가",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "TV나 프로젝터에서 {url}을(를) 여세요. 표시되는 숫자 4개를 입력하세요.",
+"Bible on the screen": "화면의 성경",
+"A second Bible": "두 번째 성경",
+"That code isn’t on a screen right now.": "그 코드는 지금 어떤 화면에도 없습니다.",
+"Screen added. Your next sermons show there by themselves.": "화면이 추가되었습니다. 다음 설교부터 그곳에 저절로 나타납니다.",
+"Forget the screens": "화면 잊기"
 }

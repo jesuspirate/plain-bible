@@ -1681,5 +1681,14 @@
 "Stop following": "إيقاف المتابعة",
 "Follow the live sermon {code}": "تابع العظة المباشرة {code}",
 "Show this": "اعرض هذا",
-"Preach this page": "اعظ بهذه الصفحة"
+"Preach this page": "اعظ بهذه الصفحة",
+"On the preacher’s device: {preach}, then {add}.": "على جهاز الواعظ: {preach}، ثم {add}.",
+"Follow on your phone": "تابع على هاتفك",
+"Add a screen": "إضافة شاشة",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "على التلفاز أو جهاز العرض افتح {url}. اكتب الأرقام الأربعة التي يعرضها.",
+"Bible on the screen": "الكتاب المقدس على الشاشة",
+"A second Bible": "كتاب مقدس ثانٍ",
+"That code isn’t on a screen right now.": "هذا الرمز ليس على أي شاشة الآن.",
+"Screen added. Your next sermons show there by themselves.": "أُضيفت الشاشة. ستظهر عظاتك القادمة هناك من تلقاء نفسها.",
+"Forget the screens": "نسيان الشاشات"
 }

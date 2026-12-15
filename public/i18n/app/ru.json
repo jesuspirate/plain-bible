@@ -1640,5 +1640,14 @@
 "Stop following": "Перестать следить",
 "Follow the live sermon {code}": "Следить за проповедью {code}",
 "Show this": "Показать это",
-"Preach this page": "Проповедовать эту страницу"
+"Preach this page": "Проповедовать эту страницу",
+"On the preacher’s device: {preach}, then {add}.": "На устройстве проповедника: {preach}, затем {add}.",
+"Follow on your phone": "Следите на своём телефоне",
+"Add a screen": "Добавить экран",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "На телевизоре или проекторе откройте {url}. Введите 4 цифры, которые он показывает.",
+"Bible on the screen": "Библия на экране",
+"A second Bible": "Вторая Библия",
+"That code isn’t on a screen right now.": "Этого кода сейчас нет ни на одном экране.",
+"Screen added. Your next sermons show there by themselves.": "Экран добавлен. Ваши следующие проповеди будут появляться там сами.",
+"Forget the screens": "Забыть экраны"
 }

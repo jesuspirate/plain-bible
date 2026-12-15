@@ -1520,5 +1520,14 @@
 "Stop following": "Rega kutevera",
 "Follow the live sermon {code}": "Tevera mharidzo pakarepo {code}",
 "Show this": "Ratidza ichi",
-"Preach this page": "Paridza peji iri"
+"Preach this page": "Paridza peji iri",
+"On the preacher’s device: {preach}, then {add}.": "Pachishandiso chemuparidzi: {preach}, wobva {add}.",
+"Follow on your phone": "Tevera pafoni yako",
+"Add a screen": "Wedzera skrini",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "PaTV kana purojekita, vhura {url}. Nyora nhamba 4 dzainoratidza.",
+"Bible on the screen": "Bhaibheri pa skrini",
+"A second Bible": "Bhaibheri rechipiri",
+"That code isn’t on a screen right now.": "Kodhi iyoyo haisi pa skrini ipi neipi izvozvi.",
+"Screen added. Your next sermons show there by themselves.": "Skrini yawedzerwa. Mharidzo dzako dzinotevera dzichaonekwa ipapo dzoga.",
+"Forget the screens": "Kanganwa ma skrini"
 }

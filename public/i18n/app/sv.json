@@ -1520,5 +1520,14 @@
 "Stop following": "Sluta följa",
 "Follow the live sermon {code}": "Följ predikan live {code}",
 "Show this": "Visa detta",
-"Preach this page": "Predika den här sidan"
+"Preach this page": "Predika den här sidan",
+"On the preacher’s device: {preach}, then {add}.": "På predikantens enhet: {preach}, sedan {add}.",
+"Follow on your phone": "Följ med i telefonen",
+"Add a screen": "Lägg till en skärm",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Öppna {url} på tv:n eller projektorn. Skriv de 4 siffrorna den visar.",
+"Bible on the screen": "Bibel på skärmen",
+"A second Bible": "En andra bibel",
+"That code isn’t on a screen right now.": "Den koden finns inte på någon skärm just nu.",
+"Screen added. Your next sermons show there by themselves.": "Skärm tillagd. Dina nästa predikningar visas där av sig själva.",
+"Forget the screens": "Glöm skärmarna"
 }

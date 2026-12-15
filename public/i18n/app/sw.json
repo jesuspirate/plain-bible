@@ -1520,5 +1520,14 @@
 "Stop following": "Acha kufuata",
 "Follow the live sermon {code}": "Fuata mahubiri moja kwa moja {code}",
 "Show this": "Onyesha hiki",
-"Preach this page": "Hubiri ukurasa huu"
+"Preach this page": "Hubiri ukurasa huu",
+"On the preacher’s device: {preach}, then {add}.": "Kwenye kifaa cha mhubiri: {preach}, kisha {add}.",
+"Follow on your phone": "Fuatilia kwenye simu yako",
+"Add a screen": "Ongeza skrini",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Kwenye TV au projekta, fungua {url}. Andika namba 4 inazoonyesha.",
+"Bible on the screen": "Biblia kwenye skrini",
+"A second Bible": "Biblia ya pili",
+"That code isn’t on a screen right now.": "Msimbo huo hauko kwenye skrini yoyote sasa.",
+"Screen added. Your next sermons show there by themselves.": "Skrini imeongezwa. Mahubiri yako yajayo yataonekana pale yenyewe.",
+"Forget the screens": "Sahau skrini"
 }

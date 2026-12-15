@@ -1520,5 +1520,14 @@
 "Stop following": "Isardeng ti panagsurot",
 "Follow the live sermon {code}": "Suroten ti live a kasaba {code}",
 "Show this": "Ipakita daytoy",
-"Preach this page": "Ikasaba daytoy a panid"
+"Preach this page": "Ikasaba daytoy a panid",
+"On the preacher’s device: {preach}, then {add}.": "Iti device ti mangas-asaba: {preach}, kalpasanna {add}.",
+"Follow on your phone": "Sumurot iti teleponom",
+"Add a screen": "Agnayon iti screen",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Iti TV wenno projector, luktam ti {url}. I-type ti 4 a numero nga ipakitana.",
+"Bible on the screen": "Biblia iti screen",
+"A second Bible": "Maikadua a Biblia",
+"That code isn’t on a screen right now.": "Awan dayta a code iti aniaman a screen ita.",
+"Screen added. Your next sermons show there by themselves.": "Nainayon ti screen. Agparang sadiay a bukbukodda dagiti sumaruno a kasabam.",
+"Forget the screens": "Lipatem dagiti screen"
 }

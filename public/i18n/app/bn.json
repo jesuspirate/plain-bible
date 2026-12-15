@@ -1520,5 +1520,14 @@
 "Stop following": "অনুসরণ বন্ধ করুন",
 "Follow the live sermon {code}": "সরাসরি উপদেশ {code} অনুসরণ করুন",
 "Show this": "এটি দেখান",
-"Preach this page": "এই পৃষ্ঠা প্রচার করুন"
+"Preach this page": "এই পৃষ্ঠা প্রচার করুন",
+"On the preacher’s device: {preach}, then {add}.": "প্রচারকের ডিভাইসে: {preach}, তারপর {add}।",
+"Follow on your phone": "আপনার ফোনে সাথে থাকুন",
+"Add a screen": "স্ক্রিন যোগ করুন",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "টিভি বা প্রজেক্টরে {url} খুলুন। যে ৪টি সংখ্যা দেখায় তা লিখুন।",
+"Bible on the screen": "স্ক্রিনে বাইবেল",
+"A second Bible": "দ্বিতীয় বাইবেল",
+"That code isn’t on a screen right now.": "এই কোডটি এখন কোনো স্ক্রিনে নেই।",
+"Screen added. Your next sermons show there by themselves.": "স্ক্রিন যোগ হয়েছে। আপনার পরের প্রচারগুলো সেখানে নিজে থেকেই দেখাবে।",
+"Forget the screens": "স্ক্রিনগুলো ভুলে যান"
 }

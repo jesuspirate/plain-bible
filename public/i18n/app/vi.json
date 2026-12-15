@@ -1520,5 +1520,14 @@
 "Stop following": "Ngừng theo dõi",
 "Follow the live sermon {code}": "Theo dõi bài giảng trực tiếp {code}",
 "Show this": "Hiện đoạn này",
-"Preach this page": "Giảng trang này"
+"Preach this page": "Giảng trang này",
+"On the preacher’s device: {preach}, then {add}.": "Trên thiết bị của người giảng: {preach}, rồi {add}.",
+"Follow on your phone": "Theo dõi trên điện thoại",
+"Add a screen": "Thêm màn hình",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Trên TV hoặc máy chiếu, mở {url}. Nhập 4 số hiện trên đó.",
+"Bible on the screen": "Kinh Thánh trên màn hình",
+"A second Bible": "Kinh Thánh thứ hai",
+"That code isn’t on a screen right now.": "Mã đó hiện không có trên màn hình nào.",
+"Screen added. Your next sermons show there by themselves.": "Đã thêm màn hình. Các bài giảng tiếp theo sẽ tự hiện ở đó.",
+"Forget the screens": "Quên các màn hình"
 }

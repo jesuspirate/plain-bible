@@ -1520,5 +1520,14 @@
 "Stop following": "Uhdi idawehn",
 "Follow the live sermon {code}": "Idawehn kapahrek met {code}",
 "Show this": "Kasalehda met",
-"Preach this page": "Kapahrekih pali wet"
+"Preach this page": "Kapahrekih pali wet",
+"On the preacher’s device: {preach}, then {add}.": "Nan dipwisou en sounpadahk: {preach}, mwuri {add}.",
+"Follow on your phone": "Idawehn nan noumw dekiwe",
+"Add a screen": "Kapatahiong skrihn",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Nan TV de projector, ritingada {url}. Intingihedi nempe 4 me e kasansalehda.",
+"Bible on the screen": "Paipel nan skrihn",
+"A second Bible": "Keriau Paipel",
+"That code isn’t on a screen right now.": "Kohd menet sohte mi nan skrihn emen met.",
+"Screen added. Your next sermons show there by themselves.": "Skrihn kapatahdahr. Omw padahk kan me kohdo pahn sansalda wasao pein irail.",
+"Forget the screens": "Manokehla skrihn kan"
 }

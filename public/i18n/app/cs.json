@@ -1640,5 +1640,14 @@
 "Stop following": "Přestat sledovat",
 "Follow the live sermon {code}": "Sledovat kázání živě {code}",
 "Show this": "Zobrazit toto",
-"Preach this page": "Kázat tuto stránku"
+"Preach this page": "Kázat tuto stránku",
+"On the preacher’s device: {preach}, then {add}.": "Na zařízení kazatele: {preach}, potom {add}.",
+"Follow on your phone": "Sledujte na svém telefonu",
+"Add a screen": "Přidat obrazovku",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Na televizi nebo projektoru otevřete {url}. Zadejte 4 čísla, která ukazuje.",
+"Bible on the screen": "Bible na obrazovce",
+"A second Bible": "Druhá Bible",
+"That code isn’t on a screen right now.": "Tento kód teď není na žádné obrazovce.",
+"Screen added. Your next sermons show there by themselves.": "Obrazovka přidána. Vaše další kázání se tam ukážou sama.",
+"Forget the screens": "Zapomenout obrazovky"
 }

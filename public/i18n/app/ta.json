@@ -1520,5 +1520,14 @@
 "Stop following": "பின்தொடர்வதை நிறுத்து",
 "Follow the live sermon {code}": "நேரலை பிரசங்கம் {code} பின்தொடர்",
 "Show this": "இதைக் காட்டு",
-"Preach this page": "இந்தப் பக்கத்தைப் பிரசங்கி"
+"Preach this page": "இந்தப் பக்கத்தைப் பிரசங்கி",
+"On the preacher’s device: {preach}, then {add}.": "போதகரின் சாதனத்தில்: {preach}, பிறகு {add}.",
+"Follow on your phone": "உங்கள் தொலைபேசியில் பின்தொடருங்கள்",
+"Add a screen": "திரையைச் சேர்",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "டிவி அல்லது புரொஜெக்டரில் {url} திறக்கவும். அது காட்டும் 4 எண்களை உள்ளிடவும்.",
+"Bible on the screen": "திரையில் வேதாகமம்",
+"A second Bible": "இரண்டாவது வேதாகமம்",
+"That code isn’t on a screen right now.": "இந்தக் குறியீடு இப்போது எந்தத் திரையிலும் இல்லை.",
+"Screen added. Your next sermons show there by themselves.": "திரை சேர்க்கப்பட்டது. உங்கள் அடுத்த பிரசங்கங்கள் அங்கே தானாகக் காட்டப்படும்.",
+"Forget the screens": "திரைகளை மறந்துவிடு"
 }

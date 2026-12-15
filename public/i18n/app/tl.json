@@ -1520,5 +1520,14 @@
 "Stop following": "Ihinto ang pagsubaybay",
 "Follow the live sermon {code}": "Subaybayan ang live na sermon {code}",
 "Show this": "Ipakita ito",
-"Preach this page": "Ipangaral ang pahinang ito"
+"Preach this page": "Ipangaral ang pahinang ito",
+"On the preacher’s device: {preach}, then {add}.": "Sa device ng mangangaral: {preach}, saka {add}.",
+"Follow on your phone": "Sumabay sa iyong telepono",
+"Add a screen": "Magdagdag ng screen",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Sa TV o projector, buksan ang {url}. I-type ang 4 na numerong ipinapakita nito.",
+"Bible on the screen": "Bibliya sa screen",
+"A second Bible": "Ikalawang Bibliya",
+"That code isn’t on a screen right now.": "Wala ang code na iyan sa anumang screen ngayon.",
+"Screen added. Your next sermons show there by themselves.": "Naidagdag ang screen. Kusang lalabas doon ang mga susunod mong sermon.",
+"Forget the screens": "Kalimutan ang mga screen"
 }
