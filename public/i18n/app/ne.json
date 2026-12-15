@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "पृष्ठ सार्न थिचिराख्नुहोस्। नाम बदल्न त्यसमा ट्याप गर्नुहोस्।",
 "Your prayers are kept as a journal, by day and by topic.": "तपाईंका प्रार्थनाहरू डायरीझैँ राखिन्छन्, दिन र विषयअनुसार।",
 "Hide the bars while reading": "पढ्दा पट्टीहरू लुकाउनुहोस्",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "पाना पल्टाएपछि पट्टीहरू पन्छिन्छन्, थप पङ्क्तिका लागि। फर्काउन माथि वा तलको किनारामा ट्याप गर्नुहोस्।"
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "पाना पल्टाएपछि पट्टीहरू पन्छिन्छन्, थप पङ्क्तिका लागि। फर्काउन माथि वा तलको किनारामा ट्याप गर्नुहोस्।",
+"In the Remnant": "बाँकी रहेकाहरूमा",
+"Invited {day} · waiting until {end}": "{day} मा निम्तो · {end} सम्म पर्खिँदै",
+"Invite ended {day}, no answer": "निम्तो {day} मा सकियो, जवाफ छैन",
+"Invite {name} into the Remnant?": "{name} लाई बाँकी रहेकाहरूमा निम्तो दिने?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} ले तपाईंका बाँकी रहेकाहरूका मानिसहरूको नाम देख्नुहुनेछ, र उहाँहरूले {name} लाई देख्नुहुनेछ। {name} ले नयाँ आउनेहरूका प्रार्थना अनुरोध पढेर उनीहरूका लागि प्रार्थना गर्नुहुनेछ, र यो मण्डलीमा पनि रहनुहुनेछ।",
+"Inviting…": "निम्तो दिँदै…",
+"Invite": "निम्तो दिनुहोस्",
+"Invite again": "फेरि निम्तो दिनुहोस्",
+"Invite into the Remnant": "बाँकी रहेकाहरूमा निम्तो दिनुहोस्",
+"{name} invites you into {circle}": "{name} ले तपाईंलाई {circle} मा निम्तो दिनुभएको छ",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "यो ढोकाबाट आउनेहरूका लागि प्रार्थना गर्ने सानो टोली। त्यहाँ तपाईंहरू एकअर्काको नाम देख्नुहुन्छ। तपाईं यहाँ पनि रहनुहुन्छ।",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "यो तपाईं र {name} ले मात्र देख्नुहुन्छ। जवाफ नदिए {day} मा सकिन्छ।",
+"Waiting": "पर्खिँदै",
+"Invited by {name} · until {day}": "{name} द्वारा निम्तो · {day} सम्म"
 }

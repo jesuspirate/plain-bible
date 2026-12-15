@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "पान हलवण्यासाठी दाबून ठेवा. नाव बदलण्यासाठी त्यावर टॅप करा.",
 "Your prayers are kept as a journal, by day and by topic.": "तुमच्या प्रार्थना रोजनिशीप्रमाणे ठेवल्या जातात, दिवसानुसार आणि विषयानुसार.",
 "Hide the bars while reading": "वाचताना पट्ट्या लपवा",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "पान उलटल्यावर पट्ट्या बाजूला होतात, अधिक ओळींसाठी. परत आणण्यासाठी वरच्या किंवा खालच्या कडेवर टॅप करा."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "पान उलटल्यावर पट्ट्या बाजूला होतात, अधिक ओळींसाठी. परत आणण्यासाठी वरच्या किंवा खालच्या कडेवर टॅप करा.",
+"In the Remnant": "अवशेषात",
+"Invited {day} · waiting until {end}": "{day} रोजी आमंत्रित · {end} पर्यंत प्रतीक्षा",
+"Invite ended {day}, no answer": "आमंत्रण {day} रोजी संपले, उत्तर नाही",
+"Invite {name} into the Remnant?": "{name} यांना अवशेषात आमंत्रित करायचे?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} यांना तुमच्या अवशेषातील लोकांची नावे दिसतील, आणि त्यांना {name} दिसतील. {name} नवागतांच्या प्रार्थना विनंत्या वाचतील आणि त्यांच्यासाठी प्रार्थना करतील, आणि या मंडळातही राहतील.",
+"Inviting…": "आमंत्रित करत आहे…",
+"Invite": "आमंत्रित करा",
+"Invite again": "पुन्हा आमंत्रित करा",
+"Invite into the Remnant": "अवशेषात आमंत्रित करा",
+"{name} invites you into {circle}": "{name} तुम्हाला {circle} मध्ये आमंत्रित करतात",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "या दारातून येणाऱ्यांसाठी प्रार्थना करणारी एक छोटी टीम. तिथे तुम्ही एकमेकांची नावे पाहता. तुम्ही इथेही राहता.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "हे फक्त तुम्ही आणि {name} पाहता. उत्तर न दिल्यास {day} रोजी संपेल.",
+"Waiting": "प्रतीक्षेत",
+"Invited by {name} · until {day}": "{name} यांनी आमंत्रित केले · {day} पर्यंत"
 }

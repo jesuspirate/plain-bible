@@ -1663,5 +1663,19 @@
 "Hold a page to move it. Tap a name to change it.": "اضغط مطوّلًا على صفحة لنقلها. اضغط على اسم لتغييره.",
 "Your prayers are kept as a journal, by day and by topic.": "صلواتك تُحفظ كدفتر يوميات، حسب اليوم وحسب الموضوع.",
 "Hide the bars while reading": "إخفاء الأشرطة أثناء القراءة",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "تتنحّى الأشرطة بعد قلب الصفحة لتظهر أسطر أكثر. المس الحافة العليا أو السفلى لإعادتها."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "تتنحّى الأشرطة بعد قلب الصفحة لتظهر أسطر أكثر. المس الحافة العليا أو السفلى لإعادتها.",
+"In the Remnant": "في البقيّة",
+"Invited {day} · waiting until {end}": "دُعي في {day} · ينتظر حتى {end}",
+"Invite ended {day}, no answer": "انتهت الدعوة في {day} دون رد",
+"Invite {name} into the Remnant?": "دعوة {name} إلى البقيّة؟",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "سيرى {name} أسماء الأشخاص في بقيّتك، وسيرون {name}. سيقرأ {name} طلبات الصلاة من القادمين الجدد ويصلّي لأجلها، ويبقى في هذه الدائرة أيضًا.",
+"Inviting…": "جارٍ الدعوة…",
+"Invite": "دعوة",
+"Invite again": "دعوة مرة أخرى",
+"Invite into the Remnant": "دعوة إلى البقيّة",
+"{name} invites you into {circle}": "{name} يدعوك إلى {circle}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "فريق صغير يصلّي لأجل الذين يدخلون من هذا الباب. هناك ترون أسماء بعضكم بعضًا. وتبقى هنا أيضًا.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "لا يرى هذا إلا أنت و{name}. تنتهي في {day} إن لم تردّ.",
+"Waiting": "في الانتظار",
+"Invited by {name} · until {day}": "دعاه {name} · حتى {day}"
 }

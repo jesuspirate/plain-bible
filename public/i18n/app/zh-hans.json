@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "长按页面即可移动。轻点名称即可更改。",
 "Your prayers are kept as a journal, by day and by topic.": "你的祷告会按日期和主题保存成一本日记。",
 "Hide the bars while reading": "阅读时隐藏栏",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "翻页后，栏会让开，显示更多行。轻点顶部或底部边缘即可让它们回来。"
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "翻页后，栏会让开，显示更多行。轻点顶部或底部边缘即可让它们回来。",
+"In the Remnant": "已在余民中",
+"Invited {day} · waiting until {end}": "{day}邀请 · 等候至{end}",
+"Invite ended {day}, no answer": "邀请已于{day}结束，未回复",
+"Invite {name} into the Remnant?": "邀请{name}加入余民？",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name}会看到你的余民中众人的名字，他们也会看到{name}。{name}会阅读新来者的代祷请求并为之祷告，也仍留在这个圈子里。",
+"Inviting…": "正在邀请…",
+"Invite": "邀请",
+"Invite again": "再次邀请",
+"Invite into the Remnant": "邀请加入余民",
+"{name} invites you into {circle}": "{name}邀请你加入{circle}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "一个小小的团队，为从这扇门进来的人祷告。在那里，你们能看到彼此的名字。你也仍留在这里。",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "只有你和{name}能看到这个。若不回复，将于{day}结束。",
+"Waiting": "等候中",
+"Invited by {name} · until {day}": "由{name}邀请 · 至{day}"
 }

@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "بەتنى يۆتكەش ئۈچۈن بېسىپ تۇرۇڭ. ئىسىمنى ئۆزگەرتىش ئۈچۈن ئۇنى چېكىڭ.",
 "Your prayers are kept as a journal, by day and by topic.": "دۇئالىرىڭىز كۈن ۋە تېما بويىچە خاتىرە سۈپىتىدە ساقلىنىدۇ.",
 "Hide the bars while reading": "ئوقۇۋاتقاندا بالداقلارنى يوشۇرۇش",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "بەت ئۆرۈگەندىن كېيىن بالداقلار چەتكە چېكىنىدۇ، تېخىمۇ كۆپ قۇر ئۈچۈن. قايتۇرۇش ئۈچۈن ئۈستى ياكى ئاستى گىرۋەكنى چېكىڭ."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "بەت ئۆرۈگەندىن كېيىن بالداقلار چەتكە چېكىنىدۇ، تېخىمۇ كۆپ قۇر ئۈچۈن. قايتۇرۇش ئۈچۈن ئۈستى ياكى ئاستى گىرۋەكنى چېكىڭ.",
+"In the Remnant": "قالدۇقتا",
+"Invited {day} · waiting until {end}": "{day} تەكلىپ قىلىندى · {end} گىچە كۈتىدۇ",
+"Invite ended {day}, no answer": "تەكلىپ {day} ئاخىرلاشتى، جاۋاب يوق",
+"Invite {name} into the Remnant?": "{name} نى قالدۇققا تەكلىپ قىلامسىز؟",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} قالدۇقىڭىزدىكى كىشىلەرنىڭ ئىسمىنى كۆرىدۇ، ئۇلارمۇ {name} نى كۆرىدۇ. {name} يېڭى كەلگەنلەرنىڭ دۇئا تەلەپلىرىنى ئوقۇپ، ئۇلار ئۈچۈن دۇئا قىلىدۇ، بۇ چەمبەردىمۇ قالىدۇ.",
+"Inviting…": "تەكلىپ قىلىنىۋاتىدۇ…",
+"Invite": "تەكلىپ قىلىش",
+"Invite again": "قايتا تەكلىپ قىلىش",
+"Invite into the Remnant": "قالدۇققا تەكلىپ قىلىش",
+"{name} invites you into {circle}": "{name} سىزنى {circle} غا تەكلىپ قىلىدۇ",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "بۇ ئىشىكتىن كىرگەنلەر ئۈچۈن دۇئا قىلىدىغان كىچىك گۇرۇپپا. ئۇ يەردە بىر-بىرىڭلارنىڭ ئىسمىنى كۆرىسىلەر. سىز بۇ يەردىمۇ قالىسىز.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "بۇنى پەقەت سىز ۋە {name} كۆرىدۇ. جاۋاب بەرمىسىڭىز {day} ئاخىرلىشىدۇ.",
+"Waiting": "كۈتۈۋاتىدۇ",
+"Invited by {name} · until {day}": "{name} تەكلىپ قىلغان · {day} گىچە"
 }

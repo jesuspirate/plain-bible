@@ -1598,5 +1598,19 @@
 "Hold a page to move it. Tap a name to change it.": "Држите страницу да је преместите. Додирните назив да га промените.",
 "Your prayers are kept as a journal, by day and by topic.": "Ваше молитве се чувају као дневник, по дану и по теми.",
 "Hide the bars while reading": "Сакриј траке током читања",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Траке се склоне кад окренете страницу, за више редова. Додирните горњу или доњу ивицу да их вратите."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Траке се склоне кад окренете страницу, за више редова. Додирните горњу или доњу ивицу да их вратите.",
+"In the Remnant": "У Остатку",
+"Invited {day} · waiting until {end}": "Позван {day} · чека до {end}",
+"Invite ended {day}, no answer": "Позив је истекао {day}, без одговора",
+"Invite {name} into the Remnant?": "Позвати {name} у Остатак?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} ће видети имена људи у твом Остатку, а они ће видети {name}. {name} ће читати молитвене молбе придошлица и молити се за њих, а остаје и у овом кругу.",
+"Inviting…": "Позивам…",
+"Invite": "Позови",
+"Invite again": "Позови поново",
+"Invite into the Remnant": "Позови у Остатак",
+"{name} invites you into {circle}": "{name} те позива у: {circle}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Мали тим који се моли за људе који уђу кроз ова врата. Тамо видите имена једни других. Остајеш и овде.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "Ово видите само ти и {name}. Истиче {day} ако не одговориш.",
+"Waiting": "Чека",
+"Invited by {name} · until {day}": "Позвао/ла: {name} · до {day}"
 }

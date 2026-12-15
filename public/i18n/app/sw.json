@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "Bonyeza ukurasa kwa muda ili kuuhamisha. Gusa jina ili kulibadilisha.",
 "Your prayers are kept as a journal, by day and by topic.": "Maombi yako yanahifadhiwa kama shajara, kwa siku na kwa mada.",
 "Hide the bars while reading": "Ficha mistari unaposoma",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Mistari hujiweka kando baada ya kugeuza ukurasa, ili mistari mingi ya maandishi ionekane. Gusa ukingo wa juu au wa chini ili irudi."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Mistari hujiweka kando baada ya kugeuza ukurasa, ili mistari mingi ya maandishi ionekane. Gusa ukingo wa juu au wa chini ili irudi.",
+"In the Remnant": "Katika Mabaki",
+"Invited {day} · waiting until {end}": "Amealikwa {day} · anasubiri hadi {end}",
+"Invite ended {day}, no answer": "Mwaliko uliisha {day}, bila jibu",
+"Invite {name} into the Remnant?": "Umwalike {name} katika Mabaki?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} ataona majina ya watu katika Mabaki yako, nao watamwona {name}. {name} atasoma maombi ya maombezi ya wageni na kuwaombea, na anabaki pia katika mduara huu.",
+"Inviting…": "Inaalika…",
+"Invite": "Alika",
+"Invite again": "Alika tena",
+"Invite into the Remnant": "Alika katika Mabaki",
+"{name} invites you into {circle}": "{name} anakualika katika {circle}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Timu ndogo inayowaombea watu wanaoingia kupitia mlango huu. Huko mnaona majina ya kila mmoja. Unabaki hapa pia.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "Ni wewe na {name} tu mnaoona hii. Itaisha {day} usipojibu.",
+"Waiting": "Wanasubiri",
+"Invited by {name} · until {day}": "Amealikwa na {name} · hadi {day}"
 }

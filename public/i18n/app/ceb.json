@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "Pislita og dugay ang panid aron ibalhin. Tuploka ang ngalan aron usbon.",
 "Your prayers are kept as a journal, by day and by topic.": "Ang imong mga pag-ampo gitipigan isip talaan, sumala sa adlaw ug hilisgotan.",
 "Hide the bars while reading": "Itago ang mga bar samtang nagbasa",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Mopahilayo ang mga bar human nimo ibalik ang panid, aron daghang linya. Tuplia ang ibabaw o ubos nga ngilit aron mobalik sila."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Mopahilayo ang mga bar human nimo ibalik ang panid, aron daghang linya. Tuplia ang ibabaw o ubos nga ngilit aron mobalik sila.",
+"In the Remnant": "Anaa sa Salin",
+"Invited {day} · waiting until {end}": "Gidapit {day} · naghulat hangtod {end}",
+"Invite ended {day}, no answer": "Nahuman ang dapit {day}, walay tubag",
+"Invite {name} into the Remnant?": "Dapiton si {name} sa Salin?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "Makita ni {name} ang mga ngalan sa mga tawo sa imong Salin, ug makita nila si {name}. Basahon ni {name} ang mga hangyo sa pag-ampo sa mga bag-ong abot ug iampo kini, ug magpabilin usab niining lingin.",
+"Inviting…": "Nagdapit…",
+"Invite": "Dapita",
+"Invite again": "Dapita pag-usab",
+"Invite into the Remnant": "Dapita sa Salin",
+"{name} invites you into {circle}": "Gidapit ka ni {name} sa {circle}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Gamay nga grupo nga nag-ampo alang sa mga mosulod niining pultahan. Didto, makita ninyo ang ngalan sa usag usa. Magpabilin ka usab dinhi.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "Ikaw ug si {name} ra ang makakita niini. Mahuman kini sa {day} kung dili ka motubag.",
+"Waiting": "Naghulat",
+"Invited by {name} · until {day}": "Gidapit ni {name} · hangtod {day}"
 }

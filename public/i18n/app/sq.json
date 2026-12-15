@@ -1505,5 +1505,19 @@
 "Hold a page to move it. Tap a name to change it.": "Mbaj shtypur një faqe për ta zhvendosur. Prek një emër për ta ndryshuar.",
 "Your prayers are kept as a journal, by day and by topic.": "Lutjet tuaja ruhen si një ditar, sipas ditës dhe sipas temës.",
 "Hide the bars while reading": "Fshih shiritat gjatë leximit",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Shiritat largohen pasi kthen faqen, për më shumë rreshta. Prek skajin e sipërm ose të poshtëm për t’i rikthyer."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Shiritat largohen pasi kthen faqen, për më shumë rreshta. Prek skajin e sipërm ose të poshtëm për t’i rikthyer.",
+"In the Remnant": "Në Mbetje",
+"Invited {day} · waiting until {end}": "Ftuar më {day} · pret deri më {end}",
+"Invite ended {day}, no answer": "Ftesa mbaroi më {day}, pa përgjigje",
+"Invite {name} into the Remnant?": "Ta ftosh {name} në Mbetje?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} do të shohë emrat e njerëzve në Mbetjen tënde, dhe ata do të shohin {name}. {name} do të lexojë kërkesat e të ardhurve të rinj dhe do të lutet për to, dhe mbetet edhe në këtë rreth.",
+"Inviting…": "Po fton…",
+"Invite": "Fto",
+"Invite again": "Fto përsëri",
+"Invite into the Remnant": "Fto në Mbetje",
+"{name} invites you into {circle}": "{name} të fton në {circle}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Një ekip i vogël që lutet për njerëzit që hyjnë nga kjo derë. Aty i shihni emrat e njëri-tjetrit. Ti mbetesh edhe këtu.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "Këtë e shohin vetëm ti dhe {name}. Mbaron më {day} nëse nuk përgjigjesh.",
+"Waiting": "Në pritje",
+"Invited by {name} · until {day}": "Ftuar nga {name} · deri më {day}"
 }

@@ -1622,5 +1622,19 @@
 "Hold a page to move it. Tap a name to change it.": "Przytrzymaj stronę, aby ją przenieść. Dotknij nazwy, aby ją zmienić.",
 "Your prayers are kept as a journal, by day and by topic.": "Twoje modlitwy są przechowywane jak dziennik, według dnia i tematu.",
 "Hide the bars while reading": "Ukryj paski podczas czytania",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Po przewróceniu strony paski usuwają się na bok, by zmieściło się więcej wierszy. Stuknij górną lub dolną krawędź, aby wróciły."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Po przewróceniu strony paski usuwają się na bok, by zmieściło się więcej wierszy. Stuknij górną lub dolną krawędź, aby wróciły.",
+"In the Remnant": "W Reszcie",
+"Invited {day} · waiting until {end}": "Zaproszono {day} · czeka do {end}",
+"Invite ended {day}, no answer": "Zaproszenie wygasło {day}, bez odpowiedzi",
+"Invite {name} into the Remnant?": "Zaprosić {name} do Reszty?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} zobaczy imiona osób z twojej Reszty, a one zobaczą {name}. {name} będzie czytać prośby nowych osób i modlić się za nie, i zostaje też w tym kręgu.",
+"Inviting…": "Zapraszanie…",
+"Invite": "Zaproś",
+"Invite again": "Zaproś ponownie",
+"Invite into the Remnant": "Zaproś do Reszty",
+"{name} invites you into {circle}": "{name} zaprasza cię do: {circle}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Mały zespół, który modli się za osoby wchodzące przez te drzwi. Widzicie tam nawzajem swoje imiona. Zostajesz też tutaj.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "Widzicie to tylko ty i {name}. Wygasa {day}, jeśli nie odpowiesz.",
+"Waiting": "Czeka",
+"Invited by {name} · until {day}": "Zaprasza: {name} · do {day}"
 }
