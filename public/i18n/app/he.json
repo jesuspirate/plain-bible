@@ -1528,5 +1528,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "אותיות a עד z, ספרות ומקפים.",
 "Open the door first.": "קודם פתח את הדלת.",
-"That address is taken. Try another.": "הכתובת הזאת תפוסה. נסה אחרת."
+"That address is taken. Try another.": "הכתובת הזאת תפוסה. נסה אחרת.",
+"Send a test notice": "שליחת התראת בדיקה",
+"Notifications work on this phone.": "ההתראות עובדות בטלפון הזה.",
+"Sent. It should arrive in a few seconds.": "נשלחה. היא אמורה להגיע בעוד כמה שניות.",
+"Not delivered ({why}).": "לא נמסרה ({why})."
 }

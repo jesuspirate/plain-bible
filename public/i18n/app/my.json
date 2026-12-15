@@ -1524,5 +1524,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "a မှ z စာလုံးများ၊ ဂဏန်းများနှင့် မျဉ်းတိုများ။",
 "Open the door first.": "တံခါးကို အရင်ဖွင့်ပါ။",
-"That address is taken. Try another.": "ဤလိပ်စာကို ယူထားပြီးဖြစ်သည်။ အခြားတစ်ခု စမ်းကြည့်ပါ။"
+"That address is taken. Try another.": "ဤလိပ်စာကို ယူထားပြီးဖြစ်သည်။ အခြားတစ်ခု စမ်းကြည့်ပါ။",
+"Send a test notice": "စမ်းသပ်အသိပေးချက် ပို့ရန်",
+"Notifications work on this phone.": "ဤဖုန်းတွင် အသိပေးချက်များ အလုပ်လုပ်ပါသည်။",
+"Sent. It should arrive in a few seconds.": "ပို့ပြီးပါပြီ။ စက္ကန့်အနည်းငယ်အတွင်း ရောက်လာပါမည်။",
+"Not delivered ({why}).": "မရောက်ပါ ({why})။"
 }

@@ -1527,5 +1527,9 @@
 "your-church": "kisha-jote",
 "Letters a to z, numbers and dashes.": "Shkronja nga a deri në z, numra dhe viza.",
 "Open the door first.": "Hap derën fillimisht.",
-"That address is taken. Try another.": "Kjo adresë është zënë. Provo një tjetër."
+"That address is taken. Try another.": "Kjo adresë është zënë. Provo një tjetër.",
+"Send a test notice": "Dërgo një njoftim prove",
+"Notifications work on this phone.": "Njoftimet funksionojnë në këtë telefon.",
+"Sent. It should arrive in a few seconds.": "U dërgua. Duhet të mbërrijë brenda pak sekondash.",
+"Not delivered ({why}).": "Nuk u dorëzua ({why})."
 }

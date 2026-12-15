@@ -1524,5 +1524,9 @@
 "your-church": "chechi-yako",
 "Letters a to z, numbers and dashes.": "Mavara a kusvika z, nhamba nemitsetse.",
 "Open the door first.": "Tanga wavhura musuwo.",
-"That address is taken. Try another.": "Kero iyoyo yatotorwa. Edza imwe."
+"That address is taken. Try another.": "Kero iyoyo yatotorwa. Edza imwe.",
+"Send a test notice": "Tumira chiziviso chekuedza",
+"Notifications work on this phone.": "Zviziviso zviri kushanda pafoni iyi.",
+"Sent. It should arrive in a few seconds.": "Chatumirwa. Chinofanira kusvika mumasekondi mashoma.",
+"Not delivered ({why}).": "Hachina kusvika ({why})."
 }

@@ -1524,5 +1524,9 @@
 "your-church": "legliz-ou",
 "Letters a to z, numbers and dashes.": "Lèt a rive z, chif ak tirè.",
 "Open the door first.": "Louvri pòt la anvan.",
-"That address is taken. Try another.": "Adrès sa a pran deja. Eseye yon lòt."
+"That address is taken. Try another.": "Adrès sa a pran deja. Eseye yon lòt.",
+"Send a test notice": "Voye yon notifikasyon tès",
+"Notifications work on this phone.": "Notifikasyon yo mache sou telefòn sa a.",
+"Sent. It should arrive in a few seconds.": "Li voye. Li ta dwe rive nan kèk segonn.",
+"Not delivered ({why}).": "Li pa rive ({why})."
 }

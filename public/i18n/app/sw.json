@@ -1524,5 +1524,9 @@
 "your-church": "kanisa-lako",
 "Letters a to z, numbers and dashes.": "Herufi a hadi z, namba na vistari.",
 "Open the door first.": "Fungua mlango kwanza.",
-"That address is taken. Try another.": "Anwani hiyo imeshachukuliwa. Jaribu nyingine."
+"That address is taken. Try another.": "Anwani hiyo imeshachukuliwa. Jaribu nyingine.",
+"Send a test notice": "Tuma arifa ya majaribio",
+"Notifications work on this phone.": "Arifa zinafanya kazi kwenye simu hii.",
+"Sent. It should arrive in a few seconds.": "Imetumwa. Inapaswa kufika baada ya sekunde chache.",
+"Not delivered ({why}).": "Haikufika ({why})."
 }

@@ -1524,5 +1524,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "a देखि z सम्मका अक्षर, अङ्क र ड्यास।",
 "Open the door first.": "पहिले ढोका खोल्नुहोस्।",
-"That address is taken. Try another.": "यो ठेगाना लिइसकिएको छ। अर्को प्रयास गर्नुहोस्।"
+"That address is taken. Try another.": "यो ठेगाना लिइसकिएको छ। अर्को प्रयास गर्नुहोस्।",
+"Send a test notice": "परीक्षण सूचना पठाउनुहोस्",
+"Notifications work on this phone.": "यो फोनमा सूचनाहरू काम गरिरहेका छन्।",
+"Sent. It should arrive in a few seconds.": "पठाइयो। केही सेकेन्डमै आइपुग्नुपर्छ।",
+"Not delivered ({why}).": "पुगेन ({why})।"
 }

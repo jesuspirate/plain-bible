@@ -1644,5 +1644,9 @@
 "your-church": "vasa-cerkev",
 "Letters a to z, numbers and dashes.": "Črke od a do z, številke in pomišljaji.",
 "Open the door first.": "Najprej odprite vrata.",
-"That address is taken. Try another.": "Ta naslov je že zaseden. Poskusite drugega."
+"That address is taken. Try another.": "Ta naslov je že zaseden. Poskusite drugega.",
+"Send a test notice": "Pošlji preizkusno obvestilo",
+"Notifications work on this phone.": "Obvestila na tem telefonu delujejo.",
+"Sent. It should arrive in a few seconds.": "Poslano. Prispeti bi moralo v nekaj sekundah.",
+"Not delivered ({why}).": "Ni dostavljeno ({why})."
 }

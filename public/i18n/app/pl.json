@@ -1644,5 +1644,9 @@
 "your-church": "twoj-kosciol",
 "Letters a to z, numbers and dashes.": "Litery od a do z, cyfry i myślniki.",
 "Open the door first.": "Najpierw otwórz drzwi.",
-"That address is taken. Try another.": "Ten adres jest zajęty. Spróbuj innego."
+"That address is taken. Try another.": "Ten adres jest zajęty. Spróbuj innego.",
+"Send a test notice": "Wyślij powiadomienie testowe",
+"Notifications work on this phone.": "Powiadomienia działają na tym telefonie.",
+"Sent. It should arrive in a few seconds.": "Wysłano. Powinno dotrzeć w ciągu kilku sekund.",
+"Not delivered ({why}).": "Nie dostarczono ({why})."
 }

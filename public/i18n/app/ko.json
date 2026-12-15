@@ -1524,5 +1524,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "a부터 z까지의 영문자, 숫자, 하이픈.",
 "Open the door first.": "먼저 문을 여세요.",
-"That address is taken. Try another.": "이미 사용 중인 주소입니다. 다른 주소를 써 보세요."
+"That address is taken. Try another.": "이미 사용 중인 주소입니다. 다른 주소를 써 보세요.",
+"Send a test notice": "테스트 알림 보내기",
+"Notifications work on this phone.": "이 휴대폰에서 알림이 작동합니다.",
+"Sent. It should arrive in a few seconds.": "보냈습니다. 몇 초 안에 도착할 거예요.",
+"Not delivered ({why}).": "전달되지 않음 ({why})."
 }

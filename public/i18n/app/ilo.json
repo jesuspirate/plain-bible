@@ -1524,5 +1524,9 @@
 "your-church": "simbaanmo",
 "Letters a to z, numbers and dashes.": "Letra a agingga z, numero ken dash.",
 "Open the door first.": "Lukatam pay laeng ti ruangan.",
-"That address is taken. Try another.": "Naalan dayta nga adres. Padasem ti sabali."
+"That address is taken. Try another.": "Naalan dayta nga adres. Padasem ti sabali.",
+"Send a test notice": "Agipatulod iti pakdaar a pangsubok",
+"Notifications work on this phone.": "Agandar dagiti pakdaar iti daytoy a telepono.",
+"Sent. It should arrive in a few seconds.": "Naipatulodenen. Umay koma iti uneg ti sumagmamano a segundo.",
+"Not delivered ({why}).": "Saan a nadanon ({why})."
 }

@@ -1620,5 +1620,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "Слова од a до z, бројеви и цртице.",
 "Open the door first.": "Прво отворите врата.",
-"That address is taken. Try another.": "Та адреса је заузета. Покушајте другу."
+"That address is taken. Try another.": "Та адреса је заузета. Покушајте другу.",
+"Send a test notice": "Пошаљи пробно обавештење",
+"Notifications work on this phone.": "Обавештења раде на овом телефону.",
+"Sent. It should arrive in a few seconds.": "Послато. Требало би да стигне за неколико секунди.",
+"Not delivered ({why}).": "Није испоручено ({why})."
 }

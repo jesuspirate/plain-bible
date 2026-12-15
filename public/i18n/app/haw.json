@@ -1524,5 +1524,9 @@
 "your-church": "kou-ekalesia",
 "Letters a to z, numbers and dashes.": "Nā hua palapala a a i ka z, nā helu a me nā kaha.",
 "Open the door first.": "E wehe mua i ka puka.",
-"That address is taken. Try another.": "Ua lawe ʻia kēia wahi noho. E hoʻāʻo i kekahi ʻē aʻe."
+"That address is taken. Try another.": "Ua lawe ʻia kēia wahi noho. E hoʻāʻo i kekahi ʻē aʻe.",
+"Send a test notice": "Hoʻouna i kahi hoʻolaha hoʻāʻo",
+"Notifications work on this phone.": "Hana nā hoʻolaha ma kēia kelepona.",
+"Sent. It should arrive in a few seconds.": "Ua hoʻouna ʻia. E hōʻea ana i loko o kekahi mau kekona.",
+"Not delivered ({why}).": "ʻAʻole i hōʻea ({why})."
 }

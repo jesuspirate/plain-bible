@@ -1359,5 +1359,9 @@
 "your-church": "tu-iglesia",
 "Letters a to z, numbers and dashes.": "Letras de la a a la z, números y guiones.",
 "Open the door first.": "Primero abre la puerta.",
-"That address is taken. Try another.": "Esa dirección ya está en uso. Prueba otra."
+"That address is taken. Try another.": "Esa dirección ya está en uso. Prueba otra.",
+"Send a test notice": "Enviar un aviso de prueba",
+"Notifications work on this phone.": "Las notificaciones funcionan en este teléfono.",
+"Sent. It should arrive in a few seconds.": "Enviado. Debería llegar en unos segundos.",
+"Not delivered ({why}).": "No se entregó ({why})."
 }

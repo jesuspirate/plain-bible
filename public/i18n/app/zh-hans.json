@@ -1524,5 +1524,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "字母 a 到 z、数字和连字符。",
 "Open the door first.": "请先打开门。",
-"That address is taken. Try another.": "这个地址已被使用。请换一个。"
+"That address is taken. Try another.": "这个地址已被使用。请换一个。",
+"Send a test notice": "发送测试通知",
+"Notifications work on this phone.": "此手机上的通知正常。",
+"Sent. It should arrive in a few seconds.": "已发送，几秒钟内应该会收到。",
+"Not delivered ({why}).": "未送达（{why}）。"
 }

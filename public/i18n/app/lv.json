@@ -1620,5 +1620,9 @@
 "your-church": "tava-draudze",
 "Letters a to z, numbers and dashes.": "Burti no a līdz z, cipari un domuzīmes.",
 "Open the door first.": "Vispirms atver durvis.",
-"That address is taken. Try another.": "Šī adrese jau ir aizņemta. Pamēģini citu."
+"That address is taken. Try another.": "Šī adrese jau ir aizņemta. Pamēģini citu.",
+"Send a test notice": "Sūtīt testa paziņojumu",
+"Notifications work on this phone.": "Paziņojumi šajā tālrunī darbojas.",
+"Sent. It should arrive in a few seconds.": "Nosūtīts. Tam vajadzētu pienākt pēc dažām sekundēm.",
+"Not delivered ({why}).": "Nav piegādāts ({why})."
 }

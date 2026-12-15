@@ -1524,5 +1524,9 @@
 "your-church": "fiangonanao",
 "Letters a to z, numbers and dashes.": "Litera a ka hatramin’ny z, isa ary tsipika.",
 "Open the door first.": "Sokafy aloha ny varavarana.",
-"That address is taken. Try another.": "Efa misy naka io adiresy io. Andramo hafa."
+"That address is taken. Try another.": "Efa misy naka io adiresy io. Andramo hafa.",
+"Send a test notice": "Mandefasa fampandrenesana fitsapana",
+"Notifications work on this phone.": "Mandeha ny fampandrenesana amin’ity finday ity.",
+"Sent. It should arrive in a few seconds.": "Lasa. Tokony ho tonga afaka segondra vitsivitsy izy.",
+"Not delivered ({why}).": "Tsy tonga ({why})."
 }

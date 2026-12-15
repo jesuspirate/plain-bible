@@ -1527,5 +1527,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "a-ից z տառեր, թվեր և գծիկներ։",
 "Open the door first.": "Նախ բացիր դուռը։",
-"That address is taken. Try another.": "Այս հասցեն զբաղված է։ Փորձիր ուրիշը։"
+"That address is taken. Try another.": "Այս հասցեն զբաղված է։ Փորձիր ուրիշը։",
+"Send a test notice": "Ուղարկել փորձնական ծանուցում",
+"Notifications work on this phone.": "Ծանուցումներն աշխատում են այս հեռախոսում։",
+"Sent. It should arrive in a few seconds.": "Ուղարկված է։ Այն պետք է հասնի մի քանի վայրկյանում։",
+"Not delivered ({why}).": "Չի հասել ({why})։"
 }

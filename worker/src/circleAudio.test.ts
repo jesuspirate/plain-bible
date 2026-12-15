@@ -178,6 +178,25 @@ describe('a voice Pray for me', () => {
     } finally { restore() }
   })
 
+  it('a test notice goes only to a phone the server has for this account, with what Apple said', async () => {
+    const MINE = 'b'.repeat(64)
+    const test = async () => await (await call('POST', '/push/test', JSON.stringify({ sub: { apns: MINE, env: 'production' }, text: 'It works' }))).json() as { known: boolean }
+    try {
+      // Not known for this account: nothing is sent.
+      expect(await test()).toEqual({ known: false, circles: [], sent: false, status: null, reason: null })
+      expect(sent).toHaveLength(0)
+      sql.prepare('INSERT INTO push_subs (endpoint, user_id, p256dh, auth, created) VALUES (?, ?, ?, ?, ?)').run('apns:' + MINE, 'u1', 'production', 'apns', Date.now())
+      sql.prepare('INSERT INTO push_circles (endpoint, circle_id) VALUES (?, ?)').run('apns:' + MINE, CIRCLE)
+      expect(await test()).toEqual({ known: true, circles: [CIRCLE], sent: true, status: 200, reason: null })
+      expect(sent).toHaveLength(1)
+      expect(sent[0].url).toBe(`https://api.push.apple.com/3/device/${MINE}`)
+      // Another account's phone is never sent to.
+      sql.prepare('UPDATE push_subs SET user_id = ? WHERE endpoint = ?').run('u2', 'apns:' + MINE)
+      expect((await test()).known).toBe(false)
+      expect(sent).toHaveLength(1)
+    } finally { restore() }
+  })
+
   it('a voice prayer without Pray for me stays quiet, and waits out the gap', async () => {
     try {
       await call('PUT', `/circles/${CIRCLE}/items/${VOICE}`, JSON.stringify({ body: 'sealed-body', chunks: 1, size: 10 }))

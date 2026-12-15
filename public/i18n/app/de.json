@@ -1524,5 +1524,9 @@
 "your-church": "deine-gemeinde",
 "Letters a to z, numbers and dashes.": "Buchstaben a bis z, Ziffern und Bindestriche.",
 "Open the door first.": "Öffne zuerst die Tür.",
-"That address is taken. Try another.": "Diese Adresse ist vergeben. Versuch eine andere."
+"That address is taken. Try another.": "Diese Adresse ist vergeben. Versuch eine andere.",
+"Send a test notice": "Testbenachrichtigung senden",
+"Notifications work on this phone.": "Benachrichtigungen funktionieren auf diesem Telefon.",
+"Sent. It should arrive in a few seconds.": "Gesendet. Sie sollte in wenigen Sekunden ankommen.",
+"Not delivered ({why}).": "Nicht zugestellt ({why})."
 }

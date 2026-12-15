@@ -1524,5 +1524,9 @@
 "your-church": "kanisani",
 "Letters a to z, numbers and dashes.": "Kuonde a nyaka z, kwan kod laini matindo.",
 "Open the door first.": "Yaw dhoot mokwongo.",
-"That address is taken. Try another.": "Adres no osekaw. Tem machielo."
+"That address is taken. Try another.": "Adres no osekaw. Tem machielo.",
+"Send a test notice": "Or ote mar temo",
+"Notifications work on this phone.": "Oteno tiyo e simu ni.",
+"Sent. It should arrive in a few seconds.": "Oseor. Onego ochop e sekond matin.",
+"Not delivered ({why}).": "Ok ochopo ({why})."
 }

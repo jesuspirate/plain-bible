@@ -1527,5 +1527,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "Γράμματα a έως z, αριθμοί και παύλες.",
 "Open the door first.": "Άνοιξε πρώτα την πόρτα.",
-"That address is taken. Try another.": "Αυτή η διεύθυνση είναι πιασμένη. Δοκίμασε άλλη."
+"That address is taken. Try another.": "Αυτή η διεύθυνση είναι πιασμένη. Δοκίμασε άλλη.",
+"Send a test notice": "Αποστολή δοκιμαστικής ειδοποίησης",
+"Notifications work on this phone.": "Οι ειδοποιήσεις λειτουργούν σε αυτό το τηλέφωνο.",
+"Sent. It should arrive in a few seconds.": "Στάλθηκε. Θα πρέπει να φτάσει σε λίγα δευτερόλεπτα.",
+"Not delivered ({why}).": "Δεν παραδόθηκε ({why})."
 }

@@ -1524,5 +1524,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "a മുതൽ z വരെയുള്ള അക്ഷരങ്ങൾ, അക്കങ്ങൾ, ഡാഷുകൾ.",
 "Open the door first.": "ആദ്യം വാതിൽ തുറക്കുക.",
-"That address is taken. Try another.": "ഈ വിലാസം ഇതിനകം എടുത്തിട്ടുണ്ട്. മറ്റൊന്ന് ശ്രമിക്കൂ."
+"That address is taken. Try another.": "ഈ വിലാസം ഇതിനകം എടുത്തിട്ടുണ്ട്. മറ്റൊന്ന് ശ്രമിക്കൂ.",
+"Send a test notice": "ഒരു പരീക്ഷണ അറിയിപ്പ് അയയ്ക്കുക",
+"Notifications work on this phone.": "ഈ ഫോണിൽ അറിയിപ്പുകൾ പ്രവർത്തിക്കുന്നു.",
+"Sent. It should arrive in a few seconds.": "അയച്ചു. കുറച്ച് സെക്കൻഡിനുള്ളിൽ എത്തണം.",
+"Not delivered ({why}).": "എത്തിയില്ല ({why})."
 }

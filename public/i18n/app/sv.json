@@ -1524,5 +1524,9 @@
 "your-church": "din-kyrka",
 "Letters a to z, numbers and dashes.": "Bokstäverna a till z, siffror och bindestreck.",
 "Open the door first.": "Öppna dörren först.",
-"That address is taken. Try another.": "Den adressen är upptagen. Prova en annan."
+"That address is taken. Try another.": "Den adressen är upptagen. Prova en annan.",
+"Send a test notice": "Skicka en testavisering",
+"Notifications work on this phone.": "Aviseringar fungerar på den här telefonen.",
+"Sent. It should arrive in a few seconds.": "Skickad. Den bör komma inom några sekunder.",
+"Not delivered ({why}).": "Inte levererad ({why})."
 }

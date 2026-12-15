@@ -1524,5 +1524,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "a થી z અક્ષરો, આંકડા અને ડેશ.",
 "Open the door first.": "પહેલાં દ્વાર ખોલો.",
-"That address is taken. Try another.": "આ સરનામું લેવાઈ ગયું છે. બીજું અજમાવો."
+"That address is taken. Try another.": "આ સરનામું લેવાઈ ગયું છે. બીજું અજમાવો.",
+"Send a test notice": "પરીક્ષણ સૂચના મોકલો",
+"Notifications work on this phone.": "આ ફોન પર સૂચનાઓ કામ કરે છે.",
+"Sent. It should arrive in a few seconds.": "મોકલાઈ ગઈ. થોડી સેકન્ડમાં આવવી જોઈએ.",
+"Not delivered ({why}).": "પહોંચી નથી ({why})."
 }

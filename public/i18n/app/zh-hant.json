@@ -1524,5 +1524,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "字母 a 到 z、數字和連字號。",
 "Open the door first.": "請先打開門。",
-"That address is taken. Try another.": "這個地址已被使用。請換一個。"
+"That address is taken. Try another.": "這個地址已被使用。請換一個。",
+"Send a test notice": "傳送測試通知",
+"Notifications work on this phone.": "此手機上的通知正常。",
+"Sent. It should arrive in a few seconds.": "已傳送，幾秒鐘內應該會收到。",
+"Not delivered ({why}).": "未送達（{why}）。"
 }

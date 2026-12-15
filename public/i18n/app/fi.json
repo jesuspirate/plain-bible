@@ -1524,5 +1524,9 @@
 "your-church": "seurakuntasi",
 "Letters a to z, numbers and dashes.": "Kirjaimet a–z, numerot ja väliviivat.",
 "Open the door first.": "Avaa ensin ovi.",
-"That address is taken. Try another.": "Osoite on jo käytössä. Kokeile toista."
+"That address is taken. Try another.": "Osoite on jo käytössä. Kokeile toista.",
+"Send a test notice": "Lähetä testi-ilmoitus",
+"Notifications work on this phone.": "Ilmoitukset toimivat tässä puhelimessa.",
+"Sent. It should arrive in a few seconds.": "Lähetetty. Sen pitäisi tulla muutamassa sekunnissa.",
+"Not delivered ({why}).": "Ei toimitettu ({why})."
 }

@@ -132,6 +132,23 @@ export async function refreshPush() {
   })
 }
 
+/** "Send a test notice": checks this phone with the server, sets it up
+ *  again for this circle if the server had lost it, and sends a notice
+ *  straight to this phone. `sent`, or why not, as the push service said. */
+export async function testPush(circle: string): Promise<{ sent: boolean; why: string }> {
+  const sub = inStoreApp() ? await nativeSub(false) : await subscription(false).then(s => s && subJson(s))
+  if (!sub) return { sent: false, why: 'no address on this phone' }
+  type Answer = { known: boolean; circles: string[]; sent: boolean; status: number | null; reason: string | null }
+  const ask = () => api<Answer>('/push/test', { method: 'POST', token: token(), body: { sub, text: t('Notifications work on this phone.') } })
+  let r = await ask()
+  if (!r.known || !r.circles.includes(circle)) {
+    await api(`/push/circles/${circle}`, { method: 'PUT', token: token(), body: { sub } })
+    writeOn([...readOn().filter(x => x !== circle), circle])
+    r = await ask()
+  }
+  return { sent: r.sent, why: [r.status, r.reason].filter(x => x != null).join(' ') || 'unknown' }
+}
+
 /** The circles' names, for the service worker to put in the notification. */
 export async function keepNames(circles: CircleInfo[]) {
   // With the notification's words in the app's language.
