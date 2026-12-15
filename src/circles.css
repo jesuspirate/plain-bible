@@ -385,3 +385,10 @@ body:has(.c-arrange) header.top .done-btn { visibility: hidden; }
 .c-grad-invite .c-label { margin: 10px 0; }
 .c-grad-invite .c-sure-row { margin: 4px 0 8px; }
 .c-person-acts .c-btn:not(.c-del-quiet) { flex: 1; }
+
+/* You prayed: a quiet chip, not a second big button (the 🙏 pill on top says it too). */
+.c-prayed-done { display: block; margin: 0 auto; padding: 6px 14px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); font: 600 15px/1.3 var(--sans); cursor: pointer; }
+/* Sending a prayer back: how far it got, as a bar. */
+.c-after-going { margin-top: 8px; }
+.c-after-going-said { margin: 0 0 6px; font-weight: 600; }
+.c-after-bar { height: 10px; }
