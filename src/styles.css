@@ -1433,7 +1433,9 @@ html.spread-on .reader { cursor: default; -webkit-user-select: none; user-select
 /* Not while reading aloud, when no words can be picked (.reading-aloud). */
 :where(html.spread-on:not(.reading-aloud) .spread-flow .vt) { -webkit-user-select: text; user-select: text; }
 .spread-box {
-  --pw: min(calc(50vw - 30px), 34em); --pp: 2.2em;
+  /* The page's margins are a book's on a big monitor, and give their room
+     to the words on an iPad or a laptop, where every bit of width counts. */
+  --pw: min(calc(50vw - 30px), 34em); --pp: min(2.2em, 3vw);
   /* all the height between the top bar and the search bar */
   --book-h: calc(100dvh - 168px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   position: relative; width: calc(2 * var(--pw)); margin: 14px auto 0;
@@ -1477,6 +1479,39 @@ article.chapter.spread {
 .spread-turn.on { right: 0; }
 .spread-turn:active { transform: scale(.94); }
 body.selecting .spread-turn { display: none; }
+/* An iPad on its side or a laptop: height is what the book is short of, so
+   the gaps above and below it are closer and the lines a little nearer each
+   other (about two more lines a page). A big monitor keeps its look. */
+@media (min-width: 1000px) and (max-width: 1899.98px), (min-width: 1900px) and (max-height: 1049.98px) {
+  .spread-box { margin-top: 6px; --book-h: calc(100dvh - 140px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .spread-turn { top: calc(100% + 8px); }
+  html.spread-on .sb:not(.sb-open) { bottom: calc(8px + env(safe-area-inset-bottom)); }
+  article.chapter.spread { line-height: 1.58; }
+}
+
+/* "Hide the bars while reading" (src/bookAway.tsx, ticked per device),
+   wherever the open book shows: the book takes the whole height, the bars
+   lie over its top and bottom edges, and they step aside after a page
+   turn. The book never changes size, so the words on the page don't move as
+   the bars come and go. Only moved, never faded. */
+html.book-away.spread-on header.top { position: fixed; top: 0; left: 0; right: 0; }
+html.book-away.spread-on .spread-box { margin-top: calc(10px + env(safe-area-inset-top)); --book-h: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+html.book-away.spread-on .spread-turn { top: auto; bottom: 10px; transition: translate .42s cubic-bezier(.32, .72, 0, 1); }
+html.book-away.spread-on .spread-turn.back { left: 10px; }
+html.book-away.spread-on .spread-turn.on { right: 10px; }
+html.book-away.book-hidden.spread-on header.top { translate: 0 calc(-100% - 8px); pointer-events: none; }
+html.book-away.book-hidden.spread-on .sb:not(.sb-open) { pointer-events: none; }
+html.book-away.book-hidden.spread-on .sb:not(.sb-open) :is(.sb-field, .listen, .sb-circles, .sb-pray) { translate: 0 calc(100% + 40px + env(safe-area-inset-bottom)); pointer-events: none; }
+html.book-away.book-hidden.spread-on .spread-turn { translate: 0 calc(100% + 30px + env(safe-area-inset-bottom)); pointer-events: none; }
+html.spread-on .book-edge { display: flex; }
+.book-edge {
+  display: none; position: fixed; left: 0; right: 0; z-index: 31; height: 34px; padding: 0; border: 0; background: none;
+  justify-content: center; -webkit-tap-highlight-color: transparent;
+}
+.book-edge.top { top: 0; align-items: flex-start; }
+.book-edge.bottom { bottom: 0; align-items: flex-end; }
+.book-edge span { margin: calc(3px + env(safe-area-inset-top)) 0 0; width: 44px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--muted) 35%, transparent); }
+.book-edge.bottom span { margin: 0 0 calc(3px + env(safe-area-inset-bottom)); }
 
 /* The page turning over the spine: a copy of the pages, lying over the book
    only while it turns (lib/spread leaf). Only transform and opacity move. */

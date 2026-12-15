@@ -27,7 +27,7 @@ import { overlayOpen } from './lib/overlay'
 import { grow, keepCaretInView } from './lib/caret'
 import { QUICK, draw, inkStrip, penAllowed, penDown, penHold, penOn, penUp, takeWaiting } from './lib/pen'
 import { addSpan, caretAt, coversAll, offsetIn, rangeOf, textNodes, toWords } from './lib/stroke'
-import { copyOf, firstVerseOn, Leaf, leaf, pageWidth, pullHalf, sheetOf, sheetsOf, useWide } from './lib/spread'
+import { BOOK_FLIP, copyOf, firstVerseOn, Leaf, leaf, pageWidth, pullHalf, sheetOf, sheetsOf, useWide } from './lib/spread'
 import { tally } from './lib/tally'
 import { NoteShareCard, NoteToShare, startNoteShare } from './noteshare'
 import { useLeave } from './motion'
@@ -632,6 +632,8 @@ export function Reader({ route }: { route: Route }) {
   const flip = (dir: 1 | -1, byReading = false, swiped = false) => {
     const f = flowEl.current, a = article.current, box = leafBox.current
     if (!f || !a || !box) return
+    // Turned by you: the bars may step aside (Settings, "Hide the bars while reading").
+    if (!byReading) dispatchEvent(new Event(BOOK_FLIP))
     // Two paces, and nothing between: a page turned while reading takes
     // its time; pages flipped one after another (the last one asked for
     // less than a second ago) all turn at the same quicker pace, whether
