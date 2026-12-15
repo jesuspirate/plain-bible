@@ -265,12 +265,49 @@ export function busy(now = Date.now(), d: Pick<Document, 'querySelector' | 'acti
 /** A new version is in. Switching right away could pull the page out from
  *  under you mid-sentence (search open, a note half typed), so the button
  *  shows for a minute first, and then it waits for a quiet moment. */
+let confirming = false
 export function newVersionReady() {
-  if (state === 'ready' || applying) return
+  if (state === 'ready' || applying || confirming) return
   if (!fresh && !newerThanPage()) return
+  // A version waiting (or found on the site) is news for sure. Without one,
+  // the news is only that a version started up and took over, and right
+  // after an update Safari (and the Mac and iPhone apps) can say that about
+  // the very version this page already runs, a few seconds late: it showed
+  // Update again, and the app switched a second time by itself a minute
+  // later. So ask the site which version it has, and switch only if it isn't
+  // this page's. (Offline, the news is believed, as before.)
+  if (fresh || reg?.waiting) return ready()
+  confirming = true
+  siteBuild().then(b => {
+    confirming = false
+    if (isNews(b)) ready()
+  })
+}
+
+/** Whether the site's version (null: couldn't ask) is news to this page. */
+export const isNews = (site: string | null, mine: string = __BUILD__) => site === null || site !== mine
+
+/** Whether this page came back on the version it was switching away from:
+ *  the switch was let go before the new version had taken over (a slow
+ *  phone). `left`: the version the switch left, noted as it began. */
+export const cameBack = (left: string | null, mine: string = __BUILD__) => !!left && left === mine
+
+const LEFT = 'plain-bible:left-version'
+// Read once: the version the last switch left, if this page is its arrival.
+const leftVersion = (() => {
+  try { const v = sessionStorage.getItem(LEFT); sessionStorage.removeItem(LEFT); return v } catch { return null }
+})()
+
+function ready() {
+  if (state === 'ready' || applying) return
   // You just asked for it: switch now.
   if (state === 'checking') { set('ready'); return applyUpdate() }
   readyAt = Date.now()
+  // The switch you made a moment ago came back on the old version: finish
+  // it now, under the plain sheet, not with another Update and a second
+  // switch by itself a minute later. Once only (leftVersion isn't noted
+  // again unless a switch begins).
+  if (cameBack(leftVersion) && performance.now() < OPENING) return applyUpdate()
   // Just opened: the app switches straight away, under the plain sheet.
   // The Update button isn't shown for it: it only flashed up as the sheet
   // came down, a button that vanished before it could be tapped.
@@ -316,6 +353,10 @@ export function applyUpdate(after = 0) {
     sessionStorage.setItem('plain-bible:arriving', '1')
     // The page that comes back is just opened too: it mustn't switch again.
     sessionStorage.setItem(TRIED, String(Date.now()))
+    // Which version this was, so the page that comes back knows whether it
+    // really is the new one (cameBack). Not noted when finishing a switch
+    // that came back, so that can't go round and round.
+    if (!cameBack(leftVersion)) sessionStorage.setItem(LEFT, __BUILD__)
   } catch { /* it only comes down */ }
   const covered = Date.now() + after + (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320)
   // Never pull the page away before the sheet is all the way down.

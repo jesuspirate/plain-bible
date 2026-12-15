@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { busy, heldAway, holdUpdate, onScreen, opensToSomething } from './update'
+import { busy, cameBack, heldAway, holdUpdate, isNews, onScreen, opensToSomething } from './update'
 
 // A page with nothing open, or with one thing matching `open`.
 let reading = true
@@ -80,5 +80,23 @@ describe('on screen', () => {
   it('in the Mac app, a click a moment ago says it is on screen even if the page says hidden', () => {
     expect(onScreen('hidden', true, now - 10_000, now)).toBe(true)
     expect(onScreen('hidden', true, now - 10 * 60_000, now)).toBe(false)
+  })
+})
+
+describe('one update, one switch', () => {
+  it('a version that started up is no news when the site has this very version', () => {
+    // Safari telling the new page, late, that its own version started up.
+    expect(isNews('2026-12-15 · 7886253', '2026-12-15 · 7886253')).toBe(false)
+  })
+  it('is news when the site has another version, or the site could not be asked', () => {
+    expect(isNews('2026-12-15 · 7886253', '2026-12-15 · 376ee27')).toBe(true)
+    expect(isNews(null, '2026-12-15 · 376ee27')).toBe(true)
+  })
+  it('a page that came back on the version it was switching away from finishes the switch', () => {
+    expect(cameBack('2026-12-15 · 376ee27', '2026-12-15 · 376ee27')).toBe(true)
+  })
+  it('a page that arrived on the new version, or opened plainly, has nothing to finish', () => {
+    expect(cameBack('2026-12-15 · 376ee27', '2026-12-15 · 7886253')).toBe(false)
+    expect(cameBack(null, '2026-12-15 · 7886253')).toBe(false)
   })
 })
