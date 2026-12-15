@@ -911,7 +911,7 @@ function CircleView({ id }: { id: string }) {
     {waiting.length > 0 && (
       <section class="c-day c-day-new c-waiting">
         <h3 class="c-day-name">{t('Ready for your prayer')}</h3>
-        <ol class="c-feed">{waiting.map(item => <Item circle={id} item={item} mine={false} me={feed.me} nameOf={nameOf} fav={fav} onChange={load} news={news!.get(item.id)} others={askedOf(feed, item).others} earlier={earlierAsks(feed, item)} reBy={item.body.k === 'prayer' && item.body.re ? feed.items.find(x => x.id === (item.body as { re?: string }).re)?.by : undefined} circleName={info?.name} back={back?.item === item.id ? back : undefined} />)}</ol>
+        <ol class="c-feed">{waiting.map(item => <Item circle={id} item={item} mine={false} me={feed.me} nameOf={nameOf} fav={fav} onChange={load} news={news!.get(item.id)} others={askedOf(feed, item).others} earlier={earlierAsks(feed, item)} sentBack={sentBackIn(feed, item.id)} reBy={item.body.k === 'prayer' && item.body.re ? feed.items.find(x => x.id === (item.body as { re?: string }).re)?.by : undefined} circleName={info?.name} back={back?.item === item.id ? back : undefined} />)}</ol>
       </section>
     )}
     {!feed.items.length && <p class="muted c-empty">{guest ? t('Nothing shared yet. When {name} shares a verse or a prayer, it shows here.', { name: leader })
@@ -932,7 +932,7 @@ function CircleView({ id }: { id: string }) {
           )}
           {isOpen && (
             <ol class="c-feed">
-              {d.items.map(item => <Item circle={id} item={item} mine={item.by === feed.me} me={feed.me} nameOf={nameOf} fav={fav} onChange={load} news={news!.get(item.id)} door={door} others={item.body.k === 'ask' ? askedOf(feed, item).others : undefined} earlier={earlierAsks(feed, item)} circleName={info?.name} back={back?.item === item.id ? back : undefined} />)}
+              {d.items.map(item => <Item circle={id} item={item} mine={item.by === feed.me} me={feed.me} nameOf={nameOf} fav={fav} onChange={load} news={news!.get(item.id)} door={door} others={item.body.k === 'ask' ? askedOf(feed, item).others : undefined} earlier={earlierAsks(feed, item)} sentBack={sentBackIn(feed, item.id)} circleName={info?.name} back={back?.item === item.id ? back : undefined} />)}
             </ol>
           )}
         </section>
@@ -1176,13 +1176,22 @@ function StreakBoard({ circle, name, feed, onChange }: { circle: string; name?: 
   )
 }
 
-function Item({ circle, item, mine, me, nameOf, fav, onChange, news, door, others, circleName, earlier = [], back, reBy }: {
+/** Prayers sent back to a request this session, before the circle catches up. */
+const sentBackNow = new Set<string>()
+/** You already sent a prayer back for this request: one of your prayers in
+ *  the circle answers it. Then the Send button never shows again. */
+const sentBackIn = (feed: { me: string; items: FeedItem[] }, item: string) =>
+  sentBackNow.has(item) || feed.items.some(x => x.by === feed.me && x.body.k === 'prayer' && (x.body as { re?: string }).re === item)
+
+function Item({ circle, item, mine, me, nameOf, fav, onChange, news, door, others, circleName, earlier = [], back, reBy, sentBack }: {
   circle: string; item: FeedItem; mine: boolean; me: string; nameOf: (mid: string) => string; fav: string; onChange: () => void
   /** a prayer request: everyone it waits on (all but the one who asked) */
   others?: string[]
   circleName?: string
   /** a prayer sent back for someone's request: who asked */
   reBy?: string
+  /** a request you already sent a prayer back for */
+  sentBack?: boolean
   /** Asked again: the same request's earlier rounds, to show who prayed before */
   earlier?: FeedItem[]
   /** what's new on it since you last looked */
@@ -1365,7 +1374,7 @@ function Item({ circle, item, mine, me, nameOf, fav, onChange, news, door, other
       {b.k === 'ask' ? <>
         {/* Your own Pray for me says loudly who carried you: not the
             recordings to sit through, just that they prayed. */}
-        {b.help && !answered && (() => {
+        {b.help && !answered && (mine || !prayed) && (() => {
           const heard = mine ? (others ?? []).filter(m => amens.includes(m)).length : 0
           return <p class="c-help-banner"><AskIcon size={24} /> {!mine ? t('{name} needs your prayer', { name: nameOf(item.by) }) : heard ? tn(heard, '{n} person prayed for you', '{n} people prayed for you') : t('Pray for me')}</p>
         })()}
@@ -1389,7 +1398,7 @@ function Item({ circle, item, mine, me, nameOf, fav, onChange, news, door, other
           by={nameOf(item.by)} onPrayNow={() => prayFor({ circle, circleName: circleName ?? '', item: item.id, by: mine ? '' : nameOf(item.by), note: b.note, ...(b.help && !mine ? { help: true } : {}),
             ...(mine ? { own: { me, e: myReacts, ...(answered ? { a: answered } : {}) } } : {}) })}
           answered={answered} onAnswered={markAnswered} before={prayedBefore(earlier, me)} />
-        {justNow && <AfterPrayer circle={circle} item={item.id} to={mine ? '' : nameOf(item.by)} onSent={onChange} />}
+        {justNow && <AfterPrayer circle={circle} item={item.id} to={mine ? '' : nameOf(item.by)} sentBack={!!sentBack} onSent={onChange} />}
       </> : b.k === 'prayer' ? <>
         {reBy && <p class="c-ask-again c-prayed-for"><AskIcon size={18} /> {reBy === me ? t('Prayed for you') : t('Praying for {name}', { name: nameOf(reBy) })}</p>}
         <PrayerPlayer circle={circle} item={item} onError={setErr} />
@@ -1615,7 +1624,7 @@ function Prayed({ others, amens, mine, prayed, onPray, again, busy, emoji, by, o
       {/* One line: how many prayed, and the bar beside it. */}
       <div class="c-asked-line">
         <p class="c-asked-said"><strong>{all ? `${t('Everyone prayed')} ${emoji}` : count}</strong></p>
-        {others.length > 0 && <div class="c-asked-bar" aria-hidden="true"><span style={{ width: `${Math.round(100 * n / others.length)}%` }} /></div>}
+        {others.length > 0 && !all && <div class="c-asked-bar" aria-hidden="true"><span style={{ width: `${Math.round(100 * n / others.length)}%` }} /></div>}
       </div>
       {/* The one who asked prays for it too, and marks it answered when God
           answers, even before everyone has prayed. */}
@@ -1626,7 +1635,7 @@ function Prayed({ others, amens, mine, prayed, onPray, again, busy, emoji, by, o
       {/* Pray for it now, out loud: it's marked prayed once the prayer is
           kept. Prayed already, in silence? One quiet tap says so. */}
       {!mine && (prayed
-        ? <button class="c-btn c-pray-big on" aria-pressed="true" onClick={onPray}>✓ {t('You prayed')}</button>
+        ? <button class="c-prayed-done" aria-pressed="true" onClick={onPray}>✓ {t('You prayed')}</button>
         : <>
           {before > 0 && <p class="c-prayed-before">{emoji} {t('You prayed for this before')}</p>}
           <button class="c-btn c-pray-big primary" onClick={onPrayNow}>{emoji} {t('Pray for {name}', { name: by })}</button>
@@ -1637,7 +1646,7 @@ function Prayed({ others, amens, mine, prayed, onPray, again, busy, emoji, by, o
 
 /** Back from praying for a request: Amen, and nothing more (no verse is
  *  added to a prayer for someone's request). */
-function AfterPrayer({ circle, item, to, onSent }: { circle: string; item: string; to: string; onSent: () => void }) {
+function AfterPrayer({ circle, item, to, sentBack, onSent }: { circle: string; item: string; to: string; sentBack: boolean; onSent: () => void }) {
   // Lands where you prayed: the request comes into view.
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => { const id = setTimeout(() => box.current?.closest('.c-item')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 350); return () => clearTimeout(id) }, [])
@@ -1648,22 +1657,36 @@ function AfterPrayer({ circle, item, to, onSent }: { circle: string; item: strin
   const [open, setOpen] = useState(false)
   const [words, setWords] = useState('')
   const [busy, setBusy] = useState(false)
-  const [sent, setSent] = useState(false)
+  const [sent, setSent] = useState(sentBack)
+  // How far the prayer got on its way, 0 to 1: shown as a bar while it goes.
+  const [part, setPart] = useState(0)
+  // Kept across tries, so a dropped connection carries on where it stopped.
+  const held = useRef<NonNullable<Upload['held']>>({})
   const [msg, setMsg] = useState('')
   const send = async () => {
-    if (!prayer) return
-    setBusy(true); setMsg('')
+    if (!prayer || busy) return
+    setBusy(true); setMsg(''); setPart(0)
     try {
       const b = await data.bible(settings.version).catch(() => undefined)
-      await sharePrayer(circle, prayer, words.trim(), v => toStandard(b, v), undefined, undefined, item)
+      await sharePrayer(circle, prayer, words.trim(), v => toStandard(b, v), { held: held.current, onProgress: (done, total) => setPart(total ? done / total : 0) }, undefined, item)
       tally('rs')
+      sentBackNow.add(item)
       setSent(true); setOpen(false); onSent()
     } catch (e) { setMsg(navigator.onLine === false ? t('You’re offline. Share again once you’re connected.') : message(e)) } finally { setBusy(false) }
   }
+  // Sent already (here, or before the circle was opened again): just that.
+  if (sent || sentBack) return (
+    <div class="c-after" ref={box}>
+      {to && <p class="c-after-sent" role="status">✓ {t('Sent to {name}', { name: to })}</p>}
+    </div>
+  )
   return (
     <div class="c-after" ref={box}>
       <p class="c-after-amen">{t('Amen. He heard you.')}</p>
-      {prayer && (sent ? <p class="c-after-sent" role="status">✓ {t('Sent to {name}', { name: to })}</p>
+      {prayer && (busy ? <div class="c-after-going" role="status" aria-live="polite">
+            <p class="c-after-going-said">{t('Sending…')} <span class="muted">{Math.round(part * 100)}%</span></p>
+            <div class="c-asked-bar c-after-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(part * 100)} aria-label={t('Sending…')}><span style={{ width: `${Math.max(4, Math.round(part * 100))}%` }} /></div>
+          </div>
         : open ? <div class="c-after-send">
             <textarea rows={2} maxLength={1000} value={words} placeholder={t('Add a note about this prayer (optional)')} onInput={e => setWords((e.target as HTMLTextAreaElement).value)} />
             <p class="muted small">{t('Everyone in the circle will be able to hear this prayer.')}</p>
