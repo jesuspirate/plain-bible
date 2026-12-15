@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chapterNotes, findMentions, findTags, linkNotes, related } from './notelinks'
+import { chapterNotes, findMentions, findMentionsAt, findTags, linkNotes, related } from './notelinks'
 import { Marks } from './marks'
 
 const at = (s: string) => findMentions(s).map(m => `${m.book} ${m.chapter}${m.from ? `:${m.from}-${m.to}` : ''}`)
@@ -9,6 +9,10 @@ describe('references written in notes', () => {
     expect(at('See Jean 3:16 and 1 Cor 13.4-7, also (Psaume 23).')).toEqual(['John 3:16-16', '1Cor 13:4-7', 'Ps 23'])
     expect(at('Actes des apôtres 4,32 · Ésaïe 41:10 · Ps 91')).toEqual(['Acts 4:32-32', 'Isa 41:10-10', 'Ps 91'])
     expect(at('1 Jean 4:8 Dieu est amour')).toEqual(['1John 4:8-8'])
+  })
+  it('knows where each one is written, book name included', () => {
+    const t = 'Read (Rom 8:28), then «1 Jean 4:8».'
+    expect(findMentionsAt(t).map(m => t.slice(m.start, m.end))).toEqual(['Rom 8:28', '1 Jean 4:8'])
   })
   it('leaves ordinary writing alone', () => {
     expect(at('le 3 mars, de 9 à 10:30, page 12, ne 5 fois, Jean3')).toEqual([])
