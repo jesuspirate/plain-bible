@@ -100,7 +100,7 @@ const themedManifests: Plugin = {
       html = html.replaceAll('{{versions}}', String(counts.versions)).replaceAll('{{languages}}', String(counts.languages))
         // The languages the welcome and support pages speak, for their first paint.
         .replaceAll('{{langIds}}', LANGS.map(l => l.id).join('|')).replaceAll('{{rtlIds}}', LANGS.filter(l => l.rtl).map(l => l.id).join('|') || '-')
-      return /^\/(welcome|support)\//.test(ctx.path) ? html.replace('href="./manifest.webmanifest"', 'href="../manifest-sepia.webmanifest"') : html
+      return /^\/(welcome|support|thanks)\//.test(ctx.path) ? html.replace('href="./manifest.webmanifest"', 'href="../manifest-sepia.webmanifest"') : html
     },
   },
 }
@@ -109,11 +109,12 @@ export default defineConfig({
   define: { __BUILD__: JSON.stringify(BUILD), __APP_VERSION__: JSON.stringify(APP_VERSION) },
   // Relative base works on a custom domain and on a GitHub Pages project path.
   base: './',
-  // Three pages: the Bible at the root, the welcome page at /welcome/
+  // Four pages: the Bible at the root, the welcome page at /welcome/
   // (what My Quiet Bible is, and how to put it on a Home Screen), and the
-  // support page at /support/ (how to give). Built together, so the other
+  // support page at /support/ (how to give), and the thank-you page at
+  // /thanks/ (where a giver lands, with a badge to share). Built together, so the other
   // pages share the app's fonts and are saved offline with it.
-  build: { rollupOptions: { input: { main: 'index.html', welcome: 'welcome/index.html', support: 'support/index.html' } } },
+  build: { rollupOptions: { input: { main: 'index.html', welcome: 'welcome/index.html', support: 'support/index.html', thanks: 'thanks/index.html' } } },
   plugins: [
     preact(),
     VitePWA({
@@ -139,7 +140,7 @@ export default defineConfig({
         // Nor are the site's own files for Apple and Google (/.well-known/) or any other file
         // opened as a page (a .json, .txt, .xml): the app answering there finds none of its
         // own scripts (base './') and shows "didn't start properly".
-        navigateFallbackDenylist: [/\/welcome$/, /\/support$/, /\/stats\/?$/, /\/\.well-known\//, /\.(json|txt|xml|webmanifest)$/i],
+        navigateFallbackDenylist: [/\/welcome$/, /\/support$/, /\/thanks$/, /\/stats\/?$/, /\/\.well-known\//, /\.(json|txt|xml|webmanifest)$/i],
         runtimeCaching: [
           {
             // Bibles you open, or save from the Versions page, stay available offline,

@@ -21,6 +21,7 @@
 "btcLightningQr": "QR-code voor Lightning",
 "copy": "Kopiëren",
 "copied": "Gekopieerd",
+"gave": "Gegeven via Lightning? Haal je bedankbadge",
 "whereH": "Waar het naartoe gaat",
 "where": "<li>De servers die synchronisatie en kringen draaiende houden.</li><li>De domeinnamen, zodat myquietbible.com blijft werken.</li><li>De e-maildienst die de inlogcodes verstuurt.</li>",
 "never": "Niets in de Bijbel zal ooit worden afgesloten. Geven is een bedankje, geen toegangskaartje, en er verandert niets in de app, of je nu geeft of niet.",

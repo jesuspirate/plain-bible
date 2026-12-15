@@ -21,6 +21,7 @@
 "btcLightningQr": "QR code para sa Lightning",
 "copy": "Kopyahin",
 "copied": "Nakopya",
+"gave": "Nagbigay sa Lightning? Kunin ang iyong badge ng pasasalamat",
 "whereH": "Saan ito napupunta",
 "where": "<li>Ang mga server na nagpapatakbo ng sync at mga samahan.</li>\n          <li>Ang mga domain name, para patuloy na gumana ang myquietbible.com.</li>\n          <li>Ang email na nagpapadala ng mga code sa pag-sign in.</li>",
 "never": "Walang bahagi ng Bibliya ang kailanman ila-lock. Ang pagbibigay ay pasasalamat, hindi tiket para makapasok, at walang nagbabago sa app magbigay ka man o hindi.",

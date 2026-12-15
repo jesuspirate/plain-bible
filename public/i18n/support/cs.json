@@ -21,6 +21,7 @@
 "btcLightningQr": "QR kód pro Lightning",
 "copy": "Kopírovat",
 "copied": "Zkopírováno",
+"gave": "Dal jsi přes Lightning? Získej svůj děkovný odznak",
 "whereH": "Kam dary jdou",
 "where": "<li>Servery, na kterých běží synchronizace a kruhy.</li><li>Doménová jména, aby myquietbible.com dál fungovala.</li><li>E-mail, který posílá přihlašovací kódy.</li>",
 "never": "Nic v Bibli nebude nikdy zamčené. Dar je poděkování, ne vstupenka, a v aplikaci se nic nezmění, ať darujete, nebo ne.",
