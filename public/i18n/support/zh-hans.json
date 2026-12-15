@@ -21,6 +21,7 @@
 "btcLightningQr": "Lightning 二维码",
 "copy": "复制",
 "copied": "已复制",
+"gave": "已通过 Lightning 奉献?领取你的感谢徽章",
 "whereH": "奉献的用途",
 "where": "<li>维持同步和小组运行的服务器。</li>\n          <li>域名，让 myquietbible.com 能继续访问。</li>\n          <li>发送登录验证码的电子邮件服务。</li>",
 "never": "圣经中的任何内容都永远不会被锁住。奉献是一份感谢，而不是入场券；无论你是否奉献，应用中的一切都不会改变。",

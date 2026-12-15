@@ -21,6 +21,7 @@
 "btcLightningQr": "QR code pour Lightning",
 "copy": "Copier",
 "copied": "Copié",
+"gave": "Vous avez donné par Lightning ? Recevez votre badge de remerciement",
 "whereH": "À quoi ça sert",
 "where": "<li>Les serveurs qui font marcher la synchronisation et les cercles.</li><li>Les noms de domaine, pour que myquietbible.com continue de marcher.</li><li>L’e-mail qui envoie les codes de connexion.</li>",
 "never": "Rien dans la Bible ne sera jamais payant. Donner est un merci, pas un droit d’entrée, et rien ne change dans l’application, que vous donniez ou non.",

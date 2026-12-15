@@ -73,6 +73,7 @@ if (btcpay || address || lightning) {
       } catch { getSelection()?.selectAllChildren(code) }
     })
     fig.hidden = false
+    if (kind === 'lightning') $('.gave', btc)!.hidden = false
     shown.push([$('.qr-code', fig)!, uri])
   }
   // The QR drawing is loaded only here, and only when there is something to draw.

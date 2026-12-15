@@ -21,6 +21,7 @@
 "btcLightningQr": "Lightning QR kods",
 "copy": "Kopēt",
 "copied": "Nokopēts",
+"gave": "Devi ar Lightning? Saņem savu pateicības nozīmīti",
 "whereH": "Kur tas nonāk",
 "where": "<li>Serveri, kas uztur sinhronizāciju un lokus.</li>\n          <li>Domēna vārdi, lai myquietbible.com turpinātu darboties.</li>\n          <li>E-pasta pakalpojums, kas sūta pierakstīšanās kodus.</li>",
 "never": "Nekas Bībelē nekad netiks bloķēts. Ziedojums ir pateicība, nevis ieejas biļete, un lietotnē nekas nemainās, vai jūs ziedojat vai ne.",

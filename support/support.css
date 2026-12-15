@@ -42,3 +42,6 @@ header.top { justify-content: space-between; flex-wrap: wrap; }
 .qr figcaption { display: grid; gap: 8px; justify-items: start; min-width: 0; width: 100%; }
 .qr code { font: 16px/1.4 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
 .btn.copy { min-height: 48px; padding: 0 22px; font-size: 18px; }
+.gave { margin: 18px 0 0; font: 600 19px var(--sans); }
+.gave[hidden] { display: none; }
+.gave a::after { content: ' →'; }
