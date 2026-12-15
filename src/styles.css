@@ -987,6 +987,9 @@ html.sb-floor .sb.sb-open { padding-bottom: max(10px, env(safe-area-inset-bottom
   :root.fade-bars .sb:not(.sb-open) :is(.sb-field, .listen, .sb-pray:not(.disc), .sb-circles:not(.disc))::after,
   /* No weight of its own, so a hidden input or a pressed button keeps its own. */
   :where(:root.fade-bars .sb:not(.sb-open) :is(.sb-field, .listen, .sb-pray:not(.disc), .sb-circles:not(.disc))) > * { opacity: var(--fk); }
+  /* The Bible switcher and Read along reset every property of their own
+     (all: unset), the line above included, so they are named here. */
+  :root.fade-bars .sb:not(.sb-open) .sb-field > :is(.sb-version, .sb-along) { opacity: var(--fk); }
   /* The solid Brown and Honey discs have no frost to lose: they fade whole. */
   :root.fade-bars .sb:not(.sb-open) :is(.sb-pray, .sb-circles).disc { opacity: var(--fk); }
 }
