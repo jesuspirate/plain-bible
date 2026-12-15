@@ -30,7 +30,7 @@ export const keptText = (shown: LivePassage[], fmt: (p: LivePassage) => string) 
 
 // ---- talking to the room ---------------------------------------------------------
 
-export const startRoom = (token: string) => api<{ code: string; key: string; ends: number }>('/live', { method: 'POST', token, body: {} })
+export const startRoom = (token: string) => api<{ code: string; key: string; ends: number; handle?: string }>('/live', { method: 'POST', token, body: {} })
 export const showInRoom = (h: Hosting, p: LivePassage) => api<{ n: number; ends: number }>(`/live/${h.code}/show`, { method: 'POST', body: { key: h.key, now: p } })
 export const endRoom = (h: Hosting) => api(`/live/${h.code}/end`, { method: 'POST', body: { key: h.key } })
 export const roomNow = (code: string) => api<{ live: boolean; now: LivePassage | null; shown: LivePassage[] }>(`/live/${code}`)
@@ -79,6 +79,14 @@ export interface RoomNews { now?: LivePassage | null; shown?: LivePassage[]; n?:
 export function openRoom(code: string, onNews: (m: RoomNews) => void, hostKey?: string, asScreen?: boolean): { stop: () => void } {
   return connectTo(`/live/${code}/ws`, onNews, hostKey ? { key: hostKey } : asScreen ? { screen: true } : undefined, () => roomNow(code).then(() => false, (e: { status?: number }) => e?.status === 404))
 }
+/** The preacher's lasting square: the same address every week. */
+export const myLink = (token: string) => api<{ handle: string }>('/live/link', { token })
+export const linkUrl = (handle: string) => `${location.origin}/#/live/c/${handle}`
+/** A phone that scanned it early waits here: { room } once a sermon starts. */
+export function openLink(handle: string, onRoom: (room: string | null) => void) {
+  return connectTo(`/live/link/${handle}/ws`, (m: { room?: string | null }) => { if (m && 'room' in m) onRoom(m.room ?? null) }, undefined, async () => false)
+}
+
 /** A screen waits here for the next sermon: { room, v }. */
 export function openScreen(handle: string, onNews: (m: { room: string | null; v: string[] | null }) => void) {
   return connectTo(`/live/screen/${handle}/ws`, onNews as (m: unknown) => void, undefined, async () => false)
