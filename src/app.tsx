@@ -303,7 +303,7 @@ export function App() {
   // "n" on a keyboard opens study mode from the Bible, the way "/" opens search.
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
-      if (e.key !== 'n' || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
+      if ((e.key !== 'n' && e.key !== 'N') || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
       if ((e.target as HTMLElement).closest?.('input, textarea, select, dialog, [contenteditable]')) return
       if (document.querySelector('.study, dialog[open]') || (parseHash().path[0] || 'read') !== 'read') return
       e.preventDefault(); openStudy()
