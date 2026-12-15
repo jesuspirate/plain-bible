@@ -26,6 +26,8 @@ function applyTheme(t: Theme, remember: boolean) {
   if (!link) { link = document.createElement('link'); link.rel = 'manifest'; document.head.appendChild(link) }
   link.href = `../manifest-${t}.webmanifest`
   for (const b of $$<HTMLButtonElement>('.themes button[data-theme]')) b.setAttribute('aria-pressed', String(b.dataset.theme === t))
+  const pick = $<HTMLSelectElement>('.theme-pick')
+  if (pick) pick.value = t
   // The Bible opens in this theme too, the first time (src/state.ts).
   if (remember) set(THEME_KEY, t)
 }
@@ -37,6 +39,8 @@ try {
   if (sessionStorage.getItem('plain-bible:play-app') === '1') for (const a of $$<HTMLAnchorElement>('a[href="../support/"]')) (a.closest('p') ?? a).remove()
 } catch { /* private mode */ }
 for (const b of $$<HTMLButtonElement>('.themes button[data-theme]')) b.addEventListener('click', () => applyTheme(b.dataset.theme as Theme, true))
+// On a phone the three are one small list, so the way in fits on the first screen.
+$<HTMLSelectElement>('.theme-pick')?.addEventListener('change', e => applyTheme((e.target as HTMLSelectElement).value as Theme, true))
 
 // ---- the way in ----
 // The old address still serves this page while devices move. Someone new

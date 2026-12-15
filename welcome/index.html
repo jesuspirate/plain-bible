@@ -96,8 +96,15 @@
       </symbol>
     </svg>
 
-    <header class="top">
+    <header class="top compact">
+      <!-- On a phone the lamp and the name sit here, so the way in fits on the first screen. -->
+      <div class="brand" aria-hidden="true"><svg><use href="#lamp" /></svg><span>My Quiet Bible</span></div>
       <div class="pickers">
+        <select class="theme-pick" aria-label="Theme" data-t-label="theme">
+          <option value="light" data-t="light">Light</option>
+          <option value="sepia" data-t="sepia">Sepia</option>
+          <option value="dark" data-t="dark">Dark</option>
+        </select>
         <div class="themes" role="group" aria-label="Theme" data-t-label="theme">
           <button type="button" data-theme="light" aria-pressed="false" data-t="light">Light</button>
           <button type="button" data-theme="sepia" aria-pressed="false" data-t="sepia">Sepia</button>
@@ -118,19 +125,18 @@
           <div class="lamp" aria-hidden="true"><svg><use href="#lamp" /></svg></div>
           <h1>My Quiet Bible</h1>
           <p class="lead" data-t="lead">Read, pray, share, repeat.</p>
-          <!-- What it is for, in four words: the Bible, the 🙏 button, the circles, and coming back. -->
-          <ol class="rhythm">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7.2 4.3 3.5 4.5v13c3.7-.2 6.5.5 8.5 2 2-1.5 4.8-2.2 8.5-2v-13c-3.7-.2-6.5.5-8.5 2zM12 6.5v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" /></svg><span><strong data-t="readW">Read</strong> <span data-t="readP">the Bible, in {{versions}} versions, free.</span></span></li>
-            <li><span class="emoji" aria-hidden="true">🙏</span><span><strong data-t="prayW">Pray</strong> <span data-t="prayP">out loud, with one button, about what you just read.</span></span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5.1" r="2.6" /><circle cx="19.1" cy="17.4" r="2.6" /><circle cx="4.9" cy="17.4" r="2.6" /><path d="M14.57 5.51A8.2 8.2 0 0 1 20.03 14.97M17.46 19.42A8.2 8.2 0 0 1 6.54 19.42M3.97 14.97A8.2 8.2 0 0 1 9.43 5.51" /></svg><span><strong data-t="shareW">Share</strong> <span data-t="shareP">your prayers, when you want to, with a few people close to you.</span></span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 13.5a7.6 7.6 0 1 0 1.6-6.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /><path d="M3.5 3.8v4.6h4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span><strong data-t="repeatW">Repeat</strong> <span data-t="repeatP">tomorrow. It opens where you stopped.</span></span></li>
-          </ol>
-          <p class="sub" data-t="sub">Just the Bible: no plans, no feeds, no ads. Free, and it works offline.</p>
+          <p class="promise"><span data-t="whole">The whole Bible in {{versions}} versions.</span> <span data-t="oneTap">One tap and you are reading.</span></p>
           <div class="cta">
             <a class="btn primary" href="../#/read" data-open data-t="open">Open the Bible</a>
             <a class="btn" href="#install" data-device-label>Put it on your Home Screen</a>
           </div>
-          <p class="hint" data-t="hint">No sign-up. It opens right here in your browser.</p>
+          <!-- What is not in the way, before anything else. -->
+          <ul class="ticks">
+            <li data-t="tick1">No sign-up</li>
+            <li data-t="tick2">Free, nothing locked</li>
+            <li data-t="offlineH">Works offline</li>
+            <li data-t="tick4">No ads, no plans</li>
+          </ul>
         </div>
 
         <!-- The reader, drawn in the page's own colors, so it follows the theme. -->
@@ -163,6 +169,44 @@
               <div class="m-pray"><span>🙏</span><em class="m-tip" data-t="mtip">Tap to pray</em></div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Two ways in: the daily habit, and the desk (journal, Study mode, a church's open door). -->
+      <section id="ways" aria-labelledby="ways-h">
+        <h2 id="ways-h" data-t="waysH">Two ways in</h2>
+        <div class="ways">
+          <article class="way">
+            <p class="kicker" data-t="dayK">Every day</p>
+            <h3 data-t="lead">Read, pray, share, repeat.</h3>
+            <!-- What it is for, in four words: the Bible, the 🙏 button, the circles, and coming back. -->
+            <ol class="rhythm">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7.2 4.3 3.5 4.5v13c3.7-.2 6.5.5 8.5 2 2-1.5 4.8-2.2 8.5-2v-13c-3.7-.2-6.5.5-8.5 2zM12 6.5v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" /></svg><span><strong data-t="readW">Read</strong> <span data-t="readP">the Bible, in {{versions}} versions, free.</span></span></li>
+              <li><span class="emoji" aria-hidden="true">🙏</span><span><strong data-t="prayW">Pray</strong> <span data-t="prayP">out loud, with one button, about what you just read.</span></span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5.1" r="2.6" /><circle cx="19.1" cy="17.4" r="2.6" /><circle cx="4.9" cy="17.4" r="2.6" /><path d="M14.57 5.51A8.2 8.2 0 0 1 20.03 14.97M17.46 19.42A8.2 8.2 0 0 1 6.54 19.42M3.97 14.97A8.2 8.2 0 0 1 9.43 5.51" /></svg><span><strong data-t="shareW">Share</strong> <span data-t="shareP">your prayers, when you want to, with a few people close to you.</span></span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 13.5a7.6 7.6 0 1 0 1.6-6.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /><path d="M3.5 3.8v4.6h4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span><strong data-t="repeatW">Repeat</strong> <span data-t="repeatP">tomorrow. It opens where you stopped.</span></span></li>
+            </ol>
+          </article>
+          <article class="way">
+            <p class="kicker" data-t="deepK">Go deeper</p>
+            <h3 data-t="journalT">A prayer journal that keeps itself.</h3>
+            <p data-t="journalP">Every prayer is kept with the verses you were reading: by day, by topic, starred, and marked when it is answered.</p>
+            <img src="../welcome-img/journal.webp" width="720" height="1002" loading="lazy" decoding="async" alt="" />
+          </article>
+          <article class="way wide">
+            <p class="kicker" data-t="studyK">Sermons, study, small groups</p>
+            <h3 data-t="studyT">Study mode: the Bible beside your own page.</h3>
+            <p data-t="studyP">Tap a verse and it drops into your notes. Every letter is saved as you type. Turn it on in Settings.</p>
+            <picture>
+              <source media="(max-width: 759px)" srcset="../welcome-img/study-phone.webp" width="720" height="620" />
+              <img src="../welcome-img/study.webp" width="1440" height="609" loading="lazy" decoding="async" alt="" />
+            </picture>
+          </article>
+          <article class="way wide">
+            <p class="kicker" data-t="churchK">For a church</p>
+            <h3 data-t="churchT">One open door for your people.</h3>
+            <p data-t="churchP">An Open door circle has one link. Everyone who joins receives the verses and prayers you share, and can ask you for prayer in private.</p>
+          </article>
         </div>
       </section>
 
@@ -273,13 +317,17 @@
       </section>
 
       <section id="whats-not" aria-labelledby="not-h">
-        <h2 id="not-h" data-t="notH">And what isn't</h2>
-        <ul class="nots" data-t="nots">
-          <li>No reading plans. No devotionals. No curated anything.</li>
-          <li>No guilt if you miss a day. Just open it.</li>
-          <li>No paywall. Nothing is locked.</li>
-          <li>No account needed. Sign in only if you want sync.</li>
-        </ul>
+        <h2 id="not-h" data-t="noH">Nothing in the way</h2>
+        <!-- Left: what many Bible apps ask of you. Right: this one. No one is named. -->
+        <div class="cmp" role="table">
+          <div class="cmp-head" role="row"><span role="columnheader" data-t="cmpOther">Many Bible apps</span><span role="columnheader">My Quiet Bible</span></div>
+          <div role="row"><span role="cell" data-t="cmp1a">Make an account first</span><strong role="cell" data-t="oneTap">One tap and you are reading.</strong></div>
+          <div role="row"><span role="cell" data-t="cmp2a">Plans, feeds and reminders to keep you scrolling</span><strong role="cell" data-t="cmp2b">Just the Bible. It opens where you stopped.</strong></div>
+          <div role="row"><span role="cell" data-t="cmp3a">Versions locked, or online only</span><strong role="cell" data-t="cmp3b">{{versions}} open versions, yours to keep offline.</strong></div>
+          <div role="row"><span role="cell" data-t="cmp4a">Ads, upgrades, “premium”</span><strong role="cell" data-t="tick2">Free, nothing locked</strong></div>
+          <div role="row"><span role="cell" data-t="cmp5a">Your notes and prayers on their servers</span><strong role="cell" data-t="cmp5b">On your phone, or locked with a key only you hold.</strong></div>
+        </div>
+        <p class="guilt" data-t="guilt">No guilt if you miss a day. Just open it.</p>
         <p><a href="../privacy.html" data-t="privacy">Privacy</a></p>
         <p class="section-sub" data-t="free">My Quiet Bible is free, and always will be. If it helps you, you can <a href="../support/">help keep the lamp lit</a>. Nothing will ever depend on it.</p>
       </section>

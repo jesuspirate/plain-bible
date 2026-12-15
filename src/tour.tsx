@@ -111,7 +111,7 @@ function steps(): Step[] {
     { title: t('Pray'), find: onScreen('.sb-pray'), rows: [
         { glyph: 'tap', text: t('Tap 🙏 to pray out loud and keep your prayer. It stays private.') },
         { glyph: 'hold', text: t('Hold 🙏 to choose its skin tone') },
-      ], after: hasWidget() ? t('A 🙏 widget for your Home Screen comes with the app.') : undefined,
+      ], after: [t('Your prayers are kept as a journal, by day and by topic.'), ...(hasWidget() ? [t('A 🙏 widget for your Home Screen comes with the app.')] : [])].join(' '),
       moves: [{ kind: 'tap', row: 0 }, { kind: 'hold', row: 1 }] },
     { title: t('Go back'), body: t('After you jump somewhere else, tap here to go back to where you were reading.'), find: onScreen('.history-btn'), moves: [tap] },
     { title: t('Settings'), body: t('Your Bible, text size, theme, language and account are all here.') + ' ' + (sync ? t('Once signed in, your other devices offer to continue where you stopped reading.') + ' ' : '') + t('You can take this tour again from Settings.'), find: onScreen('.profile-btn'), moves: [tap],
