@@ -1,6 +1,5 @@
 // An Open door's short address (myquietbible.com/<name>), against a real
 // in-memory SQLite database with every migration applied.
-import { readdirSync, readFileSync } from 'node:fs'
 import { beforeEach, describe, expect, it } from 'vitest'
 import worker, { b64url, doorNameOk, type Env } from './index'
 
@@ -10,6 +9,7 @@ interface Sqlite {
 }
 const node = (name: string) => import(name)
 const { DatabaseSync } = await node('node:sqlite') as { DatabaseSync: new (path: string) => Sqlite }
+const { readdirSync, readFileSync } = await node('node:fs') as { readdirSync(p: string): string[]; readFileSync(p: string, e: 'utf8'): string }
 
 function d1(sql: Sqlite): D1Database {
   const prep = (query: string, args: unknown[] = []) => ({
@@ -32,8 +32,9 @@ const call = (method: string, path: string, token?: string, body?: unknown) =>
 const DOOR = 'door-aaaaaaaaaaaa', CIRCLE = 'circle-aaaaaaaaaa', OTHER = 'circle-bbbbbbbbbb'
 beforeEach(async () => {
   sql = new DatabaseSync(':memory:')
-  const dir = new URL('../migrations/', import.meta.url)
-  for (const f of readdirSync(dir).filter(f => f.endsWith('.sql')).sort()) sql.exec(readFileSync(new URL(f, dir), 'utf8'))
+  // Run from the repository's root, as npm test does.
+  const dir = 'worker/migrations/'
+  for (const f of readdirSync(dir).filter(f => f.endsWith('.sql')).sort()) sql.exec(readFileSync(dir + f, 'utf8'))
   env = { DB: d1(sql), RP_ID: 'example.com', RP_NAME: 'Test', ORIGINS: 'https://example.com', EMAIL_FROM: 'test@example.com' }
   const now = Date.now()
   for (const [u, tok] of [['lead', 'lead-tok'], ['lead2', 'lead2-tok'], ['member', 'member-tok']]) {
