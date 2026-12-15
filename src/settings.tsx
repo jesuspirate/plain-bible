@@ -3,6 +3,7 @@
 // have their own buttons beside search.) They rise as
 // a sheet; pulling it down (or Done) goes back to the word. #/settings still
 // opens them as a page, for old links.
+import { saveBookAway, useBookAwayTick } from './bookAway'
 import { tally } from './lib/tally'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { AWAY_ATTR, useLeave } from './motion'
@@ -455,7 +456,7 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
   const saved = Object.values(marks).filter(hasContent).length
   // The open book is showing now (see Reader): then the page turns like a
   // book, and Chapter turn does nothing, so it's left out until one page is used.
-  const wide = useWide(settings.spreadUpright), recording = useRecording()
+  const wide = useWide(settings.spreadUpright), recording = useRecording(), bookAway = useBookAwayTick()
   // A tablet, whichever way it is held now: the choice for upright shows on its side too.
   const tablet = matchMedia('(hover: none)').matches && Math.min(screen.width, screen.height) >= 700
   const bigScreen = tablet || matchMedia(`(min-width: 1000px), ${UNFOLDED}, ${UPRIGHT}`).matches
@@ -471,7 +472,7 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
 
   // Grouped like the Settings page itself: a small heading over each kind of
   // choice. A tick box has a short bold name, and what it does in quiet words under it.
-  const check = (k: 'spreadUpright' | 'bookAway' | 'fadeBars' | 'hideClock' | 'penSlow' | 'noteReminders' | 'streaks' | 'chaptersRead' | 'worldMap' | 'strongs' | 'strongsNumbers' | 'searchBar', label: string, note?: string) => (
+  const check = (k: 'spreadUpright' | 'fadeBars' | 'hideClock' | 'penSlow' | 'noteReminders' | 'streaks' | 'chaptersRead' | 'worldMap' | 'strongs' | 'strongsNumbers' | 'searchBar', label: string, note?: string) => (
     <label class="check"><input type="checkbox" checked={settings[k]} onChange={e => update({ [k]: (e.target as HTMLInputElement).checked } as Partial<Settings>)} />
       <span class="check-text"><span class={note ? "check-name" : undefined}>{label}</span>{note && <span class="muted small">{note}</span>}</span></label>
   )
@@ -539,7 +540,8 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
         <span class="muted small">{settings.spread === 'single' ? t('One long page that scrolls, as on a phone.') : bookOn ? t('On now: an open book, two pages side by side, and you turn the page like a book. Chapter turn is only for one page.') : t('An open book: two pages side by side, and you turn the page. Used when the screen is wider than it is tall.')}</span>
       </div>
     </div>}
-    {bigScreen && settings.spread !== 'single' && <div class="field">{check('bookAway', t('Hide the bars while reading'), t('The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.'))}</div>}
+    {bigScreen && settings.spread !== 'single' && <div class="field"><label class="check"><input type="checkbox" checked={bookAway} onChange={e => saveBookAway((e.target as HTMLInputElement).checked)} />
+      <span class="check-text"><span class="check-name">{t('Hide the bars while reading')}</span><span class="muted small">{t('The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.')}</span></span></label></div>}
     {tablet && settings.spread !== 'single' && <div class="field">{check('spreadUpright', t('Two pages when held upright too'), t('The open book also when the tablet stands upright, with two narrow pages.'))}</div>}
   </div>
 

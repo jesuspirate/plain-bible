@@ -1,13 +1,37 @@
 // "Hide the bars while reading" (Settings, under Big screen): in the open book
-// on an iPad on its side or a laptop, the book takes the whole height of the
+// (iPad, computer, monitor, unfolded phone), the book takes the whole height of the
 // screen, and the top bar, the search bar and the turning buttons lie over
 // its edges. They step aside when you turn a page, so the words have the
 // room, and come back with a tap on the top or bottom edge, or the mouse
 // brought near one. The book never changes size as they come and go, so the
-// words on the page never move. A big monitor keeps its look (styles.css).
+// words on the page never move.
+// It lives on this device only, not in your synced settings: each screen is
+// its own (a wide monitor you love as it is, a smaller one you want roomier).
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { t } from './i18n'
 import { BOOK_FLIP } from './lib/spread'
+
+const KEY = 'plain-bible:book-away'
+const EVENT = 'plain-bible:book-away'
+
+/** Whether "Hide the bars while reading" is ticked on this device. */
+export function loadBookAway() { try { return localStorage.getItem(KEY) === '1' } catch { return false } }
+
+export function saveBookAway(on: boolean) {
+  try { on ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY) } catch { /* private mode */ }
+  dispatchEvent(new Event(EVENT))
+}
+
+/** The tick on this device, kept up to date as it changes. */
+export function useBookAwayTick() {
+  const [on, setOn] = useState(loadBookAway)
+  useEffect(() => {
+    const changed = () => setOn(loadBookAway())
+    addEventListener(EVENT, changed)
+    return () => removeEventListener(EVENT, changed)
+  }, [])
+  return on
+}
 
 /** How near the top or bottom of the window (px) the mouse brings the bars back. */
 const NEAR = 70

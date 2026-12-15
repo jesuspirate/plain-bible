@@ -37,7 +37,7 @@ import { HOME_SCREEN_EVENT, homeScreenDue, inStoreApp, markHomeScreenShown } fro
 import { canHideClock, nativeNotify, tellNative } from './lib/nativeNotify'
 import { hello } from './lib/hello'
 import { AWAY, useSideways } from './sideways'
-import { useBookAway } from './bookAway'
+import { useBookAway, useBookAwayTick } from './bookAway'
 import { useRecording } from './lib/recordMode'
 import { useLeave } from './motion'
 
@@ -522,7 +522,8 @@ export function App() {
     return () => { removeEventListener('scroll', moved); clearTimeout(t); root.classList.remove('scrolling', 'fade-bars') }
   }, [fading])
   const sidewaysEdge = useSideways(page === 'read' && !!settings, AWAY, always)
-  const bookEdges = useBookAway(page === 'read' && !!settings?.bookAway)
+  const bookAwayTick = useBookAwayTick()
+  const bookEdges = useBookAway(page === 'read' && !!settings && bookAwayTick)
 
   if (error) return (
     <div class="center">

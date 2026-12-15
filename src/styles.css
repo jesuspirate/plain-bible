@@ -1489,23 +1489,21 @@ body.selecting .spread-turn { display: none; }
   article.chapter.spread { line-height: 1.58; }
 }
 
-/* "Hide the bars while reading" (src/bookAway.tsx), on an iPad on its side
-   or a laptop (as above; a big monitor keeps its look): the book takes the
-   whole height, the bars lie over its top and bottom edges, and they step
-   aside after a page turn. The book never changes size, so the words on the
-   page don't move as the bars come and go. Only moved, never faded. */
-@media (min-width: 1000px) and (max-width: 1899.98px), (min-width: 1900px) and (max-height: 1049.98px) {
-  html.book-away.spread-on header.top { position: fixed; top: 0; left: 0; right: 0; }
-  html.book-away.spread-on .spread-box { margin-top: calc(10px + env(safe-area-inset-top)); --book-h: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
-  html.book-away.spread-on .spread-turn { top: auto; bottom: 10px; transition: translate .42s cubic-bezier(.32, .72, 0, 1); }
-  html.book-away.spread-on .spread-turn.back { left: 10px; }
-  html.book-away.spread-on .spread-turn.on { right: 10px; }
-  html.book-away.book-hidden.spread-on header.top { translate: 0 calc(-100% - 8px); pointer-events: none; }
-  html.book-away.book-hidden.spread-on .sb:not(.sb-open) { pointer-events: none; }
-  html.book-away.book-hidden.spread-on .sb:not(.sb-open) :is(.sb-field, .listen, .sb-circles, .sb-pray) { translate: 0 calc(100% + 40px + env(safe-area-inset-bottom)); pointer-events: none; }
-  html.book-away.book-hidden.spread-on .spread-turn { translate: 0 calc(100% + 30px + env(safe-area-inset-bottom)); pointer-events: none; }
-  html.spread-on .book-edge { display: flex; }
-}
+/* "Hide the bars while reading" (src/bookAway.tsx, ticked per device),
+   wherever the open book shows: the book takes the whole height, the bars
+   lie over its top and bottom edges, and they step aside after a page
+   turn. The book never changes size, so the words on the page don't move as
+   the bars come and go. Only moved, never faded. */
+html.book-away.spread-on header.top { position: fixed; top: 0; left: 0; right: 0; }
+html.book-away.spread-on .spread-box { margin-top: calc(10px + env(safe-area-inset-top)); --book-h: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+html.book-away.spread-on .spread-turn { top: auto; bottom: 10px; transition: translate .42s cubic-bezier(.32, .72, 0, 1); }
+html.book-away.spread-on .spread-turn.back { left: 10px; }
+html.book-away.spread-on .spread-turn.on { right: 10px; }
+html.book-away.book-hidden.spread-on header.top { translate: 0 calc(-100% - 8px); pointer-events: none; }
+html.book-away.book-hidden.spread-on .sb:not(.sb-open) { pointer-events: none; }
+html.book-away.book-hidden.spread-on .sb:not(.sb-open) :is(.sb-field, .listen, .sb-circles, .sb-pray) { translate: 0 calc(100% + 40px + env(safe-area-inset-bottom)); pointer-events: none; }
+html.book-away.book-hidden.spread-on .spread-turn { translate: 0 calc(100% + 30px + env(safe-area-inset-bottom)); pointer-events: none; }
+html.spread-on .book-edge { display: flex; }
 .book-edge {
   display: none; position: fixed; left: 0; right: 0; z-index: 31; height: 34px; padding: 0; border: 0; background: none;
   justify-content: center; -webkit-tap-highlight-color: transparent;
