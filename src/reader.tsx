@@ -27,7 +27,7 @@ import { overlayOpen } from './lib/overlay'
 import { grow, keepCaretInView } from './lib/caret'
 import { QUICK, draw, inkStrip, penAllowed, penDown, penHold, penOn, penUp, takeWaiting } from './lib/pen'
 import { addSpan, caretAt, coversAll, offsetIn, rangeOf, textNodes, toWords } from './lib/stroke'
-import { copyOf, firstVerseOn, Leaf, leaf, pageWidth, pullHalf, sheetOf, sheetsOf, useWide } from './lib/spread'
+import { copyOf, firstVerseOn, Leaf, leaf, pageWidth, pullHalf, sheetOf, sheetsOf, twoColumns, useWide } from './lib/spread'
 import { tally } from './lib/tally'
 import { NoteShareCard, NoteToShare, startNoteShare } from './noteshare'
 import { useLeave } from './motion'
@@ -617,6 +617,19 @@ export function Reader({ route }: { route: Route }) {
     const at = sheet.current
     document.fonts?.ready.then(() => { if (sheet.current === at && spreadOn.current && el.isConnected) { toSheet(sheetOf(f, el, pageWidth(a))); topVerse.current = v } })
   }
+  // A monitor wide enough that one column a page would make lines too long
+  // to read: each page gets two columns, so the book can fill the screen.
+  // Checked again when the window or the text size changes; the pages are
+  // laid out again around the verse you were on.
+  const [twoCols, setTwoCols] = useState(false)
+  useLayoutEffect(() => {
+    if (!spread) return setTwoCols(false)
+    const check = () => { const box = article.current?.parentElement; if (box) setTwoCols(twoColumns(box)) }
+    check()
+    addEventListener('resize', check)
+    return () => removeEventListener('resize', check)
+  }, [spread, loaded, book, chapter, settings.fontSize])
+  useEffect(() => { if (spreadOn.current && topVerse.current) seek.current(topVerse.current) }, [twoCols])
   /** Before a page goes over by hand: what follows where you are comes along (to: the pages you turn to, in this chapter). */
   const turnsBy = (f: HTMLElement, to: number, pw: number) => {
     // Turned by hand while reading aloud: go on from the top of the new pages.
@@ -1476,7 +1489,7 @@ export function Reader({ route }: { route: Route }) {
         </article>
       )}
       {loaded && rows > 0 && spread && (
-        <div class="spread-box">
+        <div class={'spread-box' + (twoCols ? ' two-cols' : '')}>
           <article key={`${book}.${chapter}`} ref={article} class={`chapter ${settings.layout} cols-1 spread${big ? ' rec' : ''}`}>
             <div class="spread-flow" ref={flowEl}>{page(book, chapter, true)}</div>
           </article>

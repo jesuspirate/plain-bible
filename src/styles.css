@@ -1433,7 +1433,11 @@ html.spread-on .reader { cursor: default; -webkit-user-select: none; user-select
 /* Not while reading aloud, when no words can be picked (.reading-aloud). */
 :where(html.spread-on:not(.reading-aloud) .spread-flow .vt) { -webkit-user-select: text; user-select: text; }
 .spread-box {
-  --pw: min(calc(50vw - 30px), 34em); --pp: 2.2em;
+  /* A page is as wide as half the screen, up to 40 of its letters (lines of
+     about 75 letters, still easy to follow); see .two-cols for wider. Its
+     margins are a book's on a big monitor, and give their room to the words
+     on an iPad or a laptop, where every bit of width counts. */
+  --pw: min(calc(50vw - 30px), 40em); --pp: min(2.2em, 3vw);
   /* all the height between the top bar and the search bar */
   --book-h: calc(100dvh - 168px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   position: relative; width: calc(2 * var(--pw)); margin: 14px auto 0;
@@ -1443,6 +1447,12 @@ html.spread-on .reader { cursor: default; -webkit-user-select: none; user-select
   border-radius: 8px;
   box-shadow: 0 1px 2px rgba(60,40,10,.08), 0 14px 44px rgba(60,40,10,.14);
 }
+/* A wide monitor (reader twoColumns): each page in two columns, as a big
+   printed Bible is, and the book across the whole screen. The pages stay
+   half the book each, so turning, finding a verse and the spine work as
+   before: the four columns share one gap, the spine's. */
+.spread-box.two-cols { --pw: calc(50vw - 30px); --pp: min(1.8em, 3vw); }
+.spread-box.two-cols .spread-flow { column-count: 4; }
 /* The pages before and after the two you see are laid out beside them, off
    to the left and right of the book, and only hidden. overflow: clip hides
    them from the eye, but the iPad app on a Mac still found their words under
