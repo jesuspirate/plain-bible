@@ -103,7 +103,7 @@ jobs:
           cat > dist/.well-known/apple-app-site-association <<JSON
           {"webcredentials":{"apps":["$APP_ID"]},
            "applinks":{"details":[{"appIDs":["$APP_ID"],"components":[
-             {"/":"/support","exclude":true},{"/":"/support/*","exclude":true},{"/":"/welcome","exclude":true},{"/":"/welcome/*","exclude":true},{"/":"/stats","exclude":true},{"/":"/stats/*","exclude":true},{"/":"/privacy.html","exclude":true},{"/":"/.well-known/*","exclude":true},{"/":"/*"}]}]}}
+             {"/":"/support","exclude":true},{"/":"/support/*","exclude":true},{"/":"/thanks","exclude":true},{"/":"/thanks/*","exclude":true},{"/":"/welcome","exclude":true},{"/":"/welcome/*","exclude":true},{"/":"/stats","exclude":true},{"/":"/stats/*","exclude":true},{"/":"/privacy.html","exclude":true},{"/":"/.well-known/*","exclude":true},{"/":"/*"}]}]}}
           JSON
           python3 -m json.tool dist/.well-known/apple-app-site-association
       # Links the Play Store app to this site (android/README.md).
