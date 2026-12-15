@@ -836,6 +836,9 @@ export function SearchBar({ here, mini, above }: {
                 {books.map(b => <button class="sb-chip" onClick={() => finish(readPath(version, b.id, 1))}>{bookName(b.id)}</button>)}
               </div>
             )}
+            {/^[1-9]\d{3}$/.test(trimmed) && <button type="button" class="define-line live-line" onClick={() => finish('live/' + trimmed)}>
+              <span class="lv-dot" aria-hidden="true" /><span>{t('Follow the live sermon {code}', { code: trimmed })}</span>
+            </button>}
             {trimmed.length >= 2 && !ref && isWord(trimmed) && <DefineLine word={trimmed} onDefine={() => setDefining(cleanWord(trimmed))} />}
             {trimmed.length >= 2 && !ref && (
               <div class="sb-live">

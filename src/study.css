@@ -257,3 +257,12 @@ button.st-pick-new { flex: none; background: transparent; color: var(--accent); 
   background: var(--accent); color: var(--accent-ink); font: 600 16px var(--sans); box-shadow: 0 4px 14px rgba(0,0,0,.18);
   text-decoration: none;
 }
+
+/* Preaching this page live (lib/live). */
+.st-preach {
+  all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; margin-top: 14px;
+  min-height: 52px; padding: 0 22px; border-radius: 26px; background: var(--accent); color: var(--accent-ink); font: 600 17px var(--sans);
+}
+.st-preach-dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px rgba(255, 255, 255, .3); }
+.st-chip.live-now { background: var(--accent); color: var(--accent-ink); }
+.st-show { flex: none; min-height: 46px; padding: 0 18px; border-radius: 23px; border: 2px solid var(--accent); background: transparent; color: var(--accent); font: 600 16px var(--sans); white-space: nowrap; }

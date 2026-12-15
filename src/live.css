@@ -1,0 +1,60 @@
+/* ---- Live sermons (live.tsx) ---- */
+.lv { position: fixed; inset: 0; z-index: 72; }
+.lv-dim { position: absolute; inset: 0; background: rgba(10, 10, 12, .45); }
+.lv-card {
+  position: absolute; left: 12px; right: 12px; top: 50%; transform: translateY(-50%); max-width: 26em; margin: 0 auto;
+  max-height: calc(100% - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;
+  padding: 22px 20px 18px; border-radius: 22px; background: var(--surface); color: var(--text); border: 1px solid var(--line);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .3); display: flex; flex-direction: column; align-items: stretch; gap: 12px; text-align: center;
+}
+.lv-x { position: absolute; top: 12px; inset-inline-end: 12px; }
+.lv-title { margin: 6px 52px 0; font: 700 24px/1.25 var(--sans); }
+.lv-why { margin: 0; font: 17px/1.45 var(--sans); color: var(--muted); }
+.lv-say { margin: 8px 52px 4px 0; font: 18px/1.45 var(--sans); text-align: start; }
+.lv-digits { margin: 4px 0 0; font: 700 64px/1 var(--sans); letter-spacing: .18em; text-indent: .18em; font-variant-numeric: tabular-nums; }
+.lv-qr { align-self: center; padding: 10px; border-radius: 14px; background: #fff; box-sizing: content-box; }
+.lv-qr svg { display: block; width: 100%; height: 100%; }
+.lv-url { margin: 0; font: 15px var(--sans); color: var(--muted); }
+.lv-big { min-height: 52px; border-radius: 26px; font: 600 18px var(--sans); }
+.lv-two { display: flex; gap: 10px; }
+.lv-two > * { flex: 1; min-height: 46px; }
+.lv-stop { color: #b3261e; border: 2px solid #b3261e; background: transparent; }
+.lv-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #e2584a; box-shadow: 0 0 0 4px rgba(226, 88, 74, .28); }
+
+/* The preacher's bar: at the bottom, over Study mode too. Made for a tablet
+   on a pulpit; on a phone it wraps into two rows. */
+.lv-bar {
+  position: fixed; z-index: 66; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 10px max(14px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -6px 24px rgba(0, 0, 0, .1); font-family: var(--sans);
+}
+.lv-bar button { min-height: 46px; }
+.lv-code { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px; border-radius: 23px; background: var(--text); color: var(--bg); font: 600 16px var(--sans); white-space: nowrap; }
+.lv-n { display: inline-flex; align-items: center; gap: 4px; opacity: .8; font-weight: 500; font-variant-numeric: tabular-nums; }
+.lv-now { flex: 1; min-width: 6em; font: 600 17px var(--sans); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lv-round { all: unset; cursor: pointer; flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--chip); color: var(--text); }
+.lv-round:disabled { opacity: .35; cursor: default; }
+.lv-next { min-height: 52px !important; padding: 0 24px; border-radius: 26px; font: 600 18px var(--sans); white-space: nowrap; }
+.lv-end { all: unset; cursor: pointer; padding: 0 8px; min-height: 46px; display: inline-flex; align-items: center; color: #b3261e; font: 600 15px var(--sans); }
+.lv-retry { border-radius: 23px; padding: 0 14px; }
+@media (max-width: 620px) {
+  .lv-now { order: 1; flex-basis: 100%; display: none; }
+  .lv-next { flex: 1; }
+  .lv-end { order: 2; margin-inline-start: auto; }
+}
+/* Room for the bar under what's on screen. */
+:root.live-hosting .study { padding-bottom: var(--lv-bar, 76px); }
+:root.live-hosting main { padding-bottom: 76px; }
+@media (max-width: 620px) { :root.live-hosting { --lv-bar: 140px; } }
+
+/* A phone following: a small pill under the top bar. */
+.lv-pill {
+  position: fixed; z-index: 45; top: calc(env(safe-area-inset-top) + 64px); left: 50%; transform: translateX(-50%); max-width: calc(100% - 24px);
+  display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 30px;
+  background: #2b2218; color: #fbf5e6; box-shadow: 0 6px 20px rgba(0, 0, 0, .22); font: 600 15px var(--sans);
+}
+.lv-label { white-space: nowrap; }
+.lv-pill .lv-go { min-height: 40px; padding: 0 16px; border-radius: 20px; font: 600 15px var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lv-pill .lv-stop-follow { width: 40px; height: 40px; background: #fbf5e6; color: #2b2218; }
+.lv-pill.waiting { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
+.lv-pill.waiting .lv-stop-follow { background: var(--text); color: var(--bg); }

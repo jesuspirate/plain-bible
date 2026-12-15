@@ -1,0 +1,237 @@
+// Live sermons on screen: the preacher's bar, the card with the code, the
+// pill on phones following, and the card when the sermon ends. Loaded only
+// once a sermon is started or followed (app.tsx), so reading carries none
+// of it. The rules and the connection are in lib/live.ts.
+import { useEffect, useRef, useState } from 'preact/hooks'
+import qrcode from 'qrcode-generator'
+import { t } from './i18n'
+import { go, openSettings, openStudy, parseHash, sharedPath, useApp } from './state'
+import { formatRef } from './lib/refs'
+import { overlayOpen } from './lib/overlay'
+import { BackIcon, CloseIcon } from './icons'
+import { newPage, studyPages } from './lib/study'
+import {
+  asRef, endRoom, following, Hosting, hosting, keptText, LIVE_EVENT, LIVE_SEND, LIVE_SHOWN, LivePassage, openRoom,
+  RoomNews, samePassage, saveHosting, showInRoom, startRoom, unfollow,
+} from './lib/live'
+import './live.css'
+
+const refOf = (p: LivePassage) => formatRef(asRef(p))
+/** The address the square opens and people type: no account, no app needed first. */
+export const followUrl = (code: string) => `${location.origin}/#/live/${code}`
+
+function useLiveState() {
+  const [, tick] = useState(0)
+  useEffect(() => {
+    const on = () => tick(n => n + 1)
+    addEventListener(LIVE_EVENT, on); addEventListener('storage', on)
+    return () => { removeEventListener(LIVE_EVENT, on); removeEventListener('storage', on) }
+  }, [])
+  return { host: hosting(), fol: following() }
+}
+
+export function LiveLayer({ start, onStarted }: { start?: { list: LivePassage[]; page?: string }; onStarted: () => void }) {
+  const { host, fol } = useLiveState()
+  const { sync } = useApp()
+  const [asking, setAsking] = useState<{ list: LivePassage[]; page?: string; signIn?: boolean; busy?: boolean; failed?: boolean }>()
+  const [codeCard, setCodeCard] = useState(false)
+  const [ended, setEnded] = useState<{ shown: LivePassage[]; never?: boolean }>()
+
+  // "Preach this page" in Study mode (app.tsx hands it over).
+  const begin = (d: { list: LivePassage[]; page?: string }) => {
+    if (hosting()) { setCodeCard(true); return }
+    const token = sync.account?.token
+    if (!token) { setAsking({ ...d, signIn: true }); return }
+    setAsking({ ...d, busy: true })
+    startRoom(token).then(r => {
+      saveHosting({ code: r.code, key: r.key, ends: r.ends, list: d.list, at: -1, page: d.page })
+      setAsking(undefined); setCodeCard(true)
+    }, () => setAsking({ ...d, failed: true }))
+  }
+  useEffect(() => { if (start) { begin(start); onStarted() } }, [start])
+
+  return <>
+    {host && <HostBar host={host} onCode={() => setCodeCard(true)} />}
+    {fol && !host && <FollowPill code={fol.code} onEnded={setEnded} />}
+    {ended && <EndCard {...ended} onClose={() => setEnded(undefined)} />}
+    {codeCard && host && <CodeCard host={host} onClose={() => setCodeCard(false)} />}
+    {asking && (asking.signIn || asking.failed) && <Card onClose={() => setAsking(undefined)}>
+      <p class="lv-say">{asking.signIn ? t('Sign in to preach live. Following needs no account.') : t('Try again')}</p>
+      {asking.signIn
+        ? <button class="primary" onClick={() => { setAsking(undefined); openSettings('sync') }}>{t('Go to Settings → Account')}</button>
+        : <button class="primary" onClick={() => { setAsking(undefined); begin({ list: asking.list, page: asking.page }) }}>{t('Try again')}</button>}
+    </Card>}
+  </>
+}
+
+function Card({ children, onClose, wide }: { children: preact.ComponentChildren; onClose: () => void; wide?: boolean }) {
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose() } }
+    addEventListener('keydown', key, true)
+    return () => removeEventListener('keydown', key, true)
+  }, [])
+  return (
+    <div class="lv" role="dialog" aria-modal="true">
+      <div class="lv-dim" onClick={onClose} />
+      <div class={'lv-card' + (wide ? ' wide' : '')}>
+        <button class="close-btn lv-x" aria-label={t('Close')} title={t('Close')} onClick={onClose}><CloseIcon size={22} /></button>
+        {children}
+      </div>
+    </div>
+  )
+}
+
+function Qr({ text, size = 200 }: { text: string; size?: number }) {
+  const svg = (() => { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }) })()
+  return <div class="lv-qr" style={{ width: `${size}px`, height: `${size}px` }} dangerouslySetInnerHTML={{ __html: svg }} />
+}
+
+// ---- the preacher ----------------------------------------------------------------
+
+/** Sends a passage to everyone following, and moves your own Bible there. */
+async function show(h: Hosting, p: LivePassage, at = h.list.findIndex(x => samePassage(x, p))) {
+  const list = at >= 0 ? h.list : [...h.list.slice(0, h.at + 1), p, ...h.list.slice(h.at + 1)]
+  const next = { ...h, list, at: at >= 0 ? at : h.at + 1 }
+  saveHosting(next)
+  dispatchEvent(new CustomEvent(LIVE_SHOWN, { detail: p }))
+  try { const r = await showInRoom(next, p); saveHosting({ ...hosting() ?? next, ends: r.ends }) }
+  catch (e) { if ((e as { status?: number }).status === 410) saveHosting(null); else throw e }
+}
+
+function HostBar({ host, onCode }: { host: Hosting; onCode: () => void }) {
+  const { settings } = useApp()
+  const [n, setN] = useState(0)
+  const [ending, setEnding] = useState(false)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    const room = openRoom(host.code, (m: RoomNews) => {
+      if (typeof m.n === 'number') setN(m.n)
+      if (m.end || m.gone) saveHosting(null)
+    }, host.key)
+    return room.stop
+  }, [host.code])
+  useEffect(() => { document.documentElement.classList.add('live-hosting'); return () => document.documentElement.classList.remove('live-hosting') }, [])
+  // The preacher's own Bible follows too, when Study mode isn't open to take it.
+  useEffect(() => {
+    const on = (e: Event) => {
+      if (document.querySelector('.study')) return
+      const p = (e as CustomEvent<LivePassage>).detail
+      go(sharedPath(settings.version, p.b, p.c, p.f, p.t), true)
+    }
+    addEventListener(LIVE_SHOWN, on)
+    return () => removeEventListener(LIVE_SHOWN, on)
+  }, [settings.version])
+  // Taps on a page's passages in Study mode.
+  useEffect(() => {
+    const on = (e: Event) => { const h = hosting(); if (h) send(h, (e as CustomEvent<LivePassage>).detail) }
+    addEventListener(LIVE_SEND, on)
+    return () => removeEventListener(LIVE_SEND, on)
+  }, [])
+  const send = (h: Hosting, p: LivePassage, at?: number) => { setFailed(false); show(h, p, at).catch(() => setFailed(true)) }
+
+  const next = host.list[host.at + 1], back = host.at > 0 ? host.list[host.at - 1] : undefined
+  const end = () => { const h = hosting(); saveHosting(null); setEnding(false); if (h) endRoom(h).catch(() => {}) }
+  return <>
+    <div class="lv-bar" role="toolbar" aria-label={t('Live · {code}', { code: host.code })}>
+      <button class="lv-code" onClick={onCode}><span class="lv-dot" />{t('Live · {code}', { code: host.code })}
+        <span class="lv-n" aria-label={String(n)}><PeopleGlyph />{n}</span></button>
+      {failed && <button class="lv-retry" onClick={() => { const h = hosting(); const p = h?.list[h.at]; if (h && p) send(h, p, h.at) }}>{t('Try again')}</button>}
+      <span class="lv-now">{host.at >= 0 && host.list[host.at] ? refOf(host.list[host.at]) : ''}</span>
+      <button class="lv-round" aria-label={t('Back')} disabled={!back} onClick={() => back && send(host, back, host.at - 1)}><BackIcon size={22} /></button>
+      <button class="primary lv-next" disabled={!next} onClick={() => next && send(host, next, host.at + 1)}>
+        {next ? (host.at < 0 ? t('Start · {ref}', { ref: refOf(next) }) : t('Next · {ref}', { ref: refOf(next) })) : t('Next · {ref}', { ref: '…' })}
+      </button>
+      <button class="lv-end" onClick={() => setEnding(true)}>{t('End the sermon')}</button>
+    </div>
+    {ending && <Card onClose={() => setEnding(false)}>
+      <p class="lv-say"><strong>{t('End the sermon for everyone?')}</strong></p>
+      <div class="lv-two">
+        <button class="lv-stop" onClick={end}>{t('End the sermon')}</button>
+        <button class="primary" onClick={() => setEnding(false)}>{t('Keep going')}</button>
+      </div>
+    </Card>}
+  </>
+}
+
+function CodeCard({ host, onClose }: { host: Hosting; onClose: () => void }) {
+  const first = host.list[0]
+  return <Card onClose={onClose} wide>
+    <h2 class="lv-title">{t('You’re live')}</h2>
+    <p class="lv-why">{t('People follow with these 4 numbers or by scanning the square. Only the passages go out, never your notes.')}</p>
+    <p class="lv-digits" aria-label={host.code.split('').join(' ')}>{host.code}</p>
+    <Qr text={followUrl(host.code)} />
+    <p class="lv-url">{location.host}/#/live/{host.code}</p>
+    {host.at < 0 && first
+      ? <button class="primary lv-big" onClick={() => { onClose(); show(host, first, 0).catch(() => {}) }}>{t('Start · {ref}', { ref: refOf(first) })}</button>
+      : <button class="primary lv-big" onClick={onClose}>{t('Done')}</button>}
+  </Card>
+}
+
+// ---- a phone following -------------------------------------------------------------
+
+function FollowPill({ code, onEnded }: { code: string; onEnded: (e: { shown: LivePassage[]; never?: boolean }) => void }) {
+  const { settings } = useApp()
+  const [waiting, setWaiting] = useState<LivePassage>()
+  const landed = useRef<string>()
+  const heard = useRef(false)
+  const here = () => { const p = parseHash().path; return p[0] === 'read' || !p[0] ? `${p[2]}.${p[3]}` : '' }
+
+  const jump = (p: LivePassage) => {
+    setWaiting(undefined)
+    go(sharedPath(settings.version, p.b, p.c, p.f, p.t), true)
+    // Where the reader ends up in your Bible, for "still where it took you".
+    setTimeout(() => { landed.current = here() }, 900)
+  }
+  useEffect(() => {
+    const room = openRoom(code, m => {
+      if (m.end || m.gone) { onEnded({ shown: m.shown ?? [], never: !heard.current && !m.shown?.length }); unfollow(); return }
+      if (m.now === undefined) return
+      heard.current = true
+      const p = m.now
+      if (!p) return
+      // Jumps only while you're still where the last one took you; reading
+      // ahead on your own, the next passage waits on a button instead.
+      const stay = landed.current !== undefined && here() !== landed.current
+      if (stay || overlayOpen() || document.querySelector('.study')) setWaiting(p)
+      else jump(p)
+    })
+    return room.stop
+  }, [code])
+
+  return (
+    <div class={'lv-pill' + (waiting ? ' waiting' : '')} role="status">
+      <span class="lv-dot" />{!waiting && <span class="lv-label">{t('Following live')}</span>}
+      {waiting && <button class="primary lv-go" onClick={() => jump(waiting)}>{t('Go to {ref}', { ref: refOf(waiting) })}</button>}
+      <button class="close-btn lv-stop-follow" aria-label={t('Stop following')} title={t('Stop following')} onClick={unfollow}><CloseIcon size={18} /></button>
+    </div>
+  )
+}
+
+function EndCard({ shown, never, onClose }: { shown: LivePassage[]; never?: boolean; onClose: () => void }) {
+  const keep = async (shown: LivePassage[]) => {
+    const page = newPage()
+    const day = new Date().toLocaleDateString(document.documentElement.lang || undefined, { month: 'long', day: 'numeric' })
+    page.title = t('Sermon · {date}', { date: day })
+    page.text = keptText(shown, refOf) + '\n\n'
+    await studyPages.put(page)
+    onClose()
+    openStudy(page.id)
+  }
+
+  return <Card onClose={onClose}>
+    {never ? <p class="lv-say">{t('No sermon with that code right now.')}</p> : <>
+      <h2 class="lv-title">{t('The sermon ended')}</h2>
+      {shown.length > 0 && <p class="lv-why">{keptText(shown, refOf).split('\n').join(' · ')}</p>}
+      {shown.length > 0 && <button class="primary lv-big" onClick={() => keep(shown)}>{t('Keep as a Study page')}</button>}
+    </>}
+    <button class="lv-big" onClick={onClose}>{t('Close')}</button>
+  </Card>
+}
+
+function PeopleGlyph() {
+  return <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="9" cy="8" r="3.4" /><path d="M2.8 19.5c.8-3.4 3.3-5.3 6.2-5.3s5.4 1.9 6.2 5.3" />
+    <circle cx="17" cy="9" r="2.6" /><path d="M16.6 14.2c2.4.2 4 1.8 4.6 4.6" />
+  </svg>
+}
+
