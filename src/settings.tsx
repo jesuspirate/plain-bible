@@ -471,7 +471,7 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
 
   // Grouped like the Settings page itself: a small heading over each kind of
   // choice. A tick box has a short bold name, and what it does in quiet words under it.
-  const check = (k: 'spreadUpright' | 'fadeBars' | 'hideClock' | 'penSlow' | 'noteReminders' | 'streaks' | 'chaptersRead' | 'worldMap' | 'strongs' | 'strongsNumbers' | 'searchBar', label: string, note?: string) => (
+  const check = (k: 'spreadUpright' | 'bookAway' | 'fadeBars' | 'hideClock' | 'penSlow' | 'noteReminders' | 'streaks' | 'chaptersRead' | 'worldMap' | 'strongs' | 'strongsNumbers' | 'searchBar', label: string, note?: string) => (
     <label class="check"><input type="checkbox" checked={settings[k]} onChange={e => update({ [k]: (e.target as HTMLInputElement).checked } as Partial<Settings>)} />
       <span class="check-text"><span class={note ? "check-name" : undefined}>{label}</span>{note && <span class="muted small">{note}</span>}</span></label>
   )
@@ -539,6 +539,7 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
         <span class="muted small">{settings.spread === 'single' ? t('One long page that scrolls, as on a phone.') : bookOn ? t('On now: an open book, two pages side by side, and you turn the page like a book. Chapter turn is only for one page.') : t('An open book: two pages side by side, and you turn the page. Used when the screen is wider than it is tall.')}</span>
       </div>
     </div>}
+    {bigScreen && settings.spread !== 'single' && <div class="field">{check('bookAway', t('Hide the bars while reading'), t('The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.'))}</div>}
     {tablet && settings.spread !== 'single' && <div class="field">{check('spreadUpright', t('Two pages when held upright too'), t('The open book also when the tablet stands upright, with two narrow pages.'))}</div>}
   </div>
 

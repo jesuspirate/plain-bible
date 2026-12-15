@@ -1499,5 +1499,7 @@
 "Join them": "合并",
 "Move to…": "移到…",
 "A new name": "新名称",
-"Hold a page to move it. Tap a name to change it.": "长按页面即可移动。轻点名称即可更改。"
+"Hold a page to move it. Tap a name to change it.": "长按页面即可移动。轻点名称即可更改。",
+"Hide the bars while reading": "阅读时隐藏栏",
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "翻页后，栏会让开，显示更多行。轻点顶部或底部边缘即可让它们回来。"
 }

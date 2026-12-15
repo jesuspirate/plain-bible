@@ -33,6 +33,9 @@ export function useWide(upright = false) {
   return wide
 }
 
+/** Sent when you turn a page of the open book yourself (not reading aloud): src/bookAway.tsx. */
+export const BOOK_FLIP = 'quietbible:flip'
+
 /** The width of one page in pixels. */
 export const pageWidth = (win: HTMLElement) => win.clientWidth / 2
 

@@ -37,6 +37,7 @@ import { HOME_SCREEN_EVENT, homeScreenDue, inStoreApp, markHomeScreenShown } fro
 import { canHideClock, nativeNotify, tellNative } from './lib/nativeNotify'
 import { hello } from './lib/hello'
 import { AWAY, useSideways } from './sideways'
+import { useBookAway } from './bookAway'
 import { useRecording } from './lib/recordMode'
 import { useLeave } from './motion'
 
@@ -521,6 +522,7 @@ export function App() {
     return () => { removeEventListener('scroll', moved); clearTimeout(t); root.classList.remove('scrolling', 'fade-bars') }
   }, [fading])
   const sidewaysEdge = useSideways(page === 'read' && !!settings, AWAY, always)
+  const bookEdges = useBookAway(page === 'read' && !!settings?.bookAway)
 
   if (error) return (
     <div class="center">
@@ -571,6 +573,7 @@ export function App() {
         ? { version: byId.has(route.path[1]) ? route.path[1] : settings.version, book: route.path[2], chapter: +route.path[3] } : undefined} />}
       {!settings.searchBar && continueOffer}
       {sidewaysEdge}
+      {bookEdges}
       {view === 'search' && <ListenPlayer floating />}
       {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}
       {recordingSteps && <StepsPill onStop={() => { setRecordingSteps(false); setSettingsOpen(true) }} />}

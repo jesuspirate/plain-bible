@@ -1499,5 +1499,7 @@
 "Join them": "まとめる",
 "Move to…": "移動先…",
 "A new name": "新しい名前",
-"Hold a page to move it. Tap a name to change it.": "ページを長押しすると移動できます。名前をタップすると変更できます。"
+"Hold a page to move it. Tap a name to change it.": "ページを長押しすると移動できます。名前をタップすると変更できます。",
+"Hide the bars while reading": "読んでいる間はバーを隠す",
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "ページをめくるとバーがよけて、より多くの行が表示されます。上か下の端をタップすると戻ります。"
 }
