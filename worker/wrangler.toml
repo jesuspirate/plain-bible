@@ -40,9 +40,12 @@ bucket_name = "plain-bible-audio"
 # the passage on screen and the sockets of the phones following; church
 # screens, and the 4 digits a screen shows until it's added. SQLite rooms
 # are the kind the free plan allows.
-[[durable_objects.bindings]]
-name = "LIVE"
-class_name = "LiveRoom"
+# Written inline: scripts/deploy_sync.sh renames every line that starts with
+# "name =" for the test service, which would rename these bindings too.
+[durable_objects]
+bindings = [
+  { name = "LIVE", class_name = "LiveRoom" },
+]
 
 [[durable_objects.bindings]]
 name = "LIVE_SCREEN"
