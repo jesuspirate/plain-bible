@@ -1608,5 +1608,16 @@
 "Button above 🙏": "Przycisk nad 🙏",
 "One more round button just above 🙏, for what you use most.": "Jeszcze jeden okrągły przycisk tuż nad 🙏, do tego, czego używasz najczęściej.",
 "Fade the bars while scrolling": "Przezroczyste paski podczas przewijania",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Pasek wyszukiwania i przyciski stają się przezroczyste, gdy strona się przesuwa, aby było widać słowa. Wracają, gdy się zatrzymasz."
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Pasek wyszukiwania i przyciski stają się przezroczyste, gdy strona się przesuwa, aby było widać słowa. Wracają, gdy się zatrzymasz.",
+"Add {ref} to…": "Dodaj {ref} do…",
+"Next to it": "Tuż obok",
+"Another page…": "Inna strona…",
+"Added to your page": "Dodano do twojej strony",
+"Other pages": "Inne strony",
+"Join the pages on {ref}": "Połącz strony o {ref}",
+"Join these pages into one?": "Połączyć te strony w jedną?",
+"Join them": "Połącz",
+"Move to…": "Przenieś do…",
+"A new name": "Nowa nazwa",
+"Hold a page to move it. Tap a name to change it.": "Przytrzymaj stronę, aby ją przenieść. Dotknij nazwy, aby ją zmienić."
 }

@@ -7,7 +7,14 @@ same Bible: offline, notifications for circles, passkeys, everything. A change
 to the site reaches the Play app at once; the app only needs a new upload when
 this folder changes.
 
-- Package name: `com.myquietbible.app` (permanent once published)
+- Package names:
+  - `com.myquietbible.android`: Google Play (the `play` build type). This
+    listing was made new in the Orangevie LLC Play account in December 2026.
+  - `com.myquietbible.app`: everything else (Zapstore, Amazon, Huawei,
+    F-Droid), and the first Play listing from the personal account. These
+    stores know the app by this name, so it must never change for them.
+  - The Java code keeps the `com.myquietbible.app` namespace in every build;
+    only the app's id differs (`androidComponents` in `app/build.gradle`).
 - Launcher name: Quiet Bible
 
 ## Building
@@ -20,8 +27,9 @@ Actions → **Release to Google Play (Android)** → Run workflow:
 2. Run **Make upload key**. Download `upload-key` from the run (it is kept one
    day). Keep `upload.keystore` with the password. Paste the text of
    `upload.keystore.base64.txt` into a new secret `ANDROID_KEYSTORE_BASE64`.
-3. Run **Build for Google Play**. Download the `.aab` from the run and upload
-   it in Play Console (the run's summary page lists the steps). Each run gets a
+3. Run **Build for Google Play** (`./gradlew bundlePlay`, package
+   `com.myquietbible.android`; the run stops if the package is wrong).
+   Download the `.aab` from the run and upload it in Play Console (the run's summary page lists the steps). Each run gets a
    higher version number by itself (1.0 plus the run number).
 
 With Play App Signing (the default), Google keeps the key that signs the app
@@ -35,7 +43,17 @@ app's signing key. Copy the SHA-256 fingerprint(s) from Play Console → Test
 and release → App integrity → App signing (the app signing key, and the upload
 key if you like), and put them in the repository variable
 `ANDROID_CERT_SHA256`, separated by spaces. The next deploy writes
-`/.well-known/assetlinks.json` (`scripts/assetlinks.sh`).
+`/.well-known/assetlinks.json` (`scripts/assetlinks.sh`), listing both
+packages with every fingerprint. The new Play app (`com.myquietbible.android`)
+got its own app signing key from Google, so its fingerprint goes in the
+same variable next to the old ones; keep the old ones for the other stores.
+
+Every key that has ever signed an installed app is also written down in
+`android/cert-fingerprints.txt`, and the deploy always includes that list. So
+editing the variable can't drop a key by accident (in December 2026 the first
+Play app's key fell out of the variable, and that app opened with an address
+bar). Add new keys to that file too, and only remove one when no phone still
+has an app signed with it.
 
 ## Changing the app
 
@@ -81,7 +99,7 @@ Play app (user agent `QuietBibleAndroid/`).
 Actions → **Release to Google Play (Android)** → Run workflow → **Build for
 Amazon and Huawei** makes a signed `.apk` (same upload key). Pull requests
 also build a test `.apk` signed with Android's test key. The Google Play
-build (`bundleRelease`) is unchanged: no microphone permission, no WebView.
+build (`bundlePlay`) is unchanged: no microphone permission, no WebView.
 
 The WebView keeps its own storage, apart from any browser on the device.
 Passkeys and web notifications don't work in a WebView; email sign-in does.

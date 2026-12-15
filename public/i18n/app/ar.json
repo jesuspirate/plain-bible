@@ -1649,5 +1649,16 @@
 "Button above 🙏": "زر فوق 🙏",
 "One more round button just above 🙏, for what you use most.": "زر دائري إضافي فوق 🙏 مباشرة، لما تستخدمه أكثر.",
 "Fade the bars while scrolling": "تلاشي الأشرطة أثناء التمرير",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "يصبح شريط البحث والأزرار شفافة أثناء تحرك الصفحة لتظهر الكلمات من خلالها. وتعود عندما تتوقف."
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "يصبح شريط البحث والأزرار شفافة أثناء تحرك الصفحة لتظهر الكلمات من خلالها. وتعود عندما تتوقف.",
+"Add {ref} to…": "إضافة {ref} إلى…",
+"Next to it": "بجوارها",
+"Another page…": "صفحة أخرى…",
+"Added to your page": "أُضيفت إلى صفحتك",
+"Other pages": "صفحات أخرى",
+"Join the pages on {ref}": "ضمّ صفحات {ref}",
+"Join these pages into one?": "ضمّ هذه الصفحات في صفحة واحدة؟",
+"Join them": "ضمّها",
+"Move to…": "نقل إلى…",
+"A new name": "اسم جديد",
+"Hold a page to move it. Tap a name to change it.": "اضغط مطوّلًا على صفحة لنقلها. اضغط على اسم لتغييره."
 }

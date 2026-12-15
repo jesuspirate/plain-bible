@@ -1488,5 +1488,16 @@
 "Button above 🙏": "Buton ibabaw sa 🙏",
 "One more round button just above 🙏, for what you use most.": "Usa pa ka lingin nga buton ibabaw mismo sa 🙏, para sa imong kanunay gamiton.",
 "Fade the bars while scrolling": "Pahanapawa ang mga bar samtang nag-scroll",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Ang search bar ug mga buton mahimong klaro samtang naglihok ang panid, aron makita ang mga pulong. Mobalik sila inig hunong nimo."
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Ang search bar ug mga buton mahimong klaro samtang naglihok ang panid, aron makita ang mga pulong. Mobalik sila inig hunong nimo.",
+"Add {ref} to…": "Idugang ang {ref} sa…",
+"Next to it": "Tupad niini",
+"Another page…": "Laing panid…",
+"Added to your page": "Nadugang sa imong panid",
+"Other pages": "Ubang mga panid",
+"Join the pages on {ref}": "Hiusaha ang mga panid sa {ref}",
+"Join these pages into one?": "Hiusahon kining mga panid ngadto sa usa?",
+"Join them": "Hiusaha",
+"Move to…": "Ibalhin sa…",
+"A new name": "Bag-ong ngalan",
+"Hold a page to move it. Tap a name to change it.": "Pislita og dugay ang panid aron ibalhin. Tuploka ang ngalan aron usbon."
 }

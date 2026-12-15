@@ -1584,5 +1584,16 @@
 "Button above 🙏": "Gumb iznad 🙏",
 "One more round button just above 🙏, for what you use most.": "Još jedan okrugli gumb odmah iznad 🙏, za ono što najviše koristite.",
 "Fade the bars while scrolling": "Prozirne trake pri pomicanju",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Traka za pretraživanje i gumbi postaju prozirni dok se stranica pomiče, da se vide riječi. Vraćaju se kad stanete."
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Traka za pretraživanje i gumbi postaju prozirni dok se stranica pomiče, da se vide riječi. Vraćaju se kad stanete.",
+"Add {ref} to…": "Dodaj {ref} na…",
+"Next to it": "Odmah pokraj",
+"Another page…": "Druga stranica…",
+"Added to your page": "Dodano na vašu stranicu",
+"Other pages": "Ostale stranice",
+"Join the pages on {ref}": "Spoji stranice za {ref}",
+"Join these pages into one?": "Spojiti ove stranice u jednu?",
+"Join them": "Spoji",
+"Move to…": "Premjesti u…",
+"A new name": "Novi naziv",
+"Hold a page to move it. Tap a name to change it.": "Držite stranicu da je premjestite. Dodirnite naziv da ga promijenite."
 }

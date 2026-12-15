@@ -22,6 +22,14 @@
     <meta name="twitter:image" content="https://myquietbible.com/share.png" />
     <meta name="twitter:image:alt" content="A lit lamp beside the words My Quiet Bible. Read, pray, share, repeat." />
     <meta name="theme-color" content="#f4ecd8" />
+    <!-- The page color before the stylesheet arrives, so opening the app
+         (above all the Android app, right after its lamp screen) never
+         flashes white. Same colors as --bg in src/styles.css. -->
+    <style>
+      html { background: #f4ecd8; }
+      html[data-theme='light'] { background: #faf8f3; }
+      html[data-theme='dark'] { background: #16161a; }
+    </style>
     <script>
       // A verse shared to Facebook comes as ?r=KJV/John/3/16-18 (Facebook drops
       // anything after a #): turn it into the passage, as any shared link
@@ -45,7 +53,7 @@
       try {
         if (!location.hash && !location.search && !localStorage.getItem('plain-bible:settings') && !localStorage.getItem('plain-bible:welcomed')
           && matchMedia('(display-mode: browser)').matches && navigator.standalone !== true
-          && document.referrer.indexOf('android-app://com.myquietbible.app') !== 0) {
+          && !/^android-app:\/\/com\.myquietbible\.(app|android)(\/|$)/.test(document.referrer)) {
           // On its way: hide the page, and don't start the Bible behind it (src/main.tsx).
           window.plainBibleWelcome = true
           document.documentElement.style.visibility = 'hidden'
@@ -67,7 +75,12 @@
       // the reader fade the new one in once the chapter is in place (never
       // more than a moment, even if something goes wrong).
       try {
-        if (sessionStorage.getItem('plain-bible:arriving')) {
+        // Opening the app (Android, Home Screen, App Store) works the same way:
+        // the chapter appears once, already on your verse, instead of an
+        // empty page, then the text, then a jump to your place.
+        var app = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone === true
+          || /^android-app:\/\//.test(document.referrer) || /QuietBible(App|Android)\//.test(navigator.userAgent)
+        if (sessionStorage.getItem('plain-bible:arriving') || (app && !window.plainBibleWelcome)) {
           sessionStorage.removeItem('plain-bible:arriving')
           document.documentElement.classList.add('arriving')
           setTimeout(function () { document.documentElement.classList.remove('arriving') }, 1200)

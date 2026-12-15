@@ -1488,5 +1488,16 @@
 "Button above 🙏": "Button sa itaas ng 🙏",
 "One more round button just above 🙏, for what you use most.": "Isa pang bilog na button sa mismong itaas ng 🙏, para sa madalas mong gamitin.",
 "Fade the bars while scrolling": "Palabuin ang mga bar habang nag-i-scroll",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Nagiging malinaw ang search bar at mga button habang gumagalaw ang pahina, para makita ang mga salita. Bumabalik sila kapag huminto ka."
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Nagiging malinaw ang search bar at mga button habang gumagalaw ang pahina, para makita ang mga salita. Bumabalik sila kapag huminto ka.",
+"Add {ref} to…": "Idagdag ang {ref} sa…",
+"Next to it": "Katabi mismo",
+"Another page…": "Ibang pahina…",
+"Added to your page": "Naidagdag sa iyong pahina",
+"Other pages": "Iba pang pahina",
+"Join the pages on {ref}": "Pagsamahin ang mga pahina sa {ref}",
+"Join these pages into one?": "Pagsamahin ang mga pahinang ito sa isa?",
+"Join them": "Pagsamahin",
+"Move to…": "Ilipat sa…",
+"A new name": "Bagong pangalan",
+"Hold a page to move it. Tap a name to change it.": "Pindutin nang matagal ang pahina para ilipat. I-tap ang pangalan para palitan."
 }

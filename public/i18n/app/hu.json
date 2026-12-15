@@ -1488,5 +1488,16 @@
 "Button above 🙏": "Gomb a 🙏 felett",
 "One more round button just above 🙏, for what you use most.": "Még egy kerek gomb közvetlenül a 🙏 felett, ahhoz, amit a legtöbbet használ.",
 "Fade the bars while scrolling": "Sávok halványítása görgetés közben",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "A keresősáv és a gombok átlátszóvá válnak, amíg az oldal mozog, hogy látszódjon a szöveg. Megálláskor visszatérnek."
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "A keresősáv és a gombok átlátszóvá válnak, amíg az oldal mozog, hogy látszódjon a szöveg. Megálláskor visszatérnek.",
+"Add {ref} to…": "{ref} hozzáadása ide…",
+"Next to it": "Közvetlenül mellette",
+"Another page…": "Másik oldal…",
+"Added to your page": "Hozzáadva az oldaladhoz",
+"Other pages": "Egyéb oldalak",
+"Join the pages on {ref}": "{ref} oldalainak egyesítése",
+"Join these pages into one?": "Egyesíted ezeket az oldalakat?",
+"Join them": "Egyesítés",
+"Move to…": "Áthelyezés ide…",
+"A new name": "Új név",
+"Hold a page to move it. Tap a name to change it.": "Tartsd lenyomva az oldalt az áthelyezéshez. Koppints egy névre a módosításhoz."
 }

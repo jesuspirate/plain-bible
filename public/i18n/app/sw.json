@@ -1488,5 +1488,16 @@
 "Button above 🙏": "Kitufe juu ya 🙏",
 "One more round button just above 🙏, for what you use most.": "Kitufe kingine cha duara juu kabisa ya 🙏, kwa kile unachotumia zaidi.",
 "Fade the bars while scrolling": "Fifisha upau unaposogeza",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Upau wa kutafuta na vitufe huwa angavu ukurasa unaposogea, ili maneno yaonekane. Hurudi unaposimama."
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "Upau wa kutafuta na vitufe huwa angavu ukurasa unaposogea, ili maneno yaonekane. Hurudi unaposimama.",
+"Add {ref} to…": "Ongeza {ref} kwenye…",
+"Next to it": "Karibu nayo",
+"Another page…": "Ukurasa mwingine…",
+"Added to your page": "Imeongezwa kwenye ukurasa wako",
+"Other pages": "Kurasa nyingine",
+"Join the pages on {ref}": "Unganisha kurasa za {ref}",
+"Join these pages into one?": "Unganisha kurasa hizi ziwe moja?",
+"Join them": "Unganisha",
+"Move to…": "Hamishia…",
+"A new name": "Jina jipya",
+"Hold a page to move it. Tap a name to change it.": "Bonyeza ukurasa kwa muda ili kuuhamisha. Gusa jina ili kulibadilisha."
 }

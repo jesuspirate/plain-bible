@@ -20,6 +20,11 @@ plugins {
     id 'com.android.application'
 }
 
+// Google Play's app (made new in the Orangevie LLC Play account in December
+// 2026) has its own package; every other build keeps com.myquietbible.app,
+// because Zapstore, Amazon, Huawei and F-Droid know the app by that name.
+def playApplicationId = 'com.myquietbible.android'
+
 def twaManifest = [
     applicationId: 'com.myquietbible.app',
     hostName: 'myquietbible.com', // The domain being opened in the TWA.
@@ -179,6 +184,16 @@ android {
             minifyEnabled true
             if (System.getenv('ANDROID_KEYSTORE_PATH')) signingConfig signingConfigs.release
         }
+        // For Google Play: the release build under its own package
+        // (com.myquietbible.android, set in androidComponents below). Built
+        // with ./gradlew bundlePlay (an .aab). The Java code keeps the
+        // com.myquietbible.app namespace; only the app's name on the phone
+        // and in the store changes.
+        play {
+            initWith release
+            matchingFallbacks = ['release']
+            resValue "string", "providerAuthority", playApplicationId + '.fileprovider'
+        }
         // For the Amazon Appstore (Fire tablets) and Huawei AppGallery: those
         // devices have no Chrome, so this build shows the site in its own
         // WebView screen, microphone included (src/nochrome/). It is built with
@@ -201,6 +216,12 @@ android {
     }
 }
 
+androidComponents {
+    onVariants(selector().withBuildType('play')) { variant ->
+        variant.applicationId.set(playApplicationId)
+    }
+}
+
 task generateShorcutsFile {
     assert twaManifest.shortcuts.size() < 5, "You can have at most 4 shortcuts."
     twaManifest.shortcuts.eachWithIndex { s, i ->
@@ -210,30 +231,34 @@ task generateShorcutsFile {
         assert s.icon != null, 'Missing `url` in shortcut #' + i
     }
 
-    def shortcutsFile = new File("$projectDir/src/main/res/xml", "shortcuts.xml")
+    // The Play build's shortcuts point at its own package (src/play/res).
+    [main: twaManifest.applicationId, play: playApplicationId].each { sourceSet, targetPackage ->
+        def shortcutsFile = new File("$projectDir/src/$sourceSet/res/xml", "shortcuts.xml")
+        shortcutsFile.parentFile.mkdirs()
 
-    def xmlWriter = new StringWriter()
-    def xmlMarkup = new MarkupBuilder(new IndentPrinter(xmlWriter, "    ", true))
+        def xmlWriter = new StringWriter()
+        def xmlMarkup = new MarkupBuilder(new IndentPrinter(xmlWriter, "    ", true))
 
-    xmlMarkup
-        .'shortcuts'('xmlns:android': 'http://schemas.android.com/apk/res/android') {
-            twaManifest.shortcuts.eachWithIndex { s, i ->
-                'shortcut'(
-                        'android:shortcutId': 'shortcut' + i,
-                        'android:enabled': 'true',
-                        'android:icon': '@drawable/' + s.icon,
-                        'android:shortcutShortLabel': '@string/shortcut_short_name_' + i,
-                        'android:shortcutLongLabel': '@string/shortcut_name_' + i) {
-                    'intent'(
-                            'android:action': 'android.intent.action.MAIN',
-                            'android:targetPackage': twaManifest.applicationId,
-                            'android:targetClass': twaManifest.applicationId + '.LauncherActivity',
-                            'android:data': s.url)
-                    'categories'('android:name': 'android.intent.category.LAUNCHER')
+        xmlMarkup
+            .'shortcuts'('xmlns:android': 'http://schemas.android.com/apk/res/android') {
+                twaManifest.shortcuts.eachWithIndex { s, i ->
+                    'shortcut'(
+                            'android:shortcutId': 'shortcut' + i,
+                            'android:enabled': 'true',
+                            'android:icon': '@drawable/' + s.icon,
+                            'android:shortcutShortLabel': '@string/shortcut_short_name_' + i,
+                            'android:shortcutLongLabel': '@string/shortcut_name_' + i) {
+                        'intent'(
+                                'android:action': 'android.intent.action.MAIN',
+                                'android:targetPackage': targetPackage,
+                                'android:targetClass': twaManifest.applicationId + '.LauncherActivity',
+                                'android:data': s.url)
+                        'categories'('android:name': 'android.intent.category.LAUNCHER')
+                    }
                 }
             }
-        }
-    shortcutsFile.text = xmlWriter.toString() + '\n'
+        shortcutsFile.text = xmlWriter.toString() + '\n'
+    }
 }
 
 preBuild.dependsOn(generateShorcutsFile)

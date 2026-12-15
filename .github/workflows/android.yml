@@ -105,8 +105,22 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ github.event_name == 'workflow_dispatch' && secrets.ANDROID_KEY_PASSWORD || '' }}
           # Every upload to Google Play needs a higher version number.
           ANDROID_VERSION_CODE: ${{ github.run_number }}
-          TASK: ${{ github.event_name == 'pull_request' && 'bundleRelease assembleNochrome' || inputs.task == 'Build for Amazon and Huawei' && 'assembleNochrome' || 'bundleRelease' }}
+          TASK: ${{ github.event_name == 'pull_request' && 'bundlePlay assembleNochrome' || inputs.task == 'Build for Amazon and Huawei' && 'assembleNochrome' || 'bundlePlay' }}
         run: ./gradlew --no-daemon $TASK
+      # Google Play's app is com.myquietbible.android; Amazon, Huawei, Zapstore
+      # and F-Droid stay com.myquietbible.app. Stop if a build got the wrong one.
+      - name: Check package names
+        if: github.event_name == 'pull_request' || inputs.task != 'Make upload key'
+        run: |
+          check() {
+            f=$(find app/build/intermediates -path "*merged_manifest*/$1/*" -name AndroidManifest.xml | head -1)
+            [ -z "$f" ] && return 0
+            got=$(sed -n 's/.*package="\([^"]*\)".*/\1/p' "$f" | head -1)
+            echo "$1 build: $got"
+            [ "$got" = "$2" ] || { echo "::error::The $1 build is $got, it must be $2"; exit 1; }
+          }
+          check play com.myquietbible.android
+          check nochrome com.myquietbible.app
       - if: always() && github.event_name == 'workflow_dispatch'
         run: rm -f "$RUNNER_TEMP/upload.keystore"
       # A pull request's Amazon/Huawei build, signed with Android's test key,
@@ -136,7 +150,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: my-quiet-bible-${{ github.run_number }}
-          path: android/app/build/outputs/bundle/release/*.aab
+          path: android/app/build/outputs/bundle/play/*.aab
       # GitHub can't send it to Google by itself: say plainly what to do next.
       - if: github.event_name == 'workflow_dispatch' && inputs.task == 'Build for Google Play'
         env:

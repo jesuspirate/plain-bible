@@ -1492,5 +1492,16 @@
 "Button above 🙏": "כפתור מעל 🙏",
 "One more round button just above 🙏, for what you use most.": "עוד כפתור עגול ממש מעל 🙏, למה שאתה משתמש בו הכי הרבה.",
 "Fade the bars while scrolling": "הבהרת הסרגלים בזמן גלילה",
-"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "סרגל החיפוש והכפתורים נעשים שקופים בזמן שהעמוד זז, כדי שהמילים ייראו. הם חוזרים כשעוצרים."
+"The search bar and the buttons go see-through while the page moves, so the words show through. They come back when you stop.": "סרגל החיפוש והכפתורים נעשים שקופים בזמן שהעמוד זז, כדי שהמילים ייראו. הם חוזרים כשעוצרים.",
+"Add {ref} to…": "הוספת {ref} אל…",
+"Next to it": "ממש לידו",
+"Another page…": "דף אחר…",
+"Added to your page": "נוסף לדף שלך",
+"Other pages": "דפים אחרים",
+"Join the pages on {ref}": "איחוד הדפים על {ref}",
+"Join these pages into one?": "לאחד את הדפים האלה לדף אחד?",
+"Join them": "איחוד",
+"Move to…": "העברה אל…",
+"A new name": "שם חדש",
+"Hold a page to move it. Tap a name to change it.": "לחיצה ארוכה על דף מעבירה אותו. הקשה על שם משנה אותו."
 }
