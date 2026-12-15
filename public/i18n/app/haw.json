@@ -1502,5 +1502,13 @@
 "Hold a page to move it. Tap a name to change it.": "E kaomi lōʻihi i ka ʻaoʻao e hoʻoneʻe ai. E kaomi i ka inoa e hoʻololi ai.",
 "Your prayers are kept as a journal, by day and by topic.": "Mālama ʻia kāu mau pule me he puke moʻomanaʻo lā, ma ka lā a ma ke kumuhana.",
 "Hide the bars while reading": "Hūnā i nā kaola i ka heluhelu ʻana",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Neʻe aʻe nā kaola ma hope o kou huli ʻana i ka ʻaoʻao, no nā laina hou aʻe. Paʻi i ka lihi o luna a i ʻole o lalo e hoʻihoʻi mai iā lākou."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Neʻe aʻe nā kaola ma hope o kou huli ʻana i ka ʻaoʻao, no nā laina hou aʻe. Paʻi i ka lihi o luna a i ʻole o lalo e hoʻihoʻi mai iā lākou.",
+"Nothing is at this address. Check how it’s written.": "ʻAʻohe mea ma kēia wahi noho. E nānā i ke ʻano o ke kākau ʻana.",
+"Change the short address": "Hoʻololi i ka wahi noho pōkole",
+"Make a short address": "Hana i wahi noho pōkole",
+"Short address": "Wahi noho pōkole",
+"your-church": "kou-ekalesia",
+"Letters a to z, numbers and dashes.": "Nā hua palapala a a i ka z, nā helu a me nā kaha.",
+"Open the door first.": "E wehe mua i ka puka.",
+"That address is taken. Try another.": "Ua lawe ʻia kēia wahi noho. E hoʻāʻo i kekahi ʻē aʻe."
 }

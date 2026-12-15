@@ -1663,5 +1663,13 @@
 "Hold a page to move it. Tap a name to change it.": "اضغط مطوّلًا على صفحة لنقلها. اضغط على اسم لتغييره.",
 "Your prayers are kept as a journal, by day and by topic.": "صلواتك تُحفظ كدفتر يوميات، حسب اليوم وحسب الموضوع.",
 "Hide the bars while reading": "إخفاء الأشرطة أثناء القراءة",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "تتنحّى الأشرطة بعد قلب الصفحة لتظهر أسطر أكثر. المس الحافة العليا أو السفلى لإعادتها."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "تتنحّى الأشرطة بعد قلب الصفحة لتظهر أسطر أكثر. المس الحافة العليا أو السفلى لإعادتها.",
+"Nothing is at this address. Check how it’s written.": "لا شيء على هذا العنوان. تحقّق من كتابته.",
+"Change the short address": "تغيير العنوان القصير",
+"Make a short address": "إنشاء عنوان قصير",
+"Short address": "العنوان القصير",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "حروف من a إلى z وأرقام وشرطات.",
+"Open the door first.": "افتح الباب أولًا.",
+"That address is taken. Try another.": "هذا العنوان مأخوذ. جرّب غيره."
 }

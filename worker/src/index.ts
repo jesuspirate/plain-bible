@@ -822,6 +822,14 @@ async function moveRoute(req: Request, env: Env, parts: string[]): Promise<Respo
 // Circles. Members share verses and prayers, each sealed with the circle's
 // key on the device; here they're opaque text and bytes, plus who and when.
 const CIRCLE_ID = /^[\w-]{8,40}$/
+/** An Open door's short address, myquietbible.com/<name>: 3 to 40 small
+ *  letters, digits and dashes, with a letter, never a dash at either end, and
+ *  never one of the site's own folders. (Files have a dot, so never match.) */
+export const DOOR_NAME = /^(?=.*[a-z])[a-z0-9](?:[a-z0-9-]{1,38})[a-z0-9]$/
+export const DOOR_NAMES_KEPT = new Set(['welcome', 'support', 'stats', 'privacy', 'assets', 'data', 'bibles', 'i18n', 'audio', 'audio-times', 'brand', 'dict',
+  'welcome-img', 'share', 'join', 'door', 'read', 'circles', 'pray', 'study', 'live', 'tv', 'pr', 'sandbox', 'app', 'api', 'admin', 'help', 'about',
+  'login', 'signin', 'account', 'settings', 'search', 'give', 'donate', 'store', 'download', 'test', 'myquietbible', 'quietbible', 'bible'])
+export const doorNameOk = (v: unknown): v is string => typeof v === 'string' && DOOR_NAME.test(v) && !DOOR_NAMES_KEPT.has(v) && !v.includes('--')
 const SEALED_MAX = 20_000
 const CIRCLE_QUOTA = 1_000_000_000
 const MAX_CIRCLES = 20
@@ -892,7 +900,7 @@ function leaveCircle(db: D1Database, circle: string, userId: string) {
     db.prepare('DELETE FROM push_circles WHERE circle_id = ?1 AND endpoint IN (SELECT endpoint FROM push_subs WHERE user_id = ?2)').bind(circle, userId),
     // The leader of an Open door circle leaving closes it, for everyone.
     db.prepare('DELETE FROM circle_members WHERE circle_id = ?1 AND EXISTS (SELECT 1 FROM circles WHERE id = ?1 AND leader = ?2)').bind(circle, userId),
-    ...['circle_chunks', 'circle_amens', 'circle_reacts', 'circle_replies', 'circle_items', 'circle_invites', 'circle_blocks', 'circle_requests', 'circle_request_prayers', 'circle_door_bans', 'circle_codes', 'push_circles'].map(t =>
+    ...['circle_chunks', 'circle_amens', 'circle_reacts', 'circle_replies', 'circle_items', 'circle_invites', 'circle_blocks', 'circle_requests', 'circle_request_prayers', 'circle_door_bans', 'circle_codes', 'push_circles', 'door_names'].map(t =>
       db.prepare(`DELETE FROM ${t} WHERE circle_id = ?1 AND NOT EXISTS (SELECT 1 FROM circle_members WHERE circle_id = ?1)`).bind(circle)),
     db.prepare('DELETE FROM circles WHERE id = ?1 AND NOT EXISTS (SELECT 1 FROM circle_members WHERE circle_id = ?1)').bind(circle),
     // An Open door that closed takes its Remnant's link to it along.
@@ -1020,7 +1028,7 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
   const [a, b, c, d, e] = parts
   // Looking at an invite needs no account yet, so the link can say who it's
   // from before asking you to make one. It's sealed: the link's secret opens it.
-  const looking = (a === 'invite' || a === 'door') && b && !c && req.method === 'GET'
+  const looking = (a === 'invite' || a === 'door' || a === 'named') && b && !c && req.method === 'GET'
   const userId = looking ? await session(req, env).catch(() => '') : await session(req, env)
 
   // The circles you're in, with your locked copy of each key, and when
@@ -1158,6 +1166,14 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     }
   }
 
+  // An Open door's short address: gives back its link, while the door is open.
+  if (a === 'named' && b && !c) {
+    if (!doorNameOk(b)) throw new HttpError(404, 'Not found')
+    const row = await db.prepare('SELECT c.door_id, n.k FROM door_names n JOIN circles c ON c.id = n.circle_id WHERE n.name = ?').bind(b).first<{ door_id: string | null; k: string }>()
+    if (!row) throw new HttpError(404, 'Not found')
+    if (!row.door_id) throw new HttpError(404, 'This Open door link has been closed. Ask for the new one.')
+    return json({ d: row.door_id, k: row.k })
+  }
   // An Open door link: anyone who has it may look, and join, as many times
   // as the leader leaves it open. Nobody taken out comes back in through it.
   if (a === 'door' && b && !c) {
@@ -1242,19 +1258,43 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     return json({ me: mid, name: named?.name, members: seen(members.results), items: seen(items.results), amens: seen(amens.results), replies: seen(replies.results),
       reacts: seen(reacts.results), blocked: blocked.results.map(r => r.mid),
       door: { lead, open: !!room!.door_id, pub: room!.door_pub, prayed, ...(remnant ? { remnant: leading ? remnant : true } : {}),
-        ...(leading ? { id: room!.door_id, link: room!.door_link, priv: room!.door_priv } : {}) } })
+        ...(leading ? { id: room!.door_id, link: room!.door_link, priv: room!.door_priv, named: (await db.prepare('SELECT name FROM door_names WHERE circle_id = ?').bind(circle).first<{ name: string }>())?.name ?? null } : {}) } })
   }
   // Open door, the leader's side: open the link (or a new one in its place), or close it.
   if (b === 'door' && !c) {
     if (!leading) throw new HttpError(403, 'Only the circle’s leader can do that here.')
     if (req.method === 'PUT') {
-      const { id, wrapped, link } = await readJson<{ id: string; wrapped: string; link: string }>(req)
-      if (typeof id !== 'string' || !CIRCLE_ID.test(id) || !sealedText(wrapped, 500) || !sealedText(link, 500)) throw new HttpError(400, 'Bad request')
-      await db.prepare('UPDATE circles SET door_id = ?, door_wrapped = ?, door_link = ? WHERE id = ?').bind(id, wrapped, link, circle).run()
+      const { id, wrapped, link, k } = await readJson<{ id: string; wrapped: string; link: string; k?: string }>(req)
+      if (typeof id !== 'string' || !CIRCLE_ID.test(id) || !sealedText(wrapped, 500) || !sealedText(link, 500) || (k !== undefined && !sealedText(k, 64))) throw new HttpError(400, 'Bad request')
+      await db.batch([
+        db.prepare('UPDATE circles SET door_id = ?, door_wrapped = ?, door_link = ? WHERE id = ?').bind(id, wrapped, link, circle),
+        // A named door opened again: its short address moves to the new link.
+        ...(k ? [db.prepare('UPDATE door_names SET k = ? WHERE circle_id = ?').bind(k, circle)] : []),
+      ])
       return json({ ok: true })
     }
     if (req.method === 'DELETE') {
       await db.prepare('UPDATE circles SET door_id = NULL, door_wrapped = NULL, door_link = NULL WHERE id = ?').bind(circle).run()
+      return json({ ok: true })
+    }
+  }
+  // Open door, the leader's short address: myquietbible.com/<name>. The
+  // leader sends the open link's secret with it; first come, first served.
+  if (b === 'door' && c === 'name' && !d) {
+    if (!leading) throw new HttpError(403, 'Only the circle’s leader can do that here.')
+    if (req.method === 'PUT') {
+      const { name, k } = await readJson<{ name: string; k: string }>(req)
+      if (!doorNameOk(name) || !sealedText(k, 64)) throw new HttpError(400, 'Bad request')
+      const taken = await db.prepare('SELECT circle_id FROM door_names WHERE name = ?').bind(name).first<{ circle_id: string }>()
+      if (taken && taken.circle_id !== circle) throw new HttpError(409, 'That address is taken. Try another.')
+      await db.batch([
+        db.prepare('DELETE FROM door_names WHERE circle_id = ?').bind(circle),
+        db.prepare('INSERT INTO door_names (name, circle_id, k, at) VALUES (?, ?, ?, ?)').bind(name, circle, k, now),
+      ])
+      return json({ ok: true })
+    }
+    if (req.method === 'DELETE') {
+      await db.prepare('DELETE FROM door_names WHERE circle_id = ?').bind(circle).run()
       return json({ ok: true })
     }
   }

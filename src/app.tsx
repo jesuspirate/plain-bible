@@ -424,7 +424,7 @@ export function App() {
     addEventListener(SHARE_EVENT, on)
     return () => removeEventListener(SHARE_EVENT, on)
   }, [])
-  useEffect(() => { if (page === 'circles' || page === 'join') loadCircles() }, [page])
+  useEffect(() => { if (page === 'circles' || page === 'join' || page === 'door') loadCircles() }, [page])
   // Picking verses on the page (from the share card, say) needs the page:
   // the prayer screen steps aside.
   useEffect(() => {
@@ -575,7 +575,7 @@ export function App() {
               Settings opens (Circles, Saved) and the full search page that
               "Find every H1234" opens: Done takes you back to the word. */}
           {view === 'settings' ? <button class="done-btn" onClick={closeSettingsPage}>{t('Done')}</button>
-            : view === 'circles' || view === 'join' || view === 'saved' || view === 'search' ? <button class="done-btn" onClick={() => go('read')}>{t('Done')}</button>
+            : view === 'circles' || view === 'join' || view === 'door' || view === 'saved' || view === 'search' ? <button class="done-btn" onClick={() => go('read')}>{t('Done')}</button>
             : <ProfileButton onOpen={() => setSettingsOpen(true)} />}
         </nav>
       </header>
@@ -584,7 +584,7 @@ export function App() {
           : view === 'versions' ? <Versions />
           : view === 'saved' ? <Saved />
           : view === 'settings' ? <SettingsView />
-          : view === 'circles' || view === 'join' ? circles ? <circles.CirclesPage route={route} /> : null
+          : view === 'circles' || view === 'join' || view === 'door' ? circles ? <circles.CirclesPage route={route} /> : null
           : <ReaderRoute route={route} />}
       </main>
       {/* With the full bar hidden, a small round search button takes its place,

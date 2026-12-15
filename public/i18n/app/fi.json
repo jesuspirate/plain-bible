@@ -1502,5 +1502,13 @@
 "Hold a page to move it. Tap a name to change it.": "Siirrä sivu painamalla sitä pitkään. Muuta nimeä napauttamalla sitä.",
 "Your prayers are kept as a journal, by day and by topic.": "Rukouksesi säilyvät päiväkirjana, päivän ja aiheen mukaan.",
 "Hide the bars while reading": "Piilota palkit lukiessa",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Palkit väistyvät, kun käännät sivua, jotta rivejä mahtuu enemmän. Tuo ne takaisin napauttamalla ylä- tai alareunaa."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Palkit väistyvät, kun käännät sivua, jotta rivejä mahtuu enemmän. Tuo ne takaisin napauttamalla ylä- tai alareunaa.",
+"Nothing is at this address. Check how it’s written.": "Tässä osoitteessa ei ole mitään. Tarkista kirjoitusasu.",
+"Change the short address": "Vaihda lyhyt osoite",
+"Make a short address": "Tee lyhyt osoite",
+"Short address": "Lyhyt osoite",
+"your-church": "seurakuntasi",
+"Letters a to z, numbers and dashes.": "Kirjaimet a–z, numerot ja väliviivat.",
+"Open the door first.": "Avaa ensin ovi.",
+"That address is taken. Try another.": "Osoite on jo käytössä. Kokeile toista."
 }

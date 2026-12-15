@@ -15,6 +15,7 @@ import { api, loadAccount, SYNC_URL, SyncError } from './sync'
 import { keepStorage, unlockKey } from './prayerSync'
 import { cleanVerse, cleanVerses, PrayerVerse, sameVerses, versesOf } from './prayerVerses'
 import { shareLink } from './native'
+import { SANDBOX } from './syncUrl'
 import { setInCircles } from '../state'
 import { Days, fromShared, loadDays, shareable } from './streaks'
 import { noteLatest, noteLead } from './circleNews'
@@ -77,7 +78,7 @@ export interface Feed { me: string; name?: string; members: Member[]; items: Fee
  *  it. `prayed`: how many prayed with each thing shared. `pub`: the leader's
  *  key, which prayer requests are sealed to. Only the leader gets `id` and
  *  `link` (the open link, sealed) and `priv` (their key, locked). */
-export interface Door { lead: string; open: boolean; pub: string; prayed: Record<string, number>; id?: string | null; link?: string | null; priv?: string; remnant?: string | true }
+export interface Door { lead: string; open: boolean; pub: string; prayed: Record<string, number>; id?: string | null; link?: string | null; priv?: string; remnant?: string | true; named?: string | null }
 /** A Remnant: a small circle that prays for an Open door's prayer requests.
  *  `of`: that Open door circle. `priv`: its key, sealed with this circle's. */
 export interface Remnant { of: string; priv: string; since: number }
@@ -865,14 +866,34 @@ const doorLinkOf = (id: string, secret: Uint8Array) => shareLink(`#/join?d=${id}
 
 /** Open the door: one link anyone can use to join, until it's closed. A new
  *  one replaces the old, which stops working. */
-export async function openDoor(circle: string) {
+export async function openDoor(circle: string, named = false) {
   const raw = (await rawKeys())[circle]
   if (!raw) throw new SyncError('This circle isn’t unlocked on this device yet.')
   const id = newId(), secret = crypto.getRandomValues(new Uint8Array(16))
   const wrapped = b64url.encode(await seal(await aesKey(secret, 'circle invite v1'), raw, `door/${id}`))
   const link = await sealJson(await keyOf(circle), { id, k: b64url.encode(secret) }, `${circle}/door`)
-  await api(`/circles/${circle}/door`, { method: 'PUT', token: token(), body: { id, wrapped, link } })
+  // A door with a short address: the address moves to this new link.
+  await api(`/circles/${circle}/door`, { method: 'PUT', token: token(), body: { id, wrapped, link, ...(named ? { k: b64url.encode(secret) } : {}) } })
   return doorLinkOf(id, secret)
+}
+
+/** An Open door's short address, myquietbible.com/<name> (see the worker's
+ *  doorNameOk). Typed in any way, kept in small letters and dashes. */
+export const cleanDoorName = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40)
+export const shortLink = (name: string) => SANDBOX ? `https://myquietbible.com/${name}` : `${location.origin}/${name}`
+/** Give the open door a short address. The server keeps the link's secret
+ *  so the name can hand it out; prayer requests stay sealed to the leader. */
+export async function nameDoor(circle: string, door: Door, name: string) {
+  if (!door.open || !door.link) throw new SyncError(t('Open the door first.'))
+  const v = await openJson(await keyOf(circle), door.link, `${circle}/door`) as { k?: string }
+  if (!v?.k) throw new SyncError(t('Open the door first.'))
+  await api(`/circles/${circle}/door/name`, { method: 'PUT', token: token(), body: { name, k: v.k } })
+}
+export const unnameDoor = (circle: string) => api(`/circles/${circle}/door/name`, { method: 'DELETE', token: token() })
+/** A short address, opened: the door's own link (the hash part), for anyone. */
+export async function doorByName(name: string) {
+  const r = await api<{ d: string; k: string }>(`/circles/named/${encodeURIComponent(name)}`)
+  return `#/join?d=${r.d}&k=${r.k}`
 }
 export const closeDoor = (circle: string) => api(`/circles/${circle}/door`, { method: 'DELETE', token: token() })
 /** The open link again, for the leader (from any of their devices). */

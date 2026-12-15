@@ -1502,5 +1502,13 @@
 "Hold a page to move it. Tap a name to change it.": "Tartsd lenyomva az oldalt az áthelyezéshez. Koppints egy névre a módosításhoz.",
 "Your prayers are kept as a journal, by day and by topic.": "Imái naplóként maradnak meg, nap és téma szerint.",
 "Hide the bars while reading": "Sávok elrejtése olvasás közben",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Lapozás után a sávok félreállnak, hogy több sor férjen el. A felső vagy alsó szélre koppintva visszajönnek."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Lapozás után a sávok félreállnak, hogy több sor férjen el. A felső vagy alsó szélre koppintva visszajönnek.",
+"Nothing is at this address. Check how it’s written.": "Ezen a címen nincs semmi. Nézd meg, hogyan van írva.",
+"Change the short address": "Rövid cím módosítása",
+"Make a short address": "Rövid cím készítése",
+"Short address": "Rövid cím",
+"your-church": "gyulekezeted",
+"Letters a to z, numbers and dashes.": "Betűk a-tól z-ig, számok és kötőjelek.",
+"Open the door first.": "Előbb nyisd ki az ajtót.",
+"That address is taken. Try another.": "Ez a cím foglalt. Próbálj egy másikat."
 }

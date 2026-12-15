@@ -1502,5 +1502,13 @@
 "Hold a page to move it. Tap a name to change it.": "پەنجە لەسەر پەڕەیەک ڕابگرە بۆ گواستنەوەی. لە ناوێک بدە بۆ گۆڕینی.",
 "Your prayers are kept as a journal, by day and by topic.": "نوێژەکانت وەک دەفتەرێکی ڕۆژانە دەپارێزرێن، بەپێی ڕۆژ و بەپێی بابەت.",
 "Hide the bars while reading": "شریتەکان لە کاتی خوێندنەوەدا بشارەوە",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "شریتەکان دوای هەڵدانەوەی لاپەڕە لادەچن، بۆ دێڕی زیاتر. دەست لە لێواری سەرەوە یان خوارەوە بدە بۆ گەڕاندنەوەیان."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "شریتەکان دوای هەڵدانەوەی لاپەڕە لادەچن، بۆ دێڕی زیاتر. دەست لە لێواری سەرەوە یان خوارەوە بدە بۆ گەڕاندنەوەیان.",
+"Nothing is at this address. Check how it’s written.": "هیچ شتێک لەم ناونیشانەدا نییە. سەیری نووسینەکەی بکە.",
+"Change the short address": "گۆڕینی ناونیشانە کورتەکە",
+"Make a short address": "دروستکردنی ناونیشانێکی کورت",
+"Short address": "ناونیشانی کورت",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "پیتی a تا z، ژمارە و هێڵی کورت.",
+"Open the door first.": "سەرەتا دەرگاکە بکەرەوە.",
+"That address is taken. Try another.": "ئەم ناونیشانە گیراوە. یەکێکی تر تاقی بکەرەوە."
 }

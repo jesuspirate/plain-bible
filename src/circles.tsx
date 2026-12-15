@@ -6,7 +6,7 @@ import { useContext, useEffect, useRef, useState } from 'preact/hooks'
 import {
   accountKeyCode, amen, block, report, type Reply, dayAt, CircleInfo, createCircle, Feed, FeedItem, Invite, inviteLink, inviteMessage, joinCircle, keptCircles, keptFeed,
   leaveCircle, listCircles, renameCircle, type News, type Shared, openInvited, react, type Reaction, REACTS, makeCode, dropCode, doneWithCode, codeAsk, allowCode, typeCode, stopWaiting, joinWithCode, Typed, loadFeed, newsIn, parseInviteLink, prayerAudio, readInvite, removeReply, removeShared, reply, sharePrayer, shareStreak, shareVerse,
-  type Sending, type Upload, askToLead, closeDoor, type Door, type DoorRequest, doorLink, keptLead, type Lead, leaderRequests, markPrayed, myRequests, openDoor, removeMember, removeRequest, sendRequest,
+  type Sending, type Upload, askToLead, cleanDoorName, closeDoor, doorByName, nameDoor, shortLink, type Door, type DoorRequest, doorLink, keptLead, type Lead, leaderRequests, markPrayed, myRequests, openDoor, removeMember, removeRequest, sendRequest,
   createRemnant, remnantRequests, remnantPrayed, type Remnant,
   askPrayer, askedOf, waitingFor, answeredAt, askerPrayedAt, earlierAsks, prayedBefore, editShared, withVerses, sharedVerses,
 } from './lib/circles'
@@ -165,12 +165,28 @@ export function CirclesPage({ route }: { route: Route }) {
   if (!SYNC_URL) return <div class="circles"><h1 class="title-with-icon"><CircleIcon size="1.3em" /> {t('Circles')}</h1><p class="muted">{t('Circles aren’t available in this copy of the app.')}</p></div>
   // An invite opens even before you have an account: it says who it's
   // from, then makes the account right there, without leaving the page.
+  // An Open door's short address (myquietbible.com/<name>, sent here by
+  // index.html or 404.html): look up its link, then open it as any invite.
+  if (route.path[0] === 'door') return <DoorByName name={route.path[1] ?? ''} />
   if (route.path[0] === 'join') {
     const door = route.params.get('d')
     return <Join id={door ?? route.params.get('i') ?? ''} secret={route.params.get('k') ?? ''} door={!!door} />
   }
   if (!loadAccount()) return <SignedOut />
   return route.path[1] ? <CircleView id={route.path[1]} /> : <CircleList />
+}
+
+function DoorByName({ name }: { name: string }) {
+  const [msg, setMsg] = useState('')
+  useEffect(() => {
+    doorByName(name).then(hash => location.replace(hash), e => setMsg((e as { status?: number }).status === 404 && !(e as Error).message.includes('closed') ? t('Nothing is at this address. Check how it’s written.') : message(e)))
+  }, [name])
+  return (
+    <div class="circles">
+      <h1>{t('Come in')}</h1>
+      {msg ? <p class="note">{msg}</p> : <p class="muted">{t('Opening the invite…')}</p>}
+    </div>
+  )
 }
 
 /** Make an account or sign in, here, with a passkey. No email, no password. */
@@ -2076,7 +2092,8 @@ function DoorLink({ circle, door, name, onChange }: { circle: string; door: Door
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
   const [closing, setClosing] = useState(false)
-  useEffect(() => { doorLink(circle, door).then(setLink, () => setLink('')) }, [circle, door.link, door.open])
+  // A short address, once the leader made one, is the link to post.
+  useEffect(() => { if (door.open && door.named) setLink(shortLink(door.named)); else doorLink(circle, door).then(setLink, () => setLink('')) }, [circle, door.link, door.open, door.named])
   const share = async (l: string) => {
     const text = inviteMessage([t('Come pray with “{circle}” in My Quiet Bible. Open this link to come in.', { circle: name })], l)
     if (canShare) { try { await navigator.share({ title: 'My Quiet Bible', text }) } catch { /* closed */ } }
@@ -2100,12 +2117,44 @@ function DoorLink({ circle, door, name, onChange }: { circle: string; door: Door
               <button class="c-btn" disabled={!link} onClick={() => copyText(link).then(() => setMsg(t('Link copied. Post it with your podcast, videos or messages.')), () => {})}>{t('Copy the link')}</button>
               {canShare && <button class="c-btn primary" disabled={!link} onClick={() => share(link)}>{t('Share the link')}</button>}
             </div>
+            <DoorName circle={circle} door={door} onChange={onChange} />
             <p class="c-paste"><button class="link small" onClick={() => setClosing(true)}>{t('Close the door')}</button></p>
           </>}
       </> : <>
         <p class="muted small">{t('Nobody new can come in. People already here stay. Open it to get a link anyone can use to join, until you close it.')}</p>
-        <button class="c-btn primary" disabled={busy} onClick={act(async () => { const l = await openDoor(circle); setLink(l); await share(l) })}>{busy ? t('Opening…') : t('Open the door')}</button>
+        <button class="c-btn primary" disabled={busy} onClick={act(async () => { const l = await openDoor(circle, !!door.named); const short = door.named ? shortLink(door.named) : l; setLink(short); await share(short) })}>{busy ? t('Opening…') : t('Open the door')}</button>
       </>}
+      {msg && <p class="note small">{msg}</p>}
+    </div>
+  )
+}
+
+/** A short address for the open door, myquietbible.com/<name>, easy to say
+ *  from a pulpit or print under a QR code. */
+function DoorName({ circle, door, onChange }: { circle: string; door: Door; onChange: () => void }) {
+  const [editing, setEditing] = useState(false)
+  const [name, setName] = useState(door.named ?? '')
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+  const host = shortLink('').replace(/^https?:\/\//, '')
+  const clean = cleanDoorName(name)
+  const save = async () => {
+    setBusy(true); setMsg('')
+    try { await nameDoor(circle, door, clean); setEditing(false); onChange() } catch (e) { setMsg(message(e)) } finally { setBusy(false) }
+  }
+  if (!editing) return <p class="c-paste"><button class="link small" onClick={() => { setName(door.named ?? ''); setEditing(true) }}>{door.named ? t('Change the short address') : t('Make a short address')}</button></p>
+  return (
+    <div class="c-door-name">
+      <label class="c-label">{t('Short address')}
+        <span class="c-prefix-field"><span class="muted" aria-hidden="true">{host}</span>
+          <input value={name} maxLength={60} autoCapitalize="none" autoCorrect="off" spellcheck={false} placeholder={t('your-church')}
+            onInput={e => { setName((e.target as HTMLInputElement).value); setMsg('') }} onKeyDown={e => { if (e.key === 'Enter' && clean.length >= 3) save() }} /></span>
+      </label>
+      <p class="muted small">{clean.length >= 3 ? host + clean : t('Letters a to z, numbers and dashes.')}</p>
+      <div class="c-row c-two">
+        <button class="c-btn" onClick={() => setEditing(false)}>{t('Cancel')}</button>
+        <button class="c-btn primary" disabled={busy || clean.length < 3 || clean === door.named} onClick={save}>{busy ? t('Saving…') : t('Save')}</button>
+      </div>
       {msg && <p class="note small">{msg}</p>}
     </div>
   )

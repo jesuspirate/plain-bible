@@ -1502,5 +1502,13 @@
 "Hold a page to move it. Tap a name to change it.": "長按頁面即可移動。輕點名稱即可更改。",
 "Your prayers are kept as a journal, by day and by topic.": "你的禱告會按日期和主題保存成一本日記。",
 "Hide the bars while reading": "閱讀時隱藏欄",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "翻頁後，欄會讓開，顯示更多行。輕點頂部或底部邊緣即可讓它們回來。"
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "翻頁後，欄會讓開，顯示更多行。輕點頂部或底部邊緣即可讓它們回來。",
+"Nothing is at this address. Check how it’s written.": "這個地址沒有內容。請檢查拼寫。",
+"Change the short address": "更改短地址",
+"Make a short address": "設定短地址",
+"Short address": "短地址",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "字母 a 到 z、數字和連字號。",
+"Open the door first.": "請先打開門。",
+"That address is taken. Try another.": "這個地址已被使用。請換一個。"
 }

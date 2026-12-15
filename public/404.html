@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>My Quiet Bible</title>
+    <script>
+      // An Open door's short address, myquietbible.com/<name>: the Bible
+      // opens it (index.html, src/circles.tsx). Any other missing page goes
+      // to the Bible itself.
+      var m = location.pathname.match(/^\/([a-z0-9][a-z0-9-]{1,38}[a-z0-9])\/?$/i)
+      location.replace(m ? '/#/door/' + m[1].toLowerCase() : '/')
+    </script>
+  </head>
+  <body style="background:#f4ecd8"></body>
+</html>

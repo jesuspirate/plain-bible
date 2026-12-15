@@ -1622,5 +1622,13 @@
 "Hold a page to move it. Tap a name to change it.": "Удерживайте страницу, чтобы переместить её. Нажмите на название, чтобы изменить его.",
 "Your prayers are kept as a journal, by day and by topic.": "Ваши молитвы хранятся как дневник, по дням и по темам.",
 "Hide the bars while reading": "Скрывать панели при чтении",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "После перелистывания панели отходят в сторону, чтобы поместилось больше строк. Коснитесь верхнего или нижнего края, чтобы вернуть их."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "После перелистывания панели отходят в сторону, чтобы поместилось больше строк. Коснитесь верхнего или нижнего края, чтобы вернуть их.",
+"Nothing is at this address. Check how it’s written.": "По этому адресу ничего нет. Проверьте, как он написан.",
+"Change the short address": "Изменить короткий адрес",
+"Make a short address": "Сделать короткий адрес",
+"Short address": "Короткий адрес",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "Буквы от a до z, цифры и дефисы.",
+"Open the door first.": "Сначала откройте дверь.",
+"That address is taken. Try another.": "Этот адрес уже занят. Попробуйте другой."
 }

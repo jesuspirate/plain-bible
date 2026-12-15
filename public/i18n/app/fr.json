@@ -1337,5 +1337,13 @@
 "Hold a page to move it. Tap a name to change it.": "Maintenir une page pour la déplacer. Toucher un nom pour le changer.",
 "Your prayers are kept as a journal, by day and by topic.": "Vos prières sont gardées comme un journal, par jour et par thème.",
 "Hide the bars while reading": "Masquer les barres pendant la lecture",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Les barres s’écartent quand vous tournez une page, pour plus de lignes. Touchez le bord du haut ou du bas pour les faire revenir."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Les barres s’écartent quand vous tournez une page, pour plus de lignes. Touchez le bord du haut ou du bas pour les faire revenir.",
+"Nothing is at this address. Check how it’s written.": "Il n’y a rien à cette adresse. Vérifiez comment elle est écrite.",
+"Change the short address": "Changer l’adresse courte",
+"Make a short address": "Créer une adresse courte",
+"Short address": "Adresse courte",
+"your-church": "votre-eglise",
+"Letters a to z, numbers and dashes.": "Lettres de a à z, chiffres et tirets.",
+"Open the door first.": "Ouvrez d’abord la porte.",
+"That address is taken. Try another.": "Cette adresse est déjà prise. Essayez-en une autre."
 }

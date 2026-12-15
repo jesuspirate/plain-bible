@@ -1502,5 +1502,13 @@
 "Hold a page to move it. Tap a name to change it.": "ページを長押しすると移動できます。名前をタップすると変更できます。",
 "Your prayers are kept as a journal, by day and by topic.": "祈りは日ごと、トピックごとに日記として残ります。",
 "Hide the bars while reading": "読んでいる間はバーを隠す",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "ページをめくるとバーがよけて、より多くの行が表示されます。上か下の端をタップすると戻ります。"
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "ページをめくるとバーがよけて、より多くの行が表示されます。上か下の端をタップすると戻ります。",
+"Nothing is at this address. Check how it’s written.": "このアドレスには何もありません。つづりを確かめてください。",
+"Change the short address": "短いアドレスを変更",
+"Make a short address": "短いアドレスを作る",
+"Short address": "短いアドレス",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "a〜z の文字、数字、ハイフン。",
+"Open the door first.": "先に扉を開いてください。",
+"That address is taken. Try another.": "このアドレスは使われています。別のものを試してください。"
 }

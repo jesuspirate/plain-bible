@@ -1505,5 +1505,13 @@
 "Hold a page to move it. Tap a name to change it.": "Κρατήστε πατημένη μια σελίδα για να τη μετακινήσετε. Πατήστε ένα όνομα για να το αλλάξετε.",
 "Your prayers are kept as a journal, by day and by topic.": "Οι προσευχές σας φυλάσσονται σαν ημερολόγιο, ανά ημέρα και ανά θέμα.",
 "Hide the bars while reading": "Απόκρυψη των γραμμών κατά την ανάγνωση",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Οι γραμμές παραμερίζουν όταν γυρίζετε σελίδα, για περισσότερες σειρές. Πατήστε την πάνω ή την κάτω άκρη για να επιστρέψουν."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Οι γραμμές παραμερίζουν όταν γυρίζετε σελίδα, για περισσότερες σειρές. Πατήστε την πάνω ή την κάτω άκρη για να επιστρέψουν.",
+"Nothing is at this address. Check how it’s written.": "Δεν υπάρχει τίποτα σε αυτή τη διεύθυνση. Έλεγξε πώς είναι γραμμένη.",
+"Change the short address": "Αλλαγή της σύντομης διεύθυνσης",
+"Make a short address": "Δημιουργία σύντομης διεύθυνσης",
+"Short address": "Σύντομη διεύθυνση",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "Γράμματα a έως z, αριθμοί και παύλες.",
+"Open the door first.": "Άνοιξε πρώτα την πόρτα.",
+"That address is taken. Try another.": "Αυτή η διεύθυνση είναι πιασμένη. Δοκίμασε άλλη."
 }

@@ -1502,5 +1502,13 @@
 "Hold a page to move it. Tap a name to change it.": "Bamba ikhasi ukuze ulithuthe. Thinta ibizo ukuze ulitshintshe.",
 "Your prayers are kept as a journal, by day and by topic.": "Imikhuleko yenu igcinwa njengebhuku, ngosuku langesihloko.",
 "Hide the bars while reading": "Fihla imigqa nxa ufunda",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Imigqa iyasuka nxa usuphenye ikhasi, ukuze kubonakale imitsho eminengi. Thinta umphetho phezulu kumbe phansi ukuze ibuye."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Imigqa iyasuka nxa usuphenye ikhasi, ukuze kubonakale imitsho eminengi. Thinta umphetho phezulu kumbe phansi ukuze ibuye.",
+"Nothing is at this address. Check how it’s written.": "Kakukho lutho kulelikheli. Khangela ukuthi libhalwe njani.",
+"Change the short address": "Guqula ikheli elifitshane",
+"Make a short address": "Yenza ikheli elifitshane",
+"Short address": "Ikheli elifitshane",
+"your-church": "ibandla-lakho",
+"Letters a to z, numbers and dashes.": "Izinhlamvu a kusiya ku z, amanani lemigqa.",
+"Open the door first.": "Vula isango kuqala.",
+"That address is taken. Try another.": "Ikheli leli seliyathathwa. Zama elinye."
 }
