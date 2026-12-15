@@ -75,7 +75,12 @@
       // the reader fade the new one in once the chapter is in place (never
       // more than a moment, even if something goes wrong).
       try {
-        if (sessionStorage.getItem('plain-bible:arriving')) {
+        // Opening the app (Android, Home Screen, App Store) works the same way:
+        // the chapter appears once, already on your verse, instead of an
+        // empty page, then the text, then a jump to your place.
+        var app = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone === true
+          || /^android-app:\/\//.test(document.referrer) || /QuietBible(App|Android)\//.test(navigator.userAgent)
+        if (sessionStorage.getItem('plain-bible:arriving') || (app && !window.plainBibleWelcome)) {
           sessionStorage.removeItem('plain-bible:arriving')
           document.documentElement.classList.add('arriving')
           setTimeout(function () { document.documentElement.classList.remove('arriving') }, 1200)
