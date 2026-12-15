@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { busy, heldAway, holdUpdate, opensToSomething } from './update'
+import { busy, heldAway, holdUpdate, onScreen, opensToSomething } from './update'
 
 // A page with nothing open, or with one thing matching `open`.
 let reading = true
@@ -68,5 +68,17 @@ describe('opened to something', () => {
     expect(opensToSomething('#/read')).toBe(false)
     expect(opensToSomething('#/read/KJV/Ps/119')).toBe(false)
     expect(opensToSomething('#/circles')).toBe(false)
+  })
+})
+
+describe('on screen', () => {
+  const now = Date.now()
+  it('believes the page when it says it is visible', () => {
+    expect(onScreen('visible', false, 0, now)).toBe(true)
+    expect(onScreen('hidden', false, now, now)).toBe(false)
+  })
+  it('in the Mac app, a click a moment ago says it is on screen even if the page says hidden', () => {
+    expect(onScreen('hidden', true, now - 10_000, now)).toBe(true)
+    expect(onScreen('hidden', true, now - 10 * 60_000, now)).toBe(false)
   })
 })

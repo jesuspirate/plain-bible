@@ -75,6 +75,20 @@ const EVERY = 20 * 60 * 1000
 // Never ask more than once a minute, however often you switch back and forth.
 const GAP = 60 * 1000
 let asked = 0
+// While you use the app, it asks again every few minutes at most.
+const IN_USE = 5 * 60 * 1000
+// How long a click or key still proves the window is on screen.
+const SEEN = 90 * 1000
+let lastUse = 0
+
+/** Whether the app is on screen. The page's own word for it, except in the
+ *  Mac app: in full screen, macOS doesn't always tell it it's back from
+ *  another desktop (Space), and the page stays "hidden" for hours while
+ *  you read in it, so it never asked for, and never switched to, a new
+ *  version. There a click, a key or a scroll a moment ago says it too. */
+export function onScreen(vis = document.visibilityState, mac = inMacApp(), used = lastUse, now = Date.now()) {
+  return vis === 'visible' || (mac && now - used < SEEN)
+}
 
 /** Quietly ask for a new version: when the app comes back on screen, when
  *  the connection comes back, and every so often while it stays open. Each
@@ -86,7 +100,7 @@ function watch(r: ServiceWorkerRegistration) {
   // there and then, so it's ready when you come back to it. (A phone stops
   // an app it can't see; it asks again as soon as it's back.)
   const ask = (e?: unknown) => {
-    if ((e !== 'timer' && document.visibilityState !== 'visible') || !navigator.onLine) return
+    if ((e !== 'timer' && !onScreen()) || !navigator.onLine) return
     if (state === 'ready' || state === 'checking' || Date.now() - asked < GAP) return
     asked = Date.now()
     r.update().catch(() => {})
@@ -96,6 +110,10 @@ function watch(r: ServiceWorkerRegistration) {
   // Safari can bring a tab back from its page cache without a visibility change.
   addEventListener('pageshow', e => { if ((e as PageTransitionEvent).persisted) ask() })
   addEventListener('online', ask)
+  addEventListener('focus', ask)
+  // Using the app asks too, now and then: the only sign some windows give
+  // that they're back (the Mac app in full screen).
+  onUse(() => { if (Date.now() - asked > IN_USE) ask() })
   // Timers stop while the phone sleeps; the visibility check covers waking up.
   setInterval(() => ask('timer'), EVERY)
 }
@@ -134,7 +152,7 @@ export function watchWithoutWorker() {
   if (reg || watching) return
   watching = true
   const ask = async () => {
-    if (reg || document.visibilityState !== 'visible' || !navigator.onLine) return
+    if (reg || !onScreen() || !navigator.onLine) return
     if (state === 'ready' || Date.now() - asked < GAP) return
     asked = Date.now()
     const b = await siteBuild()
@@ -143,6 +161,8 @@ export function watchWithoutWorker() {
   document.addEventListener('visibilitychange', ask)
   addEventListener('pageshow', e => { if ((e as PageTransitionEvent).persisted) ask() })
   addEventListener('online', ask)
+  addEventListener('focus', ask)
+  onUse(() => { if (Date.now() - asked > IN_USE) ask() })
   setInterval(ask, EVERY)
   setTimeout(ask, 3000)
 }
@@ -174,8 +194,16 @@ let tapped = false
 export const opensToSomething = (hash: string) =>
   /^#\/?(?:pray|carry)\b/.test(hash) || /^#\/?read\/[^?]*\?(?:[^#]*&)?(?:v|at)=\d/.test(hash)
 const openedTo = typeof location !== 'undefined' && opensToSomething(location.hash)
+const users = new Set<() => void>()
+const onUse = (f: () => void) => users.add(f)
 if (typeof addEventListener === 'function') {
-  const touched = (e: Event) => { lastTouch = Date.now(); if (e.type !== 'scroll') tapped = true }
+  const touched = (e: Event) => {
+    lastTouch = Date.now()
+    if (e.type === 'scroll') return
+    tapped = true
+    lastUse = lastTouch
+    users.forEach(f => f())
+  }
   for (const e of ['pointerdown', 'keydown', 'wheel', 'scroll', 'touchmove']) addEventListener(e, touched, { capture: true, passive: true })
 }
 
@@ -254,7 +282,7 @@ export function newVersionReady() {
   // a reading that just ended in the car), it switches once nothing holds it.
   const tick = setInterval(() => {
     if (applying) return clearInterval(tick)
-    if (document.visibilityState !== 'visible') return whileAway()
+    if (!onScreen()) return whileAway()
     if (Date.now() - readyAt < COUNTDOWN || busy()) return
     clearInterval(tick)
     applyUpdate()
