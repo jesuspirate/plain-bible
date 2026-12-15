@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "यो ढोकाबाट आउनेहरूका लागि प्रार्थना गर्ने सानो टोली। त्यहाँ तपाईंहरू एकअर्काको नाम देख्नुहुन्छ। तपाईं यहाँ पनि रहनुहुन्छ।",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "यो तपाईं र {name} ले मात्र देख्नुहुन्छ। जवाफ नदिए {day} मा सकिन्छ।",
 "Waiting": "पर्खिँदै",
-"Invited by {name} · until {day}": "{name} द्वारा निम्तो · {day} सम्म"
+"Invited by {name} · until {day}": "{name} द्वारा निम्तो · {day} सम्म",
+"Nothing is at this address. Check how it’s written.": "यो ठेगानामा केही छैन। कसरी लेखिएको छ जाँच्नुहोस्।",
+"Change the short address": "छोटो ठेगाना बदल्नुहोस्",
+"Make a short address": "छोटो ठेगाना बनाउनुहोस्",
+"Short address": "छोटो ठेगाना",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "a देखि z सम्मका अक्षर, अङ्क र ड्यास।",
+"Open the door first.": "पहिले ढोका खोल्नुहोस्।",
+"That address is taken. Try another.": "यो ठेगाना लिइसकिएको छ। अर्को प्रयास गर्नुहोस्।"
 }

@@ -1636,5 +1636,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Mały zespół, który modli się za osoby wchodzące przez te drzwi. Widzicie tam nawzajem swoje imiona. Zostajesz też tutaj.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Widzicie to tylko ty i {name}. Wygasa {day}, jeśli nie odpowiesz.",
 "Waiting": "Czeka",
-"Invited by {name} · until {day}": "Zaprasza: {name} · do {day}"
+"Invited by {name} · until {day}": "Zaprasza: {name} · do {day}",
+"Nothing is at this address. Check how it’s written.": "Pod tym adresem nic nie ma. Sprawdź, jak jest napisany.",
+"Change the short address": "Zmień krótki adres",
+"Make a short address": "Utwórz krótki adres",
+"Short address": "Krótki adres",
+"your-church": "twoj-kosciol",
+"Letters a to z, numbers and dashes.": "Litery od a do z, cyfry i myślniki.",
+"Open the door first.": "Najpierw otwórz drzwi.",
+"That address is taken. Try another.": "Ten adres jest zajęty. Spróbuj innego."
 }

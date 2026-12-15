@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Timu ndogo inayowaombea watu wanaoingia kupitia mlango huu. Huko mnaona majina ya kila mmoja. Unabaki hapa pia.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Ni wewe na {name} tu mnaoona hii. Itaisha {day} usipojibu.",
 "Waiting": "Wanasubiri",
-"Invited by {name} · until {day}": "Amealikwa na {name} · hadi {day}"
+"Invited by {name} · until {day}": "Amealikwa na {name} · hadi {day}",
+"Nothing is at this address. Check how it’s written.": "Hakuna kitu kwenye anwani hii. Angalia jinsi ilivyoandikwa.",
+"Change the short address": "Badilisha anwani fupi",
+"Make a short address": "Tengeneza anwani fupi",
+"Short address": "Anwani fupi",
+"your-church": "kanisa-lako",
+"Letters a to z, numbers and dashes.": "Herufi a hadi z, namba na vistari.",
+"Open the door first.": "Fungua mlango kwanza.",
+"That address is taken. Try another.": "Anwani hiyo imeshachukuliwa. Jaribu nyingine."
 }

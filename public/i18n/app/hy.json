@@ -1519,5 +1519,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Փոքր թիմ, որն աղոթում է այս դռնով եկողների համար։ Այնտեղ տեսնում եք միմյանց անունները։ Դուք մնում եք նաև այստեղ։",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Սա տեսնում եք միայն դուք և {name}-ը։ Այն կավարտվի {day}, եթե չպատասխանեք։",
 "Waiting": "Սպասում են",
-"Invited by {name} · until {day}": "Հրավիրել է {name} · մինչև {day}"
+"Invited by {name} · until {day}": "Հրավիրել է {name} · մինչև {day}",
+"Nothing is at this address. Check how it’s written.": "Այս հասցեում ոչինչ չկա։ Ստուգիր, թե ինչպես է գրված։",
+"Change the short address": "Փոխել կարճ հասցեն",
+"Make a short address": "Ստեղծել կարճ հասցե",
+"Short address": "Կարճ հասցե",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "a-ից z տառեր, թվեր և գծիկներ։",
+"Open the door first.": "Նախ բացիր դուռը։",
+"That address is taken. Try another.": "Այս հասցեն զբաղված է։ Փորձիր ուրիշը։"
 }

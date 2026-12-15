@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Ttiimu entono esabira abantu abayingira mu mulyango guno. Eyo mulaba amannya ga buli omu. Osigala ne wano.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Ggwe ne {name} mwokka mwe mulaba kino. Kijja kuggwaako {day} bw’otoddamu.",
 "Waiting": "Balindiridde",
-"Invited by {name} · until {day}": "Yayitibwa {name} · okutuusa {day}"
+"Invited by {name} · until {day}": "Yayitibwa {name} · okutuusa {day}",
+"Nothing is at this address. Check how it’s written.": "Tewali kintu ku ndagiriro eno. Kebera bw’ewandiikiddwa.",
+"Change the short address": "Kyusa endagiriro ennyimpi",
+"Make a short address": "Kola endagiriro ennyimpi",
+"Short address": "Endagiriro ennyimpi",
+"your-church": "ekkanisa-yo",
+"Letters a to z, numbers and dashes.": "Ennukuta a okutuuka ku z, ennamba n’obusittale.",
+"Open the door first.": "Sooka oggulewo oluggi.",
+"That address is taken. Try another.": "Endagiriro eyo etwaliddwa. Gezaako endala."
 }

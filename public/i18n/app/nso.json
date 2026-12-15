@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Sehlopha se senyane se se rapelelago batho ba ba tsenago ka lebati le. Fao le bona maina a yo mongwe le yo mongwe. O dula le mo.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Ke wena le {name} fela le bonago se. Se tla fela {day} ge o sa arabe.",
 "Waiting": "Ba letile",
-"Invited by {name} · until {day}": "O laleditšwe ke {name} · go fihla {day}"
+"Invited by {name} · until {day}": "O laleditšwe ke {name} · go fihla {day}",
+"Nothing is at this address. Check how it’s written.": "Ga go na selo atreseng ye. Lekola ka moo e ngwadilwego ka gona.",
+"Change the short address": "Fetola aterese ye kopana",
+"Make a short address": "Dira aterese ye kopana",
+"Short address": "Aterese ye kopana",
+"your-church": "kereke-ya-gago",
+"Letters a to z, numbers and dashes.": "Ditlhaka a go fihla go z, dinomoro le mešetwana.",
+"Open the door first.": "Bula mojako pele.",
+"That address is taken. Try another.": "Aterese yeo e šetše e tšerwe. Leka ye nngwe."
 }

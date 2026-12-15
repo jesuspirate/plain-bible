@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Chikwata chidiki chinonamatira vanhu vanopinda nemusuo uyu. Ikoko, munoona mazita evamwe venyu. Unoramba uri pano.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Ndiwe na{name} chete munoona izvi. Zvinopera {day} kana usingapinduri.",
 "Waiting": "Vakamirira",
-"Invited by {name} · until {day}": "Akakokwa na{name} · kusvika {day}"
+"Invited by {name} · until {day}": "Akakokwa na{name} · kusvika {day}",
+"Nothing is at this address. Check how it’s written.": "Hapana chinhu pakero iyi. Tarisa kuti yakanyorwa sei.",
+"Change the short address": "Chinja kero pfupi",
+"Make a short address": "Gadzira kero pfupi",
+"Short address": "Kero pfupi",
+"your-church": "chechi-yako",
+"Letters a to z, numbers and dashes.": "Mavara a kusvika z, nhamba nemitsetse.",
+"Open the door first.": "Tanga wavhura musuwo.",
+"That address is taken. Try another.": "Kero iyoyo yatotorwa. Edza imwe."
 }

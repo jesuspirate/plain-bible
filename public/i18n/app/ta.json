@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "இந்த வாசல் வழியாக வருபவர்களுக்காக ஜெபிக்கும் ஒரு சிறிய குழு. அங்கே நீங்கள் ஒருவர் பெயரை ஒருவர் பார்க்கலாம். நீங்கள் இங்கேயும் இருப்பீர்கள்.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "இதை நீங்களும் {name}-உம் மட்டுமே பார்க்கிறீர்கள். பதில் இல்லையெனில் {day} அன்று முடியும்.",
 "Waiting": "காத்திருக்கிறது",
-"Invited by {name} · until {day}": "{name} அழைத்தார் · {day} வரை"
+"Invited by {name} · until {day}": "{name} அழைத்தார் · {day} வரை",
+"Nothing is at this address. Check how it’s written.": "இந்த முகவரியில் எதுவும் இல்லை. அது எப்படி எழுதப்பட்டுள்ளது என்று பாருங்கள்.",
+"Change the short address": "சிறு முகவரியை மாற்று",
+"Make a short address": "சிறு முகவரியை உருவாக்கு",
+"Short address": "சிறு முகவரி",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "a முதல் z வரையான எழுத்துகள், எண்கள், கோடுகள்.",
+"Open the door first.": "முதலில் கதவைத் திறங்கள்.",
+"That address is taken. Try another.": "இந்த முகவரி ஏற்கெனவே எடுக்கப்பட்டது. வேறொன்றை முயலுங்கள்."
 }

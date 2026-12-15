@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Pwihn tikitik ehu me kin kapakapki aramas me kin pedolong nan wenihmw wet. Wasao, kumwail kin kilang mware en emenemen. Komw pil mihmihte met.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Kowe oh {name} te me kak kilang met. E pahn imwisekla {day} ma komw sohte sapeng.",
 "Waiting": "Awiawi",
-"Invited by {name} · until {day}": "{name} me luke · lel {day}"
+"Invited by {name} · until {day}": "{name} me luke · lel {day}",
+"Nothing is at this address. Check how it’s written.": "Sohte mehkot nan adres wet. Kilang ia duwen ah ntingdi.",
+"Change the short address": "Wekidala adres mwotomwot",
+"Make a short address": "Wiahda adres mwotomwot",
+"Short address": "Adres mwotomwot",
+"your-church": "ahmw-mwomwohdiso",
+"Letters a to z, numbers and dashes.": "Kisinlikou a lel z, nempe oh dash.",
+"Open the door first.": "Ritingala wenihmw mahs.",
+"That address is taken. Try another.": "Adres wet emen ale ahnsou. Songosong emen."
 }

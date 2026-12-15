@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "এই দুৱাৰেদি অহা লোকসকলৰ বাবে প্ৰাৰ্থনা কৰা এটা সৰু দল। তাত আপোনালোকে ইজনে সিজনৰ নাম দেখে। আপুনি ইয়াতো থাকিব।",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "এইটো কেৱল আপুনি আৰু {name}এ দেখে। উত্তৰ নিদিলে {day} শেষ হ’ব।",
 "Waiting": "অপেক্ষাত",
-"Invited by {name} · until {day}": "{name}এ আমন্ত্ৰণ জনাইছে · {day} লৈকে"
+"Invited by {name} · until {day}": "{name}এ আমন্ত্ৰণ জনাইছে · {day} লৈকে",
+"Nothing is at this address. Check how it’s written.": "এই ঠিকনাত একো নাই। কেনেকৈ লিখা হৈছে চাওক।",
+"Change the short address": "চুটি ঠিকনা সলনি কৰক",
+"Make a short address": "এটা চুটি ঠিকনা বনাওক",
+"Short address": "চুটি ঠিকনা",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "a ৰ পৰা z লৈকে আখৰ, সংখ্যা আৰু ডেচ।",
+"Open the door first.": "প্ৰথমে দুৱাৰ খোলক।",
+"That address is taken. Try another.": "এই ঠিকনাটো লোৱা হৈছে। আন এটা চেষ্টা কৰক।"
 }

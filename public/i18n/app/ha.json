@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Ƙaramin rukuni da ke yi wa mutanen da suka shigo ta wannan ƙofa addu’a. A can kuna ganin sunayen juna. Za ka ci gaba da zama a nan ma.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Kai da {name} ne kawai ke ganin wannan. Zai ƙare {day} idan ba ka amsa ba.",
 "Waiting": "Ana jira",
-"Invited by {name} · until {day}": "{name} ne ya gayyata · har {day}"
+"Invited by {name} · until {day}": "{name} ne ya gayyata · har {day}",
+"Nothing is at this address. Check how it’s written.": "Babu komai a wannan adireshin. Duba yadda aka rubuta shi.",
+"Change the short address": "Canja gajeren adireshi",
+"Make a short address": "Yi gajeren adireshi",
+"Short address": "Gajeren adireshi",
+"your-church": "cocinku",
+"Letters a to z, numbers and dashes.": "Haruffa daga a zuwa z, lambobi da layi.",
+"Open the door first.": "Fara buɗe ƙofa tukuna.",
+"That address is taken. Try another.": "An riga an ɗauki wannan adireshin. Gwada wani."
 }

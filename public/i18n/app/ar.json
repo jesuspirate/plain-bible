@@ -1677,5 +1677,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "فريق صغير يصلّي لأجل الذين يدخلون من هذا الباب. هناك ترون أسماء بعضكم بعضًا. وتبقى هنا أيضًا.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "لا يرى هذا إلا أنت و{name}. تنتهي في {day} إن لم تردّ.",
 "Waiting": "في الانتظار",
-"Invited by {name} · until {day}": "دعاه {name} · حتى {day}"
+"Invited by {name} · until {day}": "دعاه {name} · حتى {day}",
+"Nothing is at this address. Check how it’s written.": "لا شيء على هذا العنوان. تحقّق من كتابته.",
+"Change the short address": "تغيير العنوان القصير",
+"Make a short address": "إنشاء عنوان قصير",
+"Short address": "العنوان القصير",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "حروف من a إلى z وأرقام وشرطات.",
+"Open the door first.": "افتح الباب أولًا.",
+"That address is taken. Try another.": "هذا العنوان مأخوذ. جرّب غيره."
 }

@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "ಈ ಬಾಗಿಲಿನ ಮೂಲಕ ಬರುವವರಿಗಾಗಿ ಪ್ರಾರ್ಥಿಸುವ ಒಂದು ಸಣ್ಣ ತಂಡ. ಅಲ್ಲಿ ನೀವು ಪರಸ್ಪರರ ಹೆಸರುಗಳನ್ನು ನೋಡುತ್ತೀರಿ. ನೀವು ಇಲ್ಲಿಯೂ ಇರುತ್ತೀರಿ.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "ಇದನ್ನು ನೀವು ಮತ್ತು {name} ಮಾತ್ರ ನೋಡುತ್ತೀರಿ. ಉತ್ತರಿಸದಿದ್ದರೆ {day} ರಂದು ಮುಗಿಯುತ್ತದೆ.",
 "Waiting": "ಕಾಯುತ್ತಿದೆ",
-"Invited by {name} · until {day}": "{name} ಆಹ್ವಾನಿಸಿದ್ದಾರೆ · {day} ವರೆಗೆ"
+"Invited by {name} · until {day}": "{name} ಆಹ್ವಾನಿಸಿದ್ದಾರೆ · {day} ವರೆಗೆ",
+"Nothing is at this address. Check how it’s written.": "ಈ ವಿಳಾಸದಲ್ಲಿ ಏನೂ ಇಲ್ಲ. ಅದನ್ನು ಹೇಗೆ ಬರೆದಿದೆ ಎಂದು ನೋಡಿ.",
+"Change the short address": "ಸಣ್ಣ ವಿಳಾಸ ಬದಲಿಸಿ",
+"Make a short address": "ಸಣ್ಣ ವಿಳಾಸ ಮಾಡಿ",
+"Short address": "ಸಣ್ಣ ವಿಳಾಸ",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "a ಯಿಂದ z ವರೆಗಿನ ಅಕ್ಷರಗಳು, ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಡ್ಯಾಶ್‌ಗಳು.",
+"Open the door first.": "ಮೊದಲು ಬಾಗಿಲು ತೆರೆಯಿರಿ.",
+"That address is taken. Try another.": "ಈ ವಿಳಾಸ ಈಗಾಗಲೇ ತೆಗೆದುಕೊಳ್ಳಲಾಗಿದೆ. ಬೇರೊಂದನ್ನು ಪ್ರಯತ್ನಿಸಿ."
 }

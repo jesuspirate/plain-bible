@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Bassit a grupo nga agkararag para kadagiti sumrek iti daytoy a ruangan. Sadiay, makitayo ti nagan ti tunggal maysa. Agtalinaedka met ditoy.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Sika ken ni {name} laeng ti makakita iti daytoy. Malpasto iti {day} no saanka a sumungbat.",
 "Waiting": "Agur-uray",
-"Invited by {name} · until {day}": "Inawis ni {name} · agingga {day}"
+"Invited by {name} · until {day}": "Inawis ni {name} · agingga {day}",
+"Nothing is at this address. Check how it’s written.": "Awan ti aniaman iti daytoy nga adres. Kitaem no kasano ti panangisuratna.",
+"Change the short address": "Sukatan ti ababa nga adres",
+"Make a short address": "Agaramid iti ababa nga adres",
+"Short address": "Ababa nga adres",
+"your-church": "simbaanmo",
+"Letters a to z, numbers and dashes.": "Letra a agingga z, numero ken dash.",
+"Open the door first.": "Lukatam pay laeng ti ruangan.",
+"That address is taken. Try another.": "Naalan dayta nga adres. Padasem ti sabali."
 }

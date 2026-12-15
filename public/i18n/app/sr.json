@@ -1612,5 +1612,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Мали тим који се моли за људе који уђу кроз ова врата. Тамо видите имена једни других. Остајеш и овде.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Ово видите само ти и {name}. Истиче {day} ако не одговориш.",
 "Waiting": "Чека",
-"Invited by {name} · until {day}": "Позвао/ла: {name} · до {day}"
+"Invited by {name} · until {day}": "Позвао/ла: {name} · до {day}",
+"Nothing is at this address. Check how it’s written.": "На овој адреси нема ничега. Проверите како је написана.",
+"Change the short address": "Промени кратку адресу",
+"Make a short address": "Направи кратку адресу",
+"Short address": "Кратка адреса",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "Слова од a до z, бројеви и цртице.",
+"Open the door first.": "Прво отворите врата.",
+"That address is taken. Try another.": "Та адреса је заузета. Покушајте другу."
 }

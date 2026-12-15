@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Een klein team dat bidt voor de mensen die door deze deur binnenkomen. Daar zien jullie elkaars namen. Je blijft ook hier.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Alleen jij en {name} zien dit. Het verloopt op {day} als je niet antwoordt.",
 "Waiting": "Wacht",
-"Invited by {name} · until {day}": "Uitgenodigd door {name} · tot {day}"
+"Invited by {name} · until {day}": "Uitgenodigd door {name} · tot {day}",
+"Nothing is at this address. Check how it’s written.": "Er staat niets op dit adres. Kijk hoe het geschreven is.",
+"Change the short address": "Kort adres wijzigen",
+"Make a short address": "Kort adres maken",
+"Short address": "Kort adres",
+"your-church": "jouw-kerk",
+"Letters a to z, numbers and dashes.": "Letters a tot z, cijfers en streepjes.",
+"Open the door first.": "Open eerst de deur.",
+"That address is taken. Try another.": "Dat adres is al in gebruik. Probeer een ander."
 }

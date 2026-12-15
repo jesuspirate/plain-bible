@@ -1636,5 +1636,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Невелика команда, що молиться за людей, які приходять через ці двері. Там ви бачите імена одне одного. Ви залишаєтеся й тут.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Це бачите лише ви та {name}. Запрошення завершиться {day}, якщо не відповісти.",
 "Waiting": "Очікують",
-"Invited by {name} · until {day}": "Запросив(ла) {name} · до {day}"
+"Invited by {name} · until {day}": "Запросив(ла) {name} · до {day}",
+"Nothing is at this address. Check how it’s written.": "За цією адресою нічого немає. Перевірте, як її написано.",
+"Change the short address": "Змінити коротку адресу",
+"Make a short address": "Створити коротку адресу",
+"Short address": "Коротка адреса",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "Літери від a до z, цифри й дефіси.",
+"Open the door first.": "Спершу відчиніть двері.",
+"That address is taken. Try another.": "Ця адреса вже зайнята. Спробуйте іншу."
 }

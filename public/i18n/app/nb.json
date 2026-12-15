@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Et lite lag som ber for dem som kommer inn gjennom denne døren. Der ser dere hverandres navn. Du blir også her.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Bare du og {name} ser dette. Det går ut {day} hvis du ikke svarer.",
 "Waiting": "Venter",
-"Invited by {name} · until {day}": "Invitert av {name} · til {day}"
+"Invited by {name} · until {day}": "Invitert av {name} · til {day}",
+"Nothing is at this address. Check how it’s written.": "Det er ingenting på denne adressen. Sjekk hvordan den er skrevet.",
+"Change the short address": "Endre den korte adressen",
+"Make a short address": "Lag en kort adresse",
+"Short address": "Kort adresse",
+"your-church": "din-kirke",
+"Letters a to z, numbers and dashes.": "Bokstavene a til z, tall og bindestreker.",
+"Open the door first.": "Åpne døren først.",
+"That address is taken. Try another.": "Den adressen er tatt. Prøv en annen."
 }

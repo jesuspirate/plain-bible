@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Isang maliit na pangkat na nananalangin para sa mga pumapasok sa pintong ito. Doon, nakikita ninyo ang pangalan ng isa’t isa. Mananatili ka rin dito.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Ikaw at si {name} lang ang nakakakita nito. Matatapos ito sa {day} kung hindi ka sasagot.",
 "Waiting": "Naghihintay",
-"Invited by {name} · until {day}": "Inimbitahan ni {name} · hanggang {day}"
+"Invited by {name} · until {day}": "Inimbitahan ni {name} · hanggang {day}",
+"Nothing is at this address. Check how it’s written.": "Walang laman ang address na ito. Tingnan kung paano ito isinulat.",
+"Change the short address": "Palitan ang maikling address",
+"Make a short address": "Gumawa ng maikling address",
+"Short address": "Maikling address",
+"your-church": "iyong-simbahan",
+"Letters a to z, numbers and dashes.": "Mga titik a hanggang z, numero at gitling.",
+"Open the door first.": "Buksan muna ang pinto.",
+"That address is taken. Try another.": "May gumagamit na ng address na iyan. Subukan ang iba."
 }

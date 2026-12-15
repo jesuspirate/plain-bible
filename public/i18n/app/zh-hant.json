@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "一個小小的團隊，為從這扇門進來的人禱告。在那裡，你們能看到彼此的名字。你也仍留在這裡。",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "只有你和{name}能看到這個。若不回覆，將於{day}結束。",
 "Waiting": "等候中",
-"Invited by {name} · until {day}": "由{name}邀請 · 至{day}"
+"Invited by {name} · until {day}": "由{name}邀請 · 至{day}",
+"Nothing is at this address. Check how it’s written.": "這個地址沒有內容。請檢查拼寫。",
+"Change the short address": "更改短地址",
+"Make a short address": "設定短地址",
+"Short address": "短地址",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "字母 a 到 z、數字和連字號。",
+"Open the door first.": "請先打開門。",
+"That address is taken. Try another.": "這個地址已被使用。請換一個。"
 }

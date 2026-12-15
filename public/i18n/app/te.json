@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "ఈ ద్వారం గుండా వచ్చేవారి కోసం ప్రార్థించే ఒక చిన్న బృందం. అక్కడ మీరు ఒకరి పేర్లు ఒకరు చూస్తారు. మీరు ఇక్కడ కూడా ఉంటారు.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "ఇది మీరు మరియు {name} మాత్రమే చూస్తారు. జవాబు ఇవ్వకపోతే {day}న ముగుస్తుంది.",
 "Waiting": "ఎదురుచూస్తోంది",
-"Invited by {name} · until {day}": "{name} ఆహ్వానించారు · {day} వరకు"
+"Invited by {name} · until {day}": "{name} ఆహ్వానించారు · {day} వరకు",
+"Nothing is at this address. Check how it’s written.": "ఈ చిరునామాలో ఏమీ లేదు. ఎలా రాశారో చూడండి.",
+"Change the short address": "చిన్న చిరునామా మార్చు",
+"Make a short address": "చిన్న చిరునామా చేయి",
+"Short address": "చిన్న చిరునామా",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "a నుండి z అక్షరాలు, అంకెలు, డ్యాష్‌లు.",
+"Open the door first.": "ముందు తలుపు తెరవండి.",
+"That address is taken. Try another.": "ఈ చిరునామా ఇప్పటికే తీసుకోబడింది. మరొకటి ప్రయత్నించండి."
 }

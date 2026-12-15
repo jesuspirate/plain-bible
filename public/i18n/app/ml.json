@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "ഈ വാതിലിലൂടെ വരുന്നവർക്കായി പ്രാർത്ഥിക്കുന്ന ഒരു ചെറിയ സംഘം. അവിടെ നിങ്ങൾ പരസ്പരം പേരുകൾ കാണും. നിങ്ങൾ ഇവിടെയും തുടരും.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "ഇത് നിങ്ങളും {name}-ഉം മാത്രമേ കാണൂ. മറുപടി നൽകിയില്ലെങ്കിൽ {day}-ന് അവസാനിക്കും.",
 "Waiting": "കാത്തിരിക്കുന്നു",
-"Invited by {name} · until {day}": "{name} ക്ഷണിച്ചു · {day} വരെ"
+"Invited by {name} · until {day}": "{name} ക്ഷണിച്ചു · {day} വരെ",
+"Nothing is at this address. Check how it’s written.": "ഈ വിലാസത്തിൽ ഒന്നുമില്ല. എങ്ങനെ എഴുതിയിരിക്കുന്നു എന്ന് നോക്കൂ.",
+"Change the short address": "ചെറിയ വിലാസം മാറ്റുക",
+"Make a short address": "ഒരു ചെറിയ വിലാസം ഉണ്ടാക്കുക",
+"Short address": "ചെറിയ വിലാസം",
+"your-church": "your-church",
+"Letters a to z, numbers and dashes.": "a മുതൽ z വരെയുള്ള അക്ഷരങ്ങൾ, അക്കങ്ങൾ, ഡാഷുകൾ.",
+"Open the door first.": "ആദ്യം വാതിൽ തുറക്കുക.",
+"That address is taken. Try another.": "ഈ വിലാസം ഇതിനകം എടുത്തിട്ടുണ്ട്. മറ്റൊന്ന് ശ്രമിക്കൂ."
 }

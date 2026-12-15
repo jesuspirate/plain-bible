@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Iqembu elincane elikhulekela abantu abangena ngalesi isango. Lapho, liyabona amabizo omunye lomunye. Uhlala lalapha.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Nguwe lo{name} kuphela elikubonayo lokhu. Kuzaphela {day} nxa ungaphenduli.",
 "Waiting": "Kulindwe",
-"Invited by {name} · until {day}": "Umenyiwe ngu{name} · kuze kube {day}"
+"Invited by {name} · until {day}": "Umenyiwe ngu{name} · kuze kube {day}",
+"Nothing is at this address. Check how it’s written.": "Kakukho lutho kulelikheli. Khangela ukuthi libhalwe njani.",
+"Change the short address": "Guqula ikheli elifitshane",
+"Make a short address": "Yenza ikheli elifitshane",
+"Short address": "Ikheli elifitshane",
+"your-church": "ibandla-lakho",
+"Letters a to z, numbers and dashes.": "Izinhlamvu a kusiya ku z, amanani lemigqa.",
+"Open the door first.": "Vula isango kuqala.",
+"That address is taken. Try another.": "Ikheli leli seliyathathwa. Zama elinye."
 }

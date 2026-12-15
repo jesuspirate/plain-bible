@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Ko ha kulupu siʻi ʻoku nau lotua ʻa e kakai ʻoku hū mai ʻi he matapā ko ʻeni. ʻI ai, te mou sio ki he hingoa ʻo e taha kotoa. Te ke nofo pē foki ʻi heni.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Ko koe mo {name} pē ʻoku sio ki heni. ʻE ngata ʻi he {day} kapau ʻe ʻikai te ke tali.",
 "Waiting": "Tatali",
-"Invited by {name} · until {day}": "Fakaafeʻi ʻe {name} · ki he {day}"
+"Invited by {name} · until {day}": "Fakaafeʻi ʻe {name} · ki he {day}",
+"Nothing is at this address. Check how it’s written.": "ʻOku ʻikai ha meʻa ʻi he tuʻasila ko ʻeni. Vakai pe naʻe tohi fēfē.",
+"Change the short address": "Liliu ʻa e tuʻasila nounou",
+"Make a short address": "Ngaohi ha tuʻasila nounou",
+"Short address": "Tuʻasila nounou",
+"your-church": "ho-siasi",
+"Letters a to z, numbers and dashes.": "Ngaahi mataʻitohi a ki he z, ngaahi fika mo e laine.",
+"Open the door first.": "Fakaava ʻuluaki ʻa e matapā.",
+"That address is taken. Try another.": "Kuo ʻosi toʻo ʻa e tuʻasila ko ia. Feinga ha taha kehe."
 }

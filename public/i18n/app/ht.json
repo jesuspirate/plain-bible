@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Yon ti ekip k ap priye pou moun ki antre pa pòt sa a. La, nou wè non youn lòt. Ou rete isit la tou.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Se sèlman ou menm ak {name} ki wè sa. L ap fini {day} si w pa reponn.",
 "Waiting": "Ap tann",
-"Invited by {name} · until {day}": "Envite pa {name} · jiska {day}"
+"Invited by {name} · until {day}": "Envite pa {name} · jiska {day}",
+"Nothing is at this address. Check how it’s written.": "Pa gen anyen nan adrès sa a. Gade kijan li ekri.",
+"Change the short address": "Chanje adrès kout la",
+"Make a short address": "Fè yon adrès kout",
+"Short address": "Adrès kout",
+"your-church": "legliz-ou",
+"Letters a to z, numbers and dashes.": "Lèt a rive z, chif ak tirè.",
+"Open the door first.": "Louvri pòt la anvan.",
+"That address is taken. Try another.": "Adrès sa a pran deja. Eseye yon lòt."
 }

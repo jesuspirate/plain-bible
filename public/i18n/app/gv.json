@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Possan beg ta guee son y vooinjer ta cheet stiagh trooid y dorrys shoh. Ayns shen, hee shiu enmyn y cheilley. Fuirree oo ayns shoh myrgeddin.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Cha vel agh uss as {name} fakin shoh. Bee eh jeant {day} mannagh vel oo freggyrt.",
 "Waiting": "Fuirraght",
-"Invited by {name} · until {day}": "Cuirrit liorish {name} · gys {day}"
+"Invited by {name} · until {day}": "Cuirrit liorish {name} · gys {day}",
+"Nothing is at this address. Check how it’s written.": "Cha nel veg ec y enmys shoh. Jeeagh kys t’eh scruit.",
+"Change the short address": "Caghlaa yn enmys giare",
+"Make a short address": "Jean enmys giare",
+"Short address": "Enmys giare",
+"your-church": "dty-agglish",
+"Letters a to z, numbers and dashes.": "Lettyryn a gys z, earrooyn as dashyn.",
+"Open the door first.": "Foshil y dorrys hoshiaght.",
+"That address is taken. Try another.": "Ta’n enmys shen goit. Prow fer elley."
 }

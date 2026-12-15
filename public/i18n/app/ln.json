@@ -1516,5 +1516,13 @@
 "A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Etuluku moke oyo ebondelaka mpo na bato oyo bakɔtaka na porte oyo. Kuna, bomonaka bankombo ya moko na mosusu. Okotikala mpe awa.",
 "Only you and {name} see this. It ends {day} if you don’t answer.": "Yo na {name} nde bomonaka yango. Ekosila {day} soki ozongisi eyano te.",
 "Waiting": "Bazali kozela",
-"Invited by {name} · until {day}": "Abengamaki na {name} · tii {day}"
+"Invited by {name} · until {day}": "Abengamaki na {name} · tii {day}",
+"Nothing is at this address. Check how it’s written.": "Eloko moko ezali na adrɛsi oyo te. Tálá ndenge ekomami.",
+"Change the short address": "Bongola adrɛsi ya mokuse",
+"Make a short address": "Salá adrɛsi ya mokuse",
+"Short address": "Adrɛsi ya mokuse",
+"your-church": "lingomba-na-yo",
+"Letters a to z, numbers and dashes.": "Mikanda a tii z, mitángo mpe mikɔtí.",
+"Open the door first.": "Fungolá ekuke liboso.",
+"That address is taken. Try another.": "Adrɛsi yango ezwami kala. Meká mosusu."
 }
