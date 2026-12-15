@@ -124,5 +124,10 @@
 "cmp5a": "Dine noter og bønner på deres servere",
 "cmp5b": "På din telefon, eller låst med en nøgle, som kun du har.",
 "guilt": "Ingen skyld, hvis du springer en dag over. Åbn den bare.",
-"filmH": "Se den på et minut"
+"filmH": "Se den på et minut",
+"doorH": "Brug for forbøn?",
+"doorLong": "Kom ind ad vores Åben dør og send en bøn om forbøn. Vi vil bede for dig.",
+"doorBtn": "Bed om forbøn",
+"doorDiff": "Alle kan komme ind, og kun lederne læser din bøn. Ingen andre ser dig eller det, du sender.",
+"doorScan": "Eller scan den med din telefon"
 }

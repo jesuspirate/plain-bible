@@ -181,6 +181,11 @@ h1 { font-size: 54px; line-height: 1.02; margin: 4px 0 10px; }
 /* The verse stands alone: centred, with air around it, so the eye can rest. */
 .spot .spot-verse { margin: 26px auto 30px; max-width: 30em; text-align: center; text-wrap: balance; font: italic 400 22px/1.5 var(--serif); }
 .spot-verse cite { display: block; margin-top: 10px; font: 600 15px var(--sans); font-style: normal; letter-spacing: .04em; color: var(--soft); }
+/* The Open door: a code to scan from a computer; a phone just taps the button. */
+.door-qr { display: block; width: 190px; padding: 14px; border-radius: 22px; background: #fff; color: #000; box-shadow: 0 0 0 1px var(--line); }
+.door-qr svg { display: block; width: 100%; height: auto; }
+.door-scan { margin: 12px 0 0 !important; font-size: 17px !important; color: var(--soft); text-align: center; }
+@media (max-width: 759px) { .door .spot-art { display: none; } }
 .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 19px; }
 .ticks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
 .ticks li::before { content: '✓'; color: var(--accent); font-weight: 800; }

@@ -137,5 +137,10 @@
 "cmp5a": "Vos notes et vos prières sur leurs serveurs",
 "cmp5b": "Sur votre téléphone, ou verrouillées par une clé que vous seul détenez.",
 "guilt": "Aucune culpabilité si vous manquez un jour. Ouvrez-la, tout simplement.",
-"filmH": "Voir en une minute"
+"filmH": "Voir en une minute",
+"doorH": "Besoin de prière ?",
+"doorLong": "Entrez par notre Porte ouverte et envoyez une demande de prière. Nous prierons pour vous.",
+"doorBtn": "Demander la prière",
+"doorDiff": "Tout le monde peut entrer, et seuls les responsables lisent votre demande. Personne d’autre ne vous voit, ni ce que vous envoyez.",
+"doorScan": "Ou scannez-le avec votre téléphone"
 }
