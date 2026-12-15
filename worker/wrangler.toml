@@ -45,15 +45,9 @@ bucket_name = "plain-bible-audio"
 [durable_objects]
 bindings = [
   { name = "LIVE", class_name = "LiveRoom" },
+  { name = "LIVE_SCREEN", class_name = "LiveScreen" },
+  { name = "LIVE_PAIR", class_name = "LivePair" },
 ]
-
-[[durable_objects.bindings]]
-name = "LIVE_SCREEN"
-class_name = "LiveScreen"
-
-[[durable_objects.bindings]]
-name = "LIVE_PAIR"
-class_name = "LivePair"
 
 [[migrations]]
 tag = "live-1"
