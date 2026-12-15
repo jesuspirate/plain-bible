@@ -124,5 +124,10 @@
 "cmp5a": "Deine Notizen und Gebete auf ihren Servern",
 "cmp5b": "Auf deinem Telefon, oder verschlossen mit einem Schlüssel, den nur du hast.",
 "guilt": "Kein schlechtes Gewissen, wenn du einen Tag verpasst. Öffne sie einfach.",
-"filmH": "In einer Minute gesehen"
+"filmH": "In einer Minute gesehen",
+"doorH": "Brauchst du Gebet?",
+"doorLong": "Komm durch unsere Offene Tür und schick ein Gebetsanliegen. Wir beten für dich.",
+"doorBtn": "Um Gebet bitten",
+"doorDiff": "Jeder kann hereinkommen, und nur die Leiter lesen dein Anliegen. Niemand sonst sieht dich oder das, was du schickst.",
+"doorScan": "Oder scanne ihn mit deinem Handy"
 }

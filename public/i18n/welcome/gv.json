@@ -124,5 +124,10 @@
 "cmp5a": "Dty noatyn as dty phadjeryn er ny servere oc",
 "cmp5b": "Er dty ’ône, ny fo ghlass lesh ogher nagh vel agh ayd hene.",
 "guilt": "Gyn foill my chaill oo laa. Foshil eh ny lhied.",
-"filmH": "Jeeagh er ayns un vinnid"
+"filmH": "Jeeagh er ayns un vinnid",
+"doorH": "Feme padjer?",
+"doorLong": "Tar stiagh trooid y Dorrys foshlit ain as cur aghin padjer. Nee mayd guee er dty hon.",
+"doorBtn": "Aght er padjer",
+"doorDiff": "Foddee peiagh erbee çheet stiagh, as cha nel agh ny leeideilee lhaih dty aghin. Cha vel peiagh elley fakin oo ny ny ta oo cur.",
+"doorScan": "Ny scan eh lesh dty chellvane"
 }

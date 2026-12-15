@@ -124,5 +124,10 @@
 "cmp5a": "Madokezo na maombi yako kwenye seva zao",
 "cmp5b": "Kwenye simu yako, au yamefungwa kwa ufunguo ulio nao wewe tu.",
 "guilt": "Hakuna hatia ukikosa siku moja. Ifungue tu.",
-"filmH": "Itazame kwa dakika moja"
+"filmH": "Itazame kwa dakika moja",
+"doorH": "Unahitaji maombi?",
+"doorLong": "Ingia kupitia Mlango Wazi wetu na utume ombi la maombi. Tutakuombea.",
+"doorBtn": "Omba kuombewa",
+"doorDiff": "Mtu yeyote anaweza kuingia, na viongozi pekee ndio husoma ombi lako. Hakuna mwingine anayekuona wala anayeona unachotuma.",
+"doorScan": "Au uichanganue kwa simu yako"
 }

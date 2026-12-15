@@ -124,5 +124,10 @@
 "cmp5a": "Obuwandiiko bwo n'essaala zo ku seva zaabwe",
 "cmp5b": "Ku ssimu yo, oba nga zisibiddwa n'ekisumuluzo ky'olina ggwe wekka.",
 "guilt": "Tewali kwenenya bw'osubwa olunaku. Kiggulawo bugguzi.",
-"filmH": "Kirabe mu ddakiika emu"
+"filmH": "Kirabe mu ddakiika emu",
+"doorH": "Weetaaga okusabirwa?",
+"doorLong": "Yingira mu Luggi lwaffe Oluggule osindike okusaba kw’okusabirwa. Tujja kukusabira.",
+"doorBtn": "Saba okusabirwa",
+"doorDiff": "Buli muntu ayinza okuyingira, era abakulembeze bokka be basoma okusaba kwo. Tewali mulala akulaba wadde ky’osindika.",
+"doorScan": "Oba kikebere n’essimu yo"
 }

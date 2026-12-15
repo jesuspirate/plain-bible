@@ -124,5 +124,10 @@
 "cmp5a": "Notata og bønene dine på deira tenarar",
 "cmp5b": "På telefonen din, eller låst med ein nøkkel berre du har.",
 "guilt": "Inga skuld om du hoppar over ein dag. Berre opna han.",
-"filmH": "Sjå han på eitt minutt"
+"filmH": "Sjå han på eitt minutt",
+"doorH": "Treng du forbøn?",
+"doorLong": "Kom inn gjennom vår Open dør og send eit bønneemne. Vi ber for deg.",
+"doorBtn": "Be om forbøn",
+"doorDiff": "Alle kan kome inn, og berre leiarane les bønneemnet ditt. Ingen andre ser deg eller det du sender.",
+"doorScan": "Eller skann han med telefonen"
 }

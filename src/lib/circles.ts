@@ -909,7 +909,7 @@ export const removeMember = (circle: string, mid: string) => api(`/circles/${cir
 /** `n`: how many prayed for it (the leader, and anyone in its Remnant).
  *  `name`: the name the one who asked goes by, sent with newer requests.
  *  `mine`: you prayed for it (in a Remnant). */
-export interface DoorRequest { id: string; at: number; prayed?: number | null; text: string; by?: string; n?: number; name?: string; mine?: boolean; help?: boolean }
+export interface DoorRequest { id: string; at: number; prayed?: number | null; text: string; by?: string; n?: number; name?: string; mine?: boolean; own?: boolean; help?: boolean }
 const askAad = (circle: string, id: string) => `${circle}/request/${id}`
 const ASKED = (circle: string) => `door-asks:${circle}`
 
@@ -969,12 +969,12 @@ export async function remnantRequests(circle: string, remnant: Remnant): Promise
   if (!v?.k) return { door: '', list: [] }
   const { EC, shared } = await import('./approve')
   const priv = await crypto.subtle.importKey('pkcs8', b64url.decode(v.k) as BufferSource, EC, false, ['deriveBits'])
-  const { requests } = await api<{ requests: { id: string; at: number; epk: string; body: string; n: number; mine: number }[] }>(`/circles/${circle}/newcomers`, { token: token() })
+  const { requests } = await api<{ requests: { id: string; at: number; epk: string; body: string; n: number; mine: number; own?: number }[] }>(`/circles/${circle}/newcomers`, { token: token() })
   const list: DoorRequest[] = []
   for (const r of requests) {
     const o = await openJson(await shared(priv, r.epk, `door ${remnant.of}`), r.body, askAad(remnant.of, r.id)).catch(() => undefined) as { text?: unknown; name?: unknown; help?: unknown } | undefined
     const said = text(o?.text, 2000)
-    if (said) list.push({ id: r.id, at: r.at, text: said, name: text(o?.name, 60), n: r.n, mine: !!r.mine, ...(o?.help === true ? { help: true } : {}) })
+    if (said) list.push({ id: r.id, at: r.at, text: said, name: text(o?.name, 60), n: r.n, mine: !!r.mine, ...(r.own ? { own: true } : {}), ...(o?.help === true ? { help: true } : {}) })
   }
   return { door: text(v.name, 80), list }
 }
@@ -986,4 +986,57 @@ export async function removeRequest(circle: string, id: string) {
   await api(`/circles/${circle}/requests/${id}`, { method: 'DELETE', token: token() })
   const kept = await meta.get<Record<string, { text: string; at: number }>>(ASKED(circle))
   if (kept?.[id]) { delete kept[id]; await meta.set(ASKED(circle), kept) }
+}
+
+// ---- Graduation: from an Open door into its Remnant ----------------------------------
+// The leader invites one person from the door. The Remnant's key goes to them
+// sealed with the door's own key, and the server hands it to nobody else.
+
+const GRAD_AAD = (door: string, mid: string) => `graduate/${door}/${mid}`
+export interface Graduates { remnant: string | null; invites: { mid: string; at: number; expires: number }[]; joined: string[] }
+/** The leader's view: who was invited, until when, and who is in the Remnant. */
+export const graduates = (door: string) => api<Graduates>(`/circles/${door}/graduate`, { token: token() })
+/** The leader invites the door member `mid` (known as `name` there) into the Remnant. */
+export async function inviteToRemnant(door: string, remnant: string, mid: string, name: string) {
+  const raw = (await rawKeys())[remnant]
+  if (!raw) throw new SyncError('This circle isn’t unlocked on this device yet. Open Circles to unlock it.')
+  const wrapped = b64url.encode(await seal(await keyOf(door), raw, GRAD_AAD(door, mid)))
+  const sealedName = await sealJson(await circleKey(remnant, raw), name, `${remnant}/waiting`)
+  return api<{ ok: true; expires: number }>(`/circles/${door}/graduate/${mid}`, { method: 'PUT', token: token(), body: { wrapped, name: sealedName } })
+}
+export interface RemnantInvite { remnant: string; raw: Uint8Array; name: string; expires: number }
+/** Someone in an Open door: an invite into its Remnant, if one is waiting for them. */
+export async function myRemnantInvite(door: string, me: string): Promise<RemnantInvite | null> {
+  const r = await api<{ invite: { remnant_id: string; wrapped: string; at: number; expires: number; name: string } | null }>(`/circles/${door}/graduate`, { token: token() })
+  if (!r.invite) return null
+  const raw = await open(await keyOf(door), b64url.decode(r.invite.wrapped), GRAD_AAD(door, me)).catch(() => null)
+  if (!raw) return null
+  const name = await openJson(await circleKey(r.invite.remnant_id, raw), r.invite.name, `${r.invite.remnant_id}/name`).catch(() => '')
+  return { remnant: r.invite.remnant_id, raw, name: text(name, 80), expires: r.invite.expires }
+}
+export async function joinRemnant(door: string, inv: RemnantInvite, me: string, code?: string): Promise<CircleInfo | 'needCode'> {
+  const lock = await lockKey(code)
+  if (lock === 'needCode') return lock
+  const key = await circleKey(inv.remnant, inv.raw)
+  await api(`/circles/${door}/graduate/join`, {
+    method: 'POST', token: token(), body: {
+      wrapped: b64url.encode(await seal(lock, inv.raw, `circle/${inv.remnant}`)), me: await sealJson(key, me, `${inv.remnant}/me`),
+    },
+  })
+  await meta.set('circle-keys', { ...(await rawKeys()), [inv.remnant]: inv.raw })
+  await listCircles().catch(() => {})
+  return (await keptCircles()).find(c => c.id === inv.remnant) ?? { id: inv.remnant, name: inv.name, members: 0 }
+}
+/** Not now: the invite just ends. */
+export const declineRemnant = (door: string) => api(`/circles/${door}/graduate`, { method: 'DELETE', token: token() })
+/** In a Remnant: who has been invited from its door and hasn't answered yet. */
+export async function remnantWaiting(remnant: string): Promise<{ name: string; by: string; expires: number }[]> {
+  const r = await api<{ waiting: { name: string; by: string | null; expires: number }[] }>(`/circles/${remnant}/waiting`, { token: token() })
+  const key = await keyOf(remnant)
+  const out = []
+  for (const w of r.waiting) {
+    const name = text(await openJson(key, w.name, `${remnant}/waiting`).catch(() => ''), 60)
+    if (name) out.push({ name, by: w.by ?? '', expires: w.expires })
+  }
+  return out
 }

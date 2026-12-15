@@ -372,3 +372,16 @@ body:has(.c-arrange) header.top .done-btn { visibility: hidden; }
 .c-after-send { display: grid; gap: 8px; margin-top: 8px; }
 .c-after-send textarea { width: 100%; box-sizing: border-box; font: 400 17px/1.4 var(--sans); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); }
 .c-after-sent { margin: 8px 0 0; font-weight: 600; }
+
+/* Graduation: inviting someone from the Open door into its Remnant. */
+.c-door-people li { flex-wrap: wrap; padding: 8px 0; }
+.c-person { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.c-person-acts { display: flex; gap: 8px; justify-content: flex-end; flex: 1 0 100%; }
+.c-door-people li:has(.c-person-acts > :only-child) { flex-wrap: nowrap; }
+.c-door-people li:has(.c-person-acts > :only-child) .c-person-acts { flex: 0 0 auto; }
+.c-grad-in { color: var(--accent); font-weight: 600; }
+.c-grad-ask { margin-top: 10px; }
+.c-grad-invite { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.c-grad-invite .c-label { margin: 10px 0; }
+.c-grad-invite .c-sure-row { margin: 4px 0 8px; }
+.c-person-acts .c-btn:not(.c-del-quiet) { flex: 1; }
