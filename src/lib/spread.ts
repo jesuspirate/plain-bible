@@ -33,20 +33,6 @@ export function useWide(upright = false) {
   return wide
 }
 
-/**
- * How wide (in the book's own letters, em) a page may grow before its lines
- * get too long to follow from one end to the other: past this, on a wide
- * monitor, each page is set in two columns, as a big printed Bible is, and
- * the book fills the screen instead of leaving wide empty sides.
- */
-export const TWO_COLUMNS_EM = 50
-
-/** Whether the open book in `box` sets each page in two columns (the room a page has, beside the 30px kept free at each side, is over TWO_COLUMNS_EM). */
-export function twoColumns(box: HTMLElement) {
-  const em = parseFloat(getComputedStyle(box).fontSize) || 16
-  return innerWidth / 2 - 30 >= TWO_COLUMNS_EM * em
-}
-
 /** The width of one page in pixels. */
 export const pageWidth = (win: HTMLElement) => win.clientWidth / 2
 
