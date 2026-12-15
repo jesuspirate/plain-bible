@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "Pindutin nang matagal ang pahina para ilipat. I-tap ang pangalan para palitan.",
 "Your prayers are kept as a journal, by day and by topic.": "Ang iyong mga panalangin ay iniingatan bilang talaarawan, ayon sa araw at paksa.",
 "Hide the bars while reading": "Itago ang mga bar habang nagbabasa",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Lumilihis ang mga bar pagkatapos mong ilipat ang pahina, para mas maraming linya. I-tap ang itaas o ibabang gilid para ibalik ang mga ito."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Lumilihis ang mga bar pagkatapos mong ilipat ang pahina, para mas maraming linya. I-tap ang itaas o ibabang gilid para ibalik ang mga ito.",
+"In the Remnant": "Nasa Nalabi",
+"Invited {day} · waiting until {end}": "Inimbitahan {day} · naghihintay hanggang {end}",
+"Invite ended {day}, no answer": "Natapos ang imbitasyon {day}, walang sagot",
+"Invite {name} into the Remnant?": "Imbitahan si {name} sa Nalabi?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "Makikita ni {name} ang mga pangalan ng mga tao sa iyong Nalabi, at makikita nila si {name}. Babasahin ni {name} ang mga kahilingan sa panalangin ng mga bagong dating at ipapanalangin ang mga ito, at mananatili rin sa bilog na ito.",
+"Inviting…": "Nag-iimbita…",
+"Invite": "Imbitahan",
+"Invite again": "Imbitahan ulit",
+"Invite into the Remnant": "Imbitahan sa Nalabi",
+"{name} invites you into {circle}": "Iniimbitahan ka ni {name} sa {circle}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Isang maliit na pangkat na nananalangin para sa mga pumapasok sa pintong ito. Doon, nakikita ninyo ang pangalan ng isa’t isa. Mananatili ka rin dito.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "Ikaw at si {name} lang ang nakakakita nito. Matatapos ito sa {day} kung hindi ka sasagot.",
+"Waiting": "Naghihintay",
+"Invited by {name} · until {day}": "Inimbitahan ni {name} · hanggang {day}"
 }

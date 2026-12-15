@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "Lé axa aɖe ɖe asi nàʋuʋui. Zi ŋkɔ aɖe dzi nàtrɔe.",
 "Your prayers are kept as a journal, by day and by topic.": "Wodzraa wò gbedodoɖawo ɖo abe gbalẽ ene, le ŋkeke kple nyati nu.",
 "Hide the bars while reading": "Ɣla bar-awo ne èle nu xlẽm",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Bar-awo ʋuna ne èƒlɔ axa, be fli geɖe nanɔ anyi. Ka dzime alo ete ƒe to be woagbɔ."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Bar-awo ʋuna ne èƒlɔ axa, be fli geɖe nanɔ anyi. Ka dzime alo ete ƒe to be woagbɔ.",
+"In the Remnant": "Le Susɔeawo me",
+"Invited {day} · waiting until {end}": "Wokpe {day} · ele lalam va se {end}",
+"Invite ended {day}, no answer": "Kpekpea wu enu {day}, ŋuɖoɖo meli o",
+"Invite {name} into the Remnant?": "Nàkpe {name} ɖe Susɔeawo me?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} akpɔ ame siwo le wò Susɔeawo me ƒe ŋkɔwo, eye woawo hã akpɔ {name}. {name} axlẽ ame yeyewo ƒe gbedodoɖa biabiawo ahado gbe ɖa ɖe wo ta, eye wòanɔ nɔƒe sia hã.",
+"Inviting…": "Ele kpekpem…",
+"Invite": "Kpe",
+"Invite again": "Gakpe",
+"Invite into the Remnant": "Kpe ɖe Susɔeawo me",
+"{name} invites you into {circle}": "{name} le kpewò ɖe {circle} me",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Ƒuƒoƒo sue aɖe si doa gbe ɖa ɖe ame siwo toa ʋɔtru sia me gena ta. Afima miekpɔa mia nɔewo ƒe ŋkɔwo. Àganɔ afi sia hã.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "Wò kple {name} koe kpɔa esia. Awu enu {day} ne mèɖo eŋu o.",
+"Waiting": "Wole lalam",
+"Invited by {name} · until {day}": "{name} kpee · va se {day}"
 }

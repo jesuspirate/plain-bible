@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "Gwirani tsamba kuti mulisunthe. Dinani dzina kuti mulisinthe.",
 "Your prayers are kept as a journal, by day and by topic.": "Mapemphero anu amasungidwa ngati buku, malinga ndi tsiku ndi mutu.",
 "Hide the bars while reading": "Bisani mipiringidzo powerenga",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Mipiringidzo imachoka mukatembenuza tsamba, kuti mizere yambiri iwoneke. Dinani m’mphepete mwa pamwamba kapena pansi kuti ibwerere."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Mipiringidzo imachoka mukatembenuza tsamba, kuti mizere yambiri iwoneke. Dinani m’mphepete mwa pamwamba kapena pansi kuti ibwerere.",
+"In the Remnant": "Mu Otsala",
+"Invited {day} · waiting until {end}": "Anaitanidwa {day} · akudikira mpaka {end}",
+"Invite ended {day}, no answer": "Kuitana kunatha {day}, palibe yankho",
+"Invite {name} into the Remnant?": "Muitane {name} kulowa mu Otsala?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} adzaona mayina a anthu a mu Otsala anu, ndipo iwo adzaona {name}. {name} adzawerenga zopempha mapemphero za obwera kumene ndi kuwapempherera, ndipo akhalabe mu gulu ili.",
+"Inviting…": "Kuitana…",
+"Invite": "Itanani",
+"Invite again": "Itananinso",
+"Invite into the Remnant": "Itanani mu Otsala",
+"{name} invites you into {circle}": "{name} akukuitanani ku {circle}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Gulu laling’ono lopempherera anthu olowa pa khomo ili. Kumeneko mumaona mayina a wina ndi mnzake. Mukhalabe kuno.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "Ndi inu ndi {name} okha amene mukuona izi. Zitha {day} ngati simuyankha.",
+"Waiting": "Akudikira",
+"Invited by {name} · until {day}": "Anaitanidwa ndi {name} · mpaka {day}"
 }

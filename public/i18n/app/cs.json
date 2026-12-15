@@ -1622,5 +1622,19 @@
 "Hold a page to move it. Tap a name to change it.": "Podržením stránku přesunete. Klepnutím na název jej změníte.",
 "Your prayers are kept as a journal, by day and by topic.": "Vaše modlitby se uchovávají jako deník, podle dne a podle tématu.",
 "Hide the bars while reading": "Skrýt lišty při čtení",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Po otočení stránky lišty ustoupí, aby se vešlo víc řádků. Vrátíte je klepnutím na horní nebo dolní okraj."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Po otočení stránky lišty ustoupí, aby se vešlo víc řádků. Vrátíte je klepnutím na horní nebo dolní okraj.",
+"In the Remnant": "V Ostatku",
+"Invited {day} · waiting until {end}": "Pozván {day} · čeká do {end}",
+"Invite ended {day}, no answer": "Pozvánka vypršela {day}, bez odpovědi",
+"Invite {name} into the Remnant?": "Pozvat {name} do Ostatku?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} uvidí jména lidí ve vašem Ostatku a oni uvidí {name}. {name} bude číst modlitební prosby nováčků a modlit se za ně a zůstává i v tomto kruhu.",
+"Inviting…": "Zvu…",
+"Invite": "Pozvat",
+"Invite again": "Pozvat znovu",
+"Invite into the Remnant": "Pozvat do Ostatku",
+"{name} invites you into {circle}": "{name} vás zve do: {circle}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Malý tým, který se modlí za lidi, kteří přicházejí těmito dveřmi. Vidíte tam navzájem svá jména. Zůstáváte i tady.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "Vidíte to jen vy a {name}. Pokud neodpovíte, vyprší {day}.",
+"Waiting": "Čeká",
+"Invited by {name} · until {day}": "Pozval(a): {name} · do {day}"
 }

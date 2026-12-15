@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "Hold på en side for å flytte den. Trykk på et navn for å endre det.",
 "Your prayers are kept as a journal, by day and by topic.": "Bønnene dine tas vare på som en dagbok, etter dag og etter emne.",
 "Hide the bars while reading": "Skjul feltene mens du leser",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Feltene trer til side når du blar om, så flere linjer får plass. Trykk på øvre eller nedre kant for å få dem tilbake."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Feltene trer til side når du blar om, så flere linjer får plass. Trykk på øvre eller nedre kant for å få dem tilbake.",
+"In the Remnant": "I Levningen",
+"Invited {day} · waiting until {end}": "Invitert {day} · venter til {end}",
+"Invite ended {day}, no answer": "Invitasjonen gikk ut {day}, uten svar",
+"Invite {name} into the Remnant?": "Invitere {name} inn i Levningen?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} vil se navnene på folkene i Levningen din, og de vil se {name}. {name} vil lese nykommernes bønneemner og be for dem, og blir også i denne sirkelen.",
+"Inviting…": "Inviterer…",
+"Invite": "Inviter",
+"Invite again": "Inviter igjen",
+"Invite into the Remnant": "Inviter inn i Levningen",
+"{name} invites you into {circle}": "{name} inviterer deg inn i {circle}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Et lite lag som ber for dem som kommer inn gjennom denne døren. Der ser dere hverandres navn. Du blir også her.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "Bare du og {name} ser dette. Det går ut {day} hvis du ikke svarer.",
+"Waiting": "Venter",
+"Invited by {name} · until {day}": "Invitert av {name} · til {day}"
 }

@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "Seite gedrückt halten, um sie zu verschieben. Auf einen Namen tippen, um ihn zu ändern.",
 "Your prayers are kept as a journal, by day and by topic.": "Deine Gebete werden wie ein Tagebuch aufbewahrt, nach Tag und nach Thema.",
 "Hide the bars while reading": "Leisten beim Lesen ausblenden",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Nach dem Umblättern treten die Leisten zur Seite, für mehr Zeilen. Tippe auf den oberen oder unteren Rand, um sie zurückzuholen."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Nach dem Umblättern treten die Leisten zur Seite, für mehr Zeilen. Tippe auf den oberen oder unteren Rand, um sie zurückzuholen.",
+"In the Remnant": "Bei den Übrigen",
+"Invited {day} · waiting until {end}": "Eingeladen am {day} · wartet bis {end}",
+"Invite ended {day}, no answer": "Einladung am {day} abgelaufen, keine Antwort",
+"Invite {name} into the Remnant?": "{name} zu den Übrigen einladen?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} sieht die Namen der Leute bei deinen Übrigen, und sie sehen {name}. {name} liest die Gebetsanliegen der Neuen und betet dafür und bleibt auch in diesem Kreis.",
+"Inviting…": "Wird eingeladen…",
+"Invite": "Einladen",
+"Invite again": "Erneut einladen",
+"Invite into the Remnant": "Zu den Übrigen einladen",
+"{name} invites you into {circle}": "{name} lädt dich zu {circle} ein",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Ein kleines Team, das für die Menschen betet, die durch diese Tür kommen. Dort seht ihr gegenseitig eure Namen. Du bleibst auch hier.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "Nur du und {name} seht das. Ohne Antwort endet es am {day}.",
+"Waiting": "Wartet",
+"Invited by {name} · until {day}": "Eingeladen von {name} · bis {day}"
 }

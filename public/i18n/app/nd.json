@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "Bamba ikhasi ukuze ulithuthe. Thinta ibizo ukuze ulitshintshe.",
 "Your prayers are kept as a journal, by day and by topic.": "Imikhuleko yenu igcinwa njengebhuku, ngosuku langesihloko.",
 "Hide the bars while reading": "Fihla imigqa nxa ufunda",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Imigqa iyasuka nxa usuphenye ikhasi, ukuze kubonakale imitsho eminengi. Thinta umphetho phezulu kumbe phansi ukuze ibuye."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Imigqa iyasuka nxa usuphenye ikhasi, ukuze kubonakale imitsho eminengi. Thinta umphetho phezulu kumbe phansi ukuze ibuye.",
+"In the Remnant": "ENsalelweni",
+"Invited {day} · waiting until {end}": "Umenyiwe {day} · ulindile kuze kube {end}",
+"Invite ended {day}, no answer": "Isimemo siphele {day}, kungelampendulo",
+"Invite {name} into the Remnant?": "Umema u{name} eNsalelweni?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "U{name} uzabona amabizo abantu abaseNsalelweni yakho, labo bazabona u{name}. U{name} uzabala izicelo zomkhuleko zabafikayo abakhulekele, njalo uhlala lakulolu luhlu.",
+"Inviting…": "Iyamema…",
+"Invite": "Mema",
+"Invite again": "Mema futhi",
+"Invite into the Remnant": "Mema eNsalelweni",
+"{name} invites you into {circle}": "U{name} uyakumema ku-{circle}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Iqembu elincane elikhulekela abantu abangena ngalesi isango. Lapho, liyabona amabizo omunye lomunye. Uhlala lalapha.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "Nguwe lo{name} kuphela elikubonayo lokhu. Kuzaphela {day} nxa ungaphenduli.",
+"Waiting": "Kulindwe",
+"Invited by {name} · until {day}": "Umenyiwe ngu{name} · kuze kube {day}"
 }

@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "Tsindrio ela ny pejy iray hamindrana azy. Tsindrio ny anarana hanovana azy.",
 "Your prayers are kept as a journal, by day and by topic.": "Ny vavakao dia voatahiry toy ny diary, isan’andro sy isan-dohahevitra.",
 "Hide the bars while reading": "Afeno ireo bara rehefa mamaky",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Miala ireo bara rehefa mamadika pejy ianao, mba hahitana andalana bebe kokoa. Tsindrio ny sisiny ambony na ambany hamerenana azy."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Miala ireo bara rehefa mamadika pejy ianao, mba hahitana andalana bebe kokoa. Tsindrio ny sisiny ambony na ambany hamerenana azy.",
+"In the Remnant": "Ao amin’ny Sisa",
+"Invited {day} · waiting until {end}": "Nasaina {day} · miandry hatramin’ny {end}",
+"Invite ended {day}, no answer": "Tapitra ny fanasana {day}, tsy nisy valiny",
+"Invite {name} into the Remnant?": "Hanasa an’i {name} ho ao amin’ny Sisa?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "Hahita ny anaran’ireo olona ao amin’ny Sisanao i {name}, ary hahita an’i {name} izy ireo. Hamaky ny fangatahana vavaka ataon’ireo vao tonga i {name} ary hivavaka ho azy ireo, ary mbola ao amin’ity faribolana ity ihany koa.",
+"Inviting…": "Manasa…",
+"Invite": "Asaina",
+"Invite again": "Asaina indray",
+"Invite into the Remnant": "Asaina ho ao amin’ny Sisa",
+"{name} invites you into {circle}": "Manasa anao ho ao amin’ny {circle} i {name}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Ekipa kely mivavaka ho an’ireo miditra amin’ity varavarana ity. Any ianareo mifankahita ny anaran’ny tsirairay. Mbola eto ihany koa ianao.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "Ianao sy {name} ihany no mahita izao. Hifarana ny {day} izy raha tsy mamaly ianao.",
+"Waiting": "Miandry",
+"Invited by {name} · until {day}": "Nasain’i {name} · hatramin’ny {day}"
 }

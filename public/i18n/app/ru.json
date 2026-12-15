@@ -1622,5 +1622,19 @@
 "Hold a page to move it. Tap a name to change it.": "Удерживайте страницу, чтобы переместить её. Нажмите на название, чтобы изменить его.",
 "Your prayers are kept as a journal, by day and by topic.": "Ваши молитвы хранятся как дневник, по дням и по темам.",
 "Hide the bars while reading": "Скрывать панели при чтении",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "После перелистывания панели отходят в сторону, чтобы поместилось больше строк. Коснитесь верхнего или нижнего края, чтобы вернуть их."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "После перелистывания панели отходят в сторону, чтобы поместилось больше строк. Коснитесь верхнего или нижнего края, чтобы вернуть их.",
+"In the Remnant": "В Остатке",
+"Invited {day} · waiting until {end}": "Приглашение {day} · ждёт до {end}",
+"Invite ended {day}, no answer": "Приглашение истекло {day}, без ответа",
+"Invite {name} into the Remnant?": "Пригласить {name} в Остаток?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} увидит имена людей в вашем Остатке, а они увидят {name}. {name} будет читать молитвенные просьбы новичков и молиться о них, и остаётся в этом круге.",
+"Inviting…": "Приглашаем…",
+"Invite": "Пригласить",
+"Invite again": "Пригласить снова",
+"Invite into the Remnant": "Пригласить в Остаток",
+"{name} invites you into {circle}": "{name} приглашает вас в {circle}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Небольшая команда, которая молится за людей, пришедших через эту дверь. Там вы видите имена друг друга. Вы остаётесь и здесь.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "Это видите только вы и {name}. Приглашение истечёт {day}, если не ответить.",
+"Waiting": "Ожидают",
+"Invited by {name} · until {day}": "Пригласил(а) {name} · до {day}"
 }

@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "പേജ് നീക്കാൻ അമർത്തിപ്പിടിക്കുക. പേര് മാറ്റാൻ അതിൽ ടാപ്പ് ചെയ്യുക.",
 "Your prayers are kept as a journal, by day and by topic.": "നിങ്ങളുടെ പ്രാർത്ഥനകൾ ഒരു ഡയറിയായി സൂക്ഷിക്കപ്പെടുന്നു, ദിവസവും വിഷയവും അനുസരിച്ച്.",
 "Hide the bars while reading": "വായിക്കുമ്പോൾ ബാറുകൾ മറയ്ക്കുക",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "പേജ് മറിച്ചശേഷം ബാറുകൾ മാറിനിൽക്കും, കൂടുതൽ വരികൾക്കായി. തിരികെ കൊണ്ടുവരാൻ മുകളിലെയോ താഴെയോ അറ്റത്ത് ടാപ്പ് ചെയ്യുക."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "പേജ് മറിച്ചശേഷം ബാറുകൾ മാറിനിൽക്കും, കൂടുതൽ വരികൾക്കായി. തിരികെ കൊണ്ടുവരാൻ മുകളിലെയോ താഴെയോ അറ്റത്ത് ടാപ്പ് ചെയ്യുക.",
+"In the Remnant": "ശേഷിപ്പിൽ",
+"Invited {day} · waiting until {end}": "{day} ക്ഷണിച്ചു · {end} വരെ കാത്തിരിക്കുന്നു",
+"Invite ended {day}, no answer": "ക്ഷണം {day} അവസാനിച്ചു, മറുപടിയില്ല",
+"Invite {name} into the Remnant?": "{name}-നെ ശേഷിപ്പിലേക്ക് ക്ഷണിക്കണോ?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} നിങ്ങളുടെ ശേഷിപ്പിലെ ആളുകളുടെ പേരുകൾ കാണും, അവർ {name}-നെയും കാണും. {name} പുതുതായി വന്നവരുടെ പ്രാർത്ഥനാ അപേക്ഷകൾ വായിച്ച് അവർക്കായി പ്രാർത്ഥിക്കും, ഈ വൃത്തത്തിലും തുടരും.",
+"Inviting…": "ക്ഷണിക്കുന്നു…",
+"Invite": "ക്ഷണിക്കുക",
+"Invite again": "വീണ്ടും ക്ഷണിക്കുക",
+"Invite into the Remnant": "ശേഷിപ്പിലേക്ക് ക്ഷണിക്കുക",
+"{name} invites you into {circle}": "{name} നിങ്ങളെ {circle}-ലേക്ക് ക്ഷണിക്കുന്നു",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "ഈ വാതിലിലൂടെ വരുന്നവർക്കായി പ്രാർത്ഥിക്കുന്ന ഒരു ചെറിയ സംഘം. അവിടെ നിങ്ങൾ പരസ്പരം പേരുകൾ കാണും. നിങ്ങൾ ഇവിടെയും തുടരും.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "ഇത് നിങ്ങളും {name}-ഉം മാത്രമേ കാണൂ. മറുപടി നൽകിയില്ലെങ്കിൽ {day}-ന് അവസാനിക്കും.",
+"Waiting": "കാത്തിരിക്കുന്നു",
+"Invited by {name} · until {day}": "{name} ക്ഷണിച്ചു · {day} വരെ"
 }

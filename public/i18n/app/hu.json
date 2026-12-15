@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "Tartsd lenyomva az oldalt az áthelyezéshez. Koppints egy névre a módosításhoz.",
 "Your prayers are kept as a journal, by day and by topic.": "Imái naplóként maradnak meg, nap és téma szerint.",
 "Hide the bars while reading": "Sávok elrejtése olvasás közben",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Lapozás után a sávok félreállnak, hogy több sor férjen el. A felső vagy alsó szélre koppintva visszajönnek."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Lapozás után a sávok félreállnak, hogy több sor férjen el. A felső vagy alsó szélre koppintva visszajönnek.",
+"In the Remnant": "A Maradékban",
+"Invited {day} · waiting until {end}": "Meghívva: {day} · vár eddig: {end}",
+"Invite ended {day}, no answer": "A meghívás lejárt: {day}, nem jött válasz",
+"Invite {name} into the Remnant?": "Meghívod {name} személyt a Maradékba?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} látni fogja a Maradékod tagjainak nevét, és ők is látják {name} nevét. {name} olvassa az újonnan érkezők imakéréseit és imádkozik értük, és ebben a körben is marad.",
+"Inviting…": "Meghívás…",
+"Invite": "Meghívás",
+"Invite again": "Újra meghív",
+"Invite into the Remnant": "Meghívás a Maradékba",
+"{name} invites you into {circle}": "{name} meghív ide: {circle}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Egy kis csapat, amely az ezen az ajtón érkezőkért imádkozik. Ott látjátok egymás nevét. Itt is maradsz.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "Ezt csak te és {name} látjátok. {day} napon lejár, ha nem válaszolsz.",
+"Waiting": "Várakozik",
+"Invited by {name} · until {day}": "Meghívta: {name} · eddig: {day}"
 }

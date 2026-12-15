@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "Mak oboke mondo idare. Mul nying mondo ilokee.",
 "Your prayers are kept as a journal, by day and by topic.": "Lemo magi ikano kaka buk, kaluwore gi odiechieng’ kod wich.",
 "Hide the bars while reading": "Pand bar ka isomo",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Bar weyo kar kaka ilokori ite, mondo mibadho mang'eny onen. Mul tok malo kata piny mondo odog."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Bar weyo kar kaka ilokori ite, mondo mibadho mang'eny onen. Mul tok malo kata piny mondo odog.",
+"In the Remnant": "E Jodongi",
+"Invited {day} · waiting until {end}": "Oluong’e {day} · rito nyaka {end}",
+"Invite ended {day}, no answer": "Gwelo norum {day}, onge dwoko",
+"Invite {name} into the Remnant?": "Luong {name} e Jodongi?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} biro neno nying ji manie Jodongi mari, kendo gin bende biro neno {name}. {name} biro somo kwayo mag lamo mag jowendo manyien mi olamnegi, kendo osiko bende e kanyakla ni.",
+"Inviting…": "Luongo…",
+"Invite": "Luong",
+"Invite again": "Luong kendo",
+"Invite into the Remnant": "Luong e Jodongi",
+"{name} invites you into {circle}": "{name} luongi e {circle}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Grup matin ma lamo ne ji ma donjo e dhoot ni. Kanyo uneno nying ng’ato ka ng’ato. In bende isiko ka.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "In kod {name} kende ema uneno ma. Biro rumo {day} ka ok iduoko.",
+"Waiting": "Rito",
+"Invited by {name} · until {day}": "Oluonge gi {name} · nyaka {day}"
 }

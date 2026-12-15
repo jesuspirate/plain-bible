@@ -1502,5 +1502,19 @@
 "Hold a page to move it. Tap a name to change it.": "Swara letlakala gore o le šuthiše. Kgotla leina gore o le fetole.",
 "Your prayers are kept as a journal, by day and by topic.": "Dithapelo tša gago di bolokwa bjalo ka puku, ka letšatši le ka hlogo.",
 "Hide the bars while reading": "Uta dibara ge o bala",
-"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Dibara di a fapoga ka morago ga ge o fetoša letlakala, gore go bonagale mafokwana a mantši. Kgwatha ntlha ya godimo goba ya fase go di bušetša."
+"The bars step aside after you turn a page, for more lines. Tap the top or bottom edge to bring them back.": "Dibara di a fapoga ka morago ga ge o fetoša letlakala, gore go bonagale mafokwana a mantši. Kgwatha ntlha ya godimo goba ya fase go di bušetša.",
+"In the Remnant": "Ka go Mašaledi",
+"Invited {day} · waiting until {end}": "O laleditšwe {day} · o letile go fihla {end}",
+"Invite ended {day}, no answer": "Taletšo e fedile {day}, ga go karabo",
+"Invite {name} into the Remnant?": "Laletša {name} go Mašaledi?",
+"{name} will see the names of the people in your Remnant, and they’ll see {name}. {name} will read and pray for newcomers’ requests, and stays in this circle too.": "{name} o tla bona maina a batho ba Mašaledi a gago, gomme bona ba tla bona {name}. {name} o tla bala dikgopelo tša thapelo tša bafihlakgauswi a ba rapelele, gomme o dula le sedikothapelong se.",
+"Inviting…": "E a laletša…",
+"Invite": "Laletša",
+"Invite again": "Laletša gape",
+"Invite into the Remnant": "Laletša go Mašaledi",
+"{name} invites you into {circle}": "{name} o go laletša go {circle}",
+"A small team that prays for the people who come through this door. In it, you see each other’s names. You stay here too.": "Sehlopha se senyane se se rapelelago batho ba ba tsenago ka lebati le. Fao le bona maina a yo mongwe le yo mongwe. O dula le mo.",
+"Only you and {name} see this. It ends {day} if you don’t answer.": "Ke wena le {name} fela le bonago se. Se tla fela {day} ge o sa arabe.",
+"Waiting": "Ba letile",
+"Invited by {name} · until {day}": "O laleditšwe ke {name} · go fihla {day}"
 }
