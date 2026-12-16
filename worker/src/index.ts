@@ -1885,7 +1885,18 @@ export function isoWeek(d: Date) {
 const LANGS = ['en', 'fr', 'es']
 const KEEPS = ['7', '30', '90']
 // The last nine: grace when prayer falls behind (src/lib/tally.ts).
-const TALLIES = ['pr', 'ch', 'sh', 'bm', 'hl', 'nt', 'se', 'wb', 'wa', 'fs', 'fo', 'fh', 'ga', 'fp', 'rs', 'rn']
+const TALLIES = ['pr', 'ch', 'sh', 'bm', 'hl', 'nt', 'se', 'wb', 'wa', 'fs', 'fo', 'fh', 'ga', 'fp', 'rs', 'rn', 'bo']
+// Choices kept on purpose, as the app names them (src/lib/hello.ts CHOICES),
+// with what each is, for the numbers page.
+const CHOICES: [string, string][] = [
+  ['vp', 'Bible switcher in the search bar'], ['ap', 'Read along icon in the search bar'],
+  ['db', 'Brown prayer buttons'], ['dh', 'Honey prayer buttons'],
+  ['ff', 'Bars don’t fade while scrolling'], ['hc', 'Clock hidden on an upright iPad'],
+  ['os', 'Read along over highlights: Soft'], ['ou', 'Read along over highlights: Underline'],
+  ['ps', 'Slow pen for highlights'],
+  ['xs', 'Extra button: Saved'], ['xt', 'Extra button: Study mode'], ['xa', 'Extra button: Read along'],
+  ['tm', 'Teaching mode'], ['hb', 'Hide the bars while reading (big screen)'], ['hs', 'Bars slide away upright too'], ['su', 'Open book on an upright tablet'],
+]
 const TURNS = ['stack', 'slide', 'off']
 const HEARD_MODES = ['listen', 'along']
 // Who reads aloud (src/lib/recordings.ts ids, the phone's voice, or nobody).
@@ -1924,6 +1935,8 @@ async function helloRoute(req: Request, env: Env) {
   const tn = q.get('tn'), pg = q.get('pg')
   if (tn && TURNS.includes(tn)) counts.push([day, `turn:${tn}`])
   if (pg === '1' || pg === '2') counts.push([day, `pages:${pg}`])
+  // Choices kept on purpose that this device picked: one each.
+  for (const c of new Set((q.get('op') ?? '').split(','))) if (CHOICES.some(([id]) => id === c)) counts.push([day, `choice:${c}`])
   // What happened since the last hello, counted on the day it happened: the
   // day of that hello ("td"), if it's a day of the last 40.
   const td = q.get('td') ?? '', tdAt = Date.parse(`${td}T12:00:00Z`)
@@ -2027,6 +2040,7 @@ button{background:#e9d6a8;color:#1a1408;border-color:#e9d6a8;font-weight:bold;mi
 .spans{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media (max-width:560px){.spans{grid-template-columns:1fr 1fr}}
 .span small{display:block;color:#9fc3d6;font-size:.75em;text-transform:uppercase;letter-spacing:.05em}.span b{display:block;font-size:2.2em;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}.span span{display:block;color:#b9c7e6;font-size:.75em;line-height:1.3}
 .span.ever b{color:#e9d6a8}
+.metric.choices{margin-top:16px}.choices td small{color:#9fc3d6}
 .more{margin-top:28px;border:2px solid #9fd8f040;border-radius:14px;padding:4px 16px 16px;background:#0a1226cc}.more>summary{cursor:pointer;font-weight:bold;color:#bfe9f7;padding:14px 0;font-size:1.1em;min-height:24px}
 .report{--red:#ff8a80;border:2px solid var(--red);border-radius:14px;padding:14px 16px;background:#1a0d18ee;color:#eef3ff;margin-bottom:16px;scroll-margin-top:16px}
 .report pre{white-space:pre-wrap;font:inherit;margin:8px 0}.report .when{color:#b9c7e6;font-size:.85em;margin:0}
@@ -2505,7 +2519,26 @@ ${reportActs(r)}</div>`).join('')}` : ''
   // A quiet word among the stars: every device here found the app on its
   // own, with no ads and no social media. No target, no countdown.
   const found = ever && layout.get('mark') !== 'hide' ? `${n(ever)} device${ever === 1 ? ' has' : 's have'} found My Quiet Bible, all without a single ad.` : ''
-  return statsPage(`${reportList}${leadList}${metricsHtml}${found ? `<p class="mark">\u2726 ${esc(found)}</p>` : ''}
+  // ---- Choices kept on purpose (Jet 12-16): how many devices pick each, so
+  // it shows over time whether people want them. Out of the devices that
+  // opened the app in each span (device-days), and Bible order in Saved out
+  // of the devices that day too.
+  const back = (days: number) => new Date(now.getTime() - days * DAY).toISOString().slice(0, 10)
+  const between = (kind: string, from: string, to: string) => { let x = 0; for (const r of byKind.get(kind) ?? []) if (r.period >= from && r.period < to && !r.period.includes('W')) x += r.n; return x }
+  const SPAN_CHOICE: [string, string, string][] = [['Yesterday', yesterday, day], ['Last 7 days', back(7), day], ['7 days before', back(14), back(7)], ['Last 30 days', back(30), day]]
+  const choiceRow = (label: string, kind: string) => {
+    const cells = SPAN_CHOICE.map(([, from, to]) => { const x = between(kind, from, to), all = between('day', from, to); return { x, all } })
+    if (!cells.some(c => c.x)) return ''
+    const [, w, before] = cells
+    const now7 = w.all ? w.x / w.all : 0, was7 = before.all ? before.x / before.all : 0
+    const way = !before.all || !w.all ? '' : now7 > was7 * 1.1 ? ' ↑' : now7 < was7 * 0.9 ? ' ↓' : ' →'
+    return `<tr><td>${esc(label)}</td>${cells.map((c, i) => `<td>${pct(c.x, c.all)}${i === 1 ? way : ''}<br><small>${n(c.x)}</small></td>`).join('')}</tr>`
+  }
+  const choiceRows = [choiceRow('Bible order in Saved (picked)', 'did:bo'), ...CHOICES.map(([id, label]) => choiceRow(label, `choice:${id}`))].filter(Boolean)
+  const choicesHtml = `<section class="metric choices"><h2>Choices kept on purpose <small>share of devices that opened the app, by span · ↑↓ last 7 days against the 7 before</small></h2>${choiceRows.length
+    ? `<div class="wide"><table><tr><th>Choice</th>${SPAN_CHOICE.map(([l]) => `<th>${l}</th>`).join('')}</tr>${choiceRows.join('')}</table></div>`
+    : '<p class="note">No device has picked one yet. Counts start with the next app update.</p>'}</section>`
+  return statsPage(`${reportList}${leadList}${metricsHtml}${choicesHtml}${found ? `<p class="mark">\u2726 ${esc(found)}</p>` : ''}
 <details class="more"><summary>Everything else</summary>
 ${sections.slice(0, FIRST).map(sec => sectionHtml(sec, layout)).join('')}
 ${layout.get('table') === 'hide' ? '' : `<h2>Day by day</h2><div class="wide"><table><tr><th>Day</th><th>Opened</th><th>New</th><th>Prayed</th><th>Shared</th><th>Read</th><th>Heard</th></tr>

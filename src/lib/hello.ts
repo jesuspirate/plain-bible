@@ -62,7 +62,7 @@ export function platform(): string {
   return isIPhone() || isAndroid() ? 'phone' : 'computer'
 }
 
-export interface Extra { app?: string; version?: string; platform?: string; hour?: number; weekday?: number; tally?: Tally; heard?: Heard; map?: boolean; turn?: string; pages?: 1 | 2 }
+export interface Extra { app?: string; version?: string; platform?: string; hour?: number; weekday?: number; tally?: Tally; heard?: Heard; map?: boolean; turn?: string; pages?: 1 | 2; choices?: string[] }
 
 /** What to tell the service today, or nothing if this device already said
  *  hello today. Also what to keep once it has been told. */
@@ -90,6 +90,10 @@ export function helloQuery(last: Kept | null, now: Seen, home: boolean, lang = '
   // turns its own pages, so the chapter turn is told only for one page.
   if (extra.turn && extra.pages !== 2) q.set('tn', extra.turn)
   if (extra.pages) q.set('pg', String(extra.pages))
+  // Choices kept on purpose, picked on this device (see CHOICES): only
+  // their short names, so it can be seen how many people want each.
+  const ch = (extra.choices ?? []).filter(c => (CHOICES as readonly string[]).includes(c))
+  if (ch.length) q.set('op', ch.join(','))
   // What happened since the last hello happened on the day of that hello
   // (it's said when the app first opens each day), so it's told with that
   // day ("td"), and counted for that day, not today.
@@ -122,6 +126,26 @@ export function helloQuery(last: Kept | null, now: Seen, home: boolean, lang = '
   return { q: q.toString(), keep: { ...now, first, ...(kept.length ? { kept } : {}), ...(heardWeek ? { heardWeek } : {}), ...(heardMonth ? { heardMonth } : {}), ...(mapDay ? { mapDay } : {}), ...(didWeek ? { didWeek } : {}), ...(didMonth ? { didMonth } : {}) } }
 }
 
+/** The choices kept on purpose (a look, a button, a way of reading) that
+ *  aren't the default: which of them this device has picked. */
+export const CHOICES = ['vp', 'ap', 'db', 'dh', 'ff', 'hc', 'os', 'ou', 'ps', 'xs', 'xt', 'xa', 'tm', 'hb', 'hs', 'su'] as const
+export function pickedChoices(s: Record<string, unknown>, teaching = false, bookAway = false): string[] {
+  const on: [string, boolean][] = [
+    ['vp', s.versionPill === true], ['ap', s.alongPill === true],
+    ['db', s.discs === 'brown'], ['dh', s.discs === 'honey'],
+    ['ff', s.fadeBars === false], ['hc', s.hideClock === true],
+    ['os', s.overHl === 'soft'], ['ou', s.overHl === 'underline'],
+    ['ps', s.penSlow === true],
+    ['xs', s.extraButton === 'saved'], ['xt', s.extraButton === 'study'], ['xa', s.extraButton === 'along'],
+    ['tm', teaching], ['hb', bookAway], ['hs', s.hideBars === true], ['su', s.spreadUpright === true],
+  ]
+  return on.filter(([, x]) => x).map(([c]) => c)
+}
+const deviceFlag = (key: string, test: (v: string) => boolean) => { try { const v = localStorage.getItem(key); return v !== null && test(v) } catch { return false } }
+const choicesHere = () => pickedChoices(saved(),
+  deviceFlag('plain-bible:recording', v => { try { return !!JSON.parse(v)?.on } catch { return false } }),
+  deviceFlag('plain-bible:book-away', v => v === '1'))
+
 const saved = () => { try { return JSON.parse(localStorage.getItem('plain-bible:settings') || '{}') } catch { return {} } }
 const savedVersion = () => { const v = saved().version; return typeof v === 'string' ? v : undefined }
 /** "Count my prayers on the map": on unless unticked. */
@@ -141,7 +165,7 @@ export function hello() {
   let last: Kept | null = null
   try { last = JSON.parse(localStorage.getItem(KEY) || 'null') } catch { return }
   const at = new Date(), now = periods(at), tally = tallies(), heard = heardSince()
-  const said = helloQuery(last, now, installed(), savedLang(), { app: __APP_VERSION__, version: savedVersion(), platform: platform(), hour: at.getHours(), weekday: at.getDay(), tally, heard, map: mapOn(), turn: savedTurn(), pages: savedPages() })
+  const said = helloQuery(last, now, installed(), savedLang(), { app: __APP_VERSION__, version: savedVersion(), platform: platform(), hour: at.getHours(), weekday: at.getDay(), tally, heard, map: mapOn(), turn: savedTurn(), pages: savedPages(), choices: choicesHere() })
   if (said === null) return
   fetch(`${SYNC_URL}/hello?${said.q}`, { cache: 'no-store', credentials: 'omit', keepalive: true })
     .then(res => {
