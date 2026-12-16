@@ -1644,7 +1644,7 @@ function Prayed({ others, pair, said, amens, mine, prayed, onPray, again, busy, 
     </div>
   )
   return (
-    <div class={'c-asked' + (all ? ' all' : '')}>
+    <div class={'c-asked' + (all ? ' all' : '') + (pair ? ' pair' : '')}>
       {/* One line: how many prayed, and the bar beside it. */}
       {/* Two of you: the one who asked reads "Sam prayed for you"; the one
           who prayed has ✓ You prayed on the button, and that's enough. */}
