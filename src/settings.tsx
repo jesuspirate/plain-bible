@@ -16,7 +16,8 @@ import { AddHomeIcon, BackIcon, BookIcon, BookmarkIcon, BooksIcon, CompareIcon, 
 import type { ComponentChildren } from 'preact'
 import { copyText } from './lib/native'
 import { fromPlayStore, inStoreApp, homeScreenHelps, isAndroid, isIPhone, openHomeScreen } from './lib/install'
-import { checkForUpdate, useUpdate } from './lib/update'
+import { checkForUpdate, updateTrail, useUpdate } from './lib/update'
+import { restartLines } from './lib/restarts'
 import { hasContent, hlVars, yellowHidden } from './lib/marks'
 import { QUICK, draw, penAllowed } from './lib/pen'
 import { AccountSection } from './account'
@@ -41,6 +42,7 @@ function VersionLine() {
   const state = useUpdate()
   const [copied, setCopied] = useState(false)
   const version = `My Quiet Bible ${__BUILD__}`
+  const restarts = restartLines()
   const copy = async () => {
     try { await copyText(version); setCopied(true); setTimeout(() => setCopied(false), 1500) } catch { /* nothing to do */ }
   }
@@ -52,6 +54,10 @@ function VersionLine() {
       <button class="version-note" disabled={state === 'checking'} onClick={() => checkForUpdate()}>
         {state === 'checking' ? <SpinnerIcon size={14} class="spin" /> : <RefreshIcon size={14} />} {note}
       </button>
+      {/* For now: each time the app started over by itself, and why, to
+          find out what makes it refresh at random. Not translated; it goes
+          away again once that is known. */}
+      <pre class="version-trail">{'Updater:\n' + updateTrail().join('\n') + (restarts.length ? '\n\nStarted over:\n' + restarts.join('\n') : '')}</pre>
     </div>
   )
 }

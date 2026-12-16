@@ -1,5 +1,6 @@
 // Signing in another device with a code: the signed-in side shows six digits
 // and allows; the new side types them. See lib/devicecode.ts.
+import { noteRestart } from './lib/restarts'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { t } from './i18n'
 import { PasteMove } from './move'
@@ -117,6 +118,7 @@ export function EnterDeviceCode() {
     try {
       if (!(await (await load()).takeDevice(typed!))) return false
       history.replaceState(null, '', location.pathname + '#/read')
+      noteRestart('signed in with a code')
       location.reload()
       return true
     } catch (e) { setMsg(message(e)); return true }
