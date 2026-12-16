@@ -73,7 +73,7 @@ export const apnsBody = (circle: string, help = false) => ({
  *  turned off for good), so it can be forgotten. */
 /** `circle`: what it's about (a circle, or another kind of notice), which a
  *  newer one replaces. `body`: what the phone gets, a circle's by default. */
-export async function sendApns(token: string, env: ApnsEnv, circle: string, a: Apns, body: unknown = apnsBody(circle)): Promise<boolean> {
+export async function sendApns(token: string, env: ApnsEnv, circle: string, a: Apns, body: unknown = apnsBody(circle), out?: { status?: number; reason?: string }): Promise<boolean> {
   if (!APNS_TOKEN.test(token)) return false
   const res = await fetch(`${HOSTS[env]}/3/device/${token}`, {
     method: 'POST',
@@ -90,8 +90,10 @@ export async function sendApns(token: string, env: ApnsEnv, circle: string, a: A
     },
     body: JSON.stringify(body),
   })
+  if (out) out.status = res.status
   if (res.ok) return true
   const reason = await res.text().then(t => { try { return String(JSON.parse(t).reason) } catch { return t.slice(0, 100) } }, () => '')
+  if (out) out.reason = reason
   if (res.status === 410 || reason === 'BadDeviceToken' || reason === 'DeviceTokenNotForTopic') return false
   // A token Apple no longer takes: make a new one next time.
   if (reason === 'ExpiredProviderToken' || reason === 'InvalidProviderToken') jwt = undefined

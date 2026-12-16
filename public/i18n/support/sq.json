@@ -21,6 +21,7 @@
 "btcLightningQr": "Kodi QR për Lightning",
 "copy": "Kopjo",
 "copied": "U kopjua",
+"gave": "Dhurove me Lightning? Merr distinktivin tënd të falënderimit",
 "whereH": "Ku shkojnë dhuratat",
 "where": "<li>Serverët që mbajnë në punë sinkronizimin dhe rrethet.</li><li>Emrat e domenit, që myquietbible.com të vazhdojë të funksionojë.</li><li>Email-i që dërgon kodet e identifikimit.</li>",
 "never": "Asgjë në Bibël nuk do të kyçet kurrë. Dhurata është një falënderim, jo një biletë hyrjeje, dhe asgjë nuk ndryshon në aplikacion, nëse dhuroni apo jo.",

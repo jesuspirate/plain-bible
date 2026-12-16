@@ -21,6 +21,7 @@
 "btcLightningQr": "Kod QR do Lightning",
 "copy": "Kopiuj",
 "copied": "Skopiowano",
+"gave": "Dałeś przez Lightning? Odbierz odznakę z podziękowaniem",
 "whereH": "Na co idą dary",
 "where": "<li>Serwery, dzięki którym działają synchronizacja i kręgi.</li><li>Nazwy domen, aby myquietbible.com nadal działała.</li><li>Poczta, która wysyła kody logowania.</li>",
 "never": "Nic w Biblii nigdy nie będzie zablokowane. Dar jest podziękowaniem, a nie biletem wstępu, i w aplikacji nic się nie zmienia, niezależnie od tego, czy wspierasz, czy nie.",
