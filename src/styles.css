@@ -42,7 +42,12 @@ html, body, header.top, main, .sb { -webkit-user-select: none; user-select: none
    are frame too: as #app children the rule above made them text, so the iPad
    app on a Mac found "words" anywhere over them and the pointer flicked to the
    text cursor (prayer screen, 12-07). Their own fields and links stay as set. */
-.pray, .tour, .hs, .hold-catch, .sb-scrim, .settings-scrim, .move-ask, .ghost-dim { -webkit-user-select: none; user-select: none; cursor: default; }
+.pray, .tour, .hs, .hold-catch, .sb-scrim, .settings-scrim, .move-ask, .ghost-dim, .study { -webkit-user-select: none; user-select: none; cursor: default; }
+/* Study mode is one of those layers (12-15): the pages list, the empty Bible
+   pane and the top row flicked the pointer to the text cursor. Only the Bible
+   words and the writing fields pick there. */
+.study .st-vbtn, .study .st-para .st-v, .study .st-hit { -webkit-user-select: text; user-select: text; }
+.study :where(textarea, [contenteditable], input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit])) { cursor: text; }
 a { color: var(--accent); }
 button, select, input { font: inherit; color: inherit; }
 button, select {
