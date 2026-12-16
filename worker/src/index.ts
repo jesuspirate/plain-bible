@@ -1885,7 +1885,7 @@ export function isoWeek(d: Date) {
 const LANGS = ['en', 'fr', 'es']
 const KEEPS = ['7', '30', '90']
 // The last nine: grace when prayer falls behind (src/lib/tally.ts).
-const TALLIES = ['pr', 'ch', 'sh', 'bm', 'hl', 'nt', 'se', 'wb', 'wa', 'fs', 'fo', 'fh', 'ga', 'fp', 'rs', 'rn', 'bo']
+const TALLIES = ['pr', 'ch', 'sh', 'bm', 'hl', 'nt', 'se', 'wb', 'wa', 'fs', 'fo', 'fh', 'ga', 'fp', 'rs', 'rn', 'bo', 'ra']
 // Choices kept on purpose, as the app names them (src/lib/hello.ts CHOICES),
 // with what each is, for the numbers page.
 const CHOICES: [string, string][] = [
@@ -2534,7 +2534,7 @@ ${reportActs(r)}</div>`).join('')}` : ''
     const way = !before.all || !w.all ? '' : now7 > was7 * 1.1 ? ' ↑' : now7 < was7 * 0.9 ? ' ↓' : ' →'
     return `<tr><td>${esc(label)}</td>${cells.map((c, i) => `<td>${pct(c.x, c.all)}${i === 1 ? way : ''}<br><small>${n(c.x)}</small></td>`).join('')}</tr>`
   }
-  const choiceRows = [choiceRow('Bible order in Saved (picked)', 'did:bo'), ...CHOICES.map(([id, label]) => choiceRow(label, `choice:${id}`))].filter(Boolean)
+  const choiceRows = [choiceRow('Bible order in Saved (picked)', 'did:bo'), choiceRow('Read along icon in the search bar (tapped)', 'did:ra'), ...CHOICES.map(([id, label]) => choiceRow(label, `choice:${id}`))].filter(Boolean)
   const choicesHtml = `<section class="metric choices"><h2>Choices kept on purpose <small>share of devices that opened the app, by span · ↑↓ last 7 days against the 7 before</small></h2>${choiceRows.length
     ? `<div class="wide"><table><tr><th>Choice</th>${SPAN_CHOICE.map(([l]) => `<th>${l}</th>`).join('')}</tr>${choiceRows.join('')}</table></div>`
     : '<p class="note">No device has picked one yet. Counts start with the next app update.</p>'}</section>`

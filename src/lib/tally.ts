@@ -8,8 +8,8 @@ const KEY = 'plain-bible:tally'
 // fo the Pray for me card opened, fh sent, ga prayed again within three days of sending it, fp
 // prayed for someone's Pray for me, rs a prayer sent back to who asked,
 // rn the gentle reminder turned on. bo: Bible order picked in Saved (newest
-// first is the default). Counts only, as the rest.
-export const TALLY_KINDS = ['pr', 'ch', 'sh', 'bm', 'hl', 'nt', 'se', 'wb', 'wa', 'fo', 'fh', 'ga', 'fp', 'rs', 'rn', 'bo'] as const
+// first is the default), ra: Read along started from the search bar icon. Counts only, as the rest.
+export const TALLY_KINDS = ['pr', 'ch', 'sh', 'bm', 'hl', 'nt', 'se', 'wb', 'wa', 'fo', 'fh', 'ga', 'fp', 'rs', 'rn', 'bo', 'ra'] as const
 export type TallyKind = typeof TALLY_KINDS[number]
 export type Tally = Partial<Record<TallyKind, number>>
 

@@ -6,6 +6,7 @@
 // words as you remember them. It stays pinned while you read, showing where
 // you are.
 import type { ComponentChildren } from 'preact'
+import { tally } from './lib/tally'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { BOOKS, bookAbbr, bookName } from './lib/books'
 import { parseRef, formatRef, Ref, refChoices, spoken } from './lib/refs'
@@ -58,7 +59,7 @@ function PrayButton() {
  *  picked, or else the verse at the top of the screen. */
 function AlongButton() {
   return (
-    <button type="button" class="sb-along" aria-label={t('Read along')} title={t('Read along')} onClick={readHere}>
+    <button type="button" class="sb-along" aria-label={t('Read along')} title={t('Read along')} onClick={() => { tally('ra'); readHere() }}>
       <ReadIcon size={24} />
     </button>
   )
