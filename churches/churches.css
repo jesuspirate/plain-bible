@@ -1,0 +1,15 @@
+/* The page for churches: the welcome page's look (welcome.css) and the support page's top (support.css). */
+.church-hero .sub { max-width: 30em; }
+.church-ticks { margin: 0 0 28px; }
+.shot { margin: 0 0 26px; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 14px 34px rgba(0,0,0,.14); }
+#tv .shot { max-width: 880px; }
+/* Steps hold plain text: the number on the left, the words beside it. */
+.steps li { align-items: center; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 300px)); gap: 20px; margin: 30px 0 0; }
+.card-dl { display: grid; gap: 10px; color: var(--text); font: 600 19px/1.35 var(--sans); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.card-dl img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(0,0,0,.12); }
+.card-dl span::after { content: ' ↓'; color: var(--accent); }
+@media (hover: hover) { .card-dl:hover span { text-decoration: underline; } }
+#partner .cta { margin: 0 0 4px; }
+.closing .note { margin: 14px auto 0; }
