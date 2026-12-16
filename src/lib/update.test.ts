@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { busy, cameBack, heldAway, holdUpdate, isNews, onScreen, opensToSomething } from './update'
+import { busy, cameBack, heldAway, holdUpdate, isNews, onScreen, opensToSomething, READING } from './update'
 
 // A page with nothing open, or with one thing matching `open`.
 let reading = true
 const page = (open = '', active?: { matches: (s: string) => boolean; isContentEditable?: boolean }) => ({
   activeElement: (active ?? null) as unknown as Element,
-  querySelector: (s: string) => (s === '.reader > article.chapter' ? (reading ? {} : null) : open && s.split(', ').includes(open) ? {} : null) as Element | null,
+  querySelector: (s: string) => (s === READING ? (reading ? {} : null) : open && s.split(', ').includes(open) ? {} : null) as Element | null,
 })
 const later = Date.now() + 60_000
 
@@ -98,5 +98,12 @@ describe('one update, one switch', () => {
   it('a page that arrived on the new version, or opened plainly, has nothing to finish', () => {
     expect(cameBack('2026-12-15 · 376ee27', '2026-12-15 · 7886253')).toBe(false)
     expect(cameBack(null, '2026-12-15 · 7886253')).toBe(false)
+  })
+})
+
+describe('the open book', () => {
+  it('finds the chapter on a big screen too (inside the open book)', () => {
+    expect(READING).toContain('.reader > .spread-box > article.chapter')
+    expect(READING).toContain('.reader > article.chapter')
   })
 })

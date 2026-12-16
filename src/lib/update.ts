@@ -36,6 +36,31 @@ export function useUpdate() {
   return s
 }
 
+// ---- what happened, for telling why a device stays behind --------------------
+// A short trail of what the updater did and heard, kept in memory only. It
+// shows at the foot of Settings in the Mac app (settings.tsx), where an
+// update that doesn't arrive can't be looked into any other way.
+const trail: string[] = []
+const began = Date.now()
+function note(what: string) {
+  const s = Math.round((Date.now() - began) / 1000)
+  trail.push(`${s >= 3600 ? Math.floor(s / 3600) + 'h' : ''}${Math.floor(s % 3600 / 60)}m${s % 60}s ${what}`)
+  if (trail.length > 14) trail.shift()
+  subs.forEach(f => f(state))
+}
+/** The updater's own account of itself: what it runs on, and its last steps. */
+export function updateTrail(): string[] {
+  const sw = typeof navigator !== 'undefined' ? navigator.serviceWorker : undefined
+  const ago = (t: number) => t ? Math.round((Date.now() - t) / 1000) + 's ago' : 'never'
+  return [
+    `worker ${!sw ? 'none' : !reg ? 'not registered' : sw.controller ? 'in charge' : 'not in charge'}`
+      + (reg?.waiting ? ', one waiting' : '') + (reg?.installing ? ', one coming in' : ''),
+    `page ${document.visibilityState}, ${navigator.onLine ? 'online' : 'OFFLINE'}, ${state}`,
+    `asked ${ago(asked)}, used ${ago(lastUse)}, open ${Math.round((Date.now() - began) / 60000)} min`,
+    ...trail,
+  ]
+}
+
 const controlled = () => !!navigator.serviceWorker?.controller
 // The version this page was started by. Right after an update the page can
 // be told, a moment late, that this very version has finished starting up
@@ -57,14 +82,15 @@ export function registered(r: ServiceWorkerRegistration | undefined) {
   // It comes along at a quiet moment too, the same way.
   const had = controlled()
   navigator.serviceWorker?.addEventListener('controllerchange', () => { if (had && !applying) newVersionReady() })
-  const follow = (w: ServiceWorker | null) => w?.addEventListener('statechange', () => { if (w.state === 'installed' && controlled()) newVersionReady() })
+  const follow = (w: ServiceWorker | null) => w?.addEventListener('statechange', () => { note('incoming worker: ' + w.state); if (w.state === 'installed' && controlled()) newVersionReady() })
   if (r.waiting && controlled()) newVersionReady()
   // Opening the app asks the site by itself, and a new version found that
   // way may already be on its way down before the page is listening: the
   // app opened on the old one and never heard of the new one until the next
   // opening (or left open, never).
   else follow(r.installing)
-  r.addEventListener('updatefound', () => follow(r.installing))
+  r.addEventListener('updatefound', () => { note('worker found a new version'); follow(r.installing) })
+  note('worker registered' + (had ? '' : ', not in charge yet'))
   watch(r)
 }
 
@@ -103,7 +129,10 @@ function watch(r: ServiceWorkerRegistration) {
     if ((e !== 'timer' && !onScreen()) || !navigator.onLine) return
     if (state === 'ready' || state === 'checking' || Date.now() - asked < GAP) return
     asked = Date.now()
-    r.update().catch(() => {})
+    const why = typeof e === 'string' ? e : (e as Event | undefined)?.type ?? 'use'
+    r.update().then(() => note(`asked (${why}): worker answered` + (r.installing || r.waiting ? ', new version' : ', nothing new')),
+      x => note(`asked (${why}): worker FAILED ${String((x as Error)?.message ?? x).slice(0, 60)}`))
+    secondOpinion(r)
   }
   asked = Date.now() // registering just asked
   document.addEventListener('visibilitychange', ask)
@@ -116,6 +145,28 @@ function watch(r: ServiceWorkerRegistration) {
   onUse(() => { if (Date.now() - asked > IN_USE) ask() })
   // Timers stop while the phone sleeps; the visibility check covers waking up.
   setInterval(() => ask('timer'), EVERY)
+}
+
+// The worker is one way to hear of a new version; the site's own word
+// (version.json) is another. Where the worker's asking comes to nothing (it
+// answers "nothing new" for days, or never answers, while the site has moved
+// on), the app would stay behind for good with nothing to show for it. So
+// each ask also reads the site's version. If it isn't this page's and the
+// worker still has nothing after a while, the app switches the other way:
+// the old worker is let go and the page is loaded afresh from the site.
+const PATIENCE = 45 * 1000
+const FORCED = 'plain-bible:update-forced'
+async function secondOpinion(r: ServiceWorkerRegistration) {
+  const b = await siteBuild()
+  note('site has ' + (b === null ? 'no answer' : b === __BUILD__ ? 'this version' : 'a NEWER version (' + b + ')'))
+  if (!b || b === __BUILD__) return
+  await new Promise(done => setTimeout(done, PATIENCE))
+  if (state === 'ready' || applying || r.waiting || r.installing) return
+  // Not over and over: if loading afresh didn't bring it, leave it an hour.
+  try { if (Date.now() - Number(localStorage.getItem(FORCED) || 0) < 60 * 60 * 1000) return note('worker has nothing; already tried afresh this hour') } catch { return }
+  note('worker has nothing: switching by loading afresh')
+  fresh = b
+  ready()
 }
 
 // ---- without a service worker -------------------------------------------------
@@ -156,6 +207,7 @@ export function watchWithoutWorker() {
     if (state === 'ready' || Date.now() - asked < GAP) return
     asked = Date.now()
     const b = await siteBuild()
+    note('no worker; site has ' + (b === null ? 'no answer' : b === __BUILD__ ? 'this version' : 'a NEWER version (' + b + ')'))
     if (b && b !== __BUILD__ && !reg) { fresh = b; newVersionReady() }
   }
   document.addEventListener('visibilitychange', ask)
@@ -226,9 +278,14 @@ export function heldAway(d: Pick<Document, 'activeElement'> = document) {
  *  there you'd come back to the page loading again, so it waits for a quiet
  *  moment instead. */
 function whileAway() {
-  if (state !== 'ready' || applying || document.visibilityState !== 'hidden' || inMacApp() || heldAway()) return
+  if (state !== 'ready' || applying || document.visibilityState !== 'hidden' || heldAway()) return
+  // The Mac app: once it's been left alone a couple of minutes (another
+  // desktop, another app, or just not touched), it switches too, and comes
+  // back on the same page and verse.
+  if (inMacApp() && Date.now() - Math.max(lastTouch, readyAt) < AWAY_MAC) return
   applyUpdate()
 }
+const AWAY_MAC = 2 * 60 * 1000
 
 // Just opened (or the Home Screen app started again): a new version that
 // comes in within these first seconds, before any tap, is switched to
@@ -259,8 +316,13 @@ export function busy(now = Date.now(), d: Pick<Document, 'querySelector' | 'acti
   // Only while reading: the reader comes back on the very verse, but a list
   // (search results, Saved, a circle, a Settings page) would come back at
   // its top. Those wait until you're back on the word, or leave the app.
-  return !d.querySelector('.reader > article.chapter')
+  // (On a big screen the chapter sits in the open book, one level deeper:
+  // looking only right under the reader, a Mac or a laptop showing the open
+  // book never found it, so never switched while open.)
+  return !d.querySelector(READING)
 }
+/** The chapter you're reading: right under the reader, or in the open book. */
+export const READING = '.reader > article.chapter, .reader > .spread-box > article.chapter'
 
 /** A new version is in. Switching right away could pull the page out from
  *  under you mid-sentence (search open, a note half typed), so the button
@@ -303,6 +365,7 @@ function ready() {
   // You just asked for it: switch now.
   if (state === 'checking') { set('ready'); return applyUpdate() }
   readyAt = Date.now()
+  note('new version ready')
   // The switch you made a moment ago came back on the old version: finish
   // it now, under the plain sheet, not with another Update and a second
   // switch by itself a minute later. Once only (leftVersion isn't noted
@@ -373,9 +436,15 @@ export function applyUpdate(after = 0) {
     setTimeout(() => { if (!tookOver) location.reload() }, 3000 + after)
   } else if (fresh) {
     // No service worker: an address no cache has seen brings the new page.
+    // With a worker that never brought the new version (secondOpinion), it
+    // is let go first, or it would hand the old page back.
     const u = new URL(location.href)
     u.searchParams.set(V, fresh.replace(/\W+/g, ''))
-    leave(() => location.replace(u.href))
+    const go = () => leave(() => location.replace(u.href))
+    if (reg) {
+      try { localStorage.setItem(FORCED, String(Date.now())) } catch { /* it tries again later */ }
+      reg.unregister().catch(() => {}).then(go)
+    } else go()
   } else leave(() => location.reload())
 }
 
@@ -397,7 +466,15 @@ export async function checkForUpdate() {
   try {
     await reg.update()
     const incoming = reg.installing || reg.waiting
-    if (!incoming) return set('current')
+    note('you asked: worker says ' + (incoming ? 'new version' : 'nothing new'))
+    if (!incoming) {
+      // The worker's word against the site's own: if the site has moved on,
+      // switch by loading afresh (see secondOpinion).
+      const b = await siteBuild()
+      note('site has ' + (b === null ? 'no answer' : b === __BUILD__ ? 'this version' : 'a NEWER version (' + b + ')'))
+      if (b && b !== __BUILD__) { fresh = b; set('ready'); return applyUpdate() }
+      return set('current')
+    }
     // It downloads, then reports in through newVersionReady. Give up
     // waiting after a while (a weak connection).
     await new Promise<void>(done => {
@@ -407,7 +484,8 @@ export async function checkForUpdate() {
       watch()
     })
     if ((state as UpdateState) === 'checking') { if (reg.waiting) newVersionReady(); else set('idle') }
-  } catch {
+  } catch (x) {
+    note('you asked: worker FAILED ' + String((x as Error)?.message ?? x).slice(0, 60))
     set(navigator.onLine ? 'idle' : 'offline')
   }
 }

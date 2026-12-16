@@ -29,6 +29,7 @@ import { recentVersions, rememberVersion, VerseText, VersionPicker } from './ui'
 import { call, searchText } from './searchClient'
 import type { PageResponse, PageVerse, SearchResponse } from './search.worker'
 import './study.css'
+import { holdUpdate } from './lib/update'
 import { holdForTapTop, scrollShownToTop } from './lib/tapTop'
 import { isIOS } from './lib/native'
 import { hosting, Hosting, LIVE_EVENT, LIVE_SEND, LIVE_SHOWN, LIVE_START, LivePassage, passageOf, samePassage, saveHosting, sermonList } from './lib/live'
@@ -79,6 +80,9 @@ export function Study({ start, pageId, bring: brought, onClose }: {
   bring?: { verses: number[]; notes?: string[] }
   onClose: () => void
 }) {
+  // A switch to a new version would put you back on the Bible, out of your
+  // study page: it waits until you leave Study mode, on screen or away.
+  useEffect(() => { holdUpdate('study', true); return () => holdUpdate('study', false) }, [])
   const { settings, data, byId, marks, setMarks } = useApp()
   const version = settings.version
   const info = byId.get(version)
