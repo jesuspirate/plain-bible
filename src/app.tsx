@@ -788,15 +788,20 @@ function HistoryButton({ route }: { route: Route }) {
   )
 }
 
-// Shows only when a new version of the app is in: a pill that says Update.
-// A soft fill runs across it for a minute; then the app updates by itself
-// at the first quiet moment (src/lib/update.ts). A tap fills it the rest of
-// the way, smoothly, and then switches, back on the same verse.
+// Shows only when a new version of the app is in: a small cloud in the top
+// bar. It fills up over a minute; then the app updates by itself at the
+// first quiet moment (src/lib/update.ts), and until then the full cloud
+// breathes softly. Nothing to do; a tap on it switches right away (it
+// fills the rest of the way first), back on the same verse.
+const CLOUD = 'M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5a4 4 0 0 1-.5 8z'
 function UpdateButton() {
   const state = useUpdate()
   const [busy, setBusy] = useState(false)
-  const fill = useRef<HTMLSpanElement>(null)
+  const [full, setFull] = useState(false)
+  const fill = useRef<SVGSVGElement>(null)
   const shown = useRef(0)
+  // The cloud's body runs from y 4.5 to 18.5 of its 24: the fill rises through that.
+  const paint = (v: number) => fill.current?.style.setProperty('clip-path', `inset(${((4.5 + (1 - v) * 14) / 24 * 100).toFixed(2)}% 0 0 0)`)
   // Drawn from the clock on every screen frame (a CSS animation ran slower
   // than the clock on iPhone, and every redraw of the button snapped it).
   useEffect(() => {
@@ -804,8 +809,9 @@ function UpdateButton() {
     let frame = 0
     const draw = () => {
       shown.current = Math.min(1, (Date.now() - readySince()) / COUNTDOWN)
-      fill.current?.style.setProperty('transform', `scaleX(${shown.current})`)
+      paint(shown.current)
       if (shown.current < 1) frame = requestAnimationFrame(draw)
+      else setFull(true)
     }
     draw()
     return () => cancelAnimationFrame(frame)
@@ -823,17 +829,16 @@ function UpdateButton() {
     applyUpdate(length)
     const step = (now: number) => {
       const p = Math.min(1, (now - start) / length)
-      const v = from + (1 - from) * (1 - Math.pow(1 - p, 3))
-      fill.current?.style.setProperty('transform', `scaleX(${v})`)
+      paint(from + (1 - from) * (1 - Math.pow(1 - p, 3)))
       if (p < 1) requestAnimationFrame(step)
     }
     requestAnimationFrame(step)
   }
   return (
-    <button class={'update-btn' + (busy ? ' busy' : '')} aria-label={t('New version ready. Tap to update now, or it updates by itself in a minute')} title={t('New version ready: tap to update now, or it updates by itself in a minute')}
+    <button class={'update-btn' + (busy ? ' busy' : full ? ' full' : '')} aria-label={t('New version ready. Tap to update now, or it updates by itself in a minute')} title={t('New version ready: tap to update now, or it updates by itself in a minute')}
       onClick={tap}>
-      <span ref={fill} class="update-fill" aria-hidden="true" />
-      {t('Update')}
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={CLOUD} fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+      <svg ref={fill} class="update-fill" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={CLOUD} fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
     </button>
   )
 }
