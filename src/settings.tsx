@@ -15,8 +15,8 @@ import { VersionPicker } from './ui'
 import { AddHomeIcon, BackIcon, BookIcon, BookmarkIcon, BooksIcon, CompareIcon, CompassIcon, DataIcon, GlobeIcon, InfoIcon, LayoutIcon, RefreshIcon, ReturnIcon, SpinnerIcon, SearchIcon, SpeakerIcon, ReadIcon, SuggestIcon, TextSizeIcon, ThemeIcon, VideoIcon, HideBarsIcon, StudyIcon, BellIcon } from './icons'
 import type { ComponentChildren } from 'preact'
 import { copyText } from './lib/native'
-import { fromPlayStore, inMacApp, inStoreApp, homeScreenHelps, isAndroid, isIPhone, openHomeScreen } from './lib/install'
-import { checkForUpdate, updateTrail, useUpdate } from './lib/update'
+import { fromPlayStore, inStoreApp, homeScreenHelps, isAndroid, isIPhone, openHomeScreen } from './lib/install'
+import { checkForUpdate, useUpdate } from './lib/update'
 import { hasContent, hlVars, yellowHidden } from './lib/marks'
 import { QUICK, draw, penAllowed } from './lib/pen'
 import { AccountSection } from './account'
@@ -52,9 +52,6 @@ function VersionLine() {
       <button class="version-note" disabled={state === 'checking'} onClick={() => checkForUpdate()}>
         {state === 'checking' ? <SpinnerIcon size={14} class="spin" /> : <RefreshIcon size={14} />} {note}
       </button>
-      {/* For now, in the Mac app: what the updater did, to find out why
-          updates don't reach it. Not translated; it goes away again. */}
-      {inMacApp() && <pre class="version-trail">{updateTrail().join('\n')}</pre>}
     </div>
   )
 }

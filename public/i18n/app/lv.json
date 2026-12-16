@@ -1530,7 +1530,6 @@
  "other": "{n} cilvēki lūdza par jums"
 },
 "This circle already has a Remnant.": "Šim lokam jau ir Atlikums.",
-"Update": "Atjaunināt",
 "Passkey didn’t work?": "Piekļuves atslēga nedarbojās?",
 "Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Tālrunis glabā piekļuves atslēgas paroļu lietotnē. Ja tā ir izslēgta vai izdzēsta, piekļuves atslēgu nevar izveidot vai atrast.",
 "Settings → your name → iCloud → Passwords: turn on Sync.": "Iestatījumi → jūsu vārds → iCloud → Paroles: ieslēdziet sinhronizāciju.",

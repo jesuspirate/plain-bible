@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { execSync } from 'node:child_process'
 import { defineConfig, type Plugin } from 'vite'
 import preact from '@preact/preset-vite'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -8,7 +9,20 @@ import { LANGS } from './src/i18n'
 // built and its commit.
 const sha = (process.env.GITHUB_SHA || '').slice(0, 7)
 const BUILT = new Date().toISOString()
-const BUILD = BUILT.slice(0, 10) + (sha ? ' · ' + sha : '')
+// The pull request this version came in with, so the line at the foot of
+// Settings can be matched to a change at a glance ("#595"): from the merge
+// commit's own words ("Merge pull request #595 from…", or "… (#595)"), or
+// on a test site from the pull request it was built for.
+function pullRequest() {
+  const ref = /^refs\/pull\/(\d+)\//.exec(process.env.GITHUB_REF || '')
+  if (ref) return ref[1]
+  try {
+    const said = execSync('git log -1 --pretty=%s', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+    return (/^Merge pull request #(\d+)/.exec(said) ?? /\(#(\d+)\)\s*$/.exec(said))?.[1] ?? ''
+  } catch { return '' }
+}
+const pr = sha ? pullRequest() : ''
+const BUILD = BUILT.slice(0, 10) + (pr ? ' · #' + pr : '') + (sha ? ' · ' + sha : '')
 // The same, to the minute, for the daily hello (src/lib/hello.ts): which
 // version each device opens, so devices left behind show on the stats page.
 const APP_VERSION = BUILT.slice(0, 16) + (sha ? '-' + sha : '')
