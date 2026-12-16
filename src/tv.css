@@ -1,0 +1,29 @@
+/* ---- The church screen (tv.tsx): a TV or projector, read from across a room ---- */
+.tv {
+  position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column;
+  background: #14110d; color: #f6efe0; font-family: var(--sans); cursor: none;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.tv:hover { cursor: default; }
+.tv-wait { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vmin; text-align: center; padding: 4vmin; }
+.tv-brand { margin: 0; font: 600 3.4vmin var(--serif); opacity: .7; }
+.tv-digits { margin: 0; font: 700 17vmin/1 var(--sans); letter-spacing: .14em; text-indent: .14em; font-variant-numeric: tabular-nums; }
+.tv-digits.muted { opacity: .25; }
+.tv-how { margin: 0; max-width: 32em; font: 3.2vmin/1.4 var(--sans); opacity: .78; }
+.tv-url { margin: 0; font: 2.6vmin var(--sans); opacity: .6; }
+.tv-full { margin-top: 2vmin; min-height: 46px; padding: 0 22px; border-radius: 23px; background: #f6efe0; color: #14110d; font: 600 17px var(--sans); }
+.tv-qr { background: #fff; padding: .6vmin; border-radius: 1.2vmin; line-height: 0; }
+.tv-qr svg { display: block; width: 100%; height: 100%; }
+.tv-qr-big .tv-qr { width: 40vmin; height: 40vmin; }
+
+.tv-passage { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 5vmin 7vmin 3vmin; }
+.tv-ref { margin: 0 0 3vmin; font: 600 4.4vmin var(--serif); color: #e7c88a; }
+.tv-words { flex: 1; min-height: 0; overflow: hidden; font: var(--tv-size, 5.2vmin)/1.45 var(--reading); }
+.tv-words p { margin: 0 0 .8em; }
+.tv-words .tv-second { font-size: .72em; opacity: .7; padding-top: .6em; border-top: 1px solid rgba(246, 239, 224, .18); }
+.tv-corner { flex: none; display: flex; align-items: flex-end; justify-content: flex-end; gap: 2vmin; padding-top: 2vmin; font: 3.2vmin var(--sans); opacity: .9; }
+.tv-corner strong { letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.tv-corner .tv-qr { width: 19vmin; height: 19vmin; }
+.tv-vn { font: 600 .5em var(--sans); opacity: .55; margin-inline-end: .25em; vertical-align: .7em; line-height: 0; }
+:root.tv-on, :root.tv-on body { overflow: hidden; scrollbar-gutter: auto; background: #14110d; }
+.tv-count { margin: 0; display: inline-flex; align-items: center; gap: .4em; font: 600 5vmin var(--sans); font-variant-numeric: tabular-nums; color: #e7c88a; }

@@ -12,7 +12,7 @@ import { BackIcon, CloseIcon } from './icons'
 import { newPage, studyPages } from './lib/study'
 import {
   asRef, endRoom, following, Hosting, hosting, keptText, LIVE_EVENT, LIVE_SEND, LIVE_SHOWN, LivePassage, openRoom,
-  RoomNews, samePassage, saveHosting, showInRoom, startRoom, unfollow,
+  RoomNews, samePassage, saveHosting, showInRoom, startRoom, unfollow, addScreen, screens, saveScreens, toScreens,
 } from './lib/live'
 import './live.css'
 
@@ -44,7 +44,10 @@ export function LiveLayer({ start, onStarted }: { start?: { list: LivePassage[];
     if (!token) { setAsking({ ...d, signIn: true }); return }
     setAsking({ ...d, busy: true })
     startRoom(token).then(r => {
-      saveHosting({ code: r.code, key: r.key, ends: r.ends, list: d.list, at: -1, page: d.page })
+      const h = { code: r.code, key: r.key, ends: r.ends, list: d.list, at: -1, page: d.page }
+      saveHosting(h)
+      // The church screens added before show this sermon by themselves.
+      toScreens(h).catch(() => {})
       setAsking(undefined); setCodeCard(true)
     }, () => setAsking({ ...d, failed: true }))
   }
@@ -155,6 +158,8 @@ function HostBar({ host, onCode }: { host: Hosting; onCode: () => void }) {
 
 function CodeCard({ host, onClose }: { host: Hosting; onClose: () => void }) {
   const first = host.list[0]
+  const [adding, setAdding] = useState(false)
+  if (adding) return <ScreenCard host={host} onClose={() => setAdding(false)} />
   return <Card onClose={onClose} wide>
     <h2 class="lv-title">{t('You’re live')}</h2>
     <p class="lv-why">{t('People follow with these 4 numbers or by scanning the square. Only the passages go out, never your notes.')}</p>
@@ -164,7 +169,56 @@ function CodeCard({ host, onClose }: { host: Hosting; onClose: () => void }) {
     {host.at < 0 && first
       ? <button class="primary lv-big" onClick={() => { onClose(); show(host, first, 0).catch(() => {}) }}>{t('Start · {ref}', { ref: refOf(first) })}</button>
       : <button class="primary lv-big" onClick={onClose}>{t('Done')}</button>}
+    <button class="lv-screen" onClick={() => setAdding(true)}><ScreenGlyph />{t('Add a screen')}</button>
   </Card>
+}
+
+/** A church TV or projector open at /#/tv shows 4 numbers: typed here once,
+ *  it shows this sermon now and every later one started on this device. */
+function ScreenCard({ host, onClose }: { host: Hosting; onClose: () => void }) {
+  const { settings, catalog } = useApp()
+  const [pair, setPair] = useState('')
+  const [main, setMain] = useState(settings.version)
+  const [second, setSecond] = useState('')
+  const [state, setState] = useState<'' | 'busy' | 'wrong' | 'failed' | 'added'>('')
+  const [known, setKnown] = useState(() => screens().length)
+  const bibles = [...catalog.translations].sort((a, b) => a.langName.localeCompare(b.langName) || a.name.localeCompare(b.name))
+  const add = () => {
+    if (!/^\d{4}$/.test(pair) || state === 'busy') return
+    setState('busy')
+    addScreen(host, pair, second && second !== main ? [main, second] : [main])
+      .then(() => { setState('added'); setPair(''); setKnown(screens().length) },
+        (e: { status?: number }) => setState(e?.status === 404 ? 'wrong' : 'failed'))
+  }
+  const pick = (value: string, set: (v: string) => void, none?: boolean) => (
+    <select class="lv-select" value={value} onChange={e => set((e.target as HTMLSelectElement).value)}>
+      {none && <option value="">{t('None')}</option>}
+      {bibles.map(b => <option value={b.id}>{b.langNative} · {b.name}</option>)}
+    </select>
+  )
+  return <Card onClose={onClose} wide>
+    <h2 class="lv-title">{t('Add a screen')}</h2>
+    <p class="lv-why">{t('On the TV or projector, open {url}. Type the 4 numbers it shows.', { url: `${location.host}/tv` })}</p>
+    <input class="move-input lv-pair" inputMode="numeric" autoComplete="off" maxLength={4} placeholder="• • • •" value={pair}
+      aria-label={t('Add a screen')}
+      onInput={e => { setPair((e.target as HTMLInputElement).value.replace(/\D/g, '').slice(0, 4)); if (state !== 'busy') setState('') }}
+      onKeyDown={e => { if (e.key === 'Enter') add() }} />
+    <label class="lv-field"><span>{t('Bible on the screen')}</span>{pick(main, setMain)}</label>
+    <label class="lv-field"><span>{t('A second Bible')}</span>{pick(second, setSecond, true)}</label>
+    {state === 'wrong' && <p class="lv-why lv-warn">{t('That code isn’t on a screen right now.')}</p>}
+    {state === 'failed' && <p class="lv-why lv-warn">{t('Something went wrong')}</p>}
+    {state === 'added' && <p class="lv-why lv-ok">{t('Screen added. Your next sermons show there by themselves.')}</p>}
+    {state === 'added' && !pair
+      ? <button class="primary lv-big" onClick={onClose}>{t('Done')}</button>
+      : <button class="primary lv-big" disabled={pair.length !== 4 || state === 'busy'} onClick={add}>{t('Add a screen')}</button>}
+    {known > 0 && state !== 'busy' && <button class="lv-forget" onClick={() => { saveScreens([]); setKnown(0) }}>{t('Forget the screens')}</button>}
+  </Card>
+}
+
+function ScreenGlyph() {
+  return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" />
+  </svg>
 }
 
 // ---- a phone following -------------------------------------------------------------

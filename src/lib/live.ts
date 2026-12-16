@@ -35,19 +35,65 @@ export const showInRoom = (h: Hosting, p: LivePassage) => api<{ n: number; ends:
 export const endRoom = (h: Hosting) => api(`/live/${h.code}/end`, { method: 'POST', body: { key: h.key } })
 export const roomNow = (code: string) => api<{ live: boolean; now: LivePassage | null; shown: LivePassage[] }>(`/live/${code}`)
 
+// ---- church screens ------------------------------------------------------------
+
+/** A screen this device has put sermons on, and the Bibles it shows. */
+export interface ScreenLink { handle: string; skey: string; v: string[]; at?: number }
+/** A screen not used for this long is left alone (another church's TV, once). */
+export const SCREEN_FORGET_MS = 45 * 24 * 3600_000
+const SCREENS = 'plain-bible:live-screens'
+export function screens(): ScreenLink[] { try { const l = JSON.parse(localStorage.getItem(SCREENS) || '[]'); return Array.isArray(l) ? l : [] } catch { return [] } }
+export function saveScreens(l: ScreenLink[]) { try { l.length ? localStorage.setItem(SCREENS, JSON.stringify(l)) : localStorage.removeItem(SCREENS) } catch { /* blocked */ } }
+
+/** The first time, by the 4 digits the screen shows. Remembered for next time. */
+export async function addScreen(h: Hosting, pair: string, v: string[]): Promise<ScreenLink> {
+  const r = await api<{ handle: string; skey: string }>(`/live/${h.code}/screen`, { method: 'POST', body: { key: h.key, pair, v } })
+  const link = { handle: r.handle, skey: r.skey, v, at: Date.now() }
+  saveScreens([link, ...screens().filter(s => s.handle !== link.handle)].slice(0, 6))
+  return link
+}
+/** A new sermon goes up on every screen this device added before. */
+export function toScreens(h: Hosting) {
+  const now = Date.now(), recent = screens().filter(s => now - (s.at ?? 0) < SCREEN_FORGET_MS)
+  saveScreens(recent.map(s => ({ ...s, at: now })))
+  return Promise.all(recent.map(s => api(`/live/${h.code}/screen`, { method: 'POST', body: { key: h.key, handle: s.handle, skey: s.skey, v: s.v } })
+    .catch((e: { status?: number }) => { if (e?.status === 404) saveScreens(screens().filter(x => x.handle !== s.handle)) })))
+}
+
+/** What a screen keeps about itself: which screen it is, and its key. */
+export interface ScreenSelf { handle: string; key: string }
+const SELF = 'plain-bible:live-screen-self'
+export const screenSelf = (): ScreenSelf | null => { try { return JSON.parse(localStorage.getItem(SELF) || 'null') } catch { return null } }
+/** Fresh digits for this screen (they last half an hour); made the first time. */
+export async function screenDigits(): Promise<{ pair: string; until: number }> {
+  const was = screenSelf()
+  const r = await api<{ pair: string; handle: string; key: string; until: number }>('/live/screen', { method: 'POST', body: was ?? {} })
+  try { localStorage.setItem(SELF, JSON.stringify({ handle: r.handle, key: r.key })) } catch { /* blocked */ }
+  return r
+}
+
 export interface RoomNews { now?: LivePassage | null; shown?: LivePassage[]; n?: number; end?: true; gone?: true }
 
 /** Stays connected to a room until `stop()`: tries again when the connection
  *  drops (a phone waking up, a church's Wi-Fi), each time a little later. */
-export function openRoom(code: string, onNews: (m: RoomNews) => void, hostKey?: string): { stop: () => void } {
+export function openRoom(code: string, onNews: (m: RoomNews) => void, hostKey?: string, asScreen?: boolean): { stop: () => void } {
+  return connectTo(`/live/${code}/ws`, onNews, hostKey ? { key: hostKey } : asScreen ? { screen: true } : undefined, () => roomNow(code).then(() => false, (e: { status?: number }) => e?.status === 404))
+}
+/** A screen waits here for the next sermon: { room, v }. */
+export function openScreen(handle: string, onNews: (m: { room: string | null; v: string[] | null }) => void) {
+  return connectTo(`/live/screen/${handle}/ws`, onNews as (m: unknown) => void, undefined, async () => false)
+}
+
+function connectTo(path: string, onNews: (m: any) => void, hello: object | undefined, gone: () => Promise<boolean>): { stop: () => void } {
   let ws: WebSocket | undefined, stopped = false, wait = 1000, timer = 0, ping = 0
-  const url = SYNC_URL.replace(/^http/, 'ws') + `/live/${code}/ws`
+  const url = SYNC_URL.replace(/^http/, 'ws') + path
   const connect = () => {
     if (stopped) return
     try { ws = new WebSocket(url) } catch { return later() }
     ws.onopen = () => {
       wait = 1000
-      if (hostKey) ws!.send(JSON.stringify({ key: hostKey }))
+      // The preacher says who they are (the key never sits in the address); a church screen says it's one.
+      if (hello) ws!.send(JSON.stringify(hello))
       // Some networks drop a quiet connection after a minute.
       clearInterval(ping); ping = window.setInterval(() => { try { ws?.send('{"key":"ping"}') } catch { /* closed */ } }, 45_000)
     }
@@ -56,7 +102,7 @@ export function openRoom(code: string, onNews: (m: RoomNews) => void, hostKey?: 
       clearInterval(ping)
       if (stopped) return
       // Not there any more (ended, or never was): asked once over plain HTTP.
-      roomNow(code).then(() => later(), (e: { status?: number }) => { if (e?.status === 404) onNews({ gone: true }); else later() })
+      gone().then(g => { if (g) onNews({ gone: true }); else later() }, later)
     }
   }
   const later = () => { clearTimeout(timer); timer = window.setTimeout(connect, wait); wait = Math.min(wait * 2, 30_000) }

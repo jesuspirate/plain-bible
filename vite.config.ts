@@ -136,11 +136,12 @@ export default defineConfig({
         // Nor is the QR drawing, which only the support page loads, and only once Bitcoin is set up there.
         globIgnores: ['share.png', '**/qrcode-*.js'],
         // /welcome and /support without the slash are the site's redirects to the pages, not ones the app should answer for.
+        // /tv is the church screen's short address: its own small page sends it to /#/tv.
         // Nor is /stats, the easy address for the private numbers page (.github/workflows/deploy.yml).
         // Nor are the site's own files for Apple and Google (/.well-known/) or any other file
         // opened as a page (a .json, .txt, .xml): the app answering there finds none of its
         // own scripts (base './') and shows "didn't start properly".
-        navigateFallbackDenylist: [/\/welcome$/, /\/support$/, /\/thanks$/, /\/stats\/?$/, /\/\.well-known\//, /\.(json|txt|xml|webmanifest)$/i],
+        navigateFallbackDenylist: [/\/welcome$/, /\/support$/, /\/thanks$/, /\/tv\/?$/, /\/stats\/?$/, /\/\.well-known\//, /\.(json|txt|xml|webmanifest)$/i],
         runtimeCaching: [
           {
             // Bibles you open, or save from the Versions page, stay available offline,

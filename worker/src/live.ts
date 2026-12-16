@@ -73,12 +73,14 @@ export class LiveRoom implements DurableObject {
     return r
   }
 
-  private followers() { return this.state.getWebSockets().filter(ws => !this.isHost(ws)) }
+  private followers() { return this.state.getWebSockets().filter(ws => !this.isHost(ws) && !this.isScreen(ws)) }
   private isHost(ws: WebSocket) { return (ws.deserializeAttachment() as { host?: boolean } | null)?.host === true }
+  /** A church screen: shows the count too, and isn't counted as a person. */
+  private isScreen(ws: WebSocket) { return (ws.deserializeAttachment() as { screen?: boolean } | null)?.screen === true }
   private send(ws: WebSocket, msg: unknown) { try { ws.send(JSON.stringify(msg)) } catch { /* gone */ } }
   private tellHosts(gone?: WebSocket) {
     const n = this.followers().filter(ws => ws !== gone).length
-    for (const ws of this.state.getWebSockets()) if (this.isHost(ws)) this.send(ws, { n })
+    for (const ws of this.state.getWebSockets()) if (this.isHost(ws) || this.isScreen(ws)) this.send(ws, { n })
   }
 
   private async end(r: Room | null) {
@@ -124,9 +126,11 @@ export class LiveRoom implements DurableObject {
       const next = afterShow(r, p, Date.now())
       await this.state.storage.put('room', next)
       await this.state.storage.setAlarm(endsAt(next))
-      for (const ws of this.followers()) this.send(ws, { now: next.now, shown: next.shown })
+      // Everyone but the preacher: phones and church screens.
+      for (const ws of this.state.getWebSockets()) if (!this.isHost(ws)) this.send(ws, { now: next.now, shown: next.shown })
       return reply({ ok: true, n: this.followers().length, ends: endsAt(next) })
     }
+    if (action === 'check') return reply({ ok: true })
     if (action === 'count') return reply({ n: this.followers().length, ends: endsAt(r), now: r.now, shown: r.shown })
     if (action === 'end') { await this.end(r); return reply({ ok: true }) }
     return reply({ error: 'Not found' }, 404)
@@ -136,9 +140,14 @@ export class LiveRoom implements DurableObject {
   // key never sits in an address.
   async webSocketMessage(ws: WebSocket, msg: string | ArrayBuffer) {
     if (typeof msg !== 'string' || msg.length > 200) return
-    let m: { key?: unknown }
+    let m: { key?: unknown; screen?: unknown }
     try { m = JSON.parse(msg) } catch { return }
     if (m.key === 'ping') return
+    if (m.screen === true) {
+      ws.serializeAttachment({ screen: true })
+      this.tellHosts()
+      return
+    }
     const r = await this.room()
     if (!r || typeof m.key !== 'string' || !sameText(await sha256(m.key), r.key)) return
     ws.serializeAttachment({ host: true })
@@ -158,3 +167,93 @@ export class LiveRoom implements DurableObject {
 /** Codes people type: four digits, never starting with 0 so none looks short. */
 export const LIVE_CODE = /^[1-9]\d{3}$/
 export const newCode = () => String(1000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 9000))
+
+// ---- church screens ------------------------------------------------------------
+// A TV or projector opens /#/tv and shows 4 digits for a while. The preacher
+// types them once (Add a screen) and gets the screen's key; from then on each
+// new sermon from that device goes up on that screen by itself. The screen
+// learns only room codes, which are public anyway.
+
+export const PAIR_MS = 30 * 60_000
+export const SCREEN_IDLE_MS = 90 * 24 * 3600_000
+
+interface Screen { key: string; room?: string; v?: string[]; last: number }
+
+/** Bibles named for a screen: one or two catalog ids. */
+export function cleanVersions(x: unknown): string[] | null {
+  if (!Array.isArray(x) || x.length < 1 || x.length > 2) return null
+  return x.every(v => typeof v === 'string' && /^[A-Za-z0-9_-]{2,24}$/.test(v)) ? x as string[] : null
+}
+
+export class LiveScreen implements DurableObject {
+  constructor(private state: DurableObjectState) {}
+  private send(ws: WebSocket, msg: unknown) { try { ws.send(JSON.stringify(msg)) } catch { /* gone */ } }
+
+  async fetch(req: Request): Promise<Response> {
+    const action = new URL(req.url).pathname.slice(1)
+    const s = await this.state.storage.get<Screen>('screen')
+    if (action === 'ws') {
+      if (req.headers.get('Upgrade') !== 'websocket') return reply({ error: 'Expected a WebSocket' }, 426)
+      if (!s) return reply({ error: 'Not found' }, 404)
+      const { 0: client, 1: server } = new WebSocketPair()
+      this.state.acceptWebSocket(server)
+      this.send(server, { room: s.room ?? null, v: s.v ?? null })
+      return new Response(null, { status: 101, webSocket: client })
+    }
+    const body = await req.json<{ key?: string; room?: string; v?: unknown }>().catch(() => ({} as { key?: string; room?: string; v?: unknown }))
+    if (action === 'init') {
+      if (s || typeof body.key !== 'string') return reply({ error: 'busy' }, 409)
+      await this.state.storage.put('screen', { key: await sha256(body.key), last: Date.now() })
+      await this.state.storage.setAlarm(Date.now() + SCREEN_IDLE_MS)
+      return reply({ ok: true })
+    }
+    if (!s) return reply({ error: 'Not found' }, 404)
+    if (action === 'check') return typeof body.key === 'string' && sameText(await sha256(body.key), s.key) ? reply({ ok: true }) : reply({ error: 'Not your screen' }, 403)
+    if (action === 'show') {
+      if (typeof body.key !== 'string' || !sameText(await sha256(body.key), s.key)) return reply({ error: 'Not your screen' }, 403)
+      const v = cleanVersions(body.v)
+      if (!v || typeof body.room !== 'string' || !LIVE_CODE.test(body.room)) return reply({ error: 'Bad request' }, 400)
+      const next: Screen = { ...s, room: body.room, v, last: Date.now() }
+      await this.state.storage.put('screen', next)
+      await this.state.storage.setAlarm(Date.now() + SCREEN_IDLE_MS)
+      for (const ws of this.state.getWebSockets()) this.send(ws, { room: next.room, v: next.v })
+      return reply({ ok: true })
+    }
+    return reply({ error: 'Not found' }, 404)
+  }
+  async webSocketMessage() { /* pings */ }
+  async alarm() {
+    const s = await this.state.storage.get<Screen>('screen')
+    if (s && Date.now() - s.last < SCREEN_IDLE_MS) { await this.state.storage.setAlarm(s.last + SCREEN_IDLE_MS); return }
+    for (const ws of this.state.getWebSockets()) try { ws.close(1000, 'gone') } catch { /* gone */ }
+    await this.state.storage.deleteAll()
+  }
+}
+
+/** The 4 digits a screen shows while waiting to be added: which screen they
+ *  are, for half an hour, then forgotten. */
+export class LivePair implements DurableObject {
+  constructor(private state: DurableObjectState) {}
+  async fetch(req: Request): Promise<Response> {
+    const action = new URL(req.url).pathname.slice(1)
+    const body = await req.json<{ handle?: string; key?: string }>().catch(() => ({} as { handle?: string; key?: string }))
+    const p = await this.state.storage.get<{ handle: string; key: string; until: number }>('pair')
+    const live = p && p.until > Date.now() ? p : undefined
+    if (action === 'claim') {
+      if (live || typeof body.handle !== 'string' || typeof body.key !== 'string') return reply({ error: 'busy' }, 409)
+      const until = Date.now() + PAIR_MS
+      await this.state.storage.put('pair', { handle: body.handle, key: body.key, until })
+      await this.state.storage.setAlarm(until)
+      return reply({ ok: true, until })
+    }
+    if (action === 'take') {
+      if (!live) return reply({ error: 'Not found' }, 404)
+      await this.state.storage.deleteAll()
+      return reply({ handle: live.handle, key: live.key })
+    }
+    return reply({ error: 'Not found' }, 404)
+  }
+  async alarm() { await this.state.storage.deleteAll() }
+}
+
+export const SCREEN_HANDLE = /^[A-Za-z0-9_-]{16,40}$/

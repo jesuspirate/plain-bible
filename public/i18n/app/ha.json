@@ -1546,5 +1546,15 @@
 "Stop following": "Daina bi",
 "Follow the live sermon {code}": "Bi wa’azi kai tsaye {code}",
 "Show this": "Nuna wannan",
-"Preach this page": "Yi wa’azin wannan shafin"
+"Preach this page": "Yi wa’azin wannan shafin",
+"On the preacher’s device: {preach}, then {add}.": "A na’urar mai wa’azi: {preach}, sannan {add}.",
+"Follow on your phone": "Bi a wayarka",
+"Add a screen": "Ƙara allo",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "A TV ko na’urar majigi, buɗe {url}. Rubuta lambobi 4 da yake nunawa.",
+"Bible on the screen": "Littafi Mai Tsarki a allo",
+"A second Bible": "Littafi Mai Tsarki na biyu",
+"That code isn’t on a screen right now.": "Wannan lambar ba ta kan kowane allo yanzu.",
+"Screen added. Your next sermons show there by themselves.": "An ƙara allo. Wa’azinka na gaba za su bayyana a can da kansu.",
+"Forget the screens": "Manta da allunan",
+"Study mode is here too: write your sermon beside the Bible, then preach it live to every phone in the room.": "Yanayin nazari ma yana nan: rubuta wa’azinka kusa da Littafi Mai Tsarki, sannan ka yi wa’azi kai tsaye ga kowace waya a ɗakin."
 }

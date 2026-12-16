@@ -1546,5 +1546,15 @@
 "Stop following": "Hunong sa pagsunod",
 "Follow the live sermon {code}": "Sunda ang live nga wali {code}",
 "Show this": "Ipakita kini",
-"Preach this page": "Iwali kining panid"
+"Preach this page": "Iwali kining panid",
+"On the preacher’s device: {preach}, then {add}.": "Sa device sa magwawali: {preach}, dayon {add}.",
+"Follow on your phone": "Sunod sa imong telepono",
+"Add a screen": "Pagdugang og screen",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Sa TV o projector, ablihi ang {url}. I-type ang 4 ka numero nga gipakita niini.",
+"Bible on the screen": "Bibliya sa screen",
+"A second Bible": "Ikaduhang Bibliya",
+"That code isn’t on a screen right now.": "Wala ang maong code sa bisan unsang screen karon.",
+"Screen added. Your next sermons show there by themselves.": "Nadugang ang screen. Ang imong sunod nga mga wali mogawas didto sa ilang kaugalingon.",
+"Forget the screens": "Kalimti ang mga screen",
+"Study mode is here too: write your sermon beside the Bible, then preach it live to every phone in the room.": "Ania usab ang Study mode: isulat ang imong wali tapad sa Bibliya, dayon iwali kini nga live sa matag telepono sa lawak."
 }

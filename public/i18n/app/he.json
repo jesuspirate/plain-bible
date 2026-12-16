@@ -1550,5 +1550,15 @@
 "Stop following": "הפסקת המעקב",
 "Follow the live sermon {code}": "לעקוב אחרי הדרשה בשידור {code}",
 "Show this": "להציג את זה",
-"Preach this page": "להטיף את הדף הזה"
+"Preach this page": "להטיף את הדף הזה",
+"On the preacher’s device: {preach}, then {add}.": "במכשיר של המטיף: {preach}, ואז {add}.",
+"Follow on your phone": "עקבו בטלפון שלכם",
+"Add a screen": "הוספת מסך",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "בטלוויזיה או במקרן פתחו את {url}. הקלידו את 4 הספרות שמוצגות.",
+"Bible on the screen": "תנ״ך על המסך",
+"A second Bible": "תנ״ך שני",
+"That code isn’t on a screen right now.": "הקוד הזה לא נמצא כרגע על אף מסך.",
+"Screen added. Your next sermons show there by themselves.": "המסך נוסף. הדרשות הבאות שלך יופיעו שם מעצמן.",
+"Forget the screens": "לשכוח את המסכים",
+"Study mode is here too: write your sermon beside the Bible, then preach it live to every phone in the room.": "גם מצב לימוד נמצא כאן: כתבו את הדרשה ליד התנ״ך, ואז דרשו אותה בשידור חי לכל טלפון באולם."
 }

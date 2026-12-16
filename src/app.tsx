@@ -303,7 +303,7 @@ export function App() {
   // "n" on a keyboard opens study mode from the Bible, the way "/" opens search.
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
-      if (e.key !== 'n' || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
+      if ((e.key !== 'n' && e.key !== 'N') || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
       if ((e.target as HTMLElement).closest?.('input, textarea, select, dialog, [contenteditable]')) return
       if (document.querySelector('.study, dialog[open]') || (parseHash().path[0] || 'read') !== 'read') return
       e.preventDefault(); openStudy()
@@ -428,6 +428,9 @@ export function App() {
     addEventListener(LIVE_EVENT, on); addEventListener(LIVE_START, start)
     return () => { removeEventListener(LIVE_EVENT, on); removeEventListener(LIVE_START, start) }
   }, [])
+  // A church TV or projector: #/tv shows the passage being preached, nothing else.
+  const [Tv, setTv] = useState<typeof import('./tv').Tv>()
+  useEffect(() => { if (page === 'tv' && !Tv) import('./tv').then(m => setTv(() => m.Tv)).catch(() => {}) }, [page])
   // A sermon's square or link: #/live/4827. The reader takes over the address.
   useEffect(() => { if (page === 'live' && isCode(route.path[1] ?? '')) follow(route.path[1]) }, [page, route.path[1]])
 
@@ -582,6 +585,11 @@ export function App() {
     })
   }
   const view = route.path[0] || 'read'
+  if (view === 'tv') return (
+    <AppContext.Provider value={{ data, catalog, byId, settings, update, marks, setMarks, sync }}>
+      {Tv ? <Tv /> : <p class="muted center wait">{t('Loading…')}</p>}
+    </AppContext.Provider>
+  )
   const continueOffer = view === 'read' && sync.account && !praying && !settingsOpen && <ContinueOffer mini={!settings.searchBar} />
 
   return (

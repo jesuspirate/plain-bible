@@ -58,3 +58,13 @@
 .lv-pill .lv-stop-follow { width: 40px; height: 40px; background: #fbf5e6; color: #2b2218; }
 .lv-pill.waiting { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
 .lv-pill.waiting .lv-stop-follow { background: var(--text); color: var(--bg); }
+
+/* Adding a church screen (CodeCard → ScreenCard). */
+.lv-screen { all: unset; cursor: pointer; align-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; border-radius: 23px; font: 600 16px var(--sans); color: var(--text); }
+.lv-screen:hover { background: var(--chip); }
+.lv-pair { align-self: center; width: 7.5em; text-align: center; font: 700 34px var(--sans); letter-spacing: .2em; font-variant-numeric: tabular-nums; }
+.lv-field { display: flex; flex-direction: column; gap: 6px; text-align: start; font: 600 15px var(--sans); color: var(--muted); }
+.lv-select { min-height: 46px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 16px var(--sans); }
+.lv-warn { color: #b3261e; }
+.lv-ok { color: var(--text); font-weight: 600; }
+.lv-forget { all: unset; cursor: pointer; align-self: center; min-height: 40px; padding: 0 12px; font: 15px var(--sans); color: var(--muted); text-decoration: underline; }
