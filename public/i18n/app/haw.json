@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Wehe i ka waihona (e noho nā ʻaoʻao)",
 "Folders": "Nā waihona",
 "Pages": "Nā ʻaoʻao",
-"Hold a page to move it to a folder.": "E paʻa i kekahi ʻaoʻao e hoʻoneʻe i kahi waihona."
+"Hold a page to move it to a folder.": "E paʻa i kekahi ʻaoʻao e hoʻoneʻe i kahi waihona.",
+"{name} prayed for you": "Ua pule ʻo {name} nou",
+"You prayed for {name}": "Ua pule ʻoe no {name}"
 }

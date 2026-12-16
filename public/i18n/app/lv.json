@@ -1664,5 +1664,7 @@
 "Remove the folder (the pages stay)": "Noņemt mapi (lapas paliek)",
 "Folders": "Mapes",
 "Pages": "Lapas",
-"Hold a page to move it to a folder.": "Turiet lapu, lai to pārvietotu uz mapi."
+"Hold a page to move it to a folder.": "Turiet lapu, lai to pārvietotu uz mapi.",
+"{name} prayed for you": "{name} aizlūdza par tevi",
+"You prayed for {name}": "Tu aizlūdzi par {name}"
 }

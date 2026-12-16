@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "ಫೋಲ್ಡರ್ ತೆಗೆದುಹಾಕಿ (ಪುಟಗಳು ಉಳಿಯುತ್ತವೆ)",
 "Folders": "ಫೋಲ್ಡರ್‌ಗಳು",
 "Pages": "ಪುಟಗಳು",
-"Hold a page to move it to a folder.": "ಪುಟವನ್ನು ಫೋಲ್ಡರ್‌ಗೆ ಸರಿಸಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ."
+"Hold a page to move it to a folder.": "ಪುಟವನ್ನು ಫೋಲ್ಡರ್‌ಗೆ ಸರಿಸಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ.",
+"{name} prayed for you": "{name} ನಿಮಗಾಗಿ ಪ್ರಾರ್ಥಿಸಿದರು",
+"You prayed for {name}": "ನೀವು {name} ಗಾಗಿ ಪ್ರಾರ್ಥಿಸಿದಿರಿ"
 }

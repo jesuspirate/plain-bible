@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Susa ifolda (amakhasi ayasala)",
 "Folders": "Amafolda",
 "Pages": "Amakhasi",
-"Hold a page to move it to a folder.": "Bamba ikhasi ukuze ulisuse liye efolda."
+"Hold a page to move it to a folder.": "Bamba ikhasi ukuze ulisuse liye efolda.",
+"{name} prayed for you": "U-{name} ukukhulekele",
+"You prayed for {name}": "Ukhulekele u-{name}"
 }

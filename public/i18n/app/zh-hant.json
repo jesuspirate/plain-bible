@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "移除資料夾(頁面保留)",
 "Folders": "資料夾",
 "Pages": "頁面",
-"Hold a page to move it to a folder.": "長按頁面可移到資料夾。"
+"Hold a page to move it to a folder.": "長按頁面可移到資料夾。",
+"{name} prayed for you": "{name}已為你禱告",
+"You prayed for {name}": "你已為{name}禱告"
 }

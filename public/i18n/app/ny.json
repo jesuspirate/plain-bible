@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Chotsani foda (masamba atsala)",
 "Folders": "Mafoda",
 "Pages": "Masamba",
-"Hold a page to move it to a folder.": "Gwirani tsamba kuti mulisunthire ku foda."
+"Hold a page to move it to a folder.": "Gwirani tsamba kuti mulisunthire ku foda.",
+"{name} prayed for you": "{name} wakupempherera",
+"You prayed for {name}": "Mwapempherera {name}"
 }

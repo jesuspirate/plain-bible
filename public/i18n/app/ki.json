@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Eheria mbaki (mathĩĩtĩ nĩmegũtigwo)",
 "Folders": "Mbaki",
 "Pages": "Mathĩĩtĩ",
-"Hold a page to move it to a folder.": "Nyiita ithĩĩtĩ ũrĩthamie mbaki-inĩ."
+"Hold a page to move it to a folder.": "Nyiita ithĩĩtĩ ũrĩthamie mbaki-inĩ.",
+"{name} prayed for you": "{name} nĩakũhoeire",
+"You prayed for {name}": "Nĩwahoeire {name}"
 }

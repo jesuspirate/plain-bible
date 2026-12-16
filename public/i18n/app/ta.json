@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "கோப்புறையை நீக்கு (பக்கங்கள் இருக்கும்)",
 "Folders": "கோப்புறைகள்",
 "Pages": "பக்கங்கள்",
-"Hold a page to move it to a folder.": "ஒரு பக்கத்தைக் கோப்புறைக்கு நகர்த்த அழுத்திப் பிடிக்கவும்."
+"Hold a page to move it to a folder.": "ஒரு பக்கத்தைக் கோப்புறைக்கு நகர்த்த அழுத்திப் பிடிக்கவும்.",
+"{name} prayed for you": "{name} உங்களுக்காக ஜெபித்தார்",
+"You prayed for {name}": "நீங்கள் {name}க்காக ஜெபித்தீர்கள்"
 }

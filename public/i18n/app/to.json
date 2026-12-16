@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Toʻo ʻa e foleta (ʻe nofo pē ʻa e ngaahi peesi)",
 "Folders": "Ngaahi foleta",
 "Pages": "Ngaahi peesi",
-"Hold a page to move it to a folder.": "Puke ha peesi ke hiki ia ki ha foleta."
+"Hold a page to move it to a folder.": "Puke ha peesi ke hiki ia ki ha foleta.",
+"{name} prayed for you": "Naʻe lotu ʻa {name} maʻau",
+"You prayed for {name}": "Naʻá ke lotu maʻa {name}"
 }

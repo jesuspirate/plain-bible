@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Alisin ang folder (mananatili ang mga pahina)",
 "Folders": "Mga folder",
 "Pages": "Mga pahina",
-"Hold a page to move it to a folder.": "Pindutin nang matagal ang isang pahina para ilipat ito sa folder."
+"Hold a page to move it to a folder.": "Pindutin nang matagal ang isang pahina para ilipat ito sa folder.",
+"{name} prayed for you": "Ipinanalangin ka ni {name}",
+"You prayed for {name}": "Ipinanalangin mo si {name}"
 }

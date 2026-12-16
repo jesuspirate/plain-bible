@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Ta bort mappen (sidorna blir kvar)",
 "Folders": "Mappar",
 "Pages": "Sidor",
-"Hold a page to move it to a folder.": "Håll på en sida för att flytta den till en mapp."
+"Hold a page to move it to a folder.": "Håll på en sida för att flytta den till en mapp.",
+"{name} prayed for you": "{name} har bett för dig",
+"You prayed for {name}": "Du har bett för {name}"
 }

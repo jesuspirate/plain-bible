@@ -1348,6 +1348,9 @@ function Item({ circle, item, mine, me, nameOf, fav, onChange, news, door, other
   })()
   const givers = [...new Set(who.flatMap(([, ms]) => ms))].sort((x, y) => +isNew(y) - +isNew(x))
     .map(m => ({ m, gave: who.filter(([, ms]) => ms.includes(m)).map(([r]) => r) }))
+  // Just two of you in a private circle: the other one is plainly the one
+  // who prays, so they're named ("Sam prayed for you"), never "Everyone".
+  const pair = !door && others?.length === 1 ? others[0] : undefined
   // Open door: how many pray with it, never who (the leader sees who on People).
   const praying = door ? (door.prayed[item.id] ?? 0) - +item.amens.includes(me) + +prayed : 0
   const guest = !!door && door.lead !== me
@@ -1390,7 +1393,7 @@ function Item({ circle, item, mine, me, nameOf, fav, onChange, news, door, other
             recordings to sit through, just that they prayed. */}
         {b.help && !answered && (mine || !prayed) && (() => {
           const heard = mine ? (others ?? []).filter(m => amens.includes(m)).length : 0
-          return <p class="c-help-banner"><AskIcon size={24} /> {!mine ? t('{name} needs your prayer', { name: nameOf(item.by) }) : heard ? tn(heard, '{n} person prayed for you', '{n} people prayed for you') : t('Pray for me')}</p>
+          return <p class="c-help-banner"><AskIcon size={24} /> {!mine ? t('{name} needs your prayer', { name: nameOf(item.by) }) : heard && pair ? t('{name} prayed for you', { name: nameOf(pair) }) : heard ? tn(heard, '{n} person prayed for you', '{n} people prayed for you') : t('Pray for me')}</p>
         })()}
         {b.again && <p class="c-ask-again"><AgainIcon /> {t('Asked again')}</p>}
         {editing ? <div class="c-edit">
@@ -1408,7 +1411,7 @@ function Item({ circle, item, mine, me, nameOf, fav, onChange, news, door, other
           <Clamp class="c-note c-note-main c-ask-said" lines={4}>{b.note}</Clamp>
           {b.verses && b.verses.length > 0 && <p class="c-ask-verses">{b.verses.map(v => <AskVerse verse={v} />)}</p>}
         </>}
-        <Prayed others={others ?? []} amens={amens} mine={mine} prayed={prayed} onPray={pray} again={act(() => askPrayer(circle, b.note, true, b.verses))} busy={busy} emoji={emoji('pray')}
+        <Prayed others={others ?? []} pair={pair && nameOf(pair)} said={!!(pair && b.help && mine)} amens={amens} mine={mine} prayed={prayed} onPray={pray} again={act(() => askPrayer(circle, b.note, true, b.verses))} busy={busy} emoji={emoji('pray')}
           by={nameOf(item.by)} onPrayNow={() => prayFor({ circle, circleName: circleName ?? '', item: item.id, by: mine ? '' : nameOf(item.by), note: b.note, ...(b.help && !mine ? { help: true } : {}),
             ...(mine ? { own: { me, e: myReacts, ...(answered ? { a: answered } : {}) } } : {}) })}
           answered={answered} onAnswered={markAnswered} before={prayedBefore(earlier, me)} />
@@ -1611,8 +1614,13 @@ function KindSign({ k, tone, size = 22 }: { k: Shared['k']; tone: string; size?:
 /** Who prayed for a prayer request: a quiet bar and "2 of 3 prayed", and
  *  one big button. Nobody is named for not praying. Only the one who asked
  *  marks it answered, and once it is, they can ask again. */
-function Prayed({ others, amens, mine, prayed, onPray, again, busy, emoji, by, onPrayNow, answered, onAnswered, before }: {
-  others: string[]; amens: string[]; mine: boolean; prayed: boolean; onPray: () => void; again: () => void; busy: boolean; emoji: string
+function Prayed({ others, pair, said, amens, mine, prayed, onPray, again, busy, emoji, by, onPrayNow, answered, onAnswered, before }: {
+  others: string[]
+  /** the one other person, by name, when it's just the two of you */
+  pair?: string
+  /** the big Pray for me line above already says who prayed */
+  said?: boolean
+  amens: string[]; mine: boolean; prayed: boolean; onPray: () => void; again: () => void; busy: boolean; emoji: string
   /** who asked, and praying for it out loud now (marked prayed once kept) */
   by: string; onPrayNow: () => void
   /** when the one who asked marked it answered (0: not yet). God can answer
@@ -1623,9 +1631,11 @@ function Prayed({ others, amens, mine, prayed, onPray, again, busy, emoji, by, o
 }) {
   const n = others.filter(m => amens.includes(m)).length, all = others.length > 0 && n === others.length
   const count = t('{n} of {total} prayed', { n, total: others.length })
+  // Two of you: say plainly who prayed, and no "0 of 1" while waiting.
+  const done = pair ? (mine ? t('{name} prayed for you', { name: pair }) : t('You prayed for {name}', { name: by })) : t('Everyone prayed')
   if (answered) return (
     <div class="c-asked answered">
-      <p class="c-asked-said"><strong class="c-answered">✓ {t('Answered')}</strong>{others.length > 0 && <span class="muted small"> · {all ? t('Everyone prayed') : count}</span>}</p>
+      <p class="c-asked-said"><strong class="c-answered">✓ {t('Answered')}</strong>{others.length > 0 && (all || !pair) && <span class="muted small"> · {all ? done : count}</span>}</p>
       {/* Answered once, and needed again later: the same words, asked anew. */}
       {mine && <div class="c-asked-two">
         <button class="c-btn c-pray-big c-answered-btn" aria-pressed="true" onClick={() => onAnswered(false)}>✓ {t('Answered')}</button>
@@ -1634,12 +1644,14 @@ function Prayed({ others, amens, mine, prayed, onPray, again, busy, emoji, by, o
     </div>
   )
   return (
-    <div class={'c-asked' + (all ? ' all' : '')}>
+    <div class={'c-asked' + (all ? ' all' : '') + (pair ? ' pair' : '')}>
       {/* One line: how many prayed, and the bar beside it. */}
-      <div class="c-asked-line">
-        <p class="c-asked-said"><strong>{all ? `${t('Everyone prayed')} ${emoji}` : count}</strong></p>
+      {/* Two of you: the one who asked reads "Sam prayed for you"; the one
+          who prayed has ✓ You prayed on the button, and that's enough. */}
+      {(!pair || (all && mine && !said)) && <div class="c-asked-line">
+        <p class="c-asked-said"><strong>{all ? `${done} ${emoji}` : count}</strong></p>
         {others.length > 0 && !all && <div class="c-asked-bar" aria-hidden="true"><span style={{ width: `${Math.round(100 * n / others.length)}%` }} /></div>}
-      </div>
+      </div>}
       {/* The one who asked prays for it too, and marks it answered when God
           answers, even before everyone has prayed. */}
       {mine && <div class="c-asked-two">

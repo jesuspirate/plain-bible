@@ -1571,5 +1571,7 @@
 "Remove the folder (the pages stay)": "Αφαίρεση φακέλου (οι σελίδες μένουν)",
 "Folders": "Φάκελοι",
 "Pages": "Σελίδες",
-"Hold a page to move it to a folder.": "Κράτησε πατημένη μια σελίδα για να τη βάλεις σε φάκελο."
+"Hold a page to move it to a folder.": "Κράτησε πατημένη μια σελίδα για να τη βάλεις σε φάκελο.",
+"{name} prayed for you": "Ο/Η {name} προσευχήθηκε για σένα",
+"You prayed for {name}": "Προσευχήθηκες για {name}"
 }

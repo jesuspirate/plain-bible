@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Ggyawo ekiterekero (empapula zisigalawo)",
 "Folders": "Ebiterekero",
 "Pages": "Empapula",
-"Hold a page to move it to a folder.": "Kwata ku lupapula okulutwala mu kiterekero."
+"Hold a page to move it to a folder.": "Kwata ku lupapula okulutwala mu kiterekero.",
+"{name} prayed for you": "{name} akusabidde",
+"You prayed for {name}": "Wasabidde {name}"
 }

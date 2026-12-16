@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Bvisa fodha (mapeji anosara)",
 "Folders": "Mafodha",
 "Pages": "Mapeji",
-"Hold a page to move it to a folder.": "Bata peji kuti uriise mufodha."
+"Hold a page to move it to a folder.": "Bata peji kuti uriise mufodha.",
+"{name} prayed for you": "{name} akunamatira",
+"You prayed for {name}": "Wanamatira {name}"
 }

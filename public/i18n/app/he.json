@@ -1572,5 +1572,7 @@
 "Remove the folder (the pages stay)": "הסרת התיקייה (הדפים נשארים)",
 "Folders": "תיקיות",
 "Pages": "דפים",
-"Hold a page to move it to a folder.": "החזיקו דף כדי להעביר אותו לתיקייה."
+"Hold a page to move it to a folder.": "החזיקו דף כדי להעביר אותו לתיקייה.",
+"{name} prayed for you": "{name} התפלל עליך",
+"You prayed for {name}": "התפללת על {name}"
 }

@@ -1403,5 +1403,7 @@
 "Remove the folder (the pages stay)": "Retirer le dossier (les pages restent)",
 "Folders": "Dossiers",
 "Pages": "Pages",
-"Hold a page to move it to a folder.": "Maintenir une page pour la mettre dans un dossier."
+"Hold a page to move it to a folder.": "Maintenir une page pour la mettre dans un dossier.",
+"{name} prayed for you": "{name} a prié pour vous",
+"You prayed for {name}": "Vous avez prié pour {name}"
 }

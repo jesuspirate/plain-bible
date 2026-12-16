@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Forigi la dosierujon (la paĝoj restas)",
 "Folders": "Dosierujoj",
 "Pages": "Paĝoj",
-"Hold a page to move it to a folder.": "Tenu paĝon premita por movi ĝin en dosierujon."
+"Hold a page to move it to a folder.": "Tenu paĝon premita por movi ĝin en dosierujon.",
+"{name} prayed for you": "{name} preĝis por vi",
+"You prayed for {name}": "Vi preĝis por {name}"
 }

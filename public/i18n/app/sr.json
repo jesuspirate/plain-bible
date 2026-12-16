@@ -1664,5 +1664,7 @@
 "Remove the folder (the pages stay)": "Уклони фасциклу (странице остају)",
 "Folders": "Фасцикле",
 "Pages": "Странице",
-"Hold a page to move it to a folder.": "Држите страницу да бисте је преместили у фасциклу."
+"Hold a page to move it to a folder.": "Држите страницу да бисте је преместили у фасциклу.",
+"{name} prayed for you": "{name} се молио/ла за тебе",
+"You prayed for {name}": "Молио/ла си се за {name}"
 }

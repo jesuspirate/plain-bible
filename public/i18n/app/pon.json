@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Kihsang pwoaren (pali kan pahn mihmihte)",
 "Folders": "Pwoaren kan",
 "Pages": "Pali kan",
-"Hold a page to move it to a folder.": "Kolokol pali ehu pwe en kamwekid ong nan pwoaren."
+"Hold a page to move it to a folder.": "Kolokol pali ehu pwe en kamwekid ong nan pwoaren.",
+"{name} prayed for you": "{name} kapakapki uhk",
+"You prayed for {name}": "Ke kapakapki {name}"
 }

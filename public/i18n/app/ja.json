@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "フォルダを外す(ページは残ります)",
 "Folders": "フォルダ",
 "Pages": "ページ",
-"Hold a page to move it to a folder.": "ページを長押しするとフォルダへ移動できます。"
+"Hold a page to move it to a folder.": "ページを長押しするとフォルダへ移動できます。",
+"{name} prayed for you": "{name}さんがあなたのために祈りました",
+"You prayed for {name}": "{name}さんのために祈りました"
 }

@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "بوخچەکە لابە (پەڕەکان دەمێننەوە)",
 "Folders": "بوخچەکان",
 "Pages": "پەڕەکان",
-"Hold a page to move it to a folder.": "پەڕەیەک ڕابگرە بۆ گواستنەوەی بۆ بوخچەیەک."
+"Hold a page to move it to a folder.": "پەڕەیەک ڕابگرە بۆ گواستنەوەی بۆ بوخچەیەک.",
+"{name} prayed for you": "{name} نوێژی بۆ کردیت",
+"You prayed for {name}": "تۆ نوێژت بۆ {name} کرد"
 }

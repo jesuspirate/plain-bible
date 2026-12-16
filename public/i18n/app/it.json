@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Togli la cartella (le pagine restano)",
 "Folders": "Cartelle",
 "Pages": "Pagine",
-"Hold a page to move it to a folder.": "Tieni premuta una pagina per spostarla in una cartella."
+"Hold a page to move it to a folder.": "Tieni premuta una pagina per spostarla in una cartella.",
+"{name} prayed for you": "{name} ha pregato per te",
+"You prayed for {name}": "Hai pregato per {name}"
 }

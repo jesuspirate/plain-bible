@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Map weghalen (de pagina's blijven)",
 "Folders": "Mappen",
 "Pages": "Pagina's",
-"Hold a page to move it to a folder.": "Houd een pagina vast om hem naar een map te verplaatsen."
+"Hold a page to move it to a folder.": "Houd een pagina vast om hem naar een map te verplaatsen.",
+"{name} prayed for you": "{name} heeft voor je gebeden",
+"You prayed for {name}": "Je hebt voor {name} gebeden"
 }

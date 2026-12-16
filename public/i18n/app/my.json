@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "ဖိုင်တွဲကို ဖယ်ပါ (စာမျက်နှာများ ကျန်မည်)",
 "Folders": "ဖိုင်တွဲများ",
 "Pages": "စာမျက်နှာများ",
-"Hold a page to move it to a folder.": "ဖိုင်တွဲထဲ ရွှေ့ရန် စာမျက်နှာကို ဖိထားပါ။"
+"Hold a page to move it to a folder.": "ဖိုင်တွဲထဲ ရွှေ့ရန် စာမျက်နှာကို ဖိထားပါ။",
+"{name} prayed for you": "{name} က သင့်အတွက် ဆုတောင်းပေးခဲ့သည်",
+"You prayed for {name}": "သင် {name} အတွက် ဆုတောင်းပေးခဲ့သည်"
 }

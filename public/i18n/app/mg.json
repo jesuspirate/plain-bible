@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Esory ny lahatahiry (mijanona ny pejy)",
 "Folders": "Lahatahiry",
 "Pages": "Pejy",
-"Hold a page to move it to a folder.": "Tazomy ny pejy iray mba hamindrana azy any amin'ny lahatahiry."
+"Hold a page to move it to a folder.": "Tazomy ny pejy iray mba hamindrana azy any amin'ny lahatahiry.",
+"{name} prayed for you": "Nivavaka ho anao i {name}",
+"You prayed for {name}": "Nivavaka ho an'i {name} ianao"
 }

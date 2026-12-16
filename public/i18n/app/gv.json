@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Scryss y fillag (ta ny duillagyn fuirraght)",
 "Folders": "Fillagyn",
 "Pages": "Duillagyn",
-"Hold a page to move it to a folder.": "Cum duillag dy scughey eh gys fillag."
+"Hold a page to move it to a folder.": "Cum duillag dy scughey eh gys fillag.",
+"{name} prayed for you": "Ghuee {name} son oo",
+"You prayed for {name}": "Ghuee oo son {name}"
 }

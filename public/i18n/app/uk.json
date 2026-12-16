@@ -1688,5 +1688,7 @@
 "Remove the folder (the pages stay)": "Прибрати теку (сторінки лишаться)",
 "Folders": "Теки",
 "Pages": "Сторінки",
-"Hold a page to move it to a folder.": "Утримуйте сторінку, щоб перенести її в теку."
+"Hold a page to move it to a folder.": "Утримуйте сторінку, щоб перенести її в теку.",
+"{name} prayed for you": "{name} помолився(-лася) за вас",
+"You prayed for {name}": "Ви помолилися за: {name}"
 }

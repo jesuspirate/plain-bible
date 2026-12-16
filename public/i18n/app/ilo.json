@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Ikkaten ti folder (agtalinaed dagiti panid)",
 "Folders": "Dagiti folder",
 "Pages": "Dagiti panid",
-"Hold a page to move it to a folder.": "Pidutenyo ti maysa a panid tapno maiyalis iti folder."
+"Hold a page to move it to a folder.": "Pidutenyo ti maysa a panid tapno maiyalis iti folder.",
+"{name} prayed for you": "Inkararagannaka ni {name}",
+"You prayed for {name}": "Inkararagam ni {name}"
 }

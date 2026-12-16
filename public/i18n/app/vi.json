@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Bỏ thư mục (các trang vẫn còn)",
 "Folders": "Thư mục",
 "Pages": "Trang",
-"Hold a page to move it to a folder.": "Nhấn giữ một trang để chuyển vào thư mục."
+"Hold a page to move it to a folder.": "Nhấn giữ một trang để chuyển vào thư mục.",
+"{name} prayed for you": "{name} đã cầu nguyện cho bạn",
+"You prayed for {name}": "Bạn đã cầu nguyện cho {name}"
 }

@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Ordner entfernen (die Seiten bleiben)",
 "Folders": "Ordner",
 "Pages": "Seiten",
-"Hold a page to move it to a folder.": "Halte eine Seite gedrückt, um sie in einen Ordner zu legen."
+"Hold a page to move it to a folder.": "Halte eine Seite gedrückt, um sie in einen Ordner zu legen.",
+"{name} prayed for you": "{name} hat für dich gebetet",
+"You prayed for {name}": "Du hast für {name} gebetet"
 }

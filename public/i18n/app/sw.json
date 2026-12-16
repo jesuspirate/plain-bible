@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Ondoa folda (kurasa zinabaki)",
 "Folders": "Folda",
 "Pages": "Kurasa",
-"Hold a page to move it to a folder.": "Shikilia ukurasa ili kuuhamishia kwenye folda."
+"Hold a page to move it to a folder.": "Shikilia ukurasa ili kuuhamishia kwenye folda.",
+"{name} prayed for you": "{name} amekuombea",
+"You prayed for {name}": "Umemwombea {name}"
 }

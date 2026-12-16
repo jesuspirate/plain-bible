@@ -1688,5 +1688,7 @@
 "Remove the folder (the pages stay)": "Usuń folder (strony zostają)",
 "Folders": "Foldery",
 "Pages": "Strony",
-"Hold a page to move it to a folder.": "Przytrzymaj stronę, aby przenieść ją do folderu."
+"Hold a page to move it to a folder.": "Przytrzymaj stronę, aby przenieść ją do folderu.",
+"{name} prayed for you": "{name} pomodlił(a) się za ciebie",
+"You prayed for {name}": "Pomodliłeś(-aś) się za {name}"
 }

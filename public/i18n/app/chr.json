@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "ᏘᎲᏍᏓ ᏗᏟᏃᏮᏗ (ᏗᎪᏪᎸ ᏓᏁᏩᏗᏒᎢ)",
 "Folders": "ᏗᏟᏃᏮᏗ",
 "Pages": "ᏗᎪᏪᎸ",
-"Hold a page to move it to a folder.": "ᏘᏂᏴ ᎪᏪᎸ ᏗᏟᏃᏮᏗ ᏫᏗᏣᏅᏗ."
+"Hold a page to move it to a folder.": "ᏘᏂᏴ ᎪᏪᎸ ᏗᏟᏃᏮᏗ ᏫᏗᏣᏅᏗ.",
+"{name} prayed for you": "{name} ᏂᎯ ᏣᏓᏙᎵᏍᏔᏅ",
+"You prayed for {name}": "ᏂᎯ ᏣᏓᏙᎵᏍᏔᏅ {name} ᎤᎬᏩᎵ"
 }

@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Cire babban fayil (shafukan za su zauna)",
 "Folders": "Manyan fayiloli",
 "Pages": "Shafuka",
-"Hold a page to move it to a folder.": "Riƙe shafi don matsar da shi zuwa babban fayil."
+"Hold a page to move it to a folder.": "Riƙe shafi don matsar da shi zuwa babban fayil.",
+"{name} prayed for you": "{name} ya yi maka addu’a",
+"You prayed for {name}": "Ka yi wa {name} addu’a"
 }

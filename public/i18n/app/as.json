@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "ফ'ল্ডাৰটো আঁতৰাওক (পৃষ্ঠাবোৰ থাকিব)",
 "Folders": "ফ'ল্ডাৰবোৰ",
 "Pages": "পৃষ্ঠাবোৰ",
-"Hold a page to move it to a folder.": "ফ'ল্ডাৰলৈ নিবলৈ এখন পৃষ্ঠা হেঁচি ধৰি ৰাখক।"
+"Hold a page to move it to a folder.": "ফ'ল্ডাৰলৈ নিবলৈ এখন পৃষ্ঠা হেঁচি ধৰি ৰাখক।",
+"{name} prayed for you": "{name}এ আপোনাৰ বাবে প্ৰাৰ্থনা কৰিলে",
+"You prayed for {name}": "আপুনি {name}ৰ বাবে প্ৰাৰ্থনা কৰিলে"
 }

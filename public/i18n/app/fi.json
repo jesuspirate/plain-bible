@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Poista kansio (sivut jäävät)",
 "Folders": "Kansiot",
 "Pages": "Sivut",
-"Hold a page to move it to a folder.": "Pidä sivua painettuna siirtääksesi sen kansioon."
+"Hold a page to move it to a folder.": "Pidä sivua painettuna siirtääksesi sen kansioon.",
+"{name} prayed for you": "{name} rukoili puolestasi",
+"You prayed for {name}": "Rukoilit puolesta: {name}"
 }

@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "फोल्डर हटाउनुहोस् (पानाहरू रहन्छन्)",
 "Folders": "फोल्डरहरू",
 "Pages": "पानाहरू",
-"Hold a page to move it to a folder.": "पानालाई फोल्डरमा सार्न थिचिराख्नुहोस्।"
+"Hold a page to move it to a folder.": "पानालाई फोल्डरमा सार्न थिचिराख्नुहोस्।",
+"{name} prayed for you": "{name} ले तपाईंका लागि प्रार्थना गर्नुभयो",
+"You prayed for {name}": "तपाईंले {name} का लागि प्रार्थना गर्नुभयो"
 }

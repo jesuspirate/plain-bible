@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "ఫోల్డర్‌ను తీసివేయండి (పేజీలు ఉంటాయి)",
 "Folders": "ఫోల్డర్‌లు",
 "Pages": "పేజీలు",
-"Hold a page to move it to a folder.": "పేజీని ఫోల్డర్‌కు తరలించడానికి నొక్కి పట్టుకోండి."
+"Hold a page to move it to a folder.": "పేజీని ఫోల్డర్‌కు తరలించడానికి నొక్కి పట్టుకోండి.",
+"{name} prayed for you": "{name} మీ కోసం ప్రార్థించారు",
+"You prayed for {name}": "మీరు {name} కోసం ప్రార్థించారు"
 }

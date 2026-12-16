@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Ɖe faɛl la ɖa (axawo anɔ anyi)",
 "Folders": "Faɛlwo",
 "Pages": "Axawo",
-"Hold a page to move it to a folder.": "Te axa aɖe ɖe anyi nàɖe eyi faɛl me."
+"Hold a page to move it to a folder.": "Te axa aɖe ɖe anyi nàɖe eyi faɛl me.",
+"{name} prayed for you": "{name} do gbe ɖa ɖe ŋuwò",
+"You prayed for {name}": "Èdo gbe ɖa ɖe {name} ŋu"
 }

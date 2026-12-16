@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Kuusaa haqi (fuulonni ni hafu)",
 "Folders": "Kuusaawwan",
 "Pages": "Fuulota",
-"Hold a page to move it to a folder.": "Kuusaatti dabarsuuf fuula tokko qabadhu."
+"Hold a page to move it to a folder.": "Kuusaatti dabarsuuf fuula tokko qabadhu.",
+"{name} prayed for you": "{name} siif kadhateera",
+"You prayed for {name}": "{name}f kadhatteetta"
 }

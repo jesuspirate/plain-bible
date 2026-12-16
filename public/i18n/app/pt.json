@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Tirar a pasta (as páginas ficam)",
 "Folders": "Pastas",
 "Pages": "Páginas",
-"Hold a page to move it to a folder.": "Segure uma página para movê-la para uma pasta."
+"Hold a page to move it to a folder.": "Segure uma página para movê-la para uma pasta.",
+"{name} prayed for you": "{name} orou por você",
+"You prayed for {name}": "Você orou por {name}"
 }

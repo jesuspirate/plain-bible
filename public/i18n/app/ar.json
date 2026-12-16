@@ -1729,5 +1729,7 @@
 "Remove the folder (the pages stay)": "إزالة المجلد (تبقى الصفحات)",
 "Folders": "المجلدات",
 "Pages": "الصفحات",
-"Hold a page to move it to a folder.": "اضغط مطولاً على صفحة لنقلها إلى مجلد."
+"Hold a page to move it to a folder.": "اضغط مطولاً على صفحة لنقلها إلى مجلد.",
+"{name} prayed for you": "صلّى {name} لأجلك",
+"You prayed for {name}": "صلّيت لأجل {name}"
 }

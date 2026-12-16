@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "फ़ोल्डर हटाएँ (पन्ने बने रहेंगे)",
 "Folders": "फ़ोल्डर",
 "Pages": "पन्ने",
-"Hold a page to move it to a folder.": "किसी पन्ने को फ़ोल्डर में ले जाने के लिए उसे दबाए रखें।"
+"Hold a page to move it to a folder.": "किसी पन्ने को फ़ोल्डर में ले जाने के लिए उसे दबाए रखें।",
+"{name} prayed for you": "{name} ने आपके लिए प्रार्थना की",
+"You prayed for {name}": "आपने {name} के लिए प्रार्थना की"
 }

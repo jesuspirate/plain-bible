@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Fjern mappa (sidene blir)",
 "Folders": "Mapper",
 "Pages": "Sider",
-"Hold a page to move it to a folder.": "Hald på ei side for å flytte henne til ei mappe."
+"Hold a page to move it to a folder.": "Hald på ei side for å flytte henne til ei mappe.",
+"{name} prayed for you": "{name} bad for deg",
+"You prayed for {name}": "Du bad for {name}"
 }

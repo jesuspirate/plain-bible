@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Tloša foltara (matlakala a a šala)",
 "Folders": "Difoltara",
 "Pages": "Matlakala",
-"Hold a page to move it to a folder.": "Swara letlakala go le iša foltareng."
+"Hold a page to move it to a folder.": "Swara letlakala go le iša foltareng.",
+"{name} prayed for you": "{name} o go rapeletše",
+"You prayed for {name}": "O rapeletše {name}"
 }

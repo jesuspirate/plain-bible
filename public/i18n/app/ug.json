@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "قىسقۇچنى ئېلىۋېتىش (بەتلەر قالىدۇ)",
 "Folders": "قىسقۇچلار",
 "Pages": "بەتلەر",
-"Hold a page to move it to a folder.": "بەتنى قىسقۇچقا يۆتكەش ئۈچۈن بېسىپ تۇرۇڭ."
+"Hold a page to move it to a folder.": "بەتنى قىسقۇچقا يۆتكەش ئۈچۈن بېسىپ تۇرۇڭ.",
+"{name} prayed for you": "{name} سىز ئۈچۈن دۇئا قىلدى",
+"You prayed for {name}": "سىز {name} ئۈچۈن دۇئا قىلدىڭىز"
 }

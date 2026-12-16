@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "برداشتن پوشه (صفحه‌ها می‌مانند)",
 "Folders": "پوشه‌ها",
 "Pages": "صفحه‌ها",
-"Hold a page to move it to a folder.": "یک صفحه را نگه دارید تا به پوشه‌ای ببرید."
+"Hold a page to move it to a folder.": "یک صفحه را نگه دارید تا به پوشه‌ای ببرید.",
+"{name} prayed for you": "{name} برای شما دعا کرد",
+"You prayed for {name}": "شما برای {name} دعا کردید"
 }

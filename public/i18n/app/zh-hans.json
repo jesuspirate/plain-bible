@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "移除文件夹(页面保留)",
 "Folders": "文件夹",
 "Pages": "页面",
-"Hold a page to move it to a folder.": "长按页面可移到文件夹。"
+"Hold a page to move it to a folder.": "长按页面可移到文件夹。",
+"{name} prayed for you": "{name}已为你祷告",
+"You prayed for {name}": "你已为{name}祷告"
 }

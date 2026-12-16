@@ -1688,5 +1688,7 @@
 "Remove the folder (the pages stay)": "Убрать папку (страницы останутся)",
 "Folders": "Папки",
 "Pages": "Страницы",
-"Hold a page to move it to a folder.": "Удерживайте страницу, чтобы переложить её в папку."
+"Hold a page to move it to a folder.": "Удерживайте страницу, чтобы переложить её в папку.",
+"{name} prayed for you": "{name} помолился(-ась) за вас",
+"You prayed for {name}": "Вы помолились за: {name}"
 }

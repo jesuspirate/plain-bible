@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Mappa eltávolítása (az oldalak maradnak)",
 "Folders": "Mappák",
 "Pages": "Oldalak",
-"Hold a page to move it to a folder.": "Tarts lenyomva egy oldalt, hogy mappába tedd."
+"Hold a page to move it to a folder.": "Tarts lenyomva egy oldalt, hogy mappába tedd.",
+"{name} prayed for you": "{name} imádkozott érted",
+"You prayed for {name}": "Imádkoztál érte: {name}"
 }

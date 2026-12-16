@@ -1688,5 +1688,7 @@
 "Remove the folder (the pages stay)": "Odstrani mapo (strani ostanejo)",
 "Folders": "Mape",
 "Pages": "Strani",
-"Hold a page to move it to a folder.": "Pridržite stran, da jo premaknete v mapo."
+"Hold a page to move it to a folder.": "Pridržite stran, da jo premaknete v mapo.",
+"{name} prayed for you": "{name} je molil(a) zate",
+"You prayed for {name}": "Molil(a) si za {name}"
 }

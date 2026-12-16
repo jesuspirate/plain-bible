@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Wepụ folda (ibe ndị ahụ ga-anọ)",
 "Folders": "Folda",
 "Pages": "Ibe",
-"Hold a page to move it to a folder.": "Jide ibe ka ịkpafe ya na folda."
+"Hold a page to move it to a folder.": "Jide ibe ka ịkpafe ya na folda.",
+"{name} prayed for you": "{name} kpeere gị ekpere",
+"You prayed for {name}": "I kpeere {name} ekpere"
 }

@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Yọ fódà kúrò (àwọn ojú-ìwé yóò dúró)",
 "Folders": "Àwọn fódà",
 "Pages": "Àwọn ojú-ìwé",
-"Hold a page to move it to a folder.": "Di ojú-ìwé kan mú láti gbé e lọ sí fódà."
+"Hold a page to move it to a folder.": "Di ojú-ìwé kan mú láti gbé e lọ sí fódà.",
+"{name} prayed for you": "{name} ti gbàdúrà fún ọ",
+"You prayed for {name}": "O ti gbàdúrà fún {name}"
 }

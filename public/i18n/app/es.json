@@ -1403,5 +1403,7 @@
 "Remove the folder (the pages stay)": "Quitar la carpeta (las páginas se quedan)",
 "Folders": "Carpetas",
 "Pages": "Páginas",
-"Hold a page to move it to a folder.": "Mantén pulsada una página para moverla a una carpeta."
+"Hold a page to move it to a folder.": "Mantén pulsada una página para moverla a una carpeta.",
+"{name} prayed for you": "{name} oró por ti",
+"You prayed for {name}": "Oraste por {name}"
 }

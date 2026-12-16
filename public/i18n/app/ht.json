@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Retire dosye a (paj yo rete)",
 "Folders": "Dosye",
 "Pages": "Paj",
-"Hold a page to move it to a folder.": "Kenbe yon paj pou deplase l nan yon dosye."
+"Hold a page to move it to a folder.": "Kenbe yon paj pou deplase l nan yon dosye.",
+"{name} prayed for you": "{name} te priye pou ou",
+"You prayed for {name}": "Ou te priye pou {name}"
 }

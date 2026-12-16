@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Gol fowlda (ite dongʼ ka gin)",
 "Folders": "Fowlde",
 "Pages": "Ite",
-"Hold a page to move it to a folder.": "Mak ite achiel mondo idaye e fowlda."
+"Hold a page to move it to a folder.": "Mak ite achiel mondo idaye e fowlda.",
+"{name} prayed for you": "{name} oselami",
+"You prayed for {name}": "Iselamo ne {name}"
 }

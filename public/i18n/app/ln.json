@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Longola dosye (mikanda ekotikala)",
 "Folders": "Ba dosye",
 "Pages": "Mikanda",
-"Hold a page to move it to a folder.": "Simba lokasa moko mpo na kotia yango na dosye."
+"Hold a page to move it to a folder.": "Simba lokasa moko mpo na kotia yango na dosye.",
+"{name} prayed for you": "{name} abondelaki yo",
+"You prayed for {name}": "Obondelaki {name}"
 }

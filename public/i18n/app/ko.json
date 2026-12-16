@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "폴더 없애기(페이지는 그대로)",
 "Folders": "폴더",
 "Pages": "페이지",
-"Hold a page to move it to a folder.": "페이지를 길게 누르면 폴더로 옮길 수 있어요."
+"Hold a page to move it to a folder.": "페이지를 길게 누르면 폴더로 옮길 수 있어요.",
+"{name} prayed for you": "{name}님이 당신을 위해 기도했습니다",
+"You prayed for {name}": "{name}님을 위해 기도했습니다"
 }

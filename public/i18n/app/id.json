@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Hapus folder (halaman tetap ada)",
 "Folders": "Folder",
 "Pages": "Halaman",
-"Hold a page to move it to a folder.": "Tahan sebuah halaman untuk memindahkannya ke folder."
+"Hold a page to move it to a folder.": "Tahan sebuah halaman untuk memindahkannya ke folder.",
+"{name} prayed for you": "{name} sudah mendoakanmu",
+"You prayed for {name}": "Kamu sudah mendoakan {name}"
 }

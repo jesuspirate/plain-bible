@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "Kuhaa ang folder (magpabilin ang mga panid)",
 "Folders": "Mga folder",
 "Pages": "Mga panid",
-"Hold a page to move it to a folder.": "Pugngi ang usa ka panid aron ibalhin sa folder."
+"Hold a page to move it to a folder.": "Pugngi ang usa ka panid aron ibalhin sa folder.",
+"{name} prayed for you": "Giampo ka ni {name}",
+"You prayed for {name}": "Giampo nimo si {name}"
 }

@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "ഫോൾഡർ നീക്കുക (പേജുകൾ നിലനിൽക്കും)",
 "Folders": "ഫോൾഡറുകൾ",
 "Pages": "പേജുകൾ",
-"Hold a page to move it to a folder.": "ഫോൾഡറിലേക്ക് മാറ്റാൻ ഒരു പേജ് അമർത്തിപ്പിടിക്കുക."
+"Hold a page to move it to a folder.": "ഫോൾഡറിലേക്ക് മാറ്റാൻ ഒരു പേജ് അമർത്തിപ്പിടിക്കുക.",
+"{name} prayed for you": "{name} നിങ്ങൾക്കായി പ്രാർത്ഥിച്ചു",
+"You prayed for {name}": "നിങ്ങൾ {name}-നു വേണ്ടി പ്രാർത്ഥിച്ചു"
 }

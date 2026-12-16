@@ -1568,5 +1568,7 @@
 "Remove the folder (the pages stay)": "फोल्डर काढा (पाने राहतील)",
 "Folders": "फोल्डर",
 "Pages": "पाने",
-"Hold a page to move it to a folder.": "पान फोल्डरमध्ये हलवण्यासाठी ते दाबून ठेवा."
+"Hold a page to move it to a folder.": "पान फोल्डरमध्ये हलवण्यासाठी ते दाबून ठेवा.",
+"{name} prayed for you": "{name} यांनी तुमच्यासाठी प्रार्थना केली",
+"You prayed for {name}": "तुम्ही {name} साठी प्रार्थना केली"
 }

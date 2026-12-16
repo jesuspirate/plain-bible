@@ -1571,5 +1571,7 @@
 "Remove the folder (the pages stay)": "Հեռացնել թղթապանակը (էջերը մնում են)",
 "Folders": "Թղթապանակներ",
 "Pages": "Էջեր",
-"Hold a page to move it to a folder.": "Պահեք էջը՝ այն թղթապանակ տեղափոխելու համար։"
+"Hold a page to move it to a folder.": "Պահեք էջը՝ այն թղթապանակ տեղափոխելու համար։",
+"{name} prayed for you": "{name}-ն աղոթեց քեզ համար",
+"You prayed for {name}": "Դու աղոթեցիր {name}-ի համար"
 }

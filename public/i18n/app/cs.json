@@ -1688,5 +1688,7 @@
 "Remove the folder (the pages stay)": "Odebrat složku (stránky zůstanou)",
 "Folders": "Složky",
 "Pages": "Stránky",
-"Hold a page to move it to a folder.": "Podržte stránku a přesuňte ji do složky."
+"Hold a page to move it to a folder.": "Podržte stránku a přesuňte ji do složky.",
+"{name} prayed for you": "{name} se za tebe pomodlil(a)",
+"You prayed for {name}": "Pomodlil(a) ses za {name}"
 }
