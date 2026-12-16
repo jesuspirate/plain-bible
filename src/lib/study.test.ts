@@ -196,3 +196,20 @@ describe('pages started from verses', () => {
     expect(one.t).toBe(20)
   })
 })
+
+describe('favorite pages', () => {
+  it('stars and unstars a page as a change of its own, and it travels sealed', async () => {
+    const { starred, toSealed, fromSealed, favsFirst, newPage } = await import('./study')
+    const p = { ...newPage(undefined, 1000), title: 'Sermon' }
+    const on = starred(p, true, 500)
+    expect(on.f).toBe(true)
+    expect(on.t).toBe(1001)
+    expect(fromSealed(on.id, toSealed(on))?.f).toBe(true)
+    const off = starred(on, false, 5000)
+    expect('f' in off).toBe(false)
+    expect(fromSealed(off.id, toSealed(off))?.f).toBeUndefined()
+    expect(fromSealed('x', { ...toSealed(on), f: 'yes' })?.f).toBeUndefined()
+    const a = { ...p, id: 'a' }, b = { ...on, id: 'b' }, c = { ...p, id: 'c' }
+    expect(favsFirst([a, b, c]).map(x => x.id)).toEqual(['b', 'a', 'c'])
+  })
+})

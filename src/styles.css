@@ -1965,3 +1965,6 @@ dialog.sheet[open]::backdrop { animation: sb-fade .22s ease-out; }
 /* Big enough to read and tap; "End of chapter" may take a row of its own. */
 .sleep-seg button { flex: 1 1 auto; min-height: 46px; padding: 8px 10px; font-size: 17px; }
 
+.study-fav { vertical-align: -3px; margin-inline-end: 6px; color: #c98a12; }
+:root[data-theme='dark'] .study-fav { color: #f0b94a; }
+@media (prefers-color-scheme: dark) { :root[data-theme='system'] .study-fav { color: #f0b94a; } }

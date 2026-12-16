@@ -18,7 +18,7 @@ import { findMentions, Mention } from './lib/notelinks'
 import {
   deleted, dropDraft, insertAt, isEmpty, keepDraft, linesOf, ListKind, matches, newPage, nextMark, quote, recoverDraft, STUDY_EVENT, StudyPage, studyPages,
   toggleList, pageName, pageTime, passageKey, pageFor, carryNotes, runsOf, passageTitle,
-  addVerses, grouped, groupOf, inGroup, ownGroup, joinable, joinPages, mergeNotes, missingFrom, relatedPages,
+  addVerses, favsFirst, starred, grouped, groupOf, inGroup, ownGroup, joinable, joinPages, mergeNotes, missingFrom, relatedPages,
 } from './lib/study'
 import { syncStudy } from './lib/studySync'
 import { hlVars, markKey, notesCovering, tidy } from './lib/marks'
@@ -1053,7 +1053,7 @@ export function Study({ start, pageId, bring: brought, onClose }: {
   const name = page ? pageName(page, all.some(p => p.id === page.id) ? all : [...all, page], locale()) : ''
   const pagePane = (
     <section class="st-side" ref={side} dir={wide ? undefined : uiDir} aria-label={t('Notes')} aria-hidden={!wide && mode !== 'notes'} inert={!wide && mode !== 'notes'}>
-      {listing ? <PageList current={page?.id} onOpen={openPage} onNew={startNew} onMoved={p => { const c = cur.current; if (c && c.id === p.id) { const { g: _g, ...rest } = c; cur.current = { ...rest, ...(p.g ? { g: p.g } : {}), t: Math.max(c.t, p.t) }; setPage(cur.current) } }} />
+      {listing ? <PageList current={page?.id} onOpen={openPage} onNew={startNew} onMoved={p => { const c = cur.current; if (c && c.id === p.id) { const { g: _g, f: _f, ...rest } = c; cur.current = { ...rest, ...(p.g ? { g: p.g } : {}), ...(p.f ? { f: p.f } : {}), t: Math.max(c.t, p.t) }; setPage(cur.current) } }} />
         : page && <div class="st-paper">
           {page.earlier && <Earlier page={page} onSwap={() => {
             const e = page.earlier!
@@ -1068,9 +1068,12 @@ export function Study({ start, pageId, bring: brought, onClose }: {
             <button class="link" onClick={undoAdd}>{t('Undo')}</button>
           </div>}
           {fromAt && <button class="link st-quick" onClick={toQuickNote}><NoteIcon size={20} /><span>{hasNote ? t('Open the quick note') : t('Write a quick note')}</span></button>}
-          <input class="st-title" value={page.title} placeholder={name} enterKeyHint="next"
-            onInput={e => change({ title: (e.target as HTMLInputElement).value })}
-            onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); area.current?.focus() } }} />
+          <div class="st-titlerow">
+            <input class="st-title" value={page.title} placeholder={name} enterKeyHint="next"
+              onInput={e => change({ title: (e.target as HTMLInputElement).value })}
+              onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); area.current?.focus() } }} />
+            <StarButton on={!!page.f} onClick={() => change({ f: page.f ? undefined : true }, 'none')} />
+          </div>
           <p class="st-meta">{page.title ? `${day(page.c)} · ${pageTime(page.c, locale())}` : ' '}</p>
           <AutoArea ref={area} value={page.text} placeholder={t('Write here. Tap a verse to bring it in.')}
             onInput={v => { setAgain(undefined); setAdded(undefined); change({ text: v }) }} onCaret={c => { caret.current = c }} onFocus={on => { typing.current = on }} onSel={onSel} />
@@ -1423,8 +1426,10 @@ function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpe
   const load = () => { studyPages.list().then(setPages).catch(() => setPages([])) }
   useEffect(() => { load(); addEventListener(STUDY_EVENT, load); return () => removeEventListener(STUDY_EVENT, load) }, [])
   const shown = (pages ?? []).filter(p => !find.trim() || matches(p, find))
-  const groups = grouped(shown)
-  const headed = groups.some(g => g.name)
+  // Your favorites come first, by themselves; the rest in their groups.
+  const favs = shown.filter(p => p.f)
+  const groups = grouped(shown.filter(p => !p.f))
+  const headed = favs.length > 0 || groups.some(g => g.name)
   // Yours to arrange: hold a page to move it to another group or one you
   // name; tap a group's name to change it.
   const [moving, setMoving] = useState<string>()
@@ -1440,6 +1445,16 @@ function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpe
       await studyPages.put(next, true)
       onMoved(next)
     }
+    load()
+    syncStudy()
+  }
+  // A star keeps a page among your favorites, at the top of the list.
+  const star = async (p: StudyPage) => {
+    const kept = await studyPages.get(p.id).catch(() => undefined)
+    if (!kept || kept.gone) return load()
+    const next = starred(kept, !kept.f)
+    await studyPages.put(next, true)
+    onMoved(next)
     load()
     syncStudy()
   }
@@ -1501,6 +1516,7 @@ function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpe
           <span class="st-when">{p.title ? day(p.c) : new Date(p.t).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}</span>
           {p.text.trim() && <span class="st-first" dir="auto">{p.text.trim().split('\n')[0].slice(0, 140)}</span>}
         </button>
+        <StarButton on={!!p.f} onClick={() => star(p)} />
         <button class="st-round" onClick={() => { setAsking(p.id); setSure(false) }} aria-label={t('Delete this page?')}><TrashIcon size={22} /></button>
       </div>
   return (
@@ -1511,6 +1527,10 @@ function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpe
       {(pages?.length ?? 0) > 1 && <input class="st-find" type="search" value={find} placeholder={t('Find in your pages')} aria-label={t('Find in your pages')}
         onInput={e => setFind((e.target as HTMLInputElement).value)} />}
       {pages && !shown.length && <p class="muted center">{find ? t('Nothing found.') : t('No pages yet.')}</p>}
+      {favs.length > 0 && <>
+        <h3 class="st-group st-favs"><span><StarIcon on /> {t('Favorites')}</span></h3>
+        {favs.map(card)}
+      </>}
       {groups.map(g => <>
         {headed && (naming === g.name
           ? <div class="confirm-card st-move" role="dialog" aria-label={t('Rename')}>
@@ -1543,6 +1563,15 @@ function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpe
     </div>
   )
 }
+
+/** A star: filled when the page is among your favorites. */
+const StarIcon = ({ on, size = 26 }: { on?: boolean; size?: number }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill={on ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
+)
+const StarButton = ({ on, onClick }: { on: boolean; onClick: () => void }) => (
+  <button class={'st-round st-star' + (on ? ' fav' : '')} aria-pressed={on} onClick={onClick}
+    aria-label={on ? t('Remove from favorites') : t('Add to favorites')} title={on ? t('Remove from favorites') : t('Add to favorites')}><StarIcon on={on} /></button>
+)
 
 /** Two pages coming together into one. */
 const JoinIcon = () => (

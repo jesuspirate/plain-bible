@@ -34,10 +34,12 @@ export interface StudyPage {
   /** The group you put the page in, in your list of pages: a name of your
    *  own. Without one, the page goes with its book. */
   g?: string
+  /** Kept among your favorites: listed first, with a star. */
+  f?: true
 }
 
 /** What travels, sealed: the page without its sync state. */
-export type SealedPage = Pick<StudyPage, 'title' | 'text' | 'c' | 't' | 'at' | 'v' | 'nn' | 'g'> & { earlier?: StudyPage['earlier'] }
+export type SealedPage = Pick<StudyPage, 'title' | 'text' | 'c' | 't' | 'at' | 'v' | 'nn' | 'g' | 'f'> & { earlier?: StudyPage['earlier'] }
 
 export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8)
 
@@ -57,7 +59,7 @@ export const deleted = (p: Pick<StudyPage, 'st'>, kept: Pick<StudyPage, 'gone'> 
 
 /** The page as it is sent. */
 export const toSealed = (p: StudyPage): SealedPage =>
-  ({ title: p.title, text: p.text, c: p.c, t: p.t, ...(p.at ? { at: p.at } : {}), ...(p.v ? { v: p.v } : {}), ...(p.nn?.length ? { nn: p.nn } : {}), ...(p.g ? { g: p.g } : {}), ...(p.earlier ? { earlier: p.earlier } : {}) })
+  ({ title: p.title, text: p.text, c: p.c, t: p.t, ...(p.at ? { at: p.at } : {}), ...(p.v ? { v: p.v } : {}), ...(p.nn?.length ? { nn: p.nn } : {}), ...(p.g ? { g: p.g } : {}), ...(p.f ? { f: true as const } : {}), ...(p.earlier ? { earlier: p.earlier } : {}) })
 
 /** A sealed page as it came back, checked: anything odd in it is dropped. */
 export function fromSealed(id: string, v: unknown): StudyPage | undefined {
@@ -73,6 +75,7 @@ export function fromSealed(id: string, v: unknown): StudyPage | undefined {
   if (Array.isArray(o.nn)) { const nn = o.nn.filter((x): x is string => typeof x === 'string').slice(0, 50).map(x => x.slice(0, 50_000)); if (nn.length) page.nn = nn }
   const g = str(o.g, 80).trim()
   if (g) page.g = g
+  if (o.f === true) page.f = true
   const e = o.earlier as Record<string, unknown> | undefined
   if (e && typeof e === 'object' && num(e.t)) page.earlier = { title: str(e.title, 300), text: str(e.text, 500_000), t: num(e.t) }
   return page
@@ -205,6 +208,15 @@ export function grouped<T extends Pick<StudyPage, 'text' | 'v' | 'g'>>(pages: T[
     .map(([name, pages]) => ({ name, pages }))
 }
 
+/** A page starred, or no longer: a change of its own, so it syncs. */
+export function starred(p: StudyPage, on: boolean, now = Date.now()): StudyPage {
+  const { f: _was, ...rest } = p
+  return { ...rest, ...(on ? { f: true as const } : {}), t: Math.max(now, p.t + 1) }
+}
+
+/** Favorites first, the rest as they were. */
+export const favsFirst = <T extends Pick<StudyPage, 'f'>>(pages: T[]): T[] => [...pages.filter(p => p.f), ...pages.filter(p => !p.f)]
+
 /** A page moved to a group: a name of your own, or back to its own group
  *  (its own name, or no name). */
 export function inGroup(p: StudyPage, name: string, now = Date.now()): StudyPage {
@@ -245,6 +257,7 @@ export function joinPages(pages: StudyPage[], now = Date.now()): StudyPage {
     ...first, text: text ? text + '\n' : '', v: passageKey(k.book, k.chapter, all),
     title: auto(first) && first.title.trim() ? passageTitle(k.book, k.chapter, all) : first.title,
     t: Math.max(now, ...pages.map(p => p.t + 1)), ...(nn.length ? { nn } : {}),
+    ...(pages.some(p => p.f) ? { f: true as const } : {}),
   }
 }
 

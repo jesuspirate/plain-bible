@@ -240,3 +240,13 @@ button.st-pick-new { flex: none; background: transparent; color: var(--accent); 
 .st-move .st-chip { min-height: 46px; }
 .st-open { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .st-hint { margin: 18px 12px 0; font: 500 14px var(--sans); }
+
+/* Favorites: a gold star, the same as on prayers. */
+.st-titlerow { display: flex; align-items: flex-start; gap: 8px; }
+.st-titlerow .st-title { flex: 1; min-width: 0; }
+.st-titlerow .st-star { margin: -4px -8px 0 0; }
+.st-star { color: var(--muted); }
+.st-star.fav, .st-favs span { color: #c98a12; }
+:root[data-theme='dark'] .st-star.fav, :root[data-theme='dark'] .st-favs span { color: #f0b94a; }
+@media (prefers-color-scheme: dark) { :root[data-theme='system'] .st-star.fav, :root[data-theme='system'] .st-favs span { color: #f0b94a; } }
+.st-favs span { display: inline-flex; align-items: center; gap: 8px; }
