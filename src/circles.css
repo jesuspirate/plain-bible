@@ -393,3 +393,7 @@ body:has(.c-arrange) header.top .done-btn { visibility: hidden; }
 .c-after-going { margin-top: 8px; }
 .c-after-going-said { margin: 0 0 6px; font-weight: 600; }
 .c-after-bar { height: 10px; }
+/* The Remnant (an Open door's prayer team): a warm tint and a drawn stump
+   with a shoot, so it never looks like just another circle. */
+.c-list li.c-remnant .c-open { background: color-mix(in srgb, var(--accent) 9%, var(--surface, transparent)); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.c-remnant-icon { width: 1.35em; height: 1.35em; vertical-align: -0.28em; margin-inline-end: 5px; color: var(--accent); }
