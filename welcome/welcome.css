@@ -388,6 +388,8 @@ footer nav a { font-weight: 600; }
 /* Side by side, the first card is as tall as the journal's picture: its four
    lines share that height evenly instead of leaving it empty underneath. */
 @media (min-width: 760px) { .way .rhythm { flex: 1; align-content: space-evenly; padding: 8px 0; } .way .rhythm li { font-size: 24px; grid-template-columns: 52px 1fr; gap: 18px; } .way .rhythm li > svg, .way .rhythm .emoji { width: 46px; height: 46px; } .way .rhythm .emoji { font-size: 36px; line-height: 46px; } .way .rhythm strong { font-size: 26px; } .way .rhythm li > span { padding-top: 6px; } }
+.way > p.way-more { margin: 16px 0 0; font-weight: 700; }
+.way-more a::after { content: ' →'; }
 .way picture { display: contents; }
 .way img { display: block; width: 100%; height: auto; margin-top: 20px; border-radius: 14px; border: 1px solid var(--line); }
 .way:not(.wide) img { max-width: 420px; align-self: center; }

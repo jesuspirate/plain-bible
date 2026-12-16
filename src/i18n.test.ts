@@ -5,7 +5,7 @@ import { englishKeys, pluralPairs } from './i18n.keys'
 import { BOOKS } from './lib/books'
 
 // Every language the app speaks has every English sentence, with the same
-// {placeholders}, and so do its welcome, support and thank-you pages. The words are in
+// {placeholders}, and so do its welcome, support, thank-you and churches pages. The words are in
 // public/i18n/<page>/<lang>.json, one file per language, fetched only by the
 // people who read in it.
 const read = (page: string, l: string) => JSON.parse(readFileSync(`public/i18n/${page}/${l}.json`, 'utf8'))
@@ -18,7 +18,7 @@ const EXTRA = new Set(['You can be in up to 20 circles', 'A circle can have up t
 const keys = englishKeys(), plurals = pluralPairs()
 
 it('lists exactly the languages that have words', () => {
-  for (const page of ['app', 'welcome', 'support', 'thanks']) {
+  for (const page of ['app', 'welcome', 'support', 'thanks', 'churches']) {
     expect(readdirSync(`public/i18n/${page}`).map(f => f.replace(/\.json$/, '')).sort()).toEqual([...others].sort())
   }
 })
@@ -42,12 +42,12 @@ describe.each(others)('%s', l => {
     expect(Object.keys(dict).filter(k => !known.has(k) && !EXTRA.has(k) && !k.startsWith('@'))).toEqual([])
   })
   it('never calls a gift tax-deductible', () => {
-    expect(JSON.stringify([dict, read('support', l), read('welcome', l), read('thanks', l)])).not.toMatch(/tax[- ]deductible/i)
+    expect(JSON.stringify([dict, read('support', l), read('welcome', l), read('thanks', l), read('churches', l)])).not.toMatch(/tax[- ]deductible/i)
   })
   it.skipIf(l === 'fr' || l === 'es')('names every book', () => {
     expect(BOOKS.filter(b => !dict['@books']?.[b.id]).map(b => b.id)).toEqual([])
   })
-  it.each(['welcome', 'support', 'thanks'])('has the %s page', page => {
+  it.each(['welcome', 'support', 'thanks', 'churches'])('has the %s page', page => {
     const fr = read(page, 'fr'), words = read(page, l)
     expect(Object.keys(fr).filter(k => k !== 'mock' && k !== 'closing' && !(k in words))).toEqual([])
     expect(Object.keys(words).filter(k => !(k in fr))).toEqual([])
