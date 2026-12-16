@@ -1026,10 +1026,18 @@ async function pushRoute(req: Request, env: Env, parts: string[]): Promise<Respo
     const v = vapid(env), ap = apns(env)
     if (isApns(s.endpoint) ? !ap : !v) throw new HttpError(503, 'Notifications aren’t set up yet. Try again later.')
     const out: PushAnswer = {}
-    const ok = isApns(s.endpoint)
-      ? await sendApns(s.endpoint.slice(APNS_PREFIX.length), isApnsEnv(s.p256dh) ? s.p256dh : 'production', 'test', ap!,
-        { aps: { alert: { body: text.trim() }, sound: 'default' }, c: '' }, out)
-      : await send(s, { t: 'lead', text: text.trim() }, v!, 'test', out)
+    // Something that fails before the push service is even asked (a bad
+    // key, a refused request) is said here too, not as "Something went wrong".
+    let ok = false
+    try {
+      ok = isApns(s.endpoint)
+        ? await sendApns(s.endpoint.slice(APNS_PREFIX.length), isApnsEnv(s.p256dh) ? s.p256dh : 'production', 'test', ap!,
+          { aps: { alert: { body: text.trim() }, sound: 'default' }, c: '' }, out)
+        : await send(s, { t: 'lead', text: text.trim() }, v!, 'test', out)
+    } catch (e) {
+      console.error('push test', e)
+      return json({ known: true, circles, sent: false, status: null, reason: String((e as Error)?.message ?? e).slice(0, 120) })
+    }
     return json({ known: true, circles, sent: ok && !!out.status && out.status < 300, status: out.status ?? null, reason: out.reason ?? (ok ? null : 'gone') })
   }
   // One circle, on or off, for this device.
