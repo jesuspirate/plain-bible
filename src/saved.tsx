@@ -1,6 +1,7 @@
 // Your highlights, notes and bookmarks, each on its own tab, shown in the
-// version you read. Notes and bookmarks open with the most recent first.
+// version you read, the most recent first (Bible order one tap away).
 import { ComponentChildren } from 'preact'
+import { tally } from './lib/tally'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { Bible } from './lib/data'
 import { afterUsing, colorsByUse, compareKeys, hasContent, Mark, Marks, notesOf, PALETTE, parseKey, tidy } from './lib/marks'
@@ -22,7 +23,7 @@ type Tab = 'highlights' | 'notes' | 'study' | 'bookmarks'
 const ALL: readonly Tab[] = ['highlights', 'notes', 'study', 'bookmarks']
 
 /** Verses next to each other in one color read as one highlight. */
-interface Run { keys: string[]; book: string; chapter: number; verses: number[]; color: string }
+interface Run { keys: string[]; book: string; chapter: number; verses: number[]; color: string; t: number }
 function runsOf(keys: string[], marks: Marks): Run[] {
   const out: Run[] = []
   for (const k of keys) {
@@ -30,8 +31,8 @@ function runsOf(keys: string[], marks: Marks): Run[] {
     if (!c) continue
     const r = parseKey(k), last = out[out.length - 1]
     if (last && last.book === r.book && last.chapter === r.chapter && last.color === c && last.verses[last.verses.length - 1] === r.verse - 1) {
-      last.keys.push(k); last.verses.push(r.verse)
-    } else out.push({ keys: [k], book: r.book, chapter: r.chapter, verses: [r.verse], color: c })
+      last.keys.push(k); last.verses.push(r.verse); last.t = Math.max(last.t, marks[k].t)
+    } else out.push({ keys: [k], book: r.book, chapter: r.chapter, verses: [r.verse], color: c, t: marks[k].t })
   }
   return out
 }
@@ -341,7 +342,7 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
       <form class="filter-form" onSubmit={e => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur?.() }}><input enterKeyHint="done" type="search" class="saved-find" placeholder={placeholder} value={active ? find : ''} onInput={e => setFind((e.target as HTMLInputElement).value)} /></form>
       {order && <div class="seg" role="radiogroup" aria-label={t('Order')}>
         <button role="radio" aria-checked={recent} class={recent ? 'on' : ''} onClick={() => setRecent(true)}>{t('Recent')}</button>
-        <button role="radio" aria-checked={!recent} class={!recent ? 'on' : ''} onClick={() => setRecent(false)}>{t('Bible order')}</button>
+        <button role="radio" aria-checked={!recent} class={!recent ? 'on' : ''} onClick={() => { if (recent) tally('bo'); setRecent(false) }}>{t('Bible order')}</button>
       </div>}
     </div>
   )
@@ -355,10 +356,10 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
     const used = colorsByUse(settings.recentColors).map(p => p.color).filter(c => runs.some(r => r.color === c))
     const colors = [...used, ...[...new Set(runs.map(r => r.color))].filter(c => !used.includes(c))]
     const q = fold(f.trim())
-    const shown = runs.filter(r => (color === 'all' || r.color === color) && (!q || fold(refOf(r.book, r.chapter, r.verses)).includes(q) || fold(verseText(r.book, r.chapter, r.verses)).includes(q)))
+    const shown = (recent ? [...runs].sort((a, b) => b.t - a.t) : runs).filter(r => (color === 'all' || r.color === color) && (!q || fold(refOf(r.book, r.chapter, r.verses)).includes(q) || fold(verseText(r.book, r.chapter, r.verses)).includes(q)))
     body = <>
-      {/* The find box only: highlights keep their order (the Bible's), as before. */}
-      {runs.length > 3 && tools(t('Find in your highlights'), active, false)}
+      {/* Newest first, like notes and bookmarks; Bible order one tap away. */}
+      {runs.length > 1 && tools(t('Find in your highlights'), active)}
       {colors.length > 1 && (
         <div class="chips saved-colors">
           <button class={'chip' + (color === 'all' ? ' on' : '')} onClick={() => setColor('all')}>{t('All')}</button>
