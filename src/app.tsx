@@ -604,8 +604,9 @@ export function App() {
       <header class="top">
         <a class="brand" href="#/read" title={t('Back to where you were reading')}>My Quiet Bible</a>
         <nav>
-          <HistoryButton route={route} />
+          {/* Left of the others, so nothing moves aside when it comes and goes. */}
           <UpdateButton />
+          <HistoryButton route={route} />
           {/* #/settings opened as a page has its own Done, and so do the pages
               Settings opens (Circles, Saved) and the full search page that
               "Find every H1234" opens: Done takes you back to the word. */}
