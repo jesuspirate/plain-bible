@@ -18,7 +18,7 @@ import { findMentions, Mention } from './lib/notelinks'
 import {
   deleted, dropDraft, insertAt, isEmpty, keepDraft, linesOf, ListKind, matches, newPage, nextMark, quote, recoverDraft, STUDY_EVENT, StudyPage, studyPages,
   toggleList, pageName, pageTime, passageKey, pageFor, carryNotes, runsOf, passageTitle,
-  addVerses, favsFirst, starred, grouped, groupOf, inGroup, ownGroup, joinable, joinPages, mergeNotes, missingFrom, relatedPages,
+  addVerses, favsFirst, starred, folders, folderOf, recent, inGroup, joinable, joinPages, mergeNotes, missingFrom, relatedPages,
 } from './lib/study'
 import { syncStudy } from './lib/studySync'
 import { hlVars, markKey, notesCovering, tidy } from './lib/marks'
@@ -1425,26 +1425,33 @@ function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpe
   const [sure, setSure] = useState(false)
   const load = () => { studyPages.list().then(setPages).catch(() => setPages([])) }
   useEffect(() => { load(); addEventListener(STUDY_EVENT, load); return () => removeEventListener(STUDY_EVENT, load) }, [])
-  const shown = (pages ?? []).filter(p => !find.trim() || matches(p, find))
-  // Your favorites come first, by themselves; the rest in their groups.
+  const all = recent(pages ?? [])
+  const finding = !!find.trim()
+  const shown = all.filter(p => !finding || matches(p, find))
+  // Newest on top. Your favorites first, then your folders, then the rest.
   const favs = shown.filter(p => p.f)
-  const groups = grouped(shown.filter(p => !p.f))
-  const headed = favs.length > 0 || groups.some(g => g.name)
-  // Yours to arrange: hold a page to move it to another group or one you
-  // name; tap a group's name to change it.
+  const boxes = folders(all)
+  const loose = all.filter(p => !p.f && !folderOf(p))
+  // One card open at a time: moving a page, naming a folder, making one.
   const [moving, setMoving] = useState<string>()
   const [naming, setNaming] = useState<string>()
+  const [making, setMaking] = useState(false)
+  const [picked, setPicked] = useState<string[]>([])
   const [name, setName] = useState('')
+  // The folders you opened, to see their pages.
+  const [open, setOpen] = useState<string[]>([])
+  const shut = () => { setMoving(undefined); setNaming(undefined); setMaking(false); setPicked([]); setName(''); setAsking(undefined); setSure(false) }
   const put = async (list: StudyPage[], to: string) => {
-    setMoving(undefined); setNaming(undefined); setName('')
+    shut()
     for (const p of list) {
       // As the device holds it now: nothing deleted meanwhile comes back.
       const kept = await studyPages.get(p.id).catch(() => undefined)
-      if (!kept || kept.gone || groupOf(kept) === (to.trim() || ownGroup(kept))) continue
+      if (!kept || kept.gone || folderOf(kept) === to.trim()) continue
       const next = inGroup(kept, to)
       await studyPages.put(next, true)
       onMoved(next)
     }
+    if (to.trim()) setOpen(o => o.includes(to.trim()) ? o : [...o, to.trim()])
     load()
     syncStudy()
   }
@@ -1459,20 +1466,20 @@ function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpe
     syncStudy()
   }
   const held = useRef<{ timer?: number; x: number; y: number; fired?: boolean }>({ x: 0, y: 0 })
+  const moveIt = (p: StudyPage) => { shut(); setMoving(p.id) }
   const hold = (p: StudyPage) => ({
     onPointerDown: (e: PointerEvent) => {
       clearTimeout(held.current.timer)
-      held.current = { x: e.clientX, y: e.clientY, timer: window.setTimeout(() => { held.current.fired = true; setAsking(undefined); setNaming(undefined); setName(''); setMoving(p.id) }, 500) }
+      held.current = { x: e.clientX, y: e.clientY, timer: window.setTimeout(() => { held.current.fired = true; moveIt(p) }, 500) }
     },
     onPointerMove: (e: PointerEvent) => { if (Math.hypot(e.clientX - held.current.x, e.clientY - held.current.y) > 10) clearTimeout(held.current.timer) },
     onPointerUp: () => clearTimeout(held.current.timer),
     onPointerCancel: () => clearTimeout(held.current.timer),
-    onContextMenu: (e: Event) => { e.preventDefault(); clearTimeout(held.current.timer); setAsking(undefined); setNaming(undefined); setName(''); setMoving(p.id) },
+    onContextMenu: (e: Event) => { e.preventDefault(); clearTimeout(held.current.timer); moveIt(p) },
     onClick: () => { if (held.current.fired) { held.current.fired = false; return } onOpen(p) },
   })
-  const places = (p: StudyPage) => [...new Set([...grouped(pages ?? []).map(g => g.name), ownGroup(p)])].filter(n => n !== groupOf(p) && (n || !ownGroup(p)))
   // Pages started from verses of one chapter can be joined into one.
-  const joins = find.trim() ? [] : joinable(pages ?? [])
+  const joins = finding ? [] : joinable(pages ?? [])
   const [joining, setJoining] = useState<string>()
   const join = async (g: { pages: StudyPage[] }) => {
     setJoining(undefined)
@@ -1485,17 +1492,21 @@ function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpe
     syncStudy()
     if (now.some(p => p.id === current)) onOpen(one); else load()
   }
+  const nameBox = (focus = true) => <input class="st-find" value={name} placeholder={t('Folder name')} aria-label={t('Folder name')} maxLength={80} enterKeyHint="done"
+    ref={el => { if (focus && el && !el.dataset.on) { el.dataset.on = '1'; el.focus() } }}
+    onInput={e => setName((e.target as HTMLInputElement).value)} />
   const card = (p: StudyPage) => moving === p.id
     ? <div class="confirm-card st-move" role="dialog" aria-label={t('Move to…')}>
         <p class="confirm-title"><strong>{p.title || day(p.c)}</strong></p>
         <p class="muted">{t('Move to…')}</p>
-        {places(p).length > 0 && <div class="st-chips">
-          {places(p).map(n => <button class="st-chip" onClick={() => put([p], n)}>{n || t('Other pages')}</button>)}
+        {(boxes.some(b => b.name !== folderOf(p)) || folderOf(p)) && <div class="st-chips">
+          {boxes.filter(b => b.name !== folderOf(p)).map(b => <button class="st-chip" onClick={() => put([p], b.name)}><FolderIcon size={20} /> {b.name}</button>)}
+          {folderOf(p) && <button class="st-chip" onClick={() => put([p], '')}>{t('No folder')}</button>}
         </div>}
-        <input class="st-find" value={name} placeholder={t('A new name')} aria-label={t('A new name')} maxLength={80} enterKeyHint="done"
-          onInput={e => setName((e.target as HTMLInputElement).value)} />
+        <p class="muted">{t('Or a new folder:')}</p>
+        {nameBox(false)}
         <div class="st-two">
-          <button onClick={() => { setMoving(undefined); setName('') }}>{t('Cancel')}</button>
+          <button onClick={shut}>{t('Cancel')}</button>
           <button class="primary" disabled={!name.trim()} onClick={() => put([p], name)}>{t('Save')}</button>
         </div>
       </div>
@@ -1517,34 +1528,73 @@ function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpe
           {p.text.trim() && <span class="st-first" dir="auto">{p.text.trim().split('\n')[0].slice(0, 140)}</span>}
         </button>
         <StarButton on={!!p.f} onClick={() => star(p)} />
-        <button class="st-round" onClick={() => { setAsking(p.id); setSure(false) }} aria-label={t('Delete this page?')}><TrashIcon size={22} /></button>
+        <button class="st-round" onClick={() => { shut(); setAsking(p.id) }} aria-label={t('Delete this page?')}><TrashIcon size={22} /></button>
       </div>
+  // A new folder: its name, and the pages to put in it (a folder is the
+  // pages in it, so it starts with at least one).
+  const maker = making && <div class="confirm-card st-move" role="dialog" aria-label={t('New folder')}>
+    <p class="confirm-title"><strong>{t('New folder')}</strong></p>
+    {nameBox()}
+    <p class="muted">{t('Pick the pages to put in it.')}</p>
+    <div class="st-picks">
+      {all.map(p => {
+        const on = picked.includes(p.id)
+        return <button class={'st-pick' + (on ? ' on' : '')} role="checkbox" aria-checked={on} onClick={() => setPicked(l => on ? l.filter(x => x !== p.id) : [...l, p.id])}>
+          <span class="st-box" aria-hidden="true">{on && <CheckIcon size={18} />}</span>
+          <span class="st-pick-name"><strong>{p.title || day(p.c)}</strong>{folderOf(p) && <span class="muted"> · {folderOf(p)}</span>}</span>
+        </button>
+      })}
+    </div>
+    <div class="st-two">
+      <button onClick={shut}>{t('Cancel')}</button>
+      <button class="primary" disabled={!name.trim() || !picked.length} onClick={() => put(all.filter(p => picked.includes(p.id)), name)}>{t('Save')}</button>
+    </div>
+  </div>
+  const folder = (b: { name: string; pages: StudyPage[] }) => {
+    const isOpen = open.includes(b.name)
+    return <div class={'st-folder' + (isOpen ? ' open' : '')}>
+      {naming === b.name
+        ? <div class="confirm-card st-move" role="dialog" aria-label={t('Rename')}>
+            {nameBox()}
+            <div class="st-two">
+              <button onClick={shut}>{t('Cancel')}</button>
+              <button class="primary" disabled={!name.trim() || name.trim() === b.name} onClick={() => put(b.pages, name)}>{t('Save')}</button>
+            </div>
+            <button class="link st-unfold" onClick={() => put(b.pages, '')}>{t('Remove the folder (the pages stay)')}</button>
+          </div>
+        : <div class="st-frow">
+            <button class="st-fopen" aria-expanded={isOpen} onClick={() => setOpen(o => isOpen ? o.filter(x => x !== b.name) : [...o, b.name])}>
+              <FolderIcon open={isOpen} />
+              <strong>{b.name}</strong>
+              <span class="st-count">{b.pages.length}</span>
+              <ChevronIcon down={isOpen} />
+            </button>
+            <button class="st-round" onClick={() => { shut(); setName(b.name); setNaming(b.name) }} aria-label={`${t('Rename')}: ${b.name}`}><EditIcon size={20} /></button>
+          </div>}
+      {isOpen && <div class="st-inside">{b.pages.map(card)}</div>}
+    </div>
+  }
   return (
     <div class="st-list">
       <div class="st-list-top">
         <button class="st-new primary" onClick={onNew}><PlusIcon /> {t('New page')}</button>
+        {all.length > 0 && <button class="st-newfolder" onClick={() => { const was = making; shut(); setMaking(!was) }} aria-expanded={making}><FolderIcon plus /> {t('New folder')}</button>}
       </div>
-      {(pages?.length ?? 0) > 1 && <input class="st-find" type="search" value={find} placeholder={t('Find in your pages')} aria-label={t('Find in your pages')}
+      {maker}
+      {all.length > 1 && <input class="st-find" type="search" value={find} placeholder={t('Find in your pages')} aria-label={t('Find in your pages')}
         onInput={e => setFind((e.target as HTMLInputElement).value)} />}
-      {pages && !shown.length && <p class="muted center">{find ? t('Nothing found.') : t('No pages yet.')}</p>}
-      {favs.length > 0 && <>
-        <h3 class="st-group st-favs"><span><StarIcon on /> {t('Favorites')}</span></h3>
-        {favs.map(card)}
-      </>}
-      {groups.map(g => <>
-        {headed && (naming === g.name
-          ? <div class="confirm-card st-move" role="dialog" aria-label={t('Rename')}>
-              <input class="st-find" value={name} placeholder={t('A new name')} aria-label={t('A new name')} maxLength={80} enterKeyHint="done"
-                ref={el => { if (el && !el.dataset.on) { el.dataset.on = '1'; el.focus() } }}
-                onInput={e => setName((e.target as HTMLInputElement).value)} />
-              <div class="st-two">
-                <button onClick={() => { setNaming(undefined); setName('') }}>{t('Cancel')}</button>
-                <button class="primary" disabled={name.trim() === g.name} onClick={() => put((pages ?? []).filter(p => groupOf(p) === g.name), name)}>{t('Save')}</button>
-              </div>
-            </div>
-          : <h3 class="st-group"><button onClick={() => { setMoving(undefined); setAsking(undefined); setName(g.name); setNaming(g.name) }} aria-label={`${t('Rename')}: ${g.name || t('Other pages')}`}>
-              <span>{g.name || t('Other pages')}</span>{!find.trim() && <EditIcon size={16} />}</button></h3>)}
-        {joins.filter(j => g.pages.some(p => p.id === j.pages[0].id)).map(j => {
+      {pages && !shown.length && <p class="muted center">{finding ? t('Nothing found.') : t('No pages yet.')}</p>}
+      {finding ? shown.map(card) : <>
+        {favs.length > 0 && <>
+          <h3 class="st-group st-favs"><span><StarIcon on /> {t('Favorites')}</span></h3>
+          {favs.map(card)}
+        </>}
+        {boxes.length > 0 && <>
+          <h3 class="st-group">{t('Folders')}</h3>
+          {boxes.map(folder)}
+        </>}
+        {(favs.length > 0 || boxes.length > 0) && loose.length > 0 && <h3 class="st-group">{t('Pages')}</h3>}
+        {joins.filter(j => j.pages.some(p => loose.includes(p))).map(j => {
           const id = `${j.book}.${j.chapter}`, ref = formatRef({ book: j.book, chapter: j.chapter })
           return joining === id
             ? <div class="confirm-card" role="alertdialog">
@@ -1557,12 +1607,25 @@ function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpe
               </div>
             : <button class="st-join" onClick={() => setJoining(id)}><JoinIcon /> <span>{t('Join the pages on {ref}', { ref })}</span></button>
         })}
-        {g.pages.map(card)}
-      </>)}
-      {(pages?.length ?? 0) > 1 && !find.trim() && <p class="st-hint muted center">{t('Hold a page to move it. Tap a name to change it.')}</p>}
+        {loose.map(card)}
+      </>}
+      {all.length > 1 && !finding && <p class="st-hint muted center">{t('Hold a page to move it to a folder.')}</p>}
     </div>
   )
 }
+
+/** A folder, open or shut, or with a plus to make one. */
+const FolderIcon = ({ open, plus, size = 24 }: { open?: boolean; plus?: boolean; size?: number }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    {open
+      ? <path d="M3 18V6.5A1.5 1.5 0 0 1 4.5 5h4l2 2.2h7A1.5 1.5 0 0 1 19 8.7V10M3 18l2.6-7.2A1.5 1.5 0 0 1 7 9.8h13.4a1 1 0 0 1 .95 1.3L19 18z" />
+      : <path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4l2 2.2h9A1.5 1.5 0 0 1 21 8.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" />}
+    {plus && <path d="M12 10.5v5.5M9.25 13.25h5.5" />}
+  </svg>
+)
+const ChevronIcon = ({ down }: { down?: boolean }) => (
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="st-chev"><path d={down ? 'M6 9l6 6 6-6' : 'M9 6l6 6-6 6'} fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+)
 
 /** A star: filled when the page is among your favorites. */
 const StarIcon = ({ on, size = 26 }: { on?: boolean; size?: number }) => (

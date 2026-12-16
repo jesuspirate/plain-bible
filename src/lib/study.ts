@@ -5,7 +5,6 @@
 // study mode opens, so reading never pays for it.
 import { formatRef } from './refs'
 import { findMentions } from './notelinks'
-import { BOOKS, bookName } from './books'
 
 /** One study page. `t` is when it last changed here; `st` is the `t` the
  *  account holds, so a page whose `t` differs still has to be sent. A
@@ -184,28 +183,19 @@ export function missingFrom(page: Pick<StudyPage, 'text' | 'v'>, book: string, c
   return verses.filter(v => !has.includes(v))
 }
 
-/** The book a page is about, for the list: the one its verses are from,
- *  else the first one written in it. */
-export function bookOf(p: Pick<StudyPage, 'text' | 'v'>): string | undefined {
-  return parseKey(p.v)?.book ?? findMentions(p.text.slice(0, 4000))[0]?.book
-}
+/** The folder a page is in: a name you gave it, or none (''). */
+export const folderOf = (p: Pick<StudyPage, 'g'>) => p.g?.trim() ?? ''
 
-/** The group a page goes in by itself: its book's name, or none. */
-export const ownGroup = (p: Pick<StudyPage, 'text' | 'v'>) => { const b = bookOf(p); return b ? bookName(b) : '' }
-/** The group a page is listed in: the one you chose, else its own. */
-export const groupOf = (p: Pick<StudyPage, 'text' | 'v' | 'g'>) => p.g?.trim() || ownGroup(p)
+/** Newest first: the page started last on top. By when it was started, so
+ *  a page never jumps when you star it, move it or touch it up. */
+export const recent = <T extends Pick<StudyPage, 'c'>>(pages: T[]): T[] => [...pages].sort((a, b) => b.c - a.c)
 
-/** Pages for the list, in groups: the ones you named first, by name; then
- *  the books in the Bible's order; pages about no book last (name ''). Each
- *  group keeps the order given. */
-export function grouped<T extends Pick<StudyPage, 'text' | 'v' | 'g'>>(pages: T[]): { name: string; pages: T[] }[] {
-  const groups = new Map<string, T[]>()
-  for (const p of pages) { const n = groupOf(p); groups.set(n, [...(groups.get(n) ?? []), p]) }
-  const books = new Map(BOOKS.map((b, i) => [bookName(b.id), i]))
-  const rank = (n: string) => !n ? 2e6 : books.has(n) ? 1e6 + books.get(n)! : 0
-  return [...groups.entries()]
-    .sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))
-    .map(([name, pages]) => ({ name, pages }))
+/** Your folders, each with its pages newest first; the folder with the
+ *  newest page on top. Pages in no folder aren't in any. */
+export function folders<T extends Pick<StudyPage, 'g' | 'c'>>(pages: T[]): { name: string; pages: T[] }[] {
+  const out = new Map<string, T[]>()
+  for (const p of recent(pages)) { const n = folderOf(p); if (n) out.set(n, [...(out.get(n) ?? []), p]) }
+  return [...out.entries()].map(([name, pages]) => ({ name, pages }))
 }
 
 /** A page starred, or no longer: a change of its own, so it syncs. */
@@ -217,12 +207,11 @@ export function starred(p: StudyPage, on: boolean, now = Date.now()): StudyPage 
 /** Favorites first, the rest as they were. */
 export const favsFirst = <T extends Pick<StudyPage, 'f'>>(pages: T[]): T[] => [...pages.filter(p => p.f), ...pages.filter(p => !p.f)]
 
-/** A page moved to a group: a name of your own, or back to its own group
- *  (its own name, or no name). */
+/** A page put in a folder (a name), or out of any (''). */
 export function inGroup(p: StudyPage, name: string, now = Date.now()): StudyPage {
   const n = name.trim().slice(0, 80)
   const { g: _was, ...rest } = p
-  return { ...rest, ...(n && n !== ownGroup(p) ? { g: n } : {}), t: Math.max(now, p.t + 1) }
+  return { ...rest, ...(n ? { g: n } : {}), t: Math.max(now, p.t + 1) }
 }
 
 /** Pages started from verses of the same chapter, where there are several:

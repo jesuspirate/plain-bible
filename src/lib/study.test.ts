@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addVerses, grouped, inGroup, joinable, joinPages, missingFrom, relatedPages, bothChanged, carryNotes, deleted, fromSealed, insertAt, isEmpty, matches, newPage, newWords, pageFor, passageKey, passageTitle, quote, toSealed, StudyPage } from './study'
+import { addVerses, folders, recent, inGroup, joinable, joinPages, missingFrom, relatedPages, bothChanged, carryNotes, deleted, fromSealed, insertAt, isEmpty, matches, newPage, newWords, pageFor, passageKey, passageTitle, quote, toSealed, StudyPage } from './study'
 
 const page = (o: Partial<StudyPage>): StudyPage => ({ id: 'abc123', title: '', text: '', c: 1, t: 1, ...o })
 
@@ -173,18 +173,17 @@ describe('pages started from verses', () => {
     expect(other.text).toBe('Hello\n\nQ\n')
   })
 
-  it('lists pages by book, and joins the pages of one chapter', () => {
+  it('lists pages newest first, in your folders, and joins the pages of one chapter', () => {
     const a = page({ id: 'a', title: 'Acts 7:1–2', v: 'Acts.7:1,2', text: 'A\n', c: 1, t: 1 })
     const b = page({ id: 'b', title: 'Stephen', v: 'Acts.7:2,3', text: 'B\n', c: 2, t: 9 })
     const g = page({ id: 'g', title: 'Genesis 1:1', v: 'Gen.1:1', c: 3 })
     const s = page({ id: 's', title: 'Sunday', text: 'no verses', c: 4 })
-    expect(grouped([s, b, a, g]).map(x => [x.name, x.pages.map(p => p.id).join('')])).toEqual([['Genesis', 'g'], ['Acts', 'ba'], ['', 's']])
-    // Groups you named come first; a page goes back to its own group by its name.
-    const mine = inGroup(s, ' Sermons ', 50), moved = inGroup(g, 'Sermons', 50)
+    expect(recent([a, s, b, g]).map(p => p.id).join('')).toBe('sgba')
+    expect(folders([s, b, a, g])).toEqual([])
+    const mine = inGroup(s, ' Sermons ', 50), moved = inGroup(g, 'Sermons', 50), study = inGroup(a, 'Acts', 50)
     expect(mine.g).toBe('Sermons')
     expect(mine.t).toBe(50)
-    expect(grouped([mine, b, a, moved]).map(x => [x.name, x.pages.map(p => p.id).join('')])).toEqual([['Sermons', 'sg'], ['Acts', 'ba']])
-    expect(inGroup(moved, 'Genesis').g).toBeUndefined()
+    expect(folders([study, mine, b, moved]).map(x => [x.name, x.pages.map(p => p.id).join('')])).toEqual([['Sermons', 'sg'], ['Acts', 'a']])
     expect(inGroup(mine, '').g).toBeUndefined()
     expect(fromSealed('x', toSealed(mine))?.g).toBe('Sermons')
     expect(joinable([s, b, a, g]).map(x => x.pages.length)).toEqual([2])
