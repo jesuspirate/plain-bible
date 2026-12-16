@@ -1546,5 +1546,15 @@
 "Stop following": "Követés leállítása",
 "Follow the live sermon {code}": "Élő igehirdetés követése: {code}",
 "Show this": "Ennek mutatása",
-"Preach this page": "Ennek az oldalnak a hirdetése"
+"Preach this page": "Ennek az oldalnak a hirdetése",
+"On the preacher’s device: {preach}, then {add}.": "A prédikátor eszközén: {preach}, majd {add}.",
+"Follow on your phone": "Kövesse a telefonján",
+"Add a screen": "Képernyő hozzáadása",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "A tévén vagy a projektoron nyissa meg: {url}. Írja be a 4 számot, amit mutat.",
+"Bible on the screen": "Biblia a képernyőn",
+"A second Bible": "Egy második Biblia",
+"That code isn’t on a screen right now.": "Ez a kód most egyik képernyőn sincs.",
+"Screen added. Your next sermons show there by themselves.": "Képernyő hozzáadva. A következő prédikációi maguktól megjelennek ott.",
+"Forget the screens": "Képernyők elfelejtése",
+"Study mode is here too: write your sermon beside the Bible, then preach it live to every phone in the room.": "A tanulmányozó mód is itt van: írja meg prédikációját a Biblia mellett, majd hirdesse élőben a terem minden telefonjára."
 }

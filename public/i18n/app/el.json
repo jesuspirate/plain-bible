@@ -1549,5 +1549,15 @@
 "Stop following": "Διακοπή παρακολούθησης",
 "Follow the live sermon {code}": "Ακολουθήστε το κήρυγμα ζωντανά {code}",
 "Show this": "Εμφάνιση αυτού",
-"Preach this page": "Κήρυξη αυτής της σελίδας"
+"Preach this page": "Κήρυξη αυτής της σελίδας",
+"On the preacher’s device: {preach}, then {add}.": "Στη συσκευή του ιεροκήρυκα: {preach}, μετά {add}.",
+"Follow on your phone": "Ακολουθήστε στο τηλέφωνό σας",
+"Add a screen": "Προσθήκη οθόνης",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Στην τηλεόραση ή τον προβολέα ανοίξτε {url}. Πληκτρολογήστε τους 4 αριθμούς που δείχνει.",
+"Bible on the screen": "Βίβλος στην οθόνη",
+"A second Bible": "Δεύτερη Βίβλος",
+"That code isn’t on a screen right now.": "Αυτός ο κωδικός δεν είναι σε καμία οθόνη τώρα.",
+"Screen added. Your next sermons show there by themselves.": "Η οθόνη προστέθηκε. Τα επόμενα κηρύγματά σας θα εμφανίζονται εκεί μόνα τους.",
+"Forget the screens": "Ξέχνα τις οθόνες",
+"Study mode is here too: write your sermon beside the Bible, then preach it live to every phone in the room.": "Εδώ είναι και η λειτουργία μελέτης: γράψτε το κήρυγμά σας δίπλα στη Βίβλο και κηρύξτε το ζωντανά σε κάθε τηλέφωνο της αίθουσας."
 }

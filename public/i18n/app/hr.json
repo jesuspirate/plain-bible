@@ -1642,5 +1642,15 @@
 "Stop following": "Prestani pratiti",
 "Follow the live sermon {code}": "Prati propovijed uživo {code}",
 "Show this": "Prikaži ovo",
-"Preach this page": "Propovijedaj ovu stranicu"
+"Preach this page": "Propovijedaj ovu stranicu",
+"On the preacher’s device: {preach}, then {add}.": "Na propovjednikovu uređaju: {preach}, zatim {add}.",
+"Follow on your phone": "Pratite na svom telefonu",
+"Add a screen": "Dodaj zaslon",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Na televizoru ili projektoru otvorite {url}. Upišite 4 broja koja prikazuje.",
+"Bible on the screen": "Biblija na zaslonu",
+"A second Bible": "Druga Biblija",
+"That code isn’t on a screen right now.": "Taj kod trenutačno nije ni na jednom zaslonu.",
+"Screen added. Your next sermons show there by themselves.": "Zaslon dodan. Vaše sljedeće propovijedi pojavit će se ondje same.",
+"Forget the screens": "Zaboravi zaslone",
+"Study mode is here too: write your sermon beside the Bible, then preach it live to every phone in the room.": "I način proučavanja je ovdje: napišite propovijed uz Bibliju, zatim je propovijedajte uživo na svaki telefon u dvorani."
 }

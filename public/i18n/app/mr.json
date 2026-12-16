@@ -1546,5 +1546,15 @@
 "Stop following": "सोबत थांबवा",
 "Follow the live sermon {code}": "थेट प्रवचन {code} सोबत वाचा",
 "Show this": "हे दाखवा",
-"Preach this page": "हे पान प्रवचन करा"
+"Preach this page": "हे पान प्रवचन करा",
+"On the preacher’s device: {preach}, then {add}.": "प्रचारकाच्या डिव्हाइसवर: {preach}, नंतर {add}.",
+"Follow on your phone": "आपल्या फोनवर सोबत चला",
+"Add a screen": "स्क्रीन जोडा",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "टीव्ही किंवा प्रोजेक्टरवर {url} उघडा. दिसणारे 4 अंक टाइप करा.",
+"Bible on the screen": "स्क्रीनवर बायबल",
+"A second Bible": "दुसरे बायबल",
+"That code isn’t on a screen right now.": "हा कोड आत्ता कोणत्याही स्क्रीनवर नाही.",
+"Screen added. Your next sermons show there by themselves.": "स्क्रीन जोडली. तुमचे पुढचे प्रवचन तिथे आपोआप दिसतील.",
+"Forget the screens": "स्क्रीन विसरा",
+"Study mode is here too: write your sermon beside the Bible, then preach it live to every phone in the room.": "अभ्यास मोडही इथेच आहे: बायबलशेजारी तुमचे प्रवचन लिहा, मग ते खोलीतल्या प्रत्येक फोनवर थेट सांगा."
 }

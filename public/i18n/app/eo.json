@@ -1546,5 +1546,15 @@
 "Stop following": "Ĉesi sekvi",
 "Follow the live sermon {code}": "Sekvi la vivan predikon {code}",
 "Show this": "Montri ĉi tion",
-"Preach this page": "Prediki ĉi tiun paĝon"
+"Preach this page": "Prediki ĉi tiun paĝon",
+"On the preacher’s device: {preach}, then {add}.": "Sur la aparato de la predikanto: {preach}, poste {add}.",
+"Follow on your phone": "Sekvu per via telefono",
+"Add a screen": "Aldoni ekranon",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Sur la televidilo aŭ projekciilo malfermu {url}. Tajpu la 4 ciferojn, kiujn ĝi montras.",
+"Bible on the screen": "Biblio sur la ekrano",
+"A second Bible": "Dua Biblio",
+"That code isn’t on a screen right now.": "Tiu kodo nun estas sur neniu ekrano.",
+"Screen added. Your next sermons show there by themselves.": "Ekrano aldonita. Viaj venontaj predikoj aperos tie per si mem.",
+"Forget the screens": "Forgesi la ekranojn",
+"Study mode is here too: write your sermon beside the Bible, then preach it live to every phone in the room.": "Ankaŭ la studreĝimo estas ĉi tie: verku vian predikon apud la Biblio, poste prediku ĝin rekte al ĉiu telefono en la salono."
 }

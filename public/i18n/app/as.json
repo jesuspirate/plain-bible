@@ -1546,5 +1546,15 @@
 "Stop following": "অনুসৰণ বন্ধ কৰক",
 "Follow the live sermon {code}": "পোনপটীয়া উপদেশ {code} অনুসৰণ কৰক",
 "Show this": "এইটো দেখুৱাওক",
-"Preach this page": "এই পৃষ্ঠা প্ৰচাৰ কৰক"
+"Preach this page": "এই পৃষ্ঠা প্ৰচাৰ কৰক",
+"On the preacher’s device: {preach}, then {add}.": "প্ৰচাৰকৰ ডিভাইচত: {preach}, তাৰ পিছত {add}।",
+"Follow on your phone": "আপোনাৰ ফোনত লগত থাকক",
+"Add a screen": "স্ক্ৰীণ যোগ কৰক",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "টিভি বা প্ৰজেক্টৰত {url} খোলক। দেখুওৱা ৪টা সংখ্যা লিখক।",
+"Bible on the screen": "স্ক্ৰীণত বাইবেল",
+"A second Bible": "দ্বিতীয় বাইবেল",
+"That code isn’t on a screen right now.": "এই ক’ডটো এতিয়া কোনো স্ক্ৰীণত নাই।",
+"Screen added. Your next sermons show there by themselves.": "স্ক্ৰীণ যোগ হ’ল। আপোনাৰ পিছৰ প্ৰচাৰবোৰ তাত নিজে নিজে দেখা যাব।",
+"Forget the screens": "স্ক্ৰীণবোৰ পাহৰক",
+"Study mode is here too: write your sermon beside the Bible, then preach it live to every phone in the room.": "অধ্যয়ন ম’ডো ইয়াতে আছে: বাইবেলৰ কাষত আপোনাৰ প্ৰচাৰ লিখক, তাৰ পিছত কোঠাৰ প্ৰতিটো ফোনলৈ পোনপটীয়াকৈ প্ৰচাৰ কৰক।"
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { afterShow, cleanPassage, endsAt, LIVE_CODE, LONGEST_MS, newCode, QUIET_MS, SHOWN_MAX } from './live'
+import { afterShow, cleanPassage, cleanVersions, endsAt, LIVE_CODE, LONGEST_MS, newCode, QUIET_MS, SHOWN_MAX } from './live'
 
 const room = { owner: 'u', key: 'k', started: 0, last: 0, now: null, shown: [] }
 
@@ -26,5 +26,13 @@ describe('live sermon rooms', () => {
   })
   it('makes four-digit codes', () => {
     for (let i = 0; i < 200; i++) expect(newCode()).toMatch(LIVE_CODE)
+  })
+  it('keeps one or two Bibles for a screen, nothing else', () => {
+    expect(cleanVersions(['BSB'])).toEqual(['BSB'])
+    expect(cleanVersions(['BSB', 'SpaRV'])).toEqual(['BSB', 'SpaRV'])
+    expect(cleanVersions([])).toBeNull()
+    expect(cleanVersions(['a', 'b', 'c'])).toBeNull()
+    expect(cleanVersions(['<script>'])).toBeNull()
+    expect(cleanVersions('BSB')).toBeNull()
   })
 })

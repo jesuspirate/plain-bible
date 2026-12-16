@@ -116,7 +116,9 @@ function steps(): Step[] {
     { title: t('Go back'), body: t('After you jump somewhere else, tap here to go back to where you were reading.'), find: onScreen('.history-btn'), moves: [tap] },
     { title: t('Settings'), body: t('Your Bible, text size, theme, language and account are all here.') + ' ' + (sync ? t('Once signed in, your other devices offer to continue where you stopped reading.') + ' ' : '') + t('You can take this tour again from Settings.'), find: onScreen('.profile-btn'), moves: [tap],
       // In a phone's browser: the Home Screen card comes after the tour, and is here too.
-      after: homeScreenHelps() && (isIPhone() || isAndroid()) ? t('You can put it on your Home Screen from here, any time.') : undefined },
+      // Study mode lives here too, and from it a sermon goes live to every phone.
+      after: [t('Study mode is here too: write your sermon beside the Bible, then preach it live to every phone in the room.'),
+        ...(homeScreenHelps() && (isIPhone() || isAndroid()) ? [t('You can put it on your Home Screen from here, any time.')] : [])].join(' ') },
   ]
   return all.filter((s): s is Step => !!s)
 }

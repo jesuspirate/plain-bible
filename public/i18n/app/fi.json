@@ -1546,5 +1546,15 @@
 "Stop following": "Lopeta seuraaminen",
 "Follow the live sermon {code}": "Seuraa saarnaa suorana {code}",
 "Show this": "Näytä tämä",
-"Preach this page": "Saarnaa tämä sivu"
+"Preach this page": "Saarnaa tämä sivu",
+"On the preacher’s device: {preach}, then {add}.": "Saarnaajan laitteella: {preach}, sitten {add}.",
+"Follow on your phone": "Seuraa puhelimellasi",
+"Add a screen": "Lisää näyttö",
+"On the TV or projector, open {url}. Type the 4 numbers it shows.": "Avaa televisiossa tai projektorissa {url}. Kirjoita sen näyttämät 4 numeroa.",
+"Bible on the screen": "Raamattu näytöllä",
+"A second Bible": "Toinen Raamattu",
+"That code isn’t on a screen right now.": "Tuo koodi ei ole nyt millään näytöllä.",
+"Screen added. Your next sermons show there by themselves.": "Näyttö lisätty. Seuraavat saarnasi näkyvät siellä itsestään.",
+"Forget the screens": "Unohda näytöt",
+"Study mode is here too: write your sermon beside the Bible, then preach it live to every phone in the room.": "Myös opiskelutila on täällä: kirjoita saarnasi Raamatun viereen ja saarnaa se sitten suorana jokaiseen salin puhelimeen."
 }
