@@ -261,3 +261,25 @@ export const AskIcon = ({ size, class: c }: P) => (
     <path d="M12 12.6s-3-1.8-3-3.7c0-1 .8-1.7 1.6-1.7.6 0 1.1.3 1.4.8.3-.5.8-.8 1.4-.8.8 0 1.6.7 1.6 1.7 0 1.9-3 3.7-3 3.7z" fill="currentColor" stroke-width="1.2" />
   </svg>
 )
+
+/** A cut tree stump with a new shoot: "the holy seed is its stump"
+ *  (Isaiah 6:13; 11:1). Marks The Remnant in the circles list. */
+export const RemnantIcon = ({ size, class: c }: P) => (
+  <svg {...svg(size, c)} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.2 13.2v5.4c0 .9-.9 1.6-2.7 2.4h17c-1.8-.8-2.7-1.5-2.7-2.4v-5.4c-1.4.8-3.4 1.2-5.8 1.2s-4.4-.4-5.8-1.2z" fill="currentColor" />
+    <ellipse cx="12" cy="13.2" rx="5.8" ry="1.9" />
+    <path d="M12 13.2c0-.6.5-.9 1-.9" stroke-width="1.2" />
+    <path d="M12 12.4V5.6" />
+    <path d="M12 7.8c.2-2.8 2.2-4.7 5.6-4.8-.3 3.1-2.4 4.8-5.6 4.8z" fill="currentColor" stroke-width="1.2" />
+    <path d="M12 9.8c-.3-2.1-1.9-3.4-4.4-3.4.2 2.2 1.8 3.4 4.4 3.4z" fill="currentColor" stroke-width="1.2" />
+  </svg>
+)
+
+/** A door standing open: marks an Open door circle in the circles list. */
+export const OpenDoorIcon = ({ size, class: c }: P) => (
+  <svg {...svg(size, c)} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 21V3h12v18" />
+    <path d="M3.5 21h17" />
+    <path d="M6 3l6.5 2v17.5L6 21z" fill="currentColor" />
+  </svg>
+)

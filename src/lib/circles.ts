@@ -48,7 +48,8 @@ export type Shared =
 /* `edited`: when the one who shared it last changed its words or verses. */
 
 /** `door`: an Open door circle, which you lead or are a member of. */
-export interface CircleInfo { id: string; name: string; members: number; door?: 'lead' | 'member' }
+/** `remnant`: this circle is the Remnant (prayer team) of that Open door circle. */
+export interface CircleInfo { id: string; name: string; members: number; door?: 'lead' | 'member'; remnant?: string }
 /** `streak`: the days they read and prayed, if they show their streaks here. */
 export interface Member { mid: string; name: string; streak?: Days }
 export interface Reply { id: string; by: string; at: number; text: string }
@@ -140,7 +141,7 @@ export const keptCircles = async () => (await meta.get<CircleInfo[]>('circles'))
 export async function listCircles(unlock = false, code?: string): Promise<{ circles: CircleInfo[]; locked: number; stale: number } | 'needCode'> {
   // The passkey goes first, in the same tap (see unlockKey).
   const locking = unlock ? lockKey(code).then(k => ({ k }), (e: Error) => ({ e })) : undefined
-  const { circles, lead } = await api<{ circles: { id: string; name: string; wrapped: string; members: number; latest?: number | null; door?: 'lead' | 'member' | null }[]; lead?: Lead }>('/circles', { token: token() })
+  const { circles, lead } = await api<{ circles: { id: string; name: string; wrapped: string; members: number; latest?: number | null; door?: 'lead' | 'member' | null; remnant?: string | null }[]; lead?: Lead }>('/circles', { token: token() })
   noteLatest(circles)
   await meta.set('door-lead', lead ?? null)
   noteLead(lead, circles.some(c => c.door === 'lead'))
@@ -164,7 +165,7 @@ export async function listCircles(unlock = false, code?: string): Promise<{ circ
       unlocked++
     }
     const name = await openJson(await circleKey(c.id, raws[c.id]), c.name, `${c.id}/name`).catch(() => 'Circle')
-    out.push({ id: c.id, name: text(name, 80) || 'Circle', members: c.members, ...(c.door ? { door: c.door } : {}) })
+    out.push({ id: c.id, name: text(name, 80) || 'Circle', members: c.members, ...(c.door ? { door: c.door } : {}), ...(c.remnant ? { remnant: c.remnant } : {}) })
   }
   await meta.set('circle-keys', raws)
   await meta.set('circles', out)

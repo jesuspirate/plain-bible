@@ -395,3 +395,11 @@ body:has(.c-arrange) header.top .done-btn { visibility: hidden; }
 .c-after-going { margin-top: 8px; }
 .c-after-going-said { margin: 0 0 6px; font-weight: 600; }
 .c-after-bar { height: 10px; }
+/* Open door circles and their Remnant (the prayer team that grows out of
+   the door): a warm tint and a drawn mark (an open door; a stump with a new
+   shoot). The Remnant hangs just under its door, joined by a short line. */
+.c-list li.c-marked .c-open { background: color-mix(in srgb, var(--accent) 9%, var(--surface, transparent)); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.c-mark-icon { width: 1.35em; height: 1.35em; vertical-align: -0.28em; margin-inline-end: 5px; color: var(--accent); }
+.c-list li.c-under { position: relative; padding-inline-start: 26px; }
+.c-list li.c-under::before { content: ''; position: absolute; inset-inline-start: 12px; top: -16px; width: 14px; height: calc(50% + 16px);
+  border-inline-start: 2px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-bottom: 2px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-end-start-radius: 10px; }

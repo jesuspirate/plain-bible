@@ -1090,7 +1090,8 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
           WHERE p.circle_id = c.id AND q.user_id = m.user_id AND p.user_id != m.user_id), 0),
         COALESCE((SELECT MAX(q.at) FROM circle_requests q WHERE q.circle_id = c.remnant_of AND q.at >= c.remnant_since), 0),
         COALESCE((SELECT MAX(g.at) FROM remnant_invites g WHERE g.circle_id = c.id AND g.user_id = m.user_id AND g.expires > ?2), 0)) AS latest,
-      CASE WHEN c.leader IS NULL THEN NULL WHEN c.leader = m.user_id THEN 'lead' ELSE 'member' END AS door
+      CASE WHEN c.leader IS NULL THEN NULL WHEN c.leader = m.user_id THEN 'lead' ELSE 'member' END AS door,
+      c.remnant_of AS remnant
       FROM circle_members m JOIN circles c ON c.id = m.circle_id WHERE m.user_id = ?1 ORDER BY m.joined`).bind(userId, now).all()
     const lead = await db.prepare('SELECT allowed, asked FROM door_leaders WHERE user_id = ?').bind(userId).first<{ allowed: number | null; asked: number }>()
     return json({ circles: rows.results, lead: lead ? (lead.allowed ? 'yes' : 'asked') : null })
