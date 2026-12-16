@@ -34,7 +34,7 @@ import { byDay, dayOf } from './lib/circleDays'
 import { AskIcon, BackIcon, BellIcon, BookIcon, BookmarkIcon, CircleIcon, CloseIcon, NoteIcon, PauseIcon, PlayIcon, ReturnIcon, CheckIcon } from './icons'
 import { keepSpot, playParts, spotOf, tapPlayer, type PartsPlayer } from './lib/parts'
 import { SeekBar } from './seekbar'
-import { blockedHelp, clearNotifications, prepareKey, pushOn, pushSupport, turnOff, turnOn } from './lib/push'
+import { blockedHelp, clearNotifications, prepareKey, pushOn, pushSupport, testPush, turnOff, turnOn } from './lib/push'
 import { Sheet } from './ui'
 import { nowPlaying } from './lib/nowplaying'
 import './circles.css'
@@ -1088,6 +1088,14 @@ function Notify({ circle, name = t('this circle') }: { circle: string; name?: st
   const [on, setOn] = useState(() => pushOn(circle))
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
+  const [test, setTest] = useState<'' | 'sending' | 'sent' | string>('')
+  const sendTest = async () => {
+    setTest('sending')
+    try {
+      const r = await testPush(circle)
+      setTest(r.sent ? 'sent' : t('Not delivered ({why}).', { why: r.why }))
+    } catch (e) { setTest(navigator.onLine === false ? t('You’re offline. Try again once you’re connected.') : message(e)) }
+  }
   // The server's key, fetched now, so the tap can go straight to the phone's question.
   useEffect(() => { if (support === 'ok' && !on) prepareKey().catch(() => {}) }, [])
   if (support === 'no') return null
@@ -1123,6 +1131,12 @@ function Notify({ circle, name = t('this circle') }: { circle: string; name?: st
           </span>
           <span class={'c-switch' + (on ? ' on' : '')} aria-hidden="true"><span /></span>
         </button>
+      )}
+      {on && !busy && support === 'ok' && (
+        <p class="small c-notify-test">
+          <button class="link" disabled={test === 'sending'} onClick={sendTest}>{t('Send a test notice')}</button>
+          {test && test !== 'sending' && <span class="muted"> {test === 'sent' ? t('Sent. It should arrive in a few seconds.') : test}</span>}
+        </p>
       )}
       {err && <p class="note small">{err}</p>}
     </div>

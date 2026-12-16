@@ -14,7 +14,7 @@ import { RecentRow, sameLanguage } from './searchbar'
 import { DefineLine, DefineSheet, dictLangFor } from './define'
 import { cleanWord, isWord } from './lib/dict'
 import { plain } from './lib/text'
-import { findMentions, Mention } from './lib/notelinks'
+import { findMentions, findMentionsAt, Mention, MentionAt } from './lib/notelinks'
 import {
   deleted, dropDraft, insertAt, isEmpty, keepDraft, linesOf, ListKind, matches, newPage, nextMark, quote, recoverDraft, STUDY_EVENT, StudyPage, studyPages,
   toggleList, pageName, pageTime, passageKey, pageFor, carryNotes, runsOf, passageTitle,
@@ -31,6 +31,8 @@ import type { PageResponse, PageVerse, SearchResponse } from './search.worker'
 import './study.css'
 import { holdForTapTop, scrollShownToTop } from './lib/tapTop'
 import { isIOS } from './lib/native'
+import { hosting, Hosting, LIVE_EVENT, LIVE_SEND, LIVE_SHOWN, LIVE_START, LivePassage, passageOf, samePassage, saveHosting, sermonList } from './lib/live'
+import { fromStandard, toStandard } from './lib/versification'
 
 type Place = { book: string; chapter: number }
 /** On a phone: one side at a time, the whole screen, swiped between. */
@@ -667,6 +669,46 @@ export function Study({ start, pageId, bring: brought, onClose }: {
     if (!wide) setMode('bible')
   }
 
+  // ---- preaching this page live (lib/live, live.tsx) ---------------------------
+  const [host, setHost] = useState<Hosting | null>(() => hosting())
+  useEffect(() => {
+    const on = () => setHost(hosting())
+    addEventListener(LIVE_EVENT, on)
+    return () => removeEventListener(LIVE_EVENT, on)
+  }, [])
+  const preachingHere = !!host && !!page && host.page === page.id
+  const nowLive = host && host.at >= 0 ? host.list[host.at] : undefined
+  // The page's passages are the sermon: written later, they join it.
+  useEffect(() => {
+    const h = hosting()
+    if (!h || !page || h.page !== page.id) return
+    const list = sermonList(mentions), was = h.list[h.at]
+    if (JSON.stringify(list) === JSON.stringify(h.list)) return
+    // Passages shown that aren't written on the page stay where they were.
+    const merged = was && !list.some(x => samePassage(x, was)) ? [...list.slice(0, h.at), was, ...list.slice(h.at)] : list
+    saveHosting({ ...h, list: merged, at: was ? merged.findIndex(x => samePassage(x, was)) : -1 })
+  }, [mentions, page?.id])
+  // What everyone sees, the Bible side shows too.
+  useEffect(() => {
+    const on = (e: Event) => {
+      const p = (e as CustomEvent<LivePassage>).detail
+      const at = fromStandard(bible, { book: p.b, chapter: p.c, verses: [p.f ?? 1] })
+      const end = p.t && p.f && p.t > p.f ? fromStandard(bible, { book: p.b, chapter: p.c, verses: [p.t] }).verses[0] : undefined
+      setPlace({ book: at.book, chapter: at.chapter }, p.f ? at.verses[0] : undefined, end)
+    }
+    addEventListener(LIVE_SHOWN, on)
+    return () => removeEventListener(LIVE_SHOWN, on)
+  })
+  const preach = () => dispatchEvent(new CustomEvent(LIVE_START, { detail: { list: sermonList(mentions), page: page?.id } }))
+  /** "Show this": the verses picked or lit on the Bible side, or its chapter. */
+  const showHere = () => {
+    const vs = picked.length ? [...picked].sort((a, b) => a - b) : lit
+    const first = toStandard(bible, { book: place.book, chapter: place.chapter, verses: [vs[0] ?? 1] })
+    const last = vs.length > 1 ? toStandard(bible, { book: place.book, chapter: place.chapter, verses: [vs[vs.length - 1]] }).verses[0] : undefined
+    const p: LivePassage = { b: first.book, c: first.chapter, ...(vs.length ? { f: first.verses[0], t: last ?? first.verses[0] } : {}) }
+    dispatchEvent(new CustomEvent(LIVE_SEND, { detail: p }))
+  }
+
   // ---- dragging the line between the two sides --------------------------------
   const body = useRef<HTMLDivElement>(null)
   const drag = (e: PointerEvent) => {
@@ -700,7 +742,13 @@ export function Study({ start, pageId, bring: brought, onClose }: {
   const [sel, setSel] = useState(false)
   const lastSel = useRef({ start: 0, end: 0 })
   const hideSel = useRef<number>()
+  // Where the cursor is while writing (-1 when not writing): a reference it
+  // sits on gets a "Go to" button.
+  // Not while typing: the button would cover the next line as you write.
+  const [cursorAt, setCursorAt] = useState(-1)
+  const typedAt = useRef(0)
   const onSel = (start: number, end: number, focused: boolean) => {
+    setCursorAt(focused && start === end && Date.now() - typedAt.current > 400 ? start : -1)
     clearTimeout(hideSel.current)
     if (focused) { lastSel.current = { start, end }; setSel(end > start) }
     // Tapping a tool can take the cursor out for a moment: wait a little.
@@ -975,6 +1023,7 @@ export function Study({ start, pageId, bring: brought, onClose }: {
     <section class="st-bible" style={wide ? { flexBasis: `${split * 100}%` } : undefined} dir={wide ? undefined : uiDir} aria-label={t('Bible')} aria-hidden={!wide && mode !== 'bible'} inert={!wide && mode !== 'bible'}>
       {wide && !found && <div class="st-nav">
         <button class="st-chap" onClick={() => browse ? setBrowse(false) : openBrowse()} aria-expanded={browse}>{formatRef(place)}</button>
+        {host && !picked.length && !(nowLive && nowLive.b === place.book && nowLive.c === place.chapter && !lit.length) && !(nowLive && nowLive.b === place.book && nowLive.c === place.chapter && nowLive.f === lit[0]) && <button class="st-show" onClick={showHere}>{t('Show this')}</button>}
       </div>}
       {showBooks && lastFound.current && !found && <button class="st-backres" onClick={() => { setFound(lastFound.current); lastFound.current = undefined; setBrowse(false); setGoing(false) }}>
         <SearchIcon size={20} /><span>{t('Back to the results')}</span><small>“{lastFound.current.q}”</small></button>}
@@ -1033,6 +1082,7 @@ export function Study({ start, pageId, bring: brought, onClose }: {
         <button class="primary st-bring" onMouseDown={e => e.preventDefault()} onClick={bring}>
           <span>{listing ? t('Add to a new page') : t('Add to notes')}</span>
           <small>{listing || !page ? pickedRef : `${pickedRef} · ${page.title.trim() || pageName(page, all.some(p => p.id === page.id) ? all : [...all, page], locale())}`}</small></button>
+        {host && <button class="st-show" onMouseDown={e => e.preventDefault()} onClick={() => { showHere(); setPicked([]) }}>{t('Show this')}</button>}
         <button class="st-round soft" onClick={() => setPicked([])} aria-label={t('Clear selection')} title={t('Clear selection')}><CloseIcon size={22} /></button>
       </div>}
     </section>
@@ -1075,13 +1125,21 @@ export function Study({ start, pageId, bring: brought, onClose }: {
             <StarButton on={!!page.f} onClick={() => change({ f: page.f ? undefined : true }, 'none')} />
           </div>
           <p class="st-meta">{page.title ? `${day(page.c)} · ${pageTime(page.c, locale())}` : ' '}</p>
-          <AutoArea ref={area} value={page.text} placeholder={t('Write here. Tap a verse to bring it in.')}
-            onInput={v => { setAgain(undefined); setAdded(undefined); change({ text: v }) }} onCaret={c => { caret.current = c }} onFocus={on => { typing.current = on }} onSel={onSel} />
+          <div class="st-write">
+            <PageMarks text={page.text} cur={cursorAt} onGo={m => { area.current?.blur(); openMention(m) }} />
+            <AutoArea ref={area} value={page.text} placeholder={t('Write here. Tap a verse to bring it in.')}
+              onInput={v => { typedAt.current = Date.now(); setAgain(undefined); setAdded(undefined); change({ text: v }) }} onCaret={c => { caret.current = c }} onFocus={on => { typing.current = on }} onSel={onSel} />
+          </div>
           {mentions.length > 0 && <div class="st-links">
             <p class="st-kicker">{t('Passages in this page')}</p>
             <div class="st-chips">
-              {mentions.map(m => <button class="st-chip" onClick={() => openMention(m)}>{formatRef({ book: m.book, chapter: m.chapter, verse: m.from, verseEnd: m.to })}</button>)}
+              {mentions.map(m => {
+                const on = preachingHere && samePassage(nowLive, passageOf(m))
+                return <button class={'st-chip' + (on ? ' live-now' : '')} aria-current={on || undefined}
+                  onClick={() => { if (host) dispatchEvent(new CustomEvent(LIVE_SEND, { detail: passageOf(m) })); openMention(m) }}>{formatRef({ book: m.book, chapter: m.chapter, verse: m.from, verseEnd: m.to })}</button>
+              })}
             </div>
+            {!host && <button class="st-preach" onClick={preach}><span class="st-preach-dot" aria-hidden="true" />{t('Preach this page')}</button>}
           </div>}
         </div>}
     </section>
@@ -1348,6 +1406,42 @@ const AutoArea = forwardRef<HTMLTextAreaElement, {
       onInput={e => { const a = e.target as HTMLTextAreaElement; onInput(a.value); where(); requestAnimationFrame(() => { grow(); keepCaretInView(a) }) }} onKeyUp={where} onClick={where} onSelect={where}
       onFocus={() => { onFocus(true); where() }} onBlur={() => { where(); onFocus(false) }} />
   })
+
+/** A quote brought in from the Bible: a whole line “…” (Romans 8:28). */
+const QUOTE_LINE = /^\s*[“«„「”].*\)\s*$/
+
+/** Drawn behind the page's words, never over them: references underlined,
+ *  quoted verses with a bar beside them. The page itself stays plain text,
+ *  so nothing about how it's saved or synced changes. When the cursor sits
+ *  on a reference, a "Go to" button under it opens the passage. */
+function PageMarks({ text, cur, onGo }: { text: string; cur: number; onGo: (m: Mention) => void }) {
+  const marks = useMemo(() => findMentionsAt(text), [text])
+  const lines: preact.JSX.Element[] = []
+  let at = 0, k = 0
+  for (const line of text.split('\n')) {
+    const start = at, end = at + line.length
+    const parts: (string | preact.JSX.Element)[] = []
+    let i = start
+    for (; k < marks.length && marks[k].start < end; k++) {
+      const m = marks[k]
+      if (m.start > i) parts.push(text.slice(i, m.start))
+      const here = cur >= m.start && cur <= m.end
+      parts.push(<span class="st-ref">{text.slice(m.start, m.end)}{here && <GoButton m={m} onGo={onGo} />}</span>)
+      i = m.end
+    }
+    if (i < end) parts.push(text.slice(i, end))
+    lines.push(<div class={QUOTE_LINE.test(line) ? 'st-q' : undefined}>{parts.length ? parts : '\u200b'}</div>)
+    at = end + 1
+  }
+  return <div class="st-marks" dir="auto" aria-hidden="true">{lines}</div>
+}
+
+function GoButton({ m, onGo }: { m: MentionAt; onGo: (m: Mention) => void }) {
+  return <button type="button" class="st-go" tabIndex={-1}
+    // Keeps the cursor in the page until the tap is done.
+    onPointerDown={e => e.preventDefault()} onMouseDown={e => e.preventDefault()}
+    onClick={() => onGo(m)}>{t('Go to {ref}', { ref: formatRef({ book: m.book, chapter: m.chapter, verse: m.from, ...(m.to && m.to !== m.from ? { verseEnd: m.to } : {}) }) })}</button>
+}
 
 /** The other version of a page changed on two devices at once. */
 function Earlier({ page, onSwap, onDrop }: { page: StudyPage; onSwap: () => void; onDrop: () => void }) {

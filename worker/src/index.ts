@@ -10,7 +10,7 @@ import {
   verifyAuthenticationResponse, verifyRegistrationResponse,
 } from '@simplewebauthn/server'
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from '@simplewebauthn/server'
-import { send, vapidPublic, type Subscription, type Vapid } from './push'
+import { send, vapidPublic, type PushAnswer, type Subscription, type Vapid } from './push'
 import { APNS_PREFIX, APNS_TOKEN, isApnsEnv, sendApns, type Apns, apnsBody } from './apns'
 import { checkNostrEvent, NOSTR_WRAP } from './nostr'
 import { plainBookName } from '../../src/lib/bookList'
@@ -18,6 +18,8 @@ import { suggestionMail } from './suggest'
 import { CARD_ID, CARD_MAX, cardId, isCard } from './card'
 import { litCountries, MAP_DAYS, MAP_FLOOR, prayedIn } from './world'
 import { hasMarks } from './hasMarks'
+import { cleanVersions, LIVE_CODE, newCode, SCREEN_HANDLE } from './live'
+export { LiveRoom, LiveScreen, LivePair } from './live'
 
 export interface Env {
   DB: D1Database
@@ -54,6 +56,11 @@ export interface Env {
    *  account has R2 storage (scripts/deploy_sync.sh). Verse pictures for
    *  shared links' cards live there too, under cards/ (card.ts). */
   AUDIO?: R2Bucket
+  /** Live sermon rooms (live.ts), one per 4-digit code. */
+  LIVE?: DurableObjectNamespace
+  /** Church screens (live.ts): one per screen, and the 4 digits it shows while waiting. */
+  LIVE_SCREEN?: DurableObjectNamespace
+  LIVE_PAIR?: DurableObjectNamespace
 }
 
 const DAY = 86_400_000
@@ -1003,6 +1010,28 @@ async function pushRoute(req: Request, env: Env, parts: string[]): Promise<Respo
     ])
     return json({ ok: true })
   }
+  // "Send me a test": where this device stands with the server (which of
+  // its circles it hears about), and a notice sent straight to it, with
+  // what the push service answered. Only ever to the device asking, and
+  // only if it is this account's. Its words come from the app, in its language.
+  if (a === 'test' && !b && req.method === 'POST') {
+    const { sub, text } = await readJson<{ sub: unknown; text: unknown }>(req)
+    const s = cleanSub(sub)
+    if (typeof text !== 'string' || !text.trim() || text.length > 200) throw new HttpError(400, 'Bad request')
+    const mine = await db.prepare('SELECT p256dh, auth FROM push_subs WHERE endpoint = ? AND user_id = ?').bind(s.endpoint, userId).first<{ p256dh: string; auth: string }>()
+    // Not this account's (the server forgot it, or never had it): nothing is
+    // sent, and the app sets it up again.
+    if (!mine) return json({ known: false, circles: [], sent: false, status: null, reason: null })
+    const circles = (await db.prepare('SELECT circle_id FROM push_circles WHERE endpoint = ?').bind(s.endpoint).all<{ circle_id: string }>()).results.map(r => r.circle_id)
+    const v = vapid(env), ap = apns(env)
+    if (isApns(s.endpoint) ? !ap : !v) throw new HttpError(503, 'Notifications aren’t set up yet. Try again later.')
+    const out: PushAnswer = {}
+    const ok = isApns(s.endpoint)
+      ? await sendApns(s.endpoint.slice(APNS_PREFIX.length), isApnsEnv(s.p256dh) ? s.p256dh : 'production', 'test', ap!,
+        { aps: { alert: { body: text.trim() }, sound: 'default' }, c: '' }, out)
+      : await send(s, { t: 'lead', text: text.trim() }, v!, 'test', out)
+    return json({ known: true, circles, sent: ok && !!out.status && out.status < 300, status: out.status ?? null, reason: out.reason ?? (ok ? null : 'gone') })
+  }
   // One circle, on or off, for this device.
   if (a === 'circles' && b && CIRCLE_ID.test(b)) {
     const { sub } = await readJson<{ sub: unknown }>(req)
@@ -1554,7 +1583,7 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
   }
   if (b !== 'items' || !c || !CIRCLE_ID.test(c)) throw new HttpError(404, 'Not found')
   const item = c
-  const own = () => db.prepare('SELECT chunks, size FROM circle_items WHERE circle_id = ? AND id = ? AND user_id = ?').bind(circle, item, userId).first<{ chunks: number; size: number }>()
+  const own = () => db.prepare('SELECT chunks, size, help FROM circle_items WHERE circle_id = ? AND id = ? AND user_id = ?').bind(circle, item, userId).first<{ chunks: number; size: number; help: number | null }>()
 
   if (!d) {
     if (req.method === 'PUT') {
@@ -1570,8 +1599,11 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
         WHERE (SELECT COALESCE(SUM(size), 0) FROM circle_items WHERE circle_id = ?1) + ?7 <= ?8 ON CONFLICT DO NOTHING`)
         .bind(circle, item, userId, now, body, chunks, size, CIRCLE_QUOTA).run()
       if (!res.meta.changes && !(await own())) throw new HttpError(409, 'Try again')
-      // A prayer is news once its audio is all there (see the chunks below).
-      if (res.meta.changes && !chunks) ctx.waitUntil(notifyCircle(env, circle, userId, undefined, help === true && await helpOk(db, 'circle_items', circle, userId, now)))
+      const loud = !!res.meta.changes && help === true && await helpOk(db, 'circle_items', circle, userId, now)
+      // A prayer is news once its audio is all there (see the chunks below):
+      // a voice Pray for me keeps its loudness until then.
+      if (res.meta.changes && !chunks) ctx.waitUntil(notifyCircle(env, circle, userId, undefined, loud))
+      else if (loud) await db.prepare('UPDATE circle_items SET help = 1 WHERE circle_id = ? AND id = ?').bind(circle, item).run()
       return json({ ok: true })
     }
     if (req.method === 'DELETE') {
@@ -1692,7 +1724,8 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     if (r2) ctx.waitUntil(moveOldAudio(env, 1).catch(() => {}))
     // The last piece of a prayer's audio: now the others can hear it.
     if (res.meta.changes && ((await db.prepare('SELECT COUNT(*) AS n FROM circle_chunks WHERE circle_id = ? AND item = ?').bind(circle, item).first<{ n: number }>())?.n === it.chunks)) {
-      ctx.waitUntil(notifyCircle(env, circle, userId))
+      // A voice Pray for me rings loud, as a written one does.
+      ctx.waitUntil(notifyCircle(env, circle, userId, undefined, it.help === 1))
     }
     return json({ ok: true })
   }
@@ -2618,6 +2651,84 @@ async function cardGet(req: Request, env: Env, name: string): Promise<Response> 
   } })
 }
 
+// ---- live sermons (live.ts) ---------------------------------------------------
+const liveRoom = (env: Env, code: string) => env.LIVE!.get(env.LIVE!.idFromName('live:' + code))
+const liveScreen = (env: Env, handle: string) => env.LIVE_SCREEN!.get(env.LIVE_SCREEN!.idFromName('screen:' + handle))
+const livePair = (env: Env, pair: string) => env.LIVE_PAIR!.get(env.LIVE_PAIR!.idFromName('pair:' + pair))
+const doPost = (stub: DurableObjectStub, action: string, body: unknown) => stub.fetch(`https://live/${action}`, { method: 'POST', body: JSON.stringify(body) })
+
+/** A church screen asks for 4 digits to show; the preacher types them (Add a screen). */
+async function screenRoute(req: Request, env: Env, parts: string[]): Promise<Response> {
+  if (!env.LIVE_SCREEN || !env.LIVE_PAIR) throw new HttpError(503, 'Something went wrong')
+  if (parts.length !== 0 || req.method !== 'POST') throw new HttpError(404, 'Not found')
+  // A screen already made asks for new digits (they last half an hour) with its own key.
+  const was = await readJson<{ handle?: string; key?: string }>(req).catch(() => ({} as { handle?: string; key?: string }))
+  let handle = random(16), key = random(24)
+  if (typeof was.handle === 'string' && SCREEN_HANDLE.test(was.handle) && typeof was.key === 'string'
+    && (await doPost(liveScreen(env, was.handle), 'check', { key: was.key })).ok) { handle = was.handle; key = was.key }
+  else if (!(await doPost(liveScreen(env, handle), 'init', { key })).ok) throw new HttpError(503, 'Something went wrong')
+  for (let i = 0; i < 12; i++) {
+    const pair = newCode()
+    const res = await doPost(livePair(env, pair), 'claim', { handle, key })
+    if (res.ok) return json({ pair, handle, key, until: (await res.json<{ until: number }>()).until })
+  }
+  throw new HttpError(503, 'Something went wrong')
+}
+
+/** The preacher puts the sermon on a screen: by its 4 digits the first time,
+ *  by the key it got then every time after. */
+async function sermonOnScreen(req: Request, env: Env, code: string): Promise<Response> {
+  if (!env.LIVE_SCREEN || !env.LIVE_PAIR) throw new HttpError(503, 'Something went wrong')
+  const body = await readJson<{ key?: string; pair?: string; handle?: string; skey?: string; v?: unknown }>(req)
+  const v = cleanVersions(body.v)
+  if (!v || typeof body.key !== 'string') throw new HttpError(400, 'Bad request')
+  if (!(await doPost(liveRoom(env, code), 'check', { key: body.key })).ok) throw new HttpError(403, 'Not found')
+  let handle = body.handle, skey = body.skey
+  if (typeof body.pair === 'string') {
+    if (!LIVE_CODE.test(body.pair)) throw new HttpError(404, 'Not found')
+    const res = await doPost(livePair(env, body.pair), 'take', {})
+    if (!res.ok) throw new HttpError(404, 'Not found')
+    ;({ handle, key: skey } = await res.json<{ handle: string; key: string }>())
+  }
+  if (typeof handle !== 'string' || !SCREEN_HANDLE.test(handle) || typeof skey !== 'string') throw new HttpError(400, 'Bad request')
+  const res = await doPost(liveScreen(env, handle), 'show', { key: skey, room: code, v })
+  if (!res.ok) throw new HttpError(404, 'Not found')
+  return json({ handle, skey })
+}
+
+async function liveRoute(req: Request, env: Env, parts: string[]): Promise<Response> {
+  if (!env.LIVE) throw new HttpError(503, 'Something went wrong')
+  if (parts[0] === 'screen') return screenRoute(req, env, parts.slice(1))
+  // A preacher starts one: a free code and the key that moves it.
+  if (parts.length === 0 && req.method === 'POST') {
+    const userId = await session(req, env)
+    const key = random(24)
+    for (let i = 0; i < 12; i++) {
+      const code = newCode()
+      const res = await liveRoom(env, code).fetch('https://live/claim', { method: 'POST', body: JSON.stringify({ owner: userId, key }) })
+      if (res.ok) return json({ code, key, ends: (await res.json<{ ends: number }>()).ends })
+    }
+    throw new HttpError(503, 'Something went wrong')
+  }
+  const [code, action = 'get'] = parts
+  if (!code || !LIVE_CODE.test(code) || parts.length > 2) throw new HttpError(404, 'Not found')
+  if (action === 'screen' && req.method === 'POST') return sermonOnScreen(req, env, code)
+  if (action === 'get' && req.method !== 'GET') throw new HttpError(404, 'Not found')
+  if (action !== 'get' && (req.method !== 'POST' || !['show', 'count', 'end'].includes(action))) throw new HttpError(404, 'Not found')
+  const res = await liveRoom(env, code).fetch(`https://live/${action}`, { method: 'POST', body: action === 'get' ? '{}' : await req.text() })
+  return new Response(res.body, { status: res.status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
+}
+
+/** Phones following a sermon open a WebSocket. Answered before the usual
+ *  headers are added, since a 101 answer can't take them. */
+async function liveSocket(req: Request, env: Env, code?: string, screen?: string): Promise<Response> {
+  const origin = req.headers.get('Origin') ?? ''
+  if (origin && !allowed(env, origin)) return json({ error: 'Not found' }, 403)
+  if (screen && env.LIVE_SCREEN) return liveScreen(env, screen).fetch('https://live/ws', { headers: { Upgrade: 'websocket' } })
+  if (!code || !env.LIVE || !LIVE_CODE.test(code)) return json({ error: 'Not found' }, 404)
+  return liveRoom(env, code).fetch('https://live/ws', { headers: { Upgrade: 'websocket' } })
+}
+
 const decodeSeg = (s: string) => { try { return decodeURIComponent(s) } catch { throw new HttpError(400, 'Bad request') } }
 
 async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -2644,6 +2755,9 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
   }
   if (pathname === '/push' || pathname.startsWith('/push/')) {
     return pushRoute(req, env, pathname.split('/').slice(2).filter(Boolean))
+  }
+  if (pathname === '/live' || pathname.startsWith('/live/')) {
+    return liveRoute(req, env, pathname.split('/').slice(2).filter(Boolean))
   }
   if (pathname.startsWith('/card/') && (req.method === 'GET' || req.method === 'HEAD')) {
     return cardGet(req, env, pathname.slice(6))
@@ -2888,6 +3002,9 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
 
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const wsPath = new URL(req.url).pathname
+    const ws = /^\/live\/(\d{4})\/ws$/.exec(wsPath), sws = /^\/live\/screen\/([A-Za-z0-9_-]{16,40})\/ws$/.exec(wsPath)
+    if ((ws || sws) && req.headers.get('Upgrade')?.toLowerCase() === 'websocket') return liveSocket(req, env, ws?.[1], sws?.[1])
     const headers = cors(req, env)
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers })
     let res: Response

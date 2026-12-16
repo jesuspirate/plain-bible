@@ -175,7 +175,7 @@
       <!-- The app in a minute, on every device. Nothing loads until it is played. -->
       <section id="film" aria-labelledby="film-h">
         <h2 id="film-h" data-t="filmH">See it in one minute</h2>
-        <video class="film" controls playsinline preload="none" poster="../welcome-img/demo-poster.webp" width="720" height="1280" aria-labelledby="film-h">
+        <video class="film" controls playsinline tabindex="0" preload="none" poster="../welcome-img/demo-poster.webp" width="720" height="1280" aria-labelledby="film-h">
           <source src="../welcome-img/demo.mp4" type="video/mp4" />
         </video>
       </section>
@@ -205,6 +205,7 @@
             <p class="kicker" data-t="studyK">Sermons, study, small groups</p>
             <h3 data-t="studyT">Study mode: the Bible beside your own page.</h3>
             <p data-t="studyP">Tap a verse and it drops into your notes. Every letter is saved as you type. Turn it on in Settings.</p>
+            <p data-t="studyLive">Preaching? Tap Preach this page, and every phone in the room follows each passage in its own language. A church TV can show it too.</p>
             <picture>
               <source media="(max-width: 759px)" srcset="../welcome-img/study-phone.webp" width="720" height="620" />
               <img src="../welcome-img/study.webp" width="1440" height="609" loading="lazy" decoding="async" alt="" />

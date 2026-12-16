@@ -30,6 +30,8 @@ export interface Subscription { endpoint: string; p256dh: string; auth: string }
 
 /** The service's key: a P-256 private key as JWK (the VAPID_KEY secret). */
 export interface Vapid { jwk: JsonWebKey; subject: string }
+/** What a push service answered: its status, and its reason when it refused. */
+export interface PushAnswer { status?: number; reason?: string }
 /** The public half, as browsers want it for subscribing. */
 export const vapidPublic = (jwk: JsonWebKey) => b64(concat(new Uint8Array([4]), unb64(jwk.x!), unb64(jwk.y!)))
 
@@ -70,7 +72,8 @@ export async function vapidHeader(endpoint: string, v: Vapid, now = Date.now()) 
 
 /** Send one message. Returns false when the device has gone (unsubscribed,
  *  app removed), so its subscription can be forgotten. */
-export async function send(sub: Subscription, payload: unknown, v: Vapid, topic?: string): Promise<boolean> {
+/** `out`: filled with what the push service answered (for a test notice). */
+export async function send(sub: Subscription, payload: unknown, v: Vapid, topic?: string, out?: PushAnswer): Promise<boolean> {
   const res = await fetch(sub.endpoint, {
     method: 'POST',
     redirect: 'error',
@@ -86,7 +89,12 @@ export async function send(sub: Subscription, payload: unknown, v: Vapid, topic?
     },
     body: await encrypt(sub, enc.encode(JSON.stringify(payload))),
   })
+  if (out) out.status = res.status
   if (res.status === 404 || res.status === 410) return false
-  if (!res.ok) console.error('push', new URL(sub.endpoint).host, res.status, (await res.text()).slice(0, 200))
+  if (!res.ok) {
+    const said = (await res.text()).slice(0, 200)
+    if (out) out.reason = said
+    console.error('push', new URL(sub.endpoint).host, res.status, said)
+  }
   return true
 }

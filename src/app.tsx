@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import { Catalog, DataSource, refreshSaved } from './lib/data'
 import { Reader } from './reader'
 import { Search } from './search'
+import { follow, following, hosting, isCode, LIVE_EVENT, LIVE_START, LivePassage } from './lib/liveState'
 import { AppContext, defaultSettings, FONTS, go, loadSettings, prayNow, PRAY_EVENT, readPath, resumePath, Route, saveSettings, Settings, SETTINGS_EVENT, PrayAt, openSettings, openCircles, SHARE_EVENT, ShareRequest, inCircles, useApp, useRoute, welcomeTheme, TOUR_EVENT, SHOW_VERSE_BAR, VERSE_BAR_EVENT, SHOW_SEARCH_WAYS, tourDue, parseHash, STUDY_EVENT, openStudy, PICK_EVENT, versePick, StudyBring } from './state'
 import { Versions } from './versions'
 import { SearchBar } from './searchbar'
@@ -302,7 +303,7 @@ export function App() {
   // "n" on a keyboard opens study mode from the Bible, the way "/" opens search.
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
-      if (e.key !== 'n' || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
+      if ((e.key !== 'n' && e.key !== 'N') || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
       if ((e.target as HTMLElement).closest?.('input, textarea, select, dialog, [contenteditable]')) return
       if (document.querySelector('.study, dialog[open]') || (parseHash().path[0] || 'read') !== 'read') return
       e.preventDefault(); openStudy()
@@ -387,7 +388,8 @@ export function App() {
     let timer = 0
     const tryNow = () => {
       if (!tourDue()) return
-      if (fediWelcomeDue() || overlayOpen() || !document.querySelector('.reader article.chapter')) timer = window.setTimeout(tryNow, 2000)
+      // Not in the middle of a sermon: the tour waits until it's over.
+      if (fediWelcomeDue() || following() || hosting() || overlayOpen() || !document.querySelector('.reader article.chapter')) timer = window.setTimeout(tryNow, 2000)
       else showTour()
     }
     timer = window.setTimeout(tryNow, 1500)
@@ -408,12 +410,29 @@ export function App() {
     let timer = 0
     const tryNow = () => {
       if (!homeScreenDue()) return
-      if (tourDue() || overlayOpen() || !document.querySelector('.reader article.chapter')) timer = window.setTimeout(tryNow, 2000)
+      if (tourDue() || following() || hosting() || overlayOpen() || !document.querySelector('.reader article.chapter')) timer = window.setTimeout(tryNow, 2000)
       else { markHomeScreenShown(); showHomeScreen() }
     }
     timer = window.setTimeout(tryNow, 4000)
     return () => clearTimeout(timer)
   }, [page])
+
+  // Live sermons load only when one is followed or preached (lib/live).
+  const [live, setLive] = useState<typeof import('./live')>()
+  const [liveStart, setLiveStart] = useState<{ list: LivePassage[]; page?: string }>()
+  const loadLive = () => import('./live').then(m => setLive(() => m)).catch(() => {})
+  useEffect(() => {
+    if (hosting() || following()) loadLive()
+    const on = () => { if (hosting() || following()) loadLive() }
+    const start = (e: Event) => { setLiveStart((e as CustomEvent<{ list: LivePassage[]; page?: string }>).detail); loadLive() }
+    addEventListener(LIVE_EVENT, on); addEventListener(LIVE_START, start)
+    return () => { removeEventListener(LIVE_EVENT, on); removeEventListener(LIVE_START, start) }
+  }, [])
+  // A church TV or projector: #/tv shows the passage being preached, nothing else.
+  const [Tv, setTv] = useState<typeof import('./tv').Tv>()
+  useEffect(() => { if (page === 'tv' && !Tv) import('./tv').then(m => setTv(() => m.Tv)).catch(() => {}) }, [page])
+  // A sermon's square or link: #/live/4827. The reader takes over the address.
+  useEffect(() => { if (page === 'live' && isCode(route.path[1] ?? '')) follow(route.path[1]) }, [page, route.path[1]])
 
   // Circles load only when opened, or when something is shared with one.
   const [circles, setCircles] = useState<typeof import('./circles')>()
@@ -494,8 +513,12 @@ export function App() {
     let on = false
     try { on = !!localStorage.getItem('plain-bible:push-circles') } catch { /* ignore */ }
     if (!sync.account || !on) return
-    const t = window.setTimeout(() => import('./lib/push').then(m => m.refreshPush()).catch(() => {}), 5000)
-    return () => clearTimeout(t)
+    const go = () => import('./lib/push').then(m => m.refreshPush()).catch(() => {})
+    const t = window.setTimeout(go, 5000)
+    // Back to the app after a while (an iPhone keeps it open for days).
+    const back = () => { if (document.visibilityState === 'visible') go() }
+    document.addEventListener('visibilitychange', back)
+    return () => { clearTimeout(t); document.removeEventListener('visibilitychange', back) }
   }, [sync.account?.token])
 
   // The phone on its side: all the bars slide away as you read on, no
@@ -562,6 +585,11 @@ export function App() {
     })
   }
   const view = route.path[0] || 'read'
+  if (view === 'tv') return (
+    <AppContext.Provider value={{ data, catalog, byId, settings, update, marks, setMarks, sync }}>
+      {Tv ? <Tv /> : <p class="muted center wait">{t('Loading…')}</p>}
+    </AppContext.Provider>
+  )
   const continueOffer = view === 'read' && sync.account && !praying && !settingsOpen && <ContinueOffer mini={!settings.searchBar} />
 
   return (
@@ -605,6 +633,7 @@ export function App() {
       {Study && <Study start={studyAt} pageId={studyPage} bring={studyBring} onClose={() => setStudy(undefined)} />}
       {Tour && <Tour onClose={() => setTour(undefined)} />}
       {HomeScreen && <HomeScreen onClose={() => setHomeScreen(undefined)} />}
+      {live && <live.LiveLayer start={liveStart} onStarted={() => setLiveStart(undefined)} />}
       <MoveWelcome />
       <ApproveCard />
       <PendingDeviceCode />
