@@ -76,7 +76,9 @@ export async function vapidHeader(endpoint: string, v: Vapid, now = Date.now()) 
 export async function send(sub: Subscription, payload: unknown, v: Vapid, topic?: string, out?: PushAnswer): Promise<boolean> {
   const res = await fetch(sub.endpoint, {
     method: 'POST',
-    redirect: 'error',
+    // Never follow one. Not 'error': Cloudflare refuses that setting
+    // outright (see apns.ts). A redirect is just a failure, below.
+    redirect: 'manual',
     headers: {
       Authorization: await vapidHeader(sub.endpoint, v),
       'Content-Encoding': 'aes128gcm',

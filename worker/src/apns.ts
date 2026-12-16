@@ -77,7 +77,10 @@ export async function sendApns(token: string, env: ApnsEnv, circle: string, a: A
   if (!APNS_TOKEN.test(token)) return false
   const res = await fetch(`${HOSTS[env]}/3/device/${token}`, {
     method: 'POST',
-    redirect: 'error',
+    // Never follow one. Not 'error': Cloudflare refuses that setting
+    // outright (a TypeError before anything is sent), which silenced every
+    // notification from Dec 10 to Dec 16 2026. A redirect is just a failure.
+    redirect: 'manual',
     headers: {
       authorization: `bearer ${await apnsJwt(a)}`,
       'apns-topic': a.topic,
