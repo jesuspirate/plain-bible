@@ -2740,9 +2740,19 @@ async function sermonOnScreen(req: Request, env: Env, code: string): Promise<Res
   if (!(await doPost(liveRoom(env, code), 'check', { key: body.key })).ok) throw new HttpError(403, 'Not found')
   let handle = body.handle, skey = body.skey
   if (typeof body.pair === 'string') {
-    if (!LIVE_CODE.test(body.pair)) throw new HttpError(404, 'Not found')
-    const res = await doPost(livePair(env, body.pair), 'take', {})
-    if (!res.ok) throw new HttpError(404, 'Not found')
+    // Only 9000 codes: wrong ones are counted by network address, like the
+    // device codes, so nobody can try them all and take a church's screen.
+    const db = env.DB, now = Date.now(), ip = await ipKey(req, env)
+    const misses = await db.prepare('SELECT COUNT(*) AS n FROM live_pair_misses WHERE ip = ? AND at > ?').bind(ip, now - HOUR).first<{ n: number }>()
+    if ((misses?.n ?? 0) >= CODE_MISSES) throw new HttpError(429, 'Too many wrong codes. Try again in an hour.')
+    const res = LIVE_CODE.test(body.pair) ? await doPost(livePair(env, body.pair), 'take', {}) : null
+    if (!res?.ok) {
+      await db.batch([
+        db.prepare('DELETE FROM live_pair_misses WHERE at < ?').bind(now - HOUR),
+        db.prepare('INSERT INTO live_pair_misses (ip, at) VALUES (?, ?)').bind(ip, now),
+      ])
+      throw new HttpError(404, 'Not found')
+    }
     ;({ handle, key: skey } = await res.json<{ handle: string; key: string }>())
   }
   if (typeof handle !== 'string' || !SCREEN_HANDLE.test(handle) || typeof skey !== 'string') throw new HttpError(400, 'Bad request')
