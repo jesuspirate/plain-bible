@@ -31,7 +31,7 @@ import { canShare, copyText } from './lib/native'
 import { ASK_PRAYED, go, openCircles, openSettings, pickVerses, prayFor, takeCircleBack, type CircleSpot, prayedNowFor, prayerPrayedNowFor, readPath, Route, ShareRequest, useApp } from './state'
 import { hasNews, leadNews, leadSeen, markSeen, seenAt, useCircleNews } from './lib/circleNews'
 import { byDay, dayOf } from './lib/circleDays'
-import { AskIcon, BackIcon, BellIcon, BookIcon, BookmarkIcon, CircleIcon, CloseIcon, NoteIcon, PauseIcon, PlayIcon, RemnantIcon, ReturnIcon, CheckIcon } from './icons'
+import { AskIcon, BackIcon, BellIcon, BookIcon, BookmarkIcon, CircleIcon, CloseIcon, NoteIcon, PauseIcon, OpenDoorIcon, PlayIcon, RemnantIcon, ReturnIcon, CheckIcon } from './icons'
 import { keepSpot, playParts, spotOf, tapPlayer, type PartsPlayer } from './lib/parts'
 import { SeekBar } from './seekbar'
 import { blockedHelp, clearNotifications, prepareKey, pushOn, pushSupport, testPush, turnOff, turnOn } from './lib/push'
@@ -475,8 +475,13 @@ function CircleList() {
   // circle with a prayer waiting floats to the top until it's prayed for.
   const order = arranging ? draft : settings.circleOrder ?? []
   const at = (id: string) => { const i = order.indexOf(id); return i < 0 ? order.length : i }
-  const arranged = list && [...list].sort((a, b) => at(a.id) - at(b.id))
-  const shown = arranging ? arranged : arranged && [...arranged].sort((a, b) => +!!waits[b.id] - +!!waits[a.id])
+  // A Remnant grows out of its Open door, so it sits right under it and
+  // moves with it (when you're in both). `under` is the door a Remnant hangs from.
+  const under = (c: CircleInfo) => c.remnant && list?.some(d => d.id === c.remnant) ? c.remnant : ''
+  const glue = (cs: CircleInfo[]) => cs.filter(c => !under(c)).flatMap(c => [c, ...cs.filter(r => under(r) === c.id)])
+  const arranged = list && [...list].filter(c => !under(c)).sort((a, b) => at(a.id) - at(b.id))
+  const waitsWith = (c: CircleInfo) => !!waits[c.id] || !!list?.some(r => under(r) === c.id && waits[r.id])
+  const shown = arranging ? arranged : list && glue([...arranged!].sort((a, b) => +waitsWith(b) - +waitsWith(a)).concat(list.filter(c => !!under(c))))
   const move = (i: number, by: number) => {
     const ids = arranged!.map(c => c.id), j = i + by
     if (j < 0 || j >= ids.length) return
@@ -554,8 +559,8 @@ function CircleList() {
             {list.some(c => !c.door) && <button class="c-btn primary c-carry-btn" onClick={() => setCarry(true)}><AskIcon size={26} /> {t('Pray for me')}</button>}
             <ul class="c-list">
               {shown!.map(c => (
-                <li class={[help[c.id] ? 'c-waits c-help' : waits[c.id] ? 'c-waits' : '', c.remnant ? 'c-remnant' : ''].filter(Boolean).join(' ')}><button class="c-open" onClick={() => nav.open(c)}>
-                  <strong>{c.remnant && <RemnantIcon class="c-remnant-icon" />}{c.name}{hasNews(c.id) && <span class="news-dot" aria-label={t(', something new')} />}</strong>
+                <li class={[help[c.id] ? 'c-waits c-help' : waits[c.id] ? 'c-waits' : '', c.remnant || c.door ? 'c-marked' : '', under(c) ? 'c-under' : ''].filter(Boolean).join(' ')}><button class="c-open" onClick={() => nav.open(c)}>
+                  <strong>{c.remnant ? <RemnantIcon class="c-mark-icon" /> : c.door ? <OpenDoorIcon class="c-mark-icon" /> : null}{c.name}{hasNews(c.id) && <span class="news-dot" aria-label={t(', something new')} />}</strong>
                   <span class="muted">{help[c.id] ? <span class="c-new-word c-help-word">{reactEmoji('pray', settings.prayTone)} {t('{name} needs your prayer', { name: help[c.id] })}</span> : waits[c.id] ? <span class="c-new-word">{reactEmoji('pray', settings.prayTone)} {again[c.id] ? t('{name} asked again', { name: again[c.id] }) : t('Ready for your prayer')}{waits[c.id] > 1 ? ` · ${waits[c.id]}` : ''}</span> : hasNews(c.id) ? <span class="c-new-word">{t('Something new')}</span> : c.door ? `${t('Open door')} · ${tn(c.members, '{n} person', '{n} people')}` : c.members === 1 ? t('Just you so far') : tn(c.members, '{n} person', '{n} people')} ›</span>
                 </button></li>
               ))}

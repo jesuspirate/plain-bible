@@ -274,3 +274,12 @@ export const RemnantIcon = ({ size, class: c }: P) => (
     <path d="M12 9.8c-.3-2.1-1.9-3.4-4.4-3.4.2 2.2 1.8 3.4 4.4 3.4z" fill="currentColor" stroke-width="1.2" />
   </svg>
 )
+
+/** A door standing open: marks an Open door circle in the circles list. */
+export const OpenDoorIcon = ({ size, class: c }: P) => (
+  <svg {...svg(size, c)} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 21V3h12v18" />
+    <path d="M3.5 21h17" />
+    <path d="M6 3l6.5 2v17.5L6 21z" fill="currentColor" />
+  </svg>
+)
