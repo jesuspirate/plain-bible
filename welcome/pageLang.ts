@@ -8,7 +8,7 @@ export type Lang = string
 export const known = (l: string) => LANGS.some(x => x.id === l)
 
 /** A page's words in a language; English needs none. */
-export async function loadWords<W>(page: 'welcome' | 'support', l: Lang): Promise<Partial<W>> {
+export async function loadWords<W>(page: 'welcome' | 'support' | 'thanks', l: Lang): Promise<Partial<W>> {
   if (l === 'en') return {}
   const r = await fetch(new URL(`../i18n/${page}/${l}.json`, location.href))
   if (!r.ok) throw new Error(`HTTP ${r.status}`)

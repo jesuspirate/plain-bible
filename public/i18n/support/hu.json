@@ -21,6 +21,7 @@
 "btcLightningQr": "Lightning QR-kód",
 "copy": "Másolás",
 "copied": "Kimásolva",
+"gave": "Lightninggal adtál? Kérd el a köszönő jelvényedet",
 "whereH": "Mire megy",
 "where": "<li>A szerverekre, amelyek működtetik a szinkronizálást és a köröket.</li>\n          <li>A domainnevekre, hogy a myquietbible.com továbbra is működjön.</li>\n          <li>Az e-mail-szolgáltatásra, amely a bejelentkezési kódokat küldi.</li>",
 "never": "A Bibliában soha semmi nem lesz lezárva. Az adomány köszönet, nem belépőjegy, és az alkalmazásban semmi sem változik, akár ad, akár nem.",

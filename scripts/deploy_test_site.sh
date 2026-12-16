@@ -36,12 +36,21 @@ case "${1:-}" in
       sub=$(cf "" | field subdomain)
     fi
     [ -n "$sub" ] || { echo "No Pages project $PROJECT." >&2; exit 1; }
-    out=$(SYNC_NAME=plain-bible-sync-test SYNC_ORIGINS="https://*.$sub" bash "$ROOT/scripts/deploy_sync.sh")
+    # Live sermons (worker/src/live.ts) add Durable Object classes, and a
+    # Worker can't drop a class once it has one. While those pull requests
+    # are open, branches with them use plain-bible-sync-test (it has the
+    # classes now) and branches without them a second test service,
+    # plain-bible-sync-test2, so neither breaks the other's test site. Once
+    # live sermons are in main, every branch has them and goes back to
+    # plain-bible-sync-test.
+    name=plain-bible-sync-test2
+    grep -q 'LiveRoom' "$ROOT/worker/wrangler.toml" && name=plain-bible-sync-test
+    out=$(SYNC_NAME=$name SYNC_ORIGINS="https://*.$sub" bash "$ROOT/scripts/deploy_sync.sh")
     echo "$out"
     # The real sync service sits beside the test one on the same workers.dev
     # name. Only the sandbox (sandbox.myquietbible.com) uses it: there the
     # same build signs in to the real account (src/lib/syncUrl.ts).
-    echo "$out" | sed -n 's|^VITE_SYNC_URL=https://plain-bible-sync-test\.|VITE_REAL_SYNC_URL=https://plain-bible-sync.|p'
+    echo "$out" | sed -n "s|^VITE_SYNC_URL=https://$name\\.|VITE_REAL_SYNC_URL=https://plain-bible-sync.|p"
     echo "VITE_TEST_SITE=1"
     echo "TEST_SITE_DOMAIN=$sub"
     ;;

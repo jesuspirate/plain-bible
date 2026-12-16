@@ -10,7 +10,7 @@ import {
   verifyAuthenticationResponse, verifyRegistrationResponse,
 } from '@simplewebauthn/server'
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from '@simplewebauthn/server'
-import { send, vapidPublic, type Subscription, type Vapid } from './push'
+import { send, vapidPublic, type PushAnswer, type Subscription, type Vapid } from './push'
 import { APNS_PREFIX, APNS_TOKEN, isApnsEnv, sendApns, type Apns, apnsBody } from './apns'
 import { checkNostrEvent, NOSTR_WRAP } from './nostr'
 import { plainBookName } from '../../src/lib/bookList'
@@ -1007,6 +1007,28 @@ async function pushRoute(req: Request, env: Env, parts: string[]): Promise<Respo
     ])
     return json({ ok: true })
   }
+  // "Send me a test": where this device stands with the server (which of
+  // its circles it hears about), and a notice sent straight to it, with
+  // what the push service answered. Only ever to the device asking, and
+  // only if it is this account's. Its words come from the app, in its language.
+  if (a === 'test' && !b && req.method === 'POST') {
+    const { sub, text } = await readJson<{ sub: unknown; text: unknown }>(req)
+    const s = cleanSub(sub)
+    if (typeof text !== 'string' || !text.trim() || text.length > 200) throw new HttpError(400, 'Bad request')
+    const mine = await db.prepare('SELECT p256dh, auth FROM push_subs WHERE endpoint = ? AND user_id = ?').bind(s.endpoint, userId).first<{ p256dh: string; auth: string }>()
+    // Not this account's (the server forgot it, or never had it): nothing is
+    // sent, and the app sets it up again.
+    if (!mine) return json({ known: false, circles: [], sent: false, status: null, reason: null })
+    const circles = (await db.prepare('SELECT circle_id FROM push_circles WHERE endpoint = ?').bind(s.endpoint).all<{ circle_id: string }>()).results.map(r => r.circle_id)
+    const v = vapid(env), ap = apns(env)
+    if (isApns(s.endpoint) ? !ap : !v) throw new HttpError(503, 'Notifications aren’t set up yet. Try again later.')
+    const out: PushAnswer = {}
+    const ok = isApns(s.endpoint)
+      ? await sendApns(s.endpoint.slice(APNS_PREFIX.length), isApnsEnv(s.p256dh) ? s.p256dh : 'production', 'test', ap!,
+        { aps: { alert: { body: text.trim() }, sound: 'default' }, c: '' }, out)
+      : await send(s, { t: 'lead', text: text.trim() }, v!, 'test', out)
+    return json({ known: true, circles, sent: ok && !!out.status && out.status < 300, status: out.status ?? null, reason: out.reason ?? (ok ? null : 'gone') })
+  }
   // One circle, on or off, for this device.
   if (a === 'circles' && b && CIRCLE_ID.test(b)) {
     const { sub } = await readJson<{ sub: unknown }>(req)
@@ -1558,7 +1580,7 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
   }
   if (b !== 'items' || !c || !CIRCLE_ID.test(c)) throw new HttpError(404, 'Not found')
   const item = c
-  const own = () => db.prepare('SELECT chunks, size FROM circle_items WHERE circle_id = ? AND id = ? AND user_id = ?').bind(circle, item, userId).first<{ chunks: number; size: number }>()
+  const own = () => db.prepare('SELECT chunks, size, help FROM circle_items WHERE circle_id = ? AND id = ? AND user_id = ?').bind(circle, item, userId).first<{ chunks: number; size: number; help: number | null }>()
 
   if (!d) {
     if (req.method === 'PUT') {
@@ -1574,8 +1596,11 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
         WHERE (SELECT COALESCE(SUM(size), 0) FROM circle_items WHERE circle_id = ?1) + ?7 <= ?8 ON CONFLICT DO NOTHING`)
         .bind(circle, item, userId, now, body, chunks, size, CIRCLE_QUOTA).run()
       if (!res.meta.changes && !(await own())) throw new HttpError(409, 'Try again')
-      // A prayer is news once its audio is all there (see the chunks below).
-      if (res.meta.changes && !chunks) ctx.waitUntil(notifyCircle(env, circle, userId, undefined, help === true && await helpOk(db, 'circle_items', circle, userId, now)))
+      const loud = !!res.meta.changes && help === true && await helpOk(db, 'circle_items', circle, userId, now)
+      // A prayer is news once its audio is all there (see the chunks below):
+      // a voice Pray for me keeps its loudness until then.
+      if (res.meta.changes && !chunks) ctx.waitUntil(notifyCircle(env, circle, userId, undefined, loud))
+      else if (loud) await db.prepare('UPDATE circle_items SET help = 1 WHERE circle_id = ? AND id = ?').bind(circle, item).run()
       return json({ ok: true })
     }
     if (req.method === 'DELETE') {
@@ -1696,7 +1721,8 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     if (r2) ctx.waitUntil(moveOldAudio(env, 1).catch(() => {}))
     // The last piece of a prayer's audio: now the others can hear it.
     if (res.meta.changes && ((await db.prepare('SELECT COUNT(*) AS n FROM circle_chunks WHERE circle_id = ? AND item = ?').bind(circle, item).first<{ n: number }>())?.n === it.chunks)) {
-      ctx.waitUntil(notifyCircle(env, circle, userId))
+      // A voice Pray for me rings loud, as a written one does.
+      ctx.waitUntil(notifyCircle(env, circle, userId, undefined, it.help === 1))
     }
     return json({ ok: true })
   }
