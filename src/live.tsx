@@ -98,6 +98,25 @@ async function show(h: Hosting, p: LivePassage, at = h.list.findIndex(x => sameP
   catch (e) { if ((e as { status?: number }).status === 410) saveHosting(null); else throw e }
 }
 
+// While preaching, the screen stays on (as while praying): a preacher who
+// steps away from the pulpit comes back to the notes as they were, no
+// unlocking. The phone or tablet drops the lock when the app goes to the
+// background, so it's asked for again on return. In the App Store app,
+// navigator.wakeLock is answered natively (ios AwakeBridge, Mac too).
+function useAwake() {
+  useEffect(() => {
+    let lock: WakeLockSentinel | undefined, asking = false, on = true
+    const ask = () => {
+      if (!on || document.visibilityState !== 'visible' || (lock && !lock.released) || asking || !navigator.wakeLock) return
+      asking = true
+      navigator.wakeLock.request('screen').then(l => { asking = false; if (on) lock = l; else l.release().catch(() => {}) }, () => { asking = false })
+    }
+    ask()
+    document.addEventListener('visibilitychange', ask)
+    return () => { on = false; document.removeEventListener('visibilitychange', ask); lock?.release().catch(() => {}) }
+  }, [])
+}
+
 function HostBar({ host, onCode }: { host: Hosting; onCode: () => void }) {
   const { settings } = useApp()
   const [n, setN] = useState(0)
@@ -111,6 +130,7 @@ function HostBar({ host, onCode }: { host: Hosting; onCode: () => void }) {
     return room.stop
   }, [host.code])
   useEffect(() => { document.documentElement.classList.add('live-hosting'); return () => document.documentElement.classList.remove('live-hosting') }, [])
+  useAwake()
   // The preacher's own Bible follows too, when Study mode isn't open to take it.
   useEffect(() => {
     const on = (e: Event) => {
