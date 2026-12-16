@@ -86,3 +86,16 @@ describe('hello', () => {
     expect(helloQuery(last, now, false, 'en', { turn: 'stack', pages: 2 })!.q).toBe('lang=en&pg=2')
   })
 })
+
+describe('choices kept on purpose', async () => {
+  const { pickedChoices, helloQuery, periods } = await import('./hello')
+  it('names only the choices that differ from the default', () => {
+    expect(pickedChoices({})).toEqual([])
+    expect(pickedChoices({ versionPill: true, discs: 'honey', fadeBars: false, overHl: 'deeper', extraButton: 'study' }, true)).toEqual(['vp', 'dh', 'ff', 'xt', 'tm'])
+  })
+  it('tells them in the hello, and nothing it does not know', () => {
+    const q = new URLSearchParams(helloQuery(null, periods(new Date('2026-12-16T10:00:00Z')), false, 'en', { choices: ['vp', 'zz', 'tm'] })!.q)
+    expect(q.get('op')).toBe('vp,tm')
+    expect(new URLSearchParams(helloQuery(null, periods(new Date('2026-12-16T10:00:00Z')), false, 'en', {})!.q).has('op')).toBe(false)
+  })
+})

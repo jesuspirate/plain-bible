@@ -4,7 +4,7 @@
 -- named doors' secrets are ever sent; prayer requests stay sealed to the
 -- leader's key, which the server never has. One name per door. A closed door
 -- keeps its name; opening it again moves the name to the new link.
-CREATE TABLE door_names (
+CREATE TABLE IF NOT EXISTS door_names (
   name TEXT PRIMARY KEY,
   circle_id TEXT NOT NULL UNIQUE,
   k TEXT NOT NULL,
