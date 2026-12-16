@@ -13,6 +13,7 @@ import { newPage, studyPages } from './lib/study'
 import {
   asRef, endRoom, following, Hosting, hosting, keptText, LIVE_EVENT, LIVE_SEND, LIVE_SHOWN, LivePassage, openRoom,
   RoomNews, samePassage, saveHosting, showInRoom, startRoom, unfollow, addScreen, screens, saveScreens, toScreens,
+  follow, linkUrl, myLink, openLink, roomNow, waitFor, waiting,
 } from './lib/live'
 import './live.css'
 
@@ -27,11 +28,13 @@ function useLiveState() {
     addEventListener(LIVE_EVENT, on); addEventListener('storage', on)
     return () => { removeEventListener(LIVE_EVENT, on); removeEventListener('storage', on) }
   }, [])
-  return { host: hosting(), fol: following() }
+  return { host: hosting(), fol: following(), wait: waiting() }
 }
 
-export function LiveLayer({ start, onStarted }: { start?: { list: LivePassage[]; page?: string }; onStarted: () => void }) {
-  const { host, fol } = useLiveState()
+export function LiveLayer({ start, onStarted, slides, onSlidesClosed }: {
+  start?: { list: LivePassage[]; page?: string }; onStarted: () => void; slides?: boolean; onSlidesClosed?: () => void
+}) {
+  const { host, fol, wait } = useLiveState()
   const { sync } = useApp()
   const [asking, setAsking] = useState<{ list: LivePassage[]; page?: string; signIn?: boolean; busy?: boolean; failed?: boolean }>()
   const [codeCard, setCodeCard] = useState(false)
@@ -58,6 +61,8 @@ export function LiveLayer({ start, onStarted }: { start?: { list: LivePassage[];
     {fol && !host && <FollowPill code={fol.code} onEnded={setEnded} />}
     {ended && <EndCard {...ended} onClose={() => setEnded(undefined)} />}
     {codeCard && host && <CodeCard host={host} onClose={() => setCodeCard(false)} />}
+    {wait && !fol && !host && <WaitCard handle={wait.handle} />}
+    {slides && <SlidesCard onClose={() => onSlidesClosed?.()} />}
     {asking && (asking.signIn || asking.failed) && <Card onClose={() => setAsking(undefined)}>
       <p class="lv-say">{asking.signIn ? t('Sign in to preach live. Following needs no account.') : t('Try again')}</p>
       {asking.signIn
@@ -159,7 +164,9 @@ function HostBar({ host, onCode }: { host: Hosting; onCode: () => void }) {
 function CodeCard({ host, onClose }: { host: Hosting; onClose: () => void }) {
   const first = host.list[0]
   const [adding, setAdding] = useState(false)
+  const [slides, setSlides] = useState(false)
   if (adding) return <ScreenCard host={host} onClose={() => setAdding(false)} />
+  if (slides) return <SlidesCard onClose={() => setSlides(false)} />
   return <Card onClose={onClose} wide>
     <h2 class="lv-title">{t('You’re live')}</h2>
     <p class="lv-why">{t('People follow with these 4 numbers or by scanning the square. Only the passages go out, never your notes.')}</p>
@@ -170,7 +177,81 @@ function CodeCard({ host, onClose }: { host: Hosting; onClose: () => void }) {
       ? <button class="primary lv-big" onClick={() => { onClose(); show(host, first, 0).catch(() => {}) }}>{t('Start · {ref}', { ref: refOf(first) })}</button>
       : <button class="primary lv-big" onClick={onClose}>{t('Done')}</button>}
     <button class="lv-screen" onClick={() => setAdding(true)}><ScreenGlyph />{t('Add a screen')}</button>
+    <button class="lv-screen" onClick={() => setSlides(true)}><QrGlyph />{t('QR code for your slides')}</button>
   </Card>
+}
+
+/** The preacher's lasting QR code: the same every week, for the countdown
+ *  slide or the bulletin. It opens whichever sermon they're preaching;
+ *  scanned early, the phone waits and joins when it starts. */
+function SlidesCard({ onClose }: { onClose: () => void }) {
+  const { sync } = useApp()
+  const token = sync.account?.token
+  const [handle, setHandle] = useState<string>()
+  const [failed, setFailed] = useState(false)
+  const [copied, setCopied] = useState(false)
+  useEffect(() => { if (token) myLink(token).then(r => setHandle(r.handle), () => setFailed(true)) }, [token])
+  if (!token) return <Card onClose={onClose}>
+    <p class="lv-say">{t('Sign in to preach live. Following needs no account.')}</p>
+    <button class="primary" onClick={() => { onClose(); openSettings('sync') }}>{t('Go to Settings → Account')}</button>
+  </Card>
+  const url = handle ? linkUrl(handle) : ''
+  const save = () => {
+    const a = document.createElement('a')
+    a.href = qrPng(url); a.download = 'my-quiet-bible-qr.png'
+    document.body.append(a); a.click(); a.remove()
+  }
+  const copy = () => navigator.clipboard?.writeText(url).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000) }, () => {})
+  return <Card onClose={onClose} wide>
+    <h2 class="lv-title">{t('Your QR code for every week')}</h2>
+    <p class="lv-why">{t('Put it on your countdown slide or in the bulletin. It always opens the sermon you’re preaching. People who scan it early join the moment you start.')}</p>
+    {handle ? <>
+      <Qr text={url} size={220} />
+      <p class="lv-url lv-link">{url.replace(/^https?:\/\//, '')}</p>
+      <div class="lv-two">
+        <button onClick={copy}>{copied ? t('Copied') : t('Copy link')}</button>
+        <button class="primary" onClick={save}>{t('Save picture')}</button>
+      </div>
+    </> : failed ? <button class="primary" onClick={() => { setFailed(false); myLink(token).then(r => setHandle(r.handle), () => setFailed(true)) }}>{t('Try again')}</button>
+      : <p class="lv-why">{t('Loading…')}</p>}
+  </Card>
+}
+
+/** A large PNG of the square, white around it, ready for a slide. */
+function qrPng(text: string): string {
+  const q = qrcode(0, 'M'); q.addData(text); q.make()
+  const n = q.getModuleCount(), margin = 4, cell = Math.max(8, Math.floor(1200 / (n + margin * 2)))
+  const size = (n + margin * 2) * cell
+  const c = document.createElement('canvas'); c.width = c.height = size
+  const g = c.getContext('2d')!
+  g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.fillStyle = '#000'
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect((k + margin) * cell, (r + margin) * cell, cell, cell)
+  return c.toDataURL('image/png')
+}
+
+/** Scanned before the sermon began: a calm card that waits, then joins. */
+function WaitCard({ handle }: { handle: string }) {
+  useEffect(() => {
+    let alive = true
+    const link = openLink(handle, room => {
+      if (!room) return
+      // The last sermon there may have ended: join only a live one.
+      roomNow(room).then(r => { if (alive && r.live) { waitFor(null); follow(room) } }, () => {})
+    })
+    return () => { alive = false; link.stop() }
+  }, [handle])
+  return <Card onClose={() => waitFor(null)}>
+    <span class="lv-wait-dot" aria-hidden="true" />
+    <h2 class="lv-title">{t('The sermon starts soon')}</h2>
+    <p class="lv-why">{t('Stay here. You’ll join it the moment it begins.')}</p>
+    <button class="lv-stop" onClick={() => waitFor(null)}>{t('Stop waiting')}</button>
+  </Card>
+}
+
+function QrGlyph() {
+  return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><path d="M14 14h3v3M21 14v7h-7M17 21v-1" />
+  </svg>
 }
 
 /** A church TV or projector open at /#/tv shows 4 numbers: typed here once,
