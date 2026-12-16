@@ -14,7 +14,7 @@ import { RecentRow, sameLanguage } from './searchbar'
 import { DefineLine, DefineSheet, dictLangFor } from './define'
 import { cleanWord, isWord } from './lib/dict'
 import { plain } from './lib/text'
-import { findMentions, Mention } from './lib/notelinks'
+import { findMentions, findMentionsAt, Mention, MentionAt } from './lib/notelinks'
 import {
   deleted, dropDraft, insertAt, isEmpty, keepDraft, linesOf, ListKind, matches, newPage, nextMark, quote, recoverDraft, STUDY_EVENT, StudyPage, studyPages,
   toggleList, pageName, pageTime, passageKey, pageFor, carryNotes, runsOf, passageTitle,
@@ -700,7 +700,13 @@ export function Study({ start, pageId, bring: brought, onClose }: {
   const [sel, setSel] = useState(false)
   const lastSel = useRef({ start: 0, end: 0 })
   const hideSel = useRef<number>()
+  // Where the cursor is while writing (-1 when not writing): a reference it
+  // sits on gets a "Go to" button.
+  // Not while typing: the button would cover the next line as you write.
+  const [cursorAt, setCursorAt] = useState(-1)
+  const typedAt = useRef(0)
   const onSel = (start: number, end: number, focused: boolean) => {
+    setCursorAt(focused && start === end && Date.now() - typedAt.current > 400 ? start : -1)
     clearTimeout(hideSel.current)
     if (focused) { lastSel.current = { start, end }; setSel(end > start) }
     // Tapping a tool can take the cursor out for a moment: wait a little.
@@ -1072,8 +1078,11 @@ export function Study({ start, pageId, bring: brought, onClose }: {
             onInput={e => change({ title: (e.target as HTMLInputElement).value })}
             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); area.current?.focus() } }} />
           <p class="st-meta">{page.title ? `${day(page.c)} · ${pageTime(page.c, locale())}` : ' '}</p>
-          <AutoArea ref={area} value={page.text} placeholder={t('Write here. Tap a verse to bring it in.')}
-            onInput={v => { setAgain(undefined); setAdded(undefined); change({ text: v }) }} onCaret={c => { caret.current = c }} onFocus={on => { typing.current = on }} onSel={onSel} />
+          <div class="st-write">
+            <PageMarks text={page.text} cur={cursorAt} onGo={m => { area.current?.blur(); openMention(m) }} />
+            <AutoArea ref={area} value={page.text} placeholder={t('Write here. Tap a verse to bring it in.')}
+              onInput={v => { typedAt.current = Date.now(); setAgain(undefined); setAdded(undefined); change({ text: v }) }} onCaret={c => { caret.current = c }} onFocus={on => { typing.current = on }} onSel={onSel} />
+          </div>
           {mentions.length > 0 && <div class="st-links">
             <p class="st-kicker">{t('Passages in this page')}</p>
             <div class="st-chips">
@@ -1345,6 +1354,42 @@ const AutoArea = forwardRef<HTMLTextAreaElement, {
       onInput={e => { const a = e.target as HTMLTextAreaElement; onInput(a.value); where(); requestAnimationFrame(() => { grow(); keepCaretInView(a) }) }} onKeyUp={where} onClick={where} onSelect={where}
       onFocus={() => { onFocus(true); where() }} onBlur={() => { where(); onFocus(false) }} />
   })
+
+/** A quote brought in from the Bible: a whole line “…” (Romans 8:28). */
+const QUOTE_LINE = /^\s*[“«„「”].*\)\s*$/
+
+/** Drawn behind the page's words, never over them: references underlined,
+ *  quoted verses with a bar beside them. The page itself stays plain text,
+ *  so nothing about how it's saved or synced changes. When the cursor sits
+ *  on a reference, a "Go to" button under it opens the passage. */
+function PageMarks({ text, cur, onGo }: { text: string; cur: number; onGo: (m: Mention) => void }) {
+  const marks = useMemo(() => findMentionsAt(text), [text])
+  const lines: preact.JSX.Element[] = []
+  let at = 0, k = 0
+  for (const line of text.split('\n')) {
+    const start = at, end = at + line.length
+    const parts: (string | preact.JSX.Element)[] = []
+    let i = start
+    for (; k < marks.length && marks[k].start < end; k++) {
+      const m = marks[k]
+      if (m.start > i) parts.push(text.slice(i, m.start))
+      const here = cur >= m.start && cur <= m.end
+      parts.push(<span class="st-ref">{text.slice(m.start, m.end)}{here && <GoButton m={m} onGo={onGo} />}</span>)
+      i = m.end
+    }
+    if (i < end) parts.push(text.slice(i, end))
+    lines.push(<div class={QUOTE_LINE.test(line) ? 'st-q' : undefined}>{parts.length ? parts : '\u200b'}</div>)
+    at = end + 1
+  }
+  return <div class="st-marks" dir="auto" aria-hidden="true">{lines}</div>
+}
+
+function GoButton({ m, onGo }: { m: MentionAt; onGo: (m: Mention) => void }) {
+  return <button type="button" class="st-go" tabIndex={-1}
+    // Keeps the cursor in the page until the tap is done.
+    onPointerDown={e => e.preventDefault()} onMouseDown={e => e.preventDefault()}
+    onClick={() => onGo(m)}>{t('Go to {ref}', { ref: formatRef({ book: m.book, chapter: m.chapter, verse: m.from, ...(m.to && m.to !== m.from ? { verseEnd: m.to } : {}) }) })}</button>
+}
 
 /** The other version of a page changed on two devices at once. */
 function Earlier({ page, onSwap, onDrop }: { page: StudyPage; onSwap: () => void; onDrop: () => void }) {

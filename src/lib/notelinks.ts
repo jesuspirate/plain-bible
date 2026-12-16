@@ -11,30 +11,41 @@ export interface Mention { book: string; chapter: number; from?: number; to?: nu
 const NUM = /(\d{1,3})(?:\s*[:.]\s*(\d{1,3})|,(\d{1,3}))?(?:\s*[-–]\s*(\d{1,3}))?/g
 const EDGE = /^[^\p{L}\d]+|[^\p{L}\d.]+$/gu
 
+/** A reference and where it's written: `start`..`end` in the text, book
+ *  name and numbers both ("Rom 8:28"). */
+export interface MentionAt extends Mention { start: number; end: number }
+
 /** References written in a note: "Jean 3:16", "1 Cor 13.4-7", "Psaume 23",
  *  "Actes des apôtres 4,32". Only exact book names count, so "le 3 mars"
  *  is not Leviticus; a bare chapter needs a name of three letters or more (or "Ps"), since
  *  "le" and "de" are also short names for books. */
-export function findMentions(text: string): Mention[] {
-  const out: Mention[] = []
+export function findMentionsAt(text: string): MentionAt[] {
+  const out: MentionAt[] = []
   for (const m of text.matchAll(NUM)) {
-    const before = text.slice(Math.max(0, m.index! - 40), m.index).split(/\s+/)
-    if (before[before.length - 1] !== '') continue // "Jean3" or "x12": not a reference
-    const words = before.slice(0, -1).slice(-4).map(w => w.replace(EDGE, '')).filter(Boolean)
-    let book: string | undefined, name = ''
+    const from = Math.max(0, m.index! - 40), before = text.slice(from, m.index)
+    if (before && !/\s$/.test(before)) continue // "Jean3" or "x12": not a reference
+    // The last four words before the numbers, each with where it starts.
+    const words = [...before.matchAll(/\S+/g)].slice(-4).map(w => {
+      const lead = w[0].length - w[0].replace(/^[^\p{L}\d]+/u, '').length
+      return { w: w[0].replace(EDGE, ''), at: from + w.index! + lead }
+    }).filter(x => x.w)
+    let book: string | undefined, name = '', start = 0
     for (let i = 0; i < words.length && !book; i++) {
-      name = words.slice(i).join(' ')
+      name = words.slice(i).map(x => x.w).join(' ')
       // "1 Jean": a leading number belongs to the name, not to anything before.
-      if (name) book = exactBook(name)
+      if (name) { book = exactBook(name); start = words[i].at }
     }
     if (!book) continue
     const chapter = +m[1], v = m[2] ?? m[3]
     if (!chapter) continue
-    if (v) out.push({ book, chapter, from: +v, to: m[4] ? Math.max(+v, +m[4]) : +v })
-    else if (name.replace(/[\s\d.]/g, '').length >= 3 || /^ps\.?$/i.test(name)) out.push({ book, chapter })
+    const end = m.index! + m[0].length
+    if (v) out.push({ book, chapter, from: +v, to: m[4] ? Math.max(+v, +m[4]) : +v, start, end })
+    else if (name.replace(/[\s\d.]/g, '').length >= 3 || /^ps\.?$/i.test(name)) out.push({ book, chapter, start, end })
   }
   return out
 }
+
+export const findMentions = (text: string): Mention[] => findMentionsAt(text).map(({ start: _s, end: _e, ...m }) => m)
 
 /** #tags in a note, lower case and without accents: "#Prière" is "#priere". */
 export function findTags(text: string): string[] {
