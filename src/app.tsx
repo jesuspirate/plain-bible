@@ -544,16 +544,21 @@ export function App() {
     const root = document.documentElement
     root.classList.toggle('fade-bars', fading)
     if (!fading) { root.classList.remove('scrolling'); return }
-    let t = 0, fingers = 0, touch = false
+    // `wheeled`: when a wheel, key or mouse last moved the page. A scroll
+    // with no finger, wheel, key or mouse just before it is the app's own
+    // (above all the jump back to your verse as the app opens or comes back
+    // from an update, before any touch: on Android that faded the top bar
+    // and a line of the chapter showed through it, by the title).
+    let t = 0, fingers = 0, touch = false, wheeled = 0
     const calm = () => { clearTimeout(t); root.classList.remove('scrolling') }
     const moved = () => {
       if (fingers) { clearTimeout(t); root.classList.add('scrolling'); return }
-      if (touch) return
+      if (touch || Date.now() - wheeled > 1000) return
       root.classList.add('scrolling'); clearTimeout(t); t = window.setTimeout(calm, 160)
     }
     const down = (e: TouchEvent) => { touch = true; fingers = e.touches.length }
     const up = (e: TouchEvent) => { fingers = e.touches.length; if (!fingers) calm() }
-    const other = (e: Event) => { if (!(e instanceof PointerEvent) || e.pointerType === 'mouse') touch = false }
+    const other = (e: Event) => { if (!(e instanceof PointerEvent) || e.pointerType === 'mouse') { touch = false; wheeled = Date.now() } }
     const opts = { passive: true, capture: true }
     addEventListener('scroll', moved, { passive: true })
     addEventListener('touchstart', down, opts); addEventListener('touchend', up, opts); addEventListener('touchcancel', up, opts)
