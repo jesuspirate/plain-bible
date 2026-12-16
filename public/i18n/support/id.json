@@ -21,6 +21,7 @@
 "btcLightningQr": "Kode QR untuk Lightning",
 "copy": "Salin",
 "copied": "Disalin",
+"gave": "Sudah memberi lewat Lightning? Ambil lencana terima kasih Anda",
 "whereH": "Ke mana pemberian Anda pergi",
 "where": "<li>Server yang menjalankan sinkronisasi dan lingkaran.</li>\n          <li>Nama domain, agar myquietbible.com tetap berfungsi.</li>\n          <li>Email yang mengirim kode untuk masuk.</li>",
 "never": "Tidak ada bagian Alkitab yang akan pernah dikunci. Memberi adalah ucapan terima kasih, bukan tiket masuk, dan tidak ada yang berubah di aplikasi, baik Anda memberi maupun tidak.",

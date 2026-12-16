@@ -21,6 +21,7 @@
 "btcLightningQr": "QR code para sa Lightning",
 "copy": "Kopyaha",
 "copied": "Nakopya",
+"gave": "Mihatag pinaagi sa Lightning? Kuhaa ang imong badge sa pasalamat",
 "whereH": "Asa kini moadto",
 "where": "<li>Ang mga server nga nagpadagan sa sync ug sa mga pundok.</li>\n          <li>Ang mga domain name, aron magpadayon ang myquietbible.com.</li>\n          <li>Ang email nga nagpadala sa mga code sa pag-sign in.</li>",
 "never": "Walay bahin sa Biblia nga ma-lock bisan kanus-a. Ang paghatag usa ka pagpasalamat, dili tiket sa pagsulod, ug walay mausab sa app maghatag ka man o dili.",

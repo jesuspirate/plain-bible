@@ -21,6 +21,7 @@
 "btcLightningQr": "QR kôd za Lightning",
 "copy": "Kopiraj",
 "copied": "Kopirano",
+"gave": "Dao si preko Lightninga? Uzmi svoju zahvalnu značku",
 "whereH": "Kamo idu darovi",
 "where": "<li>Poslužitelji koji održavaju sinkronizaciju i krugove.</li><li>Nazivi domena, kako bi myquietbible.com i dalje radio.</li><li>E-pošta koja šalje kodove za prijavu.</li>",
 "never": "Ništa u Bibliji nikad neće biti zaključano. Dar je zahvala, a ne ulaznica, i u aplikaciji se ništa ne mijenja darovali vi ili ne.",

@@ -373,6 +373,7 @@ footer nav a { font-weight: 600; }
 /* ---- the app in a minute ---- */
 #film { text-align: center; }
 .film { display: block; width: min(100%, 340px); height: auto; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 28px; border: 10px solid #0b0b0c; background: #22150b; box-shadow: 0 18px 44px rgba(0, 0, 0, .22); }
+.film:not([controls]) { cursor: pointer; }
 
 /* ---- two ways in ---- */
 .ways { display: grid; gap: 16px; }

@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": ["vite/client", "vite-plugin-pwa/client", "node"]
   },
-  "include": ["src", "welcome"]
+  "include": ["src", "welcome", "thanks"]
 }

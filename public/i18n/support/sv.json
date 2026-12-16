@@ -21,6 +21,7 @@
 "btcLightningQr": "QR-kod för Lightning",
 "copy": "Kopiera",
 "copied": "Kopierat",
+"gave": "Gett med Lightning? Hämta ditt tackmärke",
 "whereH": "Vart pengarna går",
 "where": "<li>Servrarna som håller synkronisering och kretsar igång.</li><li>Domännamnen, så att myquietbible.com fortsätter att fungera.</li><li>E-posttjänsten som skickar inloggningskoder.</li>",
 "never": "Inget i Bibeln kommer någonsin att låsas. En gåva är ett tack, inte en inträdesbiljett, och inget ändras i appen vare sig du ger eller inte.",
