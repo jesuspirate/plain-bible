@@ -23,6 +23,7 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
     private var clockPicked: NSObjectProtocol?
     private var macKeyboard: [NSObjectProtocol] = []
     private var macAway: [NSObjectProtocol] = []
+    private var keysBack: NSObjectProtocol?
     private var lastPicture: UIImage?
     private var cover: UIImageView?
     private var pictureRound = 0
@@ -125,6 +126,11 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
         // The screen stays on while praying or listening (AwakeBridge.swift).
         config.userContentController.addUserScript(AwakeBridge.script)
         config.userContentController.add(awake, contentWorld: .page, name: AwakeBridge.name)
+        // Keys for the page on a Mac or an iPad keyboard (see takeKeys below).
+        if Self.hasKeys {
+            config.userContentController.addUserScript(Self.keysScript)
+            config.userContentController.add(KeysBridge(self), contentWorld: .page, name: "keys")
+        }
         // The phone's own voice goes on with the screen locked and in the car (SpeechBridge.swift).
         if !ProcessInfo.processInfo.isiOSAppOnMac {
             config.userContentController.addUserScript(SpeechBridge.voices)
@@ -213,6 +219,11 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
         openTappedCircle()
         watchMacKeyboardStrip()
         keepPageWhileAwayOnMac()
+        // The window comes to the front: the page hears the keyboard again.
+        keysBack = NotificationCenter.default.addObserver(forName: UIScene.didActivateNotification, object: nil, queue: .main) { [weak self] note in
+            guard let self, (note.object as? UIScene) === self.view.window?.windowScene else { return }
+            self.takeKeys()
+        }
     }
 
     /// On a Mac in full screen, going to another Space puts the app in the
@@ -529,6 +540,7 @@ final class BibleViewController: UIViewController, WKNavigationDelegate, WKUIDel
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         loaded = true
+        takeKeys()
         offline?.removeFromSuperview()
         offline = nil
     }
@@ -674,6 +686,46 @@ extension BibleViewController {
         // in it, the system doesn't show it at all.
         page.inputAssistantItem.leadingBarButtonGroups = []
         page.inputAssistantItem.trailingBarButtonGroups = []
+    }
+}
+
+// MARK: - Keys for the page
+
+/// The page listens for keys of its own: n opens Study mode, / the search,
+/// ← and → turn the page. In the app on a Mac (and on an iPad with a
+/// keyboard) they reach it only while the web view is the first responder,
+/// and nothing made it so: not the window coming to the front, not a click
+/// on the text. Only a text field did, until it closed. So the web view
+/// takes the keys when the page has loaded, when the window comes to the
+/// front, and whenever the page has no field in use (the script tells).
+extension BibleViewController {
+    fileprivate static var hasKeys: Bool {
+        ProcessInfo.processInfo.isiOSAppOnMac || UIDevice.current.userInterfaceIdiom == .pad
+    }
+    /// A click, or a field closing: "keys" when no field is in use after it.
+    fileprivate static let keysScript = WKUserScript(source: """
+        (() => {
+          const free = () => { const a = document.activeElement; return !a || a === document.body || !a.matches('input, textarea, select, [contenteditable]') }
+          const tell = () => setTimeout(() => { if (free()) window.webkit.messageHandlers.keys.postMessage(1) }, 0)
+          addEventListener('pointerup', tell, true)
+          addEventListener('focusout', tell, true)
+        })()
+        """, injectionTime: .atDocumentEnd, forMainFrameOnly: true)
+
+    fileprivate func takeKeys() {
+        guard Self.hasKeys, let web, web.window != nil else { return }
+        // The page itself (the content view inside the web view) already has them.
+        if web.isFirstResponder || web.scrollView.subviews.contains(where: { $0.isFirstResponder }) { return }
+        web.becomeFirstResponder()
+    }
+}
+
+private final class KeysBridge: NSObject, WKScriptMessageHandler {
+    private weak var owner: BibleViewController?
+    init(_ owner: BibleViewController) { self.owner = owner }
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard message.frameInfo.isMainFrame, message.frameInfo.securityOrigin.host == BibleViewController.host else { return }
+        owner?.takeKeys()
     }
 }
 

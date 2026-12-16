@@ -42,7 +42,12 @@ html, body, header.top, main, .sb { -webkit-user-select: none; user-select: none
    are frame too: as #app children the rule above made them text, so the iPad
    app on a Mac found "words" anywhere over them and the pointer flicked to the
    text cursor (prayer screen, 12-07). Their own fields and links stay as set. */
-.pray, .tour, .hs, .hold-catch, .sb-scrim, .settings-scrim, .move-ask, .ghost-dim { -webkit-user-select: none; user-select: none; cursor: default; }
+.pray, .tour, .hs, .hold-catch, .sb-scrim, .settings-scrim, .move-ask, .ghost-dim, .study { -webkit-user-select: none; user-select: none; cursor: default; }
+/* Study mode is one of those layers (12-15): the pages list, the empty Bible
+   pane and the top row flicked the pointer to the text cursor. Only the Bible
+   words and the writing fields pick there. */
+.study .st-vbtn, .study .st-para .st-v, .study .st-hit { -webkit-user-select: text; user-select: text; }
+.study :where(textarea, [contenteditable], input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit])) { cursor: text; }
 a { color: var(--accent); }
 button, select, input { font: inherit; color: inherit; }
 button, select {
@@ -1133,6 +1138,7 @@ html.updating::after, html.arriving::after { opacity: 1; visibility: visible; po
 .version-line { display: flex; flex-direction: column; align-items: center; margin: 28px 0 0; color: var(--muted); font-size: 13px; }
 .version-line button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 40px; min-width: 200px; padding: 0 12px; border: none; background: none; color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }
 .version-note { opacity: .8; }
+.version-trail { margin: 10px auto 0; max-width: 34em; text-align: left; white-space: pre-wrap; font: 12px/1.5 ui-monospace, Menlo, monospace; opacity: .7; user-select: text; -webkit-user-select: text; }
 .version-line.ready .version-note { color: var(--accent); font-weight: 600; opacity: 1; }
 
 /* ---- Settings: a sheet over the word, which stays in view above it ---- */

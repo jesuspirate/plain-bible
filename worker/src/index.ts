@@ -2655,6 +2655,20 @@ async function cardGet(req: Request, env: Env, name: string): Promise<Response> 
 const liveRoom = (env: Env, code: string) => env.LIVE!.get(env.LIVE!.idFromName('live:' + code))
 const liveScreen = (env: Env, handle: string) => env.LIVE_SCREEN!.get(env.LIVE_SCREEN!.idFromName('screen:' + handle))
 const livePair = (env: Env, pair: string) => env.LIVE_PAIR!.get(env.LIVE_PAIR!.idFromName('pair:' + pair))
+/** A preacher's lasting link: the same kind of object as a church screen,
+ *  apart from screens, pointing at whichever sermon they started last. Its
+ *  name comes from the account, so the square on a countdown slide never
+ *  changes; only the sync service moves it, so its key needs no secret. */
+const liveLink = (env: Env, handle: string) => env.LIVE_SCREEN!.get(env.LIVE_SCREEN!.idFromName('link:' + handle))
+export const linkHandle = async (userId: string) => (await sha256('live-link:' + userId)).slice(0, 22)
+const LINK_KEY = 'live-link'
+async function pointLink(env: Env, userId: string, room?: string) {
+  if (!env.LIVE_SCREEN) return null
+  const handle = await linkHandle(userId), link = liveLink(env, handle)
+  await doPost(link, 'init', { key: LINK_KEY }) // already there: 409, kept as it is
+  if (room) await doPost(link, 'show', { key: LINK_KEY, room })
+  return handle
+}
 const doPost = (stub: DurableObjectStub, action: string, body: unknown) => stub.fetch(`https://live/${action}`, { method: 'POST', body: JSON.stringify(body) })
 
 /** A church screen asks for 4 digits to show; the preacher types them (Add a screen). */
@@ -2699,6 +2713,12 @@ async function sermonOnScreen(req: Request, env: Env, code: string): Promise<Res
 async function liveRoute(req: Request, env: Env, parts: string[]): Promise<Response> {
   if (!env.LIVE) throw new HttpError(503, 'Something went wrong')
   if (parts[0] === 'screen') return screenRoute(req, env, parts.slice(1))
+  // The preacher's own lasting square, for slides and bulletins.
+  if (parts[0] === 'link' && parts.length === 1 && req.method === 'GET') {
+    const handle = await pointLink(env, await session(req, env))
+    if (!handle) throw new HttpError(503, 'Something went wrong')
+    return json({ handle })
+  }
   // A preacher starts one: a free code and the key that moves it.
   if (parts.length === 0 && req.method === 'POST') {
     const userId = await session(req, env)
@@ -2706,7 +2726,12 @@ async function liveRoute(req: Request, env: Env, parts: string[]): Promise<Respo
     for (let i = 0; i < 12; i++) {
       const code = newCode()
       const res = await liveRoom(env, code).fetch('https://live/claim', { method: 'POST', body: JSON.stringify({ owner: userId, key }) })
-      if (res.ok) return json({ code, key, ends: (await res.json<{ ends: number }>()).ends })
+      if (res.ok) {
+        const ends = (await res.json<{ ends: number }>()).ends
+        // People who scanned the lasting square early join now.
+        const handle = await pointLink(env, userId, code).catch(() => null)
+        return json({ code, key, ends, handle })
+      }
     }
     throw new HttpError(503, 'Something went wrong')
   }
@@ -2721,9 +2746,10 @@ async function liveRoute(req: Request, env: Env, parts: string[]): Promise<Respo
 
 /** Phones following a sermon open a WebSocket. Answered before the usual
  *  headers are added, since a 101 answer can't take them. */
-async function liveSocket(req: Request, env: Env, code?: string, screen?: string): Promise<Response> {
+async function liveSocket(req: Request, env: Env, code?: string, screen?: string, link?: string): Promise<Response> {
   const origin = req.headers.get('Origin') ?? ''
   if (origin && !allowed(env, origin)) return json({ error: 'Not found' }, 403)
+  if (link && env.LIVE_SCREEN) return liveLink(env, link).fetch('https://live/ws', { headers: { Upgrade: 'websocket' } })
   if (screen && env.LIVE_SCREEN) return liveScreen(env, screen).fetch('https://live/ws', { headers: { Upgrade: 'websocket' } })
   if (!code || !env.LIVE || !LIVE_CODE.test(code)) return json({ error: 'Not found' }, 404)
   return liveRoom(env, code).fetch('https://live/ws', { headers: { Upgrade: 'websocket' } })
@@ -3004,7 +3030,8 @@ export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const wsPath = new URL(req.url).pathname
     const ws = /^\/live\/(\d{4})\/ws$/.exec(wsPath), sws = /^\/live\/screen\/([A-Za-z0-9_-]{16,40})\/ws$/.exec(wsPath)
-    if ((ws || sws) && req.headers.get('Upgrade')?.toLowerCase() === 'websocket') return liveSocket(req, env, ws?.[1], sws?.[1])
+    const lws = /^\/live\/link\/([A-Za-z0-9_-]{22})\/ws$/.exec(wsPath)
+    if ((ws || sws || lws) && req.headers.get('Upgrade')?.toLowerCase() === 'websocket') return liveSocket(req, env, ws?.[1], sws?.[1], lws?.[1])
     const headers = cors(req, env)
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers })
     let res: Response
