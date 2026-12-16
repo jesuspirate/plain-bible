@@ -1524,5 +1524,9 @@
 "your-church": "waldaa-kee",
 "Letters a to z, numbers and dashes.": "Qubee a hanga z, lakkoofsaa fi sarara.",
 "Open the door first.": "Dursa balbala bani.",
-"That address is taken. Try another.": "Teessoon sun fudhatameera. Kan biraa yaali."
+"That address is taken. Try another.": "Teessoon sun fudhatameera. Kan biraa yaali.",
+"Send a test notice": "Beeksisa yaalii ergi",
+"Notifications work on this phone.": "Beeksisni bilbila kana irratti ni hojjeta.",
+"Sent. It should arrive in a few seconds.": "Ergameera. Sekondii muraasa keessatti ga’uu qaba.",
+"Not delivered ({why}).": "Hin geenye ({why})."
 }

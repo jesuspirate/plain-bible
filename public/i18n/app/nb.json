@@ -1524,5 +1524,9 @@
 "your-church": "din-kirke",
 "Letters a to z, numbers and dashes.": "Bokstavene a til z, tall og bindestreker.",
 "Open the door first.": "Åpne døren først.",
-"That address is taken. Try another.": "Den adressen er tatt. Prøv en annen."
+"That address is taken. Try another.": "Den adressen er tatt. Prøv en annen.",
+"Send a test notice": "Send et testvarsel",
+"Notifications work on this phone.": "Varsler virker på denne telefonen.",
+"Sent. It should arrive in a few seconds.": "Sendt. Det bør komme om noen sekunder.",
+"Not delivered ({why}).": "Ikke levert ({why})."
 }

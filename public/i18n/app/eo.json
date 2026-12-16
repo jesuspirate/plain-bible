@@ -1524,5 +1524,9 @@
 "your-church": "via-preghejo",
 "Letters a to z, numbers and dashes.": "Literoj a ĝis z, ciferoj kaj streketoj.",
 "Open the door first.": "Unue malfermu la pordon.",
-"That address is taken. Try another.": "Tiu adreso jam estas prenita. Provu alian."
+"That address is taken. Try another.": "Tiu adreso jam estas prenita. Provu alian.",
+"Send a test notice": "Sendi provan sciigon",
+"Notifications work on this phone.": "Sciigoj funkcias en ĉi tiu telefono.",
+"Sent. It should arrive in a few seconds.": "Sendita. Ĝi alvenu post kelkaj sekundoj.",
+"Not delivered ({why}).": "Ne liverita ({why})."
 }

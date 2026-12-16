@@ -1524,5 +1524,9 @@
 "your-church": "dty-agglish",
 "Letters a to z, numbers and dashes.": "Lettyryn a gys z, earrooyn as dashyn.",
 "Open the door first.": "Foshil y dorrys hoshiaght.",
-"That address is taken. Try another.": "Ta’n enmys shen goit. Prow fer elley."
+"That address is taken. Try another.": "Ta’n enmys shen goit. Prow fer elley.",
+"Send a test notice": "Cur fys prowal",
+"Notifications work on this phone.": "Ta fysyn gobbraghey er y fone shoh.",
+"Sent. It should arrive in a few seconds.": "Currit. Lhisagh eh roshtyn ayns kuse dy hecondyn.",
+"Not delivered ({why}).": "Cha ren eh roshtyn ({why})."
 }

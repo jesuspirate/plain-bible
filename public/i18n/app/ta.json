@@ -1524,5 +1524,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "a முதல் z வரையான எழுத்துகள், எண்கள், கோடுகள்.",
 "Open the door first.": "முதலில் கதவைத் திறங்கள்.",
-"That address is taken. Try another.": "இந்த முகவரி ஏற்கெனவே எடுக்கப்பட்டது. வேறொன்றை முயலுங்கள்."
+"That address is taken. Try another.": "இந்த முகவரி ஏற்கெனவே எடுக்கப்பட்டது. வேறொன்றை முயலுங்கள்.",
+"Send a test notice": "சோதனை அறிவிப்பை அனுப்பு",
+"Notifications work on this phone.": "இந்த ஃபோனில் அறிவிப்புகள் வேலை செய்கின்றன.",
+"Sent. It should arrive in a few seconds.": "அனுப்பப்பட்டது. சில நொடிகளில் வர வேண்டும்.",
+"Not delivered ({why}).": "சென்றடையவில்லை ({why})."
 }

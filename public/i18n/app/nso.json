@@ -1524,5 +1524,9 @@
 "your-church": "kereke-ya-gago",
 "Letters a to z, numbers and dashes.": "Ditlhaka a go fihla go z, dinomoro le mešetwana.",
 "Open the door first.": "Bula mojako pele.",
-"That address is taken. Try another.": "Aterese yeo e šetše e tšerwe. Leka ye nngwe."
+"That address is taken. Try another.": "Aterese yeo e šetše e tšerwe. Leka ye nngwe.",
+"Send a test notice": "Romela tsebišo ya teko",
+"Notifications work on this phone.": "Ditsebišo di a šoma mogaleng wo.",
+"Sent. It should arrive in a few seconds.": "E rometšwe. E swanetše go fihla ka metsotswana e se mekae.",
+"Not delivered ({why}).": "Ga se ya fihla ({why})."
 }

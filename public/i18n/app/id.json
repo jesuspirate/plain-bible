@@ -1524,5 +1524,9 @@
 "your-church": "gereja-anda",
 "Letters a to z, numbers and dashes.": "Huruf a sampai z, angka, dan tanda hubung.",
 "Open the door first.": "Buka pintunya dulu.",
-"That address is taken. Try another.": "Alamat itu sudah dipakai. Coba yang lain."
+"That address is taken. Try another.": "Alamat itu sudah dipakai. Coba yang lain.",
+"Send a test notice": "Kirim notifikasi uji coba",
+"Notifications work on this phone.": "Notifikasi berfungsi di ponsel ini.",
+"Sent. It should arrive in a few seconds.": "Terkirim. Seharusnya tiba dalam beberapa detik.",
+"Not delivered ({why}).": "Tidak terkirim ({why})."
 }

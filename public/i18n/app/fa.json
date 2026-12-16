@@ -1524,5 +1524,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "حروف a تا z، عدد و خط تیره.",
 "Open the door first.": "اول در را باز کنید.",
-"That address is taken. Try another.": "این نشانی گرفته شده است. نشانی دیگری امتحان کنید."
+"That address is taken. Try another.": "این نشانی گرفته شده است. نشانی دیگری امتحان کنید.",
+"Send a test notice": "ارسال یک اعلان آزمایشی",
+"Notifications work on this phone.": "اعلان‌ها روی این گوشی کار می‌کنند.",
+"Sent. It should arrive in a few seconds.": "ارسال شد. باید تا چند ثانیه دیگر برسد.",
+"Not delivered ({why}).": "تحویل نشد ({why})."
 }

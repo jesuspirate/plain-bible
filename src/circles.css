@@ -131,6 +131,7 @@ button.c-btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; }
 .c-notify { padding: 6px 14px; }
 .c-notify-head { display: flex; align-items: center; gap: 8px; margin: 8px 0 4px; }
 .c-notify-ico { width: 26px; height: 26px; flex: none; color: var(--accent); }
+.c-notify-test { margin: 0 0 10px 34px; }
 .c-switch-row { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 10px 0; min-height: 64px; color: var(--text); -webkit-tap-highlight-color: transparent; }
 .c-switch-row:disabled { cursor: default; opacity: .7; }
 .c-switch-row:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; border-radius: 10px; }

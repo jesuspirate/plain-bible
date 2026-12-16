@@ -1524,5 +1524,9 @@
 "your-church": "ho-siasi",
 "Letters a to z, numbers and dashes.": "Ngaahi mataʻitohi a ki he z, ngaahi fika mo e laine.",
 "Open the door first.": "Fakaava ʻuluaki ʻa e matapā.",
-"That address is taken. Try another.": "Kuo ʻosi toʻo ʻa e tuʻasila ko ia. Feinga ha taha kehe."
+"That address is taken. Try another.": "Kuo ʻosi toʻo ʻa e tuʻasila ko ia. Feinga ha taha kehe.",
+"Send a test notice": "Fekau ha fakatokanga ʻahiʻahi",
+"Notifications work on this phone.": "ʻOku ngāue ʻa e ngaahi fakatokanga ʻi he telefoni ko ʻeni.",
+"Sent. It should arrive in a few seconds.": "Kuo fekau. ʻE aʻu mai ʻi ha ngaahi sekoni siʻi.",
+"Not delivered ({why}).": "Naʻe ʻikai aʻu ({why})."
 }

@@ -1644,5 +1644,9 @@
 "your-church": "vas-sbor",
 "Letters a to z, numbers and dashes.": "Písmena a až z, číslice a pomlčky.",
 "Open the door first.": "Nejdřív otevřete dveře.",
-"That address is taken. Try another.": "Tato adresa je obsazená. Zkuste jinou."
+"That address is taken. Try another.": "Tato adresa je obsazená. Zkuste jinou.",
+"Send a test notice": "Poslat zkušební oznámení",
+"Notifications work on this phone.": "Oznámení na tomto telefonu fungují.",
+"Sent. It should arrive in a few seconds.": "Odesláno. Mělo by dorazit během několika sekund.",
+"Not delivered ({why}).": "Nedoručeno ({why})."
 }

@@ -1524,5 +1524,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "پیتی a تا z، ژمارە و هێڵی کورت.",
 "Open the door first.": "سەرەتا دەرگاکە بکەرەوە.",
-"That address is taken. Try another.": "ئەم ناونیشانە گیراوە. یەکێکی تر تاقی بکەرەوە."
+"That address is taken. Try another.": "ئەم ناونیشانە گیراوە. یەکێکی تر تاقی بکەرەوە.",
+"Send a test notice": "ئاگادارکردنەوەیەکی تاقیکاری بنێرە",
+"Notifications work on this phone.": "ئاگادارکردنەوەکان لەم مۆبایلەدا کار دەکەن.",
+"Sent. It should arrive in a few seconds.": "نێردرا. دەبێت لە چەند چرکەیەکدا بگات.",
+"Not delivered ({why}).": "نەگەیشت ({why})."
 }

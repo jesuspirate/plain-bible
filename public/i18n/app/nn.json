@@ -1524,5 +1524,9 @@
 "your-church": "kyrkja-di",
 "Letters a to z, numbers and dashes.": "Bokstavane a til z, tal og bindestrekar.",
 "Open the door first.": "Opne døra først.",
-"That address is taken. Try another.": "Den adressa er teken. Prøv ei anna."
+"That address is taken. Try another.": "Den adressa er teken. Prøv ei anna.",
+"Send a test notice": "Send eit testvarsel",
+"Notifications work on this phone.": "Varsel verkar på denne telefonen.",
+"Sent. It should arrive in a few seconds.": "Sendt. Det bør kome om nokre sekund.",
+"Not delivered ({why}).": "Ikkje levert ({why})."
 }

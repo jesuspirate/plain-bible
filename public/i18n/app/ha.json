@@ -1524,5 +1524,9 @@
 "your-church": "cocinku",
 "Letters a to z, numbers and dashes.": "Haruffa daga a zuwa z, lambobi da layi.",
 "Open the door first.": "Fara buɗe ƙofa tukuna.",
-"That address is taken. Try another.": "An riga an ɗauki wannan adireshin. Gwada wani."
+"That address is taken. Try another.": "An riga an ɗauki wannan adireshin. Gwada wani.",
+"Send a test notice": "Aika sanarwar gwaji",
+"Notifications work on this phone.": "Sanarwa suna aiki a wannan wayar.",
+"Sent. It should arrive in a few seconds.": "An aika. Ya kamata ya iso cikin ’yan daƙiƙoƙi.",
+"Not delivered ({why}).": "Ba a isar ba ({why})."
 }

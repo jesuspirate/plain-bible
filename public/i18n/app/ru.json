@@ -1644,5 +1644,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "Буквы от a до z, цифры и дефисы.",
 "Open the door first.": "Сначала откройте дверь.",
-"That address is taken. Try another.": "Этот адрес уже занят. Попробуйте другой."
+"That address is taken. Try another.": "Этот адрес уже занят. Попробуйте другой.",
+"Send a test notice": "Отправить тестовое уведомление",
+"Notifications work on this phone.": "Уведомления на этом телефоне работают.",
+"Sent. It should arrive in a few seconds.": "Отправлено. Оно должно прийти через несколько секунд.",
+"Not delivered ({why}).": "Не доставлено ({why})."
 }

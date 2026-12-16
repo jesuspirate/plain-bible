@@ -1524,5 +1524,9 @@
 "your-church": "kanitha-waku",
 "Letters a to z, numbers and dashes.": "Ndemwa a nginya z, namba na mĩtararĩ.",
 "Open the door first.": "Hingũra mũrango mbere.",
-"That address is taken. Try another.": "Adress ĩyo nĩ yoyetwo. Geria ĩngĩ."
+"That address is taken. Try another.": "Adress ĩyo nĩ yoyetwo. Geria ĩngĩ.",
+"Send a test notice": "Tũma ũhoro wa kũgeria",
+"Notifications work on this phone.": "Ũhoro nĩ ũraruta wĩra thimũ-inĩ ĩno.",
+"Sent. It should arrive in a few seconds.": "Nĩũtũmĩtwo. Ũgĩrĩirwo gũkinya thekondi nini-inĩ.",
+"Not delivered ({why}).": "Ndũkinyĩte ({why})."
 }

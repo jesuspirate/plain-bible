@@ -1524,5 +1524,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "a〜z の文字、数字、ハイフン。",
 "Open the door first.": "先に扉を開いてください。",
-"That address is taken. Try another.": "このアドレスは使われています。別のものを試してください。"
+"That address is taken. Try another.": "このアドレスは使われています。別のものを試してください。",
+"Send a test notice": "テスト通知を送る",
+"Notifications work on this phone.": "このスマートフォンで通知が届いています。",
+"Sent. It should arrive in a few seconds.": "送信しました。数秒で届くはずです。",
+"Not delivered ({why}).": "届きませんでした（{why}）。"
 }

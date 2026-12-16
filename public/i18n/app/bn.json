@@ -1524,5 +1524,9 @@
 "your-church": "your-church",
 "Letters a to z, numbers and dashes.": "a থেকে z অক্ষর, সংখ্যা আর ড্যাশ।",
 "Open the door first.": "আগে দরজা খুলুন।",
-"That address is taken. Try another.": "এই ঠিকানা নেওয়া হয়ে গেছে। অন্য একটি চেষ্টা করুন।"
+"That address is taken. Try another.": "এই ঠিকানা নেওয়া হয়ে গেছে। অন্য একটি চেষ্টা করুন।",
+"Send a test notice": "একটি পরীক্ষামূলক বিজ্ঞপ্তি পাঠান",
+"Notifications work on this phone.": "এই ফোনে বিজ্ঞপ্তি কাজ করছে।",
+"Sent. It should arrive in a few seconds.": "পাঠানো হয়েছে। কয়েক সেকেন্ডের মধ্যে আসা উচিত।",
+"Not delivered ({why}).": "পৌঁছায়নি ({why})।"
 }

@@ -1524,5 +1524,9 @@
 "your-church": "ibandla-lakho",
 "Letters a to z, numbers and dashes.": "Izinhlamvu a kusiya ku z, amanani lemigqa.",
 "Open the door first.": "Vula isango kuqala.",
-"That address is taken. Try another.": "Ikheli leli seliyathathwa. Zama elinye."
+"That address is taken. Try another.": "Ikheli leli seliyathathwa. Zama elinye.",
+"Send a test notice": "Thumela isaziso sokuhlola",
+"Notifications work on this phone.": "Izaziso ziyasebenza kulolu ucingo.",
+"Sent. It should arrive in a few seconds.": "Sithunyelwe. Kumele sifike emizuzwaneni embalwa.",
+"Not delivered ({why}).": "Asifikanga ({why})."
 }

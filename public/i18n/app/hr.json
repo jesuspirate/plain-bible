@@ -1620,5 +1620,9 @@
 "your-church": "vasa-crkva",
 "Letters a to z, numbers and dashes.": "Slova od a do z, brojevi i crtice.",
 "Open the door first.": "Najprije otvorite vrata.",
-"That address is taken. Try another.": "Ta je adresa zauzeta. Pokušajte drugu."
+"That address is taken. Try another.": "Ta je adresa zauzeta. Pokušajte drugu.",
+"Send a test notice": "Pošalji probnu obavijest",
+"Notifications work on this phone.": "Obavijesti rade na ovom telefonu.",
+"Sent. It should arrive in a few seconds.": "Poslano. Trebala bi stići za nekoliko sekundi.",
+"Not delivered ({why}).": "Nije isporučeno ({why})."
 }

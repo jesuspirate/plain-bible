@@ -494,8 +494,12 @@ export function App() {
     let on = false
     try { on = !!localStorage.getItem('plain-bible:push-circles') } catch { /* ignore */ }
     if (!sync.account || !on) return
-    const t = window.setTimeout(() => import('./lib/push').then(m => m.refreshPush()).catch(() => {}), 5000)
-    return () => clearTimeout(t)
+    const go = () => import('./lib/push').then(m => m.refreshPush()).catch(() => {})
+    const t = window.setTimeout(go, 5000)
+    // Back to the app after a while (an iPhone keeps it open for days).
+    const back = () => { if (document.visibilityState === 'visible') go() }
+    document.addEventListener('visibilitychange', back)
+    return () => { clearTimeout(t); document.removeEventListener('visibilitychange', back) }
   }, [sync.account?.token])
 
   // The phone on its side: all the bars slide away as you read on, no

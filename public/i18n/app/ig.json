@@ -1524,5 +1524,9 @@
 "your-church": "uka-gi",
 "Letters a to z, numbers and dashes.": "Mkpụrụedemede a ruo z, ọnụọgụgụ na ahịrị.",
 "Open the door first.": "Buru ụzọ mepee ọnụ ụzọ.",
-"That address is taken. Try another.": "Mmadụ ewerela adreesị ahụ. Nwaa nke ọzọ."
+"That address is taken. Try another.": "Mmadụ ewerela adreesị ahụ. Nwaa nke ọzọ.",
+"Send a test notice": "Zipu ọkwa nnwale",
+"Notifications work on this phone.": "Ọkwa na-arụ ọrụ na ekwentị a.",
+"Sent. It should arrive in a few seconds.": "Ezigala ya. Ọ ga-abịa n’ime sekọnd ole na ole.",
+"Not delivered ({why}).": "Erughị ({why})."
 }

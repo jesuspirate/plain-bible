@@ -1524,5 +1524,9 @@
 "your-church": "gyulekezeted",
 "Letters a to z, numbers and dashes.": "Betűk a-tól z-ig, számok és kötőjelek.",
 "Open the door first.": "Előbb nyisd ki az ajtót.",
-"That address is taken. Try another.": "Ez a cím foglalt. Próbálj egy másikat."
+"That address is taken. Try another.": "Ez a cím foglalt. Próbálj egy másikat.",
+"Send a test notice": "Próbaértesítés küldése",
+"Notifications work on this phone.": "Az értesítések működnek ezen a telefonon.",
+"Sent. It should arrive in a few seconds.": "Elküldve. Néhány másodpercen belül meg kell érkeznie.",
+"Not delivered ({why}).": "Nem kézbesítve ({why})."
 }

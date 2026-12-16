@@ -1524,5 +1524,9 @@
 "your-church": "la-tua-chiesa",
 "Letters a to z, numbers and dashes.": "Lettere dalla a alla z, numeri e trattini.",
 "Open the door first.": "Prima apri la porta.",
-"That address is taken. Try another.": "Questo indirizzo è già preso. Provane un altro."
+"That address is taken. Try another.": "Questo indirizzo è già preso. Provane un altro.",
+"Send a test notice": "Invia una notifica di prova",
+"Notifications work on this phone.": "Le notifiche funzionano su questo telefono.",
+"Sent. It should arrive in a few seconds.": "Inviata. Dovrebbe arrivare tra pochi secondi.",
+"Not delivered ({why}).": "Non consegnata ({why})."
 }

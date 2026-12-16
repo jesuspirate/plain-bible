@@ -1524,5 +1524,9 @@
 "your-church": "ahmw-mwomwohdiso",
 "Letters a to z, numbers and dashes.": "Kisinlikou a lel z, nempe oh dash.",
 "Open the door first.": "Ritingala wenihmw mahs.",
-"That address is taken. Try another.": "Adres wet emen ale ahnsou. Songosong emen."
+"That address is taken. Try another.": "Adres wet emen ale ahnsou. Songosong emen.",
+"Send a test notice": "Kadarala kasansal en kasongosong",
+"Notifications work on this phone.": "Kasansal kan kin doadoahk nan telepwohn wet.",
+"Sent. It should arrive in a few seconds.": "Kadaralahr. E pahn lelohng nan sekend kei.",
+"Not delivered ({why}).": "Sohte leledo ({why})."
 }
