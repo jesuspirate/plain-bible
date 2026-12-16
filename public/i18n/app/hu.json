@@ -1557,6 +1557,13 @@
 "Screen added. Your next sermons show there by themselves.": "Képernyő hozzáadva. A következő prédikációi maguktól megjelennek ott.",
 "Forget the screens": "Képernyők elfelejtése",
 "Study mode is here too: write your sermon beside the Bible, then preach it live to every phone in the room.": "A tanulmányozó mód is itt van: írja meg prédikációját a Biblia mellett, majd hirdesse élőben a terem minden telefonjára.",
+"QR code for your slides": "QR-kód a diáidhoz",
+"Your QR code for every week": "Az Ön QR-kódja minden hétre",
+"Put it on your countdown slide or in the bulletin. It always opens the sermon you’re preaching. People who scan it early join the moment you start.": "Tegye a visszaszámláló diára vagy a hírlevélbe. Mindig azt a prédikációt nyitja meg, amelyet éppen tart. Aki korábban beolvassa, azonnal csatlakozik, amint elkezdi.",
+"Save picture": "Kép mentése",
+"The sermon starts soon": "A prédikáció hamarosan kezdődik",
+"Stay here. You’ll join it the moment it begins.": "Maradjon itt. Amint elkezdődik, csatlakozik.",
+"Stop waiting": "Várakozás vége",
 "{name} prayed for you": "{name} imádkozott érted",
 "You prayed for {name}": "Imádkoztál érte: {name}"
 }

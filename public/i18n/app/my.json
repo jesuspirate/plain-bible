@@ -1557,6 +1557,13 @@
 "Screen added. Your next sermons show there by themselves.": "မျက်နှာပြင် ထည့်ပြီးပါပြီ။ သင့်နောက်တရားများ ထိုနေရာတွင် အလိုအလျောက် ပေါ်လာပါမည်။",
 "Forget the screens": "မျက်နှာပြင်များကို မေ့ရန်",
 "Study mode is here too: write your sermon beside the Bible, then preach it live to every phone in the room.": "လေ့လာမုဒ်လည်း ဤနေရာတွင် ရှိသည်- သမ္မာကျမ်းဘေးတွင် သင့်တရားကို ရေးပြီး အခန်းထဲရှိ ဖုန်းတိုင်းသို့ တိုက်ရိုက် ဟောပြောပါ။",
+"QR code for your slides": "သင့်ဆလိုက်များအတွက် QR ကုဒ်",
+"Your QR code for every week": "အပတ်တိုင်းအတွက် သင့် QR ကုဒ်",
+"Put it on your countdown slide or in the bulletin. It always opens the sermon you’re preaching. People who scan it early join the moment you start.": "၎င်းကို နောက်ပြန်ရေတွက်သည့် ဆလိုက် သို့မဟုတ် သတင်းလွှာတွင် ထည့်ပါ။ ၎င်းသည် သင်ဟောနေသော တရားကို အမြဲဖွင့်ပေးသည်။ စောစောစကင်ဖတ်သူများသည် သင်စတင်သည်နှင့် ပါဝင်လာမည်။",
+"Save picture": "ပုံသိမ်းရန်",
+"The sermon starts soon": "တရားဟောချိန် မကြာမီ စတင်မည်",
+"Stay here. You’ll join it the moment it begins.": "ဤနေရာတွင် နေပါ။ စတင်သည်နှင့် သင်ပါဝင်လာမည်။",
+"Stop waiting": "စောင့်ခြင်းရပ်ရန်",
 "{name} prayed for you": "{name} က သင့်အတွက် ဆုတောင်းပေးခဲ့သည်",
 "You prayed for {name}": "သင် {name} အတွက် ဆုတောင်းပေးခဲ့သည်"
 }

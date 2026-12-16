@@ -39,3 +39,16 @@ export function unfollow() { write(FOLLOW, null); told() }
 
 export const isCode = (s: string) => /^[1-9]\d{3}$/.test(s)
 
+/** A preacher's lasting square, scanned before the sermon started: this
+ *  device waits for it (3 hours at most) and joins when it begins. */
+export interface Waiting { handle: string; since: number }
+const WAIT = 'plain-bible:live-wait'
+export function waiting(now = Date.now()): Waiting | null {
+  const w = read<Waiting>(WAIT)
+  return w && now - w.since < 3 * 3600_000 ? w : null
+}
+export function waitFor(handle: string | null) { write(WAIT, handle ? { handle, since: Date.now() } : null); told() }
+export const isLinkHandle = (s: string) => /^[A-Za-z0-9_-]{22}$/.test(s)
+/** Study mode's "Square for your slides". */
+export const LIVE_SLIDES = 'plain-bible:live-slides'
+

@@ -211,9 +211,10 @@ export class LiveScreen implements DurableObject {
     if (action === 'check') return typeof body.key === 'string' && sameText(await sha256(body.key), s.key) ? reply({ ok: true }) : reply({ error: 'Not your screen' }, 403)
     if (action === 'show') {
       if (typeof body.key !== 'string' || !sameText(await sha256(body.key), s.key)) return reply({ error: 'Not your screen' }, 403)
-      const v = cleanVersions(body.v)
-      if (!v || typeof body.room !== 'string' || !LIVE_CODE.test(body.room)) return reply({ error: 'Bad request' }, 400)
-      const next: Screen = { ...s, room: body.room, v, last: Date.now() }
+      // A preacher's lasting link (same kind of object) points at a room with no Bibles of its own.
+      const v = body.v === undefined ? s.v ?? null : cleanVersions(body.v)
+      if ((body.v !== undefined && !v) || typeof body.room !== 'string' || !LIVE_CODE.test(body.room)) return reply({ error: 'Bad request' }, 400)
+      const next: Screen = { ...s, room: body.room, ...(v ? { v } : {}), last: Date.now() }
       await this.state.storage.put('screen', next)
       await this.state.storage.setAlarm(Date.now() + SCREEN_IDLE_MS)
       for (const ws of this.state.getWebSockets()) this.send(ws, { room: next.room, v: next.v })

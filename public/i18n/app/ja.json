@@ -1557,6 +1557,13 @@
 "Screen added. Your next sermons show there by themselves.": "画面を追加しました。次からの説教は自動でそこに表示されます。",
 "Forget the screens": "画面を忘れる",
 "Study mode is here too: write your sermon beside the Bible, then preach it live to every phone in the room.": "学習モードもここにあります。聖書の横で説教を書き、会場のすべてのスマートフォンにライブで届けられます。",
+"QR code for your slides": "スライド用のQRコード",
+"Your QR code for every week": "毎週使えるQRコード",
+"Put it on your countdown slide or in the bulletin. It always opens the sermon you’re preaching. People who scan it early join the moment you start.": "カウントダウンのスライドや週報に載せてください。いつもあなたが語っている説教を開きます。先にスキャンした人も、始めた瞬間に加わります。",
+"Save picture": "画像を保存",
+"The sermon starts soon": "説教はまもなく始まります",
+"Stay here. You’ll join it the moment it begins.": "このままお待ちください。始まるとすぐに加わります。",
+"Stop waiting": "待つのをやめる",
 "{name} prayed for you": "{name}さんがあなたのために祈りました",
 "You prayed for {name}": "{name}さんのために祈りました"
 }
