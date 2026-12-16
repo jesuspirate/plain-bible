@@ -8,6 +8,7 @@ import { Arriving } from './move'
 import { parseMoveLink } from './lib/move'
 import { savedLang, setLang, t } from './i18n'
 import { noteError, watchErrors } from './lib/errors'
+import { logStart, noteRestart } from './lib/restarts'
 import { watchScreenWidth } from './lib/screenWidth'
 import { canSuggest, SuggestPage } from './suggest'
 
@@ -54,6 +55,7 @@ if (location.hash.startsWith('#/move/') && !moving) history.replaceState(null, '
 // A first visit is on its way to the welcome page (index.html): nothing to start.
 // In French or Spanish, their words come in first (a small file, saved
 // offline with the app); English needs nothing.
+logStart()
 const start = () => render(<Crash>{moving ? <Arriving link={moving} /> : <App />}</Crash>, document.getElementById('app')!)
 const lang = savedLang()
 // A device link opened while the app is already running (macOS sends an
@@ -78,6 +80,7 @@ addEventListener('vite:preloadError', e => {
     sessionStorage.setItem('plain-bible:reloaded', String(Date.now()))
   } catch { return }
   e.preventDefault()
+  noteRestart('a part of the app could not be fetched')
   location.reload()
 })
 

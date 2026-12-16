@@ -11,6 +11,7 @@
 import { useEffect, useState } from 'preact/hooks'
 import { withoutVerse } from './place'
 import { inMacApp } from './install'
+import { noteRestart } from './restarts'
 
 /** idle: nothing to say. checking: asked the site for a new version.
  *  ready: a new version is in, tap to use it. current: already the latest.
@@ -154,7 +155,10 @@ function watch(r: ServiceWorkerRegistration) {
 // each ask also reads the site's version. If it isn't this page's and the
 // worker still has nothing after a while, the app switches the other way:
 // the old worker is let go and the page is loaded afresh from the site.
-const PATIENCE = 45 * 1000
+// (A long while: for some minutes after a new version goes up, the site can
+// still hand the worker its old file while version.json already names the
+// new one, and the worker catches up by itself.)
+const PATIENCE = 10 * 60 * 1000
 const FORCED = 'plain-bible:update-forced'
 async function secondOpinion(r: ServiceWorkerRegistration) {
   const b = await siteBuild()
@@ -273,17 +277,28 @@ export function heldAway(d: Pick<Document, 'activeElement'> = document) {
   return false
 }
 
+/** Whether something is open over the word, or the page isn't the reader:
+ *  Circles, the prayer screen, Settings, search, a list. Leaving the app for
+ *  a moment with one of those open (to look at a notification, to allow
+ *  something in the phone's settings, to copy a code) and coming back to the
+ *  app started over on the reader was the app "refreshing at random". The
+ *  reader comes back on its verse; nothing else comes back where it was. So
+ *  those wait until you're back on the word. */
+export function openOver(d: Pick<Document, 'querySelector'> = document) {
+  return !!d.querySelector('dialog[open], [role="dialog"], [aria-modal="true"], .sb-open') || !d.querySelector(READING)
+}
+
 /** Switching while you're away is unseen on a phone or a tab behind another.
  *  A Mac's window is only on another desktop (Space) and back in a swipe:
  *  there you'd come back to the page loading again, so it waits for a quiet
  *  moment instead. */
 function whileAway() {
-  if (state !== 'ready' || applying || document.visibilityState !== 'hidden' || heldAway()) return
+  if (state !== 'ready' || applying || document.visibilityState !== 'hidden' || heldAway() || openOver()) return
   // The Mac app: once it's been left alone a couple of minutes (another
   // desktop, another app, or just not touched), it switches too, and comes
   // back on the same page and verse.
   if (inMacApp() && Date.now() - Math.max(lastTouch, readyAt) < AWAY_MAC) return
-  applyUpdate()
+  applyUpdate(0, 'update, while out of sight')
 }
 const AWAY_MAC = 2 * 60 * 1000
 
@@ -363,18 +378,18 @@ const leftVersion = (() => {
 function ready() {
   if (state === 'ready' || applying) return
   // You just asked for it: switch now.
-  if (state === 'checking') { set('ready'); return applyUpdate() }
+  if (state === 'checking') { set('ready'); return applyUpdate(0, 'update, you asked in Settings') }
   readyAt = Date.now()
   note('new version ready')
   // The switch you made a moment ago came back on the old version: finish
   // it now, under the plain sheet, not with another Update and a second
   // switch by itself a minute later. Once only (leftVersion isn't noted
   // again unless a switch begins).
-  if (cameBack(leftVersion) && performance.now() < OPENING) return applyUpdate()
+  if (cameBack(leftVersion) && performance.now() < OPENING) return applyUpdate(0, 'update, finishing a switch that came back old')
   // Just opened: the app switches straight away, under the plain sheet.
   // The Update button isn't shown for it: it only flashed up as the sheet
   // came down, a button that vanished before it could be tapped.
-  if (justOpened()) return applyUpdate()
+  if (justOpened()) return applyUpdate(0, 'update, app just opened')
   set('ready')
   document.addEventListener('visibilitychange', whileAway)
   // Timers stop while the phone sleeps; checking every couple of seconds
@@ -385,7 +400,7 @@ function ready() {
     if (!onScreen()) return whileAway()
     if (Date.now() - readyAt < COUNTDOWN || busy()) return
     clearInterval(tick)
-    applyUpdate()
+    applyUpdate(0, 'update, quiet moment on the reader')
   }, 2000)
   whileAway()
 }
@@ -399,9 +414,14 @@ let applying = false
  *  (index.html and the reader), so it doesn't blink. `after`: wait this
  *  long before the sheet comes down (the Update button filling up), while
  *  the new version already takes over. */
-export function applyUpdate(after = 0) {
+export function applyUpdate(after = 0, why = 'update, cloud tapped') {
   if (applying) return
   applying = true
+  // The last switch came back on the old version (the waiting one never
+  // took over: seen on iPhone, which then stayed behind and switched again
+  // and again). Second try: the other way, loading afresh from the site.
+  const again = cameBack(leftVersion) && !!reg && navigator.onLine
+  noteRestart(why + (again ? ' (second try, loaded afresh)' : fresh && !reg?.waiting ? ' (loaded afresh)' : ''))
   // The address leads to the verse on top of the screen (the reader keeps
   // it saved), not to a verse you jumped to earlier.
   const hash = withoutVerse(location.hash)
@@ -425,7 +445,17 @@ export function applyUpdate(after = 0) {
   // Never pull the page away before the sheet is all the way down.
   const leave = (go: () => void) => setTimeout(go, Math.max(0, covered - Date.now()))
   const waiting = reg?.waiting
-  if (waiting && navigator.serviceWorker) {
+  const afresh = (mark: string) => {
+    const u = new URL(location.href)
+    u.searchParams.set(V, mark.replace(/\W+/g, ''))
+    const go = () => leave(() => location.replace(u.href))
+    if (reg) {
+      try { localStorage.setItem(FORCED, String(Date.now())) } catch { /* it tries again later */ }
+      reg.unregister().catch(() => {}).then(go)
+    } else go()
+  }
+  if (again) afresh(fresh ?? String(Date.now()))
+  else if (waiting && navigator.serviceWorker) {
     // The waiting version takes over, then the page reloads onto it.
     // Only one reload: once the new version has taken over, the page waits
     // for it to finish starting up (that can take a few seconds on a phone),
@@ -438,27 +468,21 @@ export function applyUpdate(after = 0) {
     // No service worker: an address no cache has seen brings the new page.
     // With a worker that never brought the new version (secondOpinion), it
     // is let go first, or it would hand the old page back.
-    const u = new URL(location.href)
-    u.searchParams.set(V, fresh.replace(/\W+/g, ''))
-    const go = () => leave(() => location.replace(u.href))
-    if (reg) {
-      try { localStorage.setItem(FORCED, String(Date.now())) } catch { /* it tries again later */ }
-      reg.unregister().catch(() => {}).then(go)
-    } else go()
+    afresh(fresh)
   } else leave(() => location.reload())
 }
 
 /** Ask the site for a new version. If there is one, it is downloaded and the
  *  app switches to it; if not, say so for a moment. */
 export async function checkForUpdate() {
-  if (state === 'ready') return applyUpdate()
+  if (state === 'ready') return applyUpdate(0, 'update, you asked in Settings')
   if (state === 'checking') return
   if (!navigator.onLine) return set('offline')
   if (!reg) {
     set('checking')
     asked = Date.now()
     const b = await siteBuild()
-    if (b && b !== __BUILD__) { fresh = b; set('ready'); return applyUpdate() }
+    if (b && b !== __BUILD__) { fresh = b; set('ready'); return applyUpdate(0, 'update, you asked in Settings') }
     return set(b ? 'current' : 'idle')
   }
   set('checking')
@@ -472,7 +496,7 @@ export async function checkForUpdate() {
       // switch by loading afresh (see secondOpinion).
       const b = await siteBuild()
       note('site has ' + (b === null ? 'no answer' : b === __BUILD__ ? 'this version' : 'a NEWER version (' + b + ')'))
-      if (b && b !== __BUILD__) { fresh = b; set('ready'); return applyUpdate() }
+      if (b && b !== __BUILD__) { fresh = b; set('ready'); return applyUpdate(0, 'update, you asked in Settings') }
       return set('current')
     }
     // It downloads, then reports in through newVersionReady. Give up

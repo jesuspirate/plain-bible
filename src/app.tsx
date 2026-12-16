@@ -41,6 +41,7 @@ import { AWAY, useSideways } from './sideways'
 import { useBookAway, useBookAwayTick } from './bookAway'
 import { useRecording } from './lib/recordMode'
 import { useLeave } from './motion'
+import { noteRestart } from './lib/restarts'
 
 // The status bar color the page loaded with (set in index.html before first paint).
 const LOAD_TINT = document.querySelector('meta[name="theme-color"]')?.getAttribute('content')
@@ -73,6 +74,7 @@ if (IOS_HOME_SCREEN && !inStoreApp()) {
     // The reader saves the verse on top as the page goes; drop any
     // jump-to verse so it comes back on that one.
     history.replaceState(history.state, '', withoutVerse(location.hash))
+    noteRestart('theme changed: status bar color')
     location.reload()
   })
 }

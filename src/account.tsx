@@ -1,5 +1,6 @@
 // Settings → Account: optional sign-in, by email code or passkey, that keeps
 // highlights, bookmarks and settings the same on every device.
+import { noteRestart } from './lib/restarts'
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { holdUpdate } from './lib/update'
 import { Marks, saveMarks } from './lib/marks'
@@ -200,7 +201,7 @@ export function useSync(marks: Marks, setMarksState: (fn: (m: Marks) => Marks) =
       setAccount({ token, rev: 0 }); setError(''); retries.current = 0
       // Another account's things were just cleared from here: start afresh,
       // so none of them is still on screen to sync into this one.
-      if (takeSwitched()) location.reload()
+      if (takeSwitched()) { noteRestart('signed in to another account'); location.reload() }
       else setTimeout(run, 0)
     },
     signedOut: () => setAccount(null),
@@ -587,6 +588,7 @@ export function AccountSection() {
     await (await import('./lib/signout')).forgetAccount({ personal, prayers })
     try { sessionStorage.setItem(LEFT, note) } catch { /* ignore */ }
     sync.signedOut()
+    noteRestart('signed out')
     location.reload()
   }
   const logout = act('logout', async () => {

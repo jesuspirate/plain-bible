@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { busy, cameBack, heldAway, holdUpdate, isNews, onScreen, opensToSomething, READING } from './update'
+import { busy, cameBack, heldAway, holdUpdate, isNews, onScreen, openOver, opensToSomething, READING } from './update'
 
 // A page with nothing open, or with one thing matching `open`.
 let reading = true
@@ -8,6 +8,22 @@ const page = (open = '', active?: { matches: (s: string) => boolean; isContentEd
   querySelector: (s: string) => (s === READING ? (reading ? {} : null) : open && s.split(', ').includes(open) ? {} : null) as Element | null,
 })
 const later = Date.now() + 60_000
+
+describe('updating while out of sight', () => {
+  it('goes ahead when the app was left on the word', () => {
+    reading = true
+    expect(openOver(page())).toBe(false)
+  })
+  it('waits when Circles, the prayer screen, Settings or search was left open', () => {
+    reading = true
+    for (const s of ['dialog[open]', '[role="dialog"]', '[aria-modal="true"]', '.sb-open']) expect(openOver(page(s))).toBe(true)
+  })
+  it('waits when the app was left on a list', () => {
+    reading = false
+    expect(openOver(page())).toBe(true)
+    reading = true
+  })
+})
 
 describe('updating by itself', () => {
   it('goes ahead on a quiet page', () => {

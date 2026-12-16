@@ -8,6 +8,7 @@ import { ShowDeviceCode } from './devicecode'
 import { t, tj } from './i18n'
 import { homeScreenHelps } from './lib/install'
 import { useLeave } from './motion'
+import { noteRestart } from './lib/restarts'
 
 const set = (k: string, v: string | null) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch { /* ignore */ } }
 
@@ -19,7 +20,7 @@ export function Arriving({ link }: { link: { id: string; key: string } }) {
   const [step, setStep] = useState(() => t('Checking the link…'))
   const [error, setError] = useState('')
   const [ask, setAsk] = useState<{ got: Awaited<ReturnType<typeof fetchMove>>; email: string | null; signedIn: boolean }>()
-  const toBible = () => { history.replaceState(null, '', location.pathname + '#/read'); location.reload() }
+  const toBible = () => { history.replaceState(null, '', location.pathname + '#/read'); noteRestart('moved from another device'); location.reload() }
   const check = () => {
     setError(''); setStep(t('Checking the link…'))
     fetchMove(link)
@@ -71,6 +72,7 @@ export function PasteMove({ onDone }: { onDone?: () => void }) {
     const link = parseMoveLink(s)
     if (!link) { setError(t('That isn’t a My Quiet Bible link. Copy it again on the other device.')); return }
     location.hash = `#/move/${link.id}.${link.key}`
+    noteRestart('opening a move link')
     location.reload()
   }
   const paste = async () => {
