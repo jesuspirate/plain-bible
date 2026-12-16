@@ -1556,5 +1556,7 @@
 "That code isn’t on a screen right now.": "這個代碼現在不在任何螢幕上。",
 "Screen added. Your next sermons show there by themselves.": "已新增螢幕。你之後的講道會自動顯示在那裡。",
 "Forget the screens": "忘記這些螢幕",
-"Study mode is here too: write your sermon beside the Bible, then preach it live to every phone in the room.": "學習模式也在這裡：在聖經旁寫下講章，然後即時講給會場裡的每一支手機。"
+"Study mode is here too: write your sermon beside the Bible, then preach it live to every phone in the room.": "學習模式也在這裡：在聖經旁寫下講章，然後即時講給會場裡的每一支手機。",
+"{name} prayed for you": "{name}已為你禱告",
+"You prayed for {name}": "你已為{name}禱告"
 }
