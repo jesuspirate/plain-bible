@@ -258,6 +258,27 @@ function installed() {
 }
 addEventListener('appinstalled', installed)
 
+// The demo film: once it plays, the controls step away so the whole video
+// shows with nothing over it (some browsers keep them up until the mouse
+// leaves). A click or tap pauses it and brings them back; Space/Enter too.
+// Full screen keeps them, so there is always a way out.
+const film = $<HTMLVideoElement>('video.film')
+if (film) {
+  const quiet = () => { film.controls = film.paused || film.ended || document.fullscreenElement === film }
+  for (const ev of ['play', 'playing', 'pause', 'ended']) film.addEventListener(ev, quiet)
+  document.addEventListener('fullscreenchange', quiet)
+  film.addEventListener('click', e => {
+    if (film.controls) return
+    e.preventDefault()
+    film.pause()
+  })
+  film.addEventListener('keydown', e => {
+    if (film.controls || (e.key !== ' ' && e.key !== 'Enter')) return
+    e.preventDefault()
+    film.pause()
+  })
+}
+
 // Fetch the Bible itself in the background, so it opens at once and works
 // offline from the first tap. The same worker the app registers; a page
 // already open is never taken over (vite.config.ts: clientsClaim off). Not
