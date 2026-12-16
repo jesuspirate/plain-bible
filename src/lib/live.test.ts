@@ -19,3 +19,12 @@ describe('live sermons', () => {
     expect(['0123', '482', '48271', 'abcd'].some(isCode)).toBe(false)
   })
 })
+
+import { isLinkHandle } from './liveState'
+describe('lasting square', () => {
+  it('knows a link name from a sermon code', () => {
+    expect(isLinkHandle('RCfMNopaLKQuI4nDeQ5Oh7')).toBe(true)
+    expect(isLinkHandle('4827')).toBe(false)
+    expect(isLinkHandle('RCfMNopaLKQuI4nDeQ5Oh7/../x')).toBe(false)
+  })
+})

@@ -29,9 +29,10 @@ import { recentVersions, rememberVersion, VerseText, VersionPicker } from './ui'
 import { call, searchText } from './searchClient'
 import type { PageResponse, PageVerse, SearchResponse } from './search.worker'
 import './study.css'
+import { holdUpdate } from './lib/update'
 import { holdForTapTop, scrollShownToTop } from './lib/tapTop'
 import { isIOS } from './lib/native'
-import { hosting, Hosting, LIVE_EVENT, LIVE_SEND, LIVE_SHOWN, LIVE_START, LivePassage, passageOf, samePassage, saveHosting, sermonList } from './lib/live'
+import { hosting, Hosting, LIVE_EVENT, LIVE_SEND, LIVE_SHOWN, LIVE_SLIDES, LIVE_START, LivePassage, passageOf, samePassage, saveHosting, sermonList } from './lib/live'
 import { fromStandard, toStandard } from './lib/versification'
 
 type Place = { book: string; chapter: number }
@@ -79,6 +80,9 @@ export function Study({ start, pageId, bring: brought, onClose }: {
   bring?: { verses: number[]; notes?: string[] }
   onClose: () => void
 }) {
+  // A switch to a new version would put you back on the Bible, out of your
+  // study page: it waits until you leave Study mode, on screen or away.
+  useEffect(() => { holdUpdate('study', true); return () => holdUpdate('study', false) }, [])
   const { settings, data, byId, marks, setMarks } = useApp()
   const version = settings.version
   const info = byId.get(version)
@@ -1136,7 +1140,11 @@ export function Study({ start, pageId, bring: brought, onClose }: {
                   onClick={() => { if (host) dispatchEvent(new CustomEvent(LIVE_SEND, { detail: passageOf(m) })); openMention(m) }}>{formatRef({ book: m.book, chapter: m.chapter, verse: m.from, verseEnd: m.to })}</button>
               })}
             </div>
-            {!host && <button class="st-preach" onClick={preach}><span class="st-preach-dot" aria-hidden="true" />{t('Preach this page')}</button>}
+            {!host && <div class="st-preach-row">
+              <button class="st-preach" onClick={preach}><span class="st-preach-dot" aria-hidden="true" />{t('Preach this page')}</button>
+              {/* The same QR code every week, for the countdown slide or the bulletin. */}
+              <button class="st-slides" onClick={() => dispatchEvent(new Event(LIVE_SLIDES))}>{t('QR code for your slides')}</button>
+            </div>}
           </div>}
         </div>}
     </section>

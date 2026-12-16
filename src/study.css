@@ -266,3 +266,5 @@ button.st-pick-new { flex: none; background: transparent; color: var(--accent); 
 .st-preach-dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px rgba(255, 255, 255, .3); }
 .st-chip.live-now { background: var(--accent); color: var(--accent-ink); }
 .st-show { flex: none; min-height: 46px; padding: 0 18px; border-radius: 23px; border: 2px solid var(--accent); background: transparent; color: var(--accent); font: 600 16px var(--sans); white-space: nowrap; }
+.st-preach-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.st-slides { all: unset; cursor: pointer; margin-top: 14px; min-height: 46px; display: inline-flex; align-items: center; padding: 0 6px; font: 500 15px var(--sans); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }

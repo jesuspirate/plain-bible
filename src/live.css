@@ -68,3 +68,9 @@
 .lv-warn { color: #b3261e; }
 .lv-ok { color: var(--text); font-weight: 600; }
 .lv-forget { all: unset; cursor: pointer; align-self: center; min-height: 40px; padding: 0 12px; font: 15px var(--sans); color: var(--muted); text-decoration: underline; }
+
+/* The lasting QR code (SlidesCard) and the card while a scan waits (WaitCard). */
+.lv-link { word-break: break-all; }
+.lv-wait-dot { align-self: center; width: 14px; height: 14px; margin-top: 8px; border-radius: 50%; background: #e2584a; animation: lv-breathe 2.4s ease-in-out infinite; }
+@keyframes lv-breathe { 0%, 100% { box-shadow: 0 0 0 0 rgba(226, 88, 74, .35); } 50% { box-shadow: 0 0 0 12px rgba(226, 88, 74, 0); } }
+@media (prefers-reduced-motion: reduce) { .lv-wait-dot { animation: none; } }
