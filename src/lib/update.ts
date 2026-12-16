@@ -226,9 +226,14 @@ export function heldAway(d: Pick<Document, 'activeElement'> = document) {
  *  there you'd come back to the page loading again, so it waits for a quiet
  *  moment instead. */
 function whileAway() {
-  if (state !== 'ready' || applying || document.visibilityState !== 'hidden' || inMacApp() || heldAway()) return
+  if (state !== 'ready' || applying || document.visibilityState !== 'hidden' || heldAway()) return
+  // The Mac app: once it's been left alone a couple of minutes (another
+  // desktop, another app, or just not touched), it switches too, and comes
+  // back on the same page and verse.
+  if (inMacApp() && Date.now() - Math.max(lastTouch, readyAt) < AWAY_MAC) return
   applyUpdate()
 }
+const AWAY_MAC = 2 * 60 * 1000
 
 // Just opened (or the Home Screen app started again): a new version that
 // comes in within these first seconds, before any tap, is switched to
@@ -259,8 +264,13 @@ export function busy(now = Date.now(), d: Pick<Document, 'querySelector' | 'acti
   // Only while reading: the reader comes back on the very verse, but a list
   // (search results, Saved, a circle, a Settings page) would come back at
   // its top. Those wait until you're back on the word, or leave the app.
-  return !d.querySelector('.reader > article.chapter')
+  // (On a big screen the chapter sits in the open book, one level deeper:
+  // looking only right under the reader, a Mac or a laptop showing the open
+  // book never found it, so never switched while open.)
+  return !d.querySelector(READING)
 }
+/** The chapter you're reading: right under the reader, or in the open book. */
+export const READING = '.reader > article.chapter, .reader > .spread-box > article.chapter'
 
 /** A new version is in. Switching right away could pull the page out from
  *  under you mid-sentence (search open, a note half typed), so the button
