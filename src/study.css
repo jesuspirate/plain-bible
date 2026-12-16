@@ -224,7 +224,7 @@ button.st-pick-new { flex: none; background: transparent; color: var(--accent); 
 @keyframes st-rise { from { transform: translateY(24px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .st-choose, .st-choose-card { animation: none; } }
 
-/* Your pages, by book. */
+/* Your pages: favorites, folders, then the rest, newest first. */
 .st-group { margin: 16px 6px 8px; font: 700 14px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .st-join {
   all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 46px; display: flex; align-items: center; gap: 10px;
@@ -241,6 +241,43 @@ button.st-pick-new { flex: none; background: transparent; color: var(--accent); 
 .st-open { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .st-hint { margin: 18px 12px 0; font: 500 14px var(--sans); }
 
+/* Favorites: a gold star, the same as on prayers. */
+.st-titlerow { display: flex; align-items: flex-start; gap: 8px; }
+.st-titlerow .st-title { flex: 1; min-width: 0; }
+.st-titlerow .st-star { margin: -4px -8px 0 0; }
+.st-star { color: var(--muted); }
+.st-star.fav, .st-favs span { color: #c98a12; }
+:root[data-theme='dark'] .st-star.fav, :root[data-theme='dark'] .st-favs span { color: #f0b94a; }
+@media (prefers-color-scheme: dark) { :root[data-theme='system'] .st-star.fav, :root[data-theme='system'] .st-favs span { color: #f0b94a; } }
+.st-favs span { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Folders: a row you tap to open or shut, its pages tucked in under it. */
+.st-new { flex: 3; }
+.st-newfolder {
+  all: unset; box-sizing: border-box; cursor: pointer; flex: 2; min-height: 52px; padding: 0 14px; border-radius: 26px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--chip); color: var(--text); font: 650 17px var(--sans); white-space: nowrap;
+}
+.st-newfolder[aria-expanded='true'] { box-shadow: inset 0 0 0 2px var(--accent); }
+.st-folder { margin: 0 0 10px; }
+.st-frow { display: flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding-inline-end: 6px; }
+.st-fopen { all: unset; cursor: pointer; flex: 1; min-width: 0; min-height: 58px; padding: 0 14px; display: flex; align-items: center; gap: 12px; color: var(--text); }
+.st-fopen > svg:first-child { color: var(--accent); flex: none; }
+.st-fopen strong { font: 600 18px var(--serif); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-count { min-width: 26px; height: 26px; padding: 0 8px; box-sizing: border-box; border-radius: 13px; background: var(--chip); color: var(--muted); font: 600 14px/26px var(--sans); text-align: center; }
+.st-chev { margin-inline-start: auto; color: var(--muted); flex: none; }
+.st-frow .st-round { color: var(--muted); }
+.st-folder.open .st-frow { border-color: var(--accent); }
+.st-inside { margin: 8px 0 0 18px; padding-inline-start: 12px; border-inline-start: 2px solid var(--line); }
+.st-fopen:focus-visible, .st-newfolder:focus-visible, .st-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 14px; }
+.st-picks { max-height: 45vh; overflow-y: auto; margin: 0 0 12px; display: flex; flex-direction: column; gap: 6px; }
+.st-pick { all: unset; box-sizing: border-box; cursor: pointer; min-height: 50px; padding: 6px 12px; display: flex; align-items: center; gap: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.st-pick.on { border-color: var(--accent); }
+.st-box { flex: none; width: 26px; height: 26px; border-radius: 7px; border: 2px solid var(--muted); display: grid; place-items: center; box-sizing: border-box; }
+.st-pick.on .st-box { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.st-pick-name { min-width: 0; font: 17px var(--serif); }
+.st-unfold { display: block; min-height: 46px; margin: 8px auto 0; font: 600 15px var(--sans); }
+.st-move .st-chip { gap: 6px; }
 /* References and quoted verses, drawn behind the page's plain text (PageMarks). */
 .st-write { position: relative; }
 .st-write .st-text { position: relative; }

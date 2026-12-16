@@ -437,8 +437,8 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
     </>
   } else if (which === 'study') {
     const q = fold(f.trim())
-    const pages = studies.filter(p => !q || fold(p.title + '\n' + p.text).includes(q))
     const lib = studyLib.current
+    const pages = (lib ? lib.favsFirst(studies) : studies).filter(p => !q || fold(p.title + '\n' + p.text).includes(q))
     body = <>
       {studies.length > 1 && tools(t('Find in your pages'), active, false)}
       {!pages.length && f.trim() && <p class="muted">{t('No note has “{words}” in it.', { words: f.trim() })}</p>}
@@ -446,7 +446,7 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
           {pages.slice(0, lim).map(p => (
             <li class="go study-card" onClick={() => openStudy(p.id)}>
               <div class="saved-head">
-                <strong class="study-name">{lib.pageName(p, studies, locale())}</strong>
+                <strong class="study-name">{p.f && <svg class="study-fav" viewBox="0 0 24 24" width="20" height="20" role="img" aria-label={t('Favorites')}><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="currentColor" /></svg>}{lib.pageName(p, studies, locale())}</strong>
                 <span class="spacer" />
                 <button class="saved-act" onClick={e => {
                   e.stopPropagation(); setShared(undefined)
