@@ -1595,7 +1595,6 @@
  "other": "صلّى لأجلك {n} شخص"
 },
 "This circle already has a Remnant.": "لهذه الدائرة بقيّة بالفعل.",
-"Update": "تحديث",
 "Passkey didn’t work?": "لم ينجح مفتاح المرور؟",
 "Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "يحفظ هاتفك مفاتيح المرور في تطبيق كلمات السر. إذا كان مُطفأً أو محذوفًا، فلا يمكن إنشاء مفتاح مرور أو العثور عليه.",
 "Settings → your name → iCloud → Passwords: turn on Sync.": "الإعدادات ← اسمك ← iCloud ← كلمات السر: شغّل المزامنة.",

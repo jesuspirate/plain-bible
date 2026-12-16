@@ -1434,7 +1434,6 @@
 "{n} person prayed for you": "{n} ember imádkozott érted",
 "{n} people prayed for you": "{n} ember imádkozott érted",
 "This circle already has a Remnant.": "Ennek a körnek már van Maradéka.",
-"Update": "Frissítés",
 "Passkey didn’t work?": "Nem működött a jelkulcs?",
 "Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "A telefon a jelszóappban tárolja a jelkulcsokat. Ha az ki van kapcsolva vagy törölve, nem lehet jelkulcsot készíteni vagy megtalálni.",
 "Settings → your name → iCloud → Passwords: turn on Sync.": "Beállítások → a neved → iCloud → Jelszavak: kapcsold be a szinkronizálást.",

@@ -1434,7 +1434,6 @@
 "{n} person prayed for you": "{n} نفر برای شما دعا کرد",
 "{n} people prayed for you": "{n} نفر برای شما دعا کردند",
 "This circle already has a Remnant.": "این حلقه از قبل یک باقی‌مانده دارد.",
-"Update": "به‌روزرسانی",
 "Passkey didn’t work?": "گذرکلید کار نکرد؟",
 "Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "گوشی شما گذرکلیدها را در برنامهٔ گذرواژه‌هایش نگه می‌دارد. اگر خاموش یا حذف شده باشد، هیچ گذرکلیدی ساخته یا پیدا نمی‌شود.",
 "Settings → your name → iCloud → Passwords: turn on Sync.": "تنظیمات ← نام شما ← iCloud ← گذرواژه‌ها: همگام‌سازی را روشن کنید.",

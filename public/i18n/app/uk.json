@@ -1554,7 +1554,6 @@
  "other": "{n} людини помолилися за вас"
 },
 "This circle already has a Remnant.": "У цього кола вже є Останок.",
-"Update": "Оновити",
 "Passkey didn’t work?": "Ключ доступу не спрацював?",
 "Your phone keeps passkeys in its passwords app. If that’s turned off or removed, no passkey can be made or found.": "Телефон зберігає ключі доступу в застосунку паролів. Якщо його вимкнено або видалено, ключ доступу не можна створити чи знайти.",
 "Settings → your name → iCloud → Passwords: turn on Sync.": "Параметри → ваше імʼя → iCloud → Паролі: увімкніть синхронізацію.",
