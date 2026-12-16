@@ -1110,6 +1110,10 @@ button, a.brand, header.top nav a, .sb-chip, .vm-row { -webkit-user-select: none
    moment comes; a tap fills it the rest of the way and updates now. */
 .update-btn { position: relative; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border-radius: 12px; border: none; background: none; color: var(--accent); -webkit-tap-highlight-color: transparent; animation: update-in .3s cubic-bezier(.2,.8,.2,1); }
 .update-btn > svg { grid-area: 1 / 1; display: block; }
+/* The clock's drawing is smaller than its button and the profile button is a
+   full disc, so by the eye the cloud sat further from the clock than the
+   clock from the disc. Pulled in until the three look evenly spaced. */
+.update-btn { margin-inline-end: -10px; }
 @media (hover: hover) { .update-btn:hover { background: var(--chip); } }
 .update-btn:active { transform: scale(.94); }
 .update-fill { clip-path: inset(100% 0 0 0); will-change: clip-path; pointer-events: none; }
