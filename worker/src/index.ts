@@ -18,6 +18,8 @@ import { suggestionMail } from './suggest'
 import { CARD_ID, CARD_MAX, cardId, isCard } from './card'
 import { litCountries, MAP_DAYS, MAP_FLOOR, prayedIn } from './world'
 import { hasMarks } from './hasMarks'
+import { LIVE_CODE, newCode } from './live'
+export { LiveRoom } from './live'
 
 export interface Env {
   DB: D1Database
@@ -54,6 +56,8 @@ export interface Env {
    *  account has R2 storage (scripts/deploy_sync.sh). Verse pictures for
    *  shared links' cards live there too, under cards/ (card.ts). */
   AUDIO?: R2Bucket
+  /** Live sermon rooms (live.ts), one per 4-digit code. */
+  LIVE?: DurableObjectNamespace
 }
 
 const DAY = 86_400_000
@@ -2644,6 +2648,39 @@ async function cardGet(req: Request, env: Env, name: string): Promise<Response> 
   } })
 }
 
+// ---- live sermons (live.ts) ---------------------------------------------------
+const liveRoom = (env: Env, code: string) => env.LIVE!.get(env.LIVE!.idFromName('live:' + code))
+
+async function liveRoute(req: Request, env: Env, parts: string[]): Promise<Response> {
+  if (!env.LIVE) throw new HttpError(503, 'Something went wrong')
+  // A preacher starts one: a free code and the key that moves it.
+  if (parts.length === 0 && req.method === 'POST') {
+    const userId = await session(req, env)
+    const key = random(24)
+    for (let i = 0; i < 12; i++) {
+      const code = newCode()
+      const res = await liveRoom(env, code).fetch('https://live/claim', { method: 'POST', body: JSON.stringify({ owner: userId, key }) })
+      if (res.ok) return json({ code, key, ends: (await res.json<{ ends: number }>()).ends })
+    }
+    throw new HttpError(503, 'Something went wrong')
+  }
+  const [code, action = 'get'] = parts
+  if (!code || !LIVE_CODE.test(code) || parts.length > 2) throw new HttpError(404, 'Not found')
+  if (action === 'get' && req.method !== 'GET') throw new HttpError(404, 'Not found')
+  if (action !== 'get' && (req.method !== 'POST' || !['show', 'count', 'end'].includes(action))) throw new HttpError(404, 'Not found')
+  const res = await liveRoom(env, code).fetch(`https://live/${action}`, { method: 'POST', body: action === 'get' ? '{}' : await req.text() })
+  return new Response(res.body, { status: res.status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
+}
+
+/** Phones following a sermon open a WebSocket. Answered before the usual
+ *  headers are added, since a 101 answer can't take them. */
+async function liveSocket(req: Request, env: Env, code: string): Promise<Response> {
+  if (!env.LIVE || !LIVE_CODE.test(code)) return json({ error: 'Not found' }, 404)
+  const origin = req.headers.get('Origin') ?? ''
+  if (origin && !allowed(env, origin)) return json({ error: 'Not allowed' }, 403)
+  return liveRoom(env, code).fetch('https://live/ws', { headers: { Upgrade: 'websocket' } })
+}
+
 const decodeSeg = (s: string) => { try { return decodeURIComponent(s) } catch { throw new HttpError(400, 'Bad request') } }
 
 async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -2670,6 +2707,9 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
   }
   if (pathname === '/push' || pathname.startsWith('/push/')) {
     return pushRoute(req, env, pathname.split('/').slice(2).filter(Boolean))
+  }
+  if (pathname === '/live' || pathname.startsWith('/live/')) {
+    return liveRoute(req, env, pathname.split('/').slice(2).filter(Boolean))
   }
   if (pathname.startsWith('/card/') && (req.method === 'GET' || req.method === 'HEAD')) {
     return cardGet(req, env, pathname.slice(6))
@@ -2914,6 +2954,8 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
 
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const ws = /^\/live\/(\d{4})\/ws$/.exec(new URL(req.url).pathname)
+    if (ws && req.headers.get('Upgrade')?.toLowerCase() === 'websocket') return liveSocket(req, env, ws[1])
     const headers = cors(req, env)
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers })
     let res: Response

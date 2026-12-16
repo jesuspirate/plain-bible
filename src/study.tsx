@@ -31,6 +31,8 @@ import type { PageResponse, PageVerse, SearchResponse } from './search.worker'
 import './study.css'
 import { holdForTapTop, scrollShownToTop } from './lib/tapTop'
 import { isIOS } from './lib/native'
+import { hosting, Hosting, LIVE_EVENT, LIVE_SEND, LIVE_SHOWN, LIVE_START, LivePassage, passageOf, samePassage, saveHosting, sermonList } from './lib/live'
+import { fromStandard, toStandard } from './lib/versification'
 
 type Place = { book: string; chapter: number }
 /** On a phone: one side at a time, the whole screen, swiped between. */
@@ -667,6 +669,46 @@ export function Study({ start, pageId, bring: brought, onClose }: {
     if (!wide) setMode('bible')
   }
 
+  // ---- preaching this page live (lib/live, live.tsx) ---------------------------
+  const [host, setHost] = useState<Hosting | null>(() => hosting())
+  useEffect(() => {
+    const on = () => setHost(hosting())
+    addEventListener(LIVE_EVENT, on)
+    return () => removeEventListener(LIVE_EVENT, on)
+  }, [])
+  const preachingHere = !!host && !!page && host.page === page.id
+  const nowLive = host && host.at >= 0 ? host.list[host.at] : undefined
+  // The page's passages are the sermon: written later, they join it.
+  useEffect(() => {
+    const h = hosting()
+    if (!h || !page || h.page !== page.id) return
+    const list = sermonList(mentions), was = h.list[h.at]
+    if (JSON.stringify(list) === JSON.stringify(h.list)) return
+    // Passages shown that aren't written on the page stay where they were.
+    const merged = was && !list.some(x => samePassage(x, was)) ? [...list.slice(0, h.at), was, ...list.slice(h.at)] : list
+    saveHosting({ ...h, list: merged, at: was ? merged.findIndex(x => samePassage(x, was)) : -1 })
+  }, [mentions, page?.id])
+  // What everyone sees, the Bible side shows too.
+  useEffect(() => {
+    const on = (e: Event) => {
+      const p = (e as CustomEvent<LivePassage>).detail
+      const at = fromStandard(bible, { book: p.b, chapter: p.c, verses: [p.f ?? 1] })
+      const end = p.t && p.f && p.t > p.f ? fromStandard(bible, { book: p.b, chapter: p.c, verses: [p.t] }).verses[0] : undefined
+      setPlace({ book: at.book, chapter: at.chapter }, p.f ? at.verses[0] : undefined, end)
+    }
+    addEventListener(LIVE_SHOWN, on)
+    return () => removeEventListener(LIVE_SHOWN, on)
+  })
+  const preach = () => dispatchEvent(new CustomEvent(LIVE_START, { detail: { list: sermonList(mentions), page: page?.id } }))
+  /** "Show this": the verses picked or lit on the Bible side, or its chapter. */
+  const showHere = () => {
+    const vs = picked.length ? [...picked].sort((a, b) => a - b) : lit
+    const first = toStandard(bible, { book: place.book, chapter: place.chapter, verses: [vs[0] ?? 1] })
+    const last = vs.length > 1 ? toStandard(bible, { book: place.book, chapter: place.chapter, verses: [vs[vs.length - 1]] }).verses[0] : undefined
+    const p: LivePassage = { b: first.book, c: first.chapter, ...(vs.length ? { f: first.verses[0], t: last ?? first.verses[0] } : {}) }
+    dispatchEvent(new CustomEvent(LIVE_SEND, { detail: p }))
+  }
+
   // ---- dragging the line between the two sides --------------------------------
   const body = useRef<HTMLDivElement>(null)
   const drag = (e: PointerEvent) => {
@@ -981,6 +1023,7 @@ export function Study({ start, pageId, bring: brought, onClose }: {
     <section class="st-bible" style={wide ? { flexBasis: `${split * 100}%` } : undefined} dir={wide ? undefined : uiDir} aria-label={t('Bible')} aria-hidden={!wide && mode !== 'bible'} inert={!wide && mode !== 'bible'}>
       {wide && !found && <div class="st-nav">
         <button class="st-chap" onClick={() => browse ? setBrowse(false) : openBrowse()} aria-expanded={browse}>{formatRef(place)}</button>
+        {host && !picked.length && !(nowLive && nowLive.b === place.book && nowLive.c === place.chapter && !lit.length) && !(nowLive && nowLive.b === place.book && nowLive.c === place.chapter && nowLive.f === lit[0]) && <button class="st-show" onClick={showHere}>{t('Show this')}</button>}
       </div>}
       {showBooks && lastFound.current && !found && <button class="st-backres" onClick={() => { setFound(lastFound.current); lastFound.current = undefined; setBrowse(false); setGoing(false) }}>
         <SearchIcon size={20} /><span>{t('Back to the results')}</span><small>“{lastFound.current.q}”</small></button>}
@@ -1039,6 +1082,7 @@ export function Study({ start, pageId, bring: brought, onClose }: {
         <button class="primary st-bring" onMouseDown={e => e.preventDefault()} onClick={bring}>
           <span>{listing ? t('Add to a new page') : t('Add to notes')}</span>
           <small>{listing || !page ? pickedRef : `${pickedRef} · ${page.title.trim() || pageName(page, all.some(p => p.id === page.id) ? all : [...all, page], locale())}`}</small></button>
+        {host && <button class="st-show" onMouseDown={e => e.preventDefault()} onClick={() => { showHere(); setPicked([]) }}>{t('Show this')}</button>}
         <button class="st-round soft" onClick={() => setPicked([])} aria-label={t('Clear selection')} title={t('Clear selection')}><CloseIcon size={22} /></button>
       </div>}
     </section>
@@ -1086,8 +1130,13 @@ export function Study({ start, pageId, bring: brought, onClose }: {
           {mentions.length > 0 && <div class="st-links">
             <p class="st-kicker">{t('Passages in this page')}</p>
             <div class="st-chips">
-              {mentions.map(m => <button class="st-chip" onClick={() => openMention(m)}>{formatRef({ book: m.book, chapter: m.chapter, verse: m.from, verseEnd: m.to })}</button>)}
+              {mentions.map(m => {
+                const on = preachingHere && samePassage(nowLive, passageOf(m))
+                return <button class={'st-chip' + (on ? ' live-now' : '')} aria-current={on || undefined}
+                  onClick={() => { if (host) dispatchEvent(new CustomEvent(LIVE_SEND, { detail: passageOf(m) })); openMention(m) }}>{formatRef({ book: m.book, chapter: m.chapter, verse: m.from, verseEnd: m.to })}</button>
+              })}
             </div>
+            {!host && <button class="st-preach" onClick={preach}><span class="st-preach-dot" aria-hidden="true" />{t('Preach this page')}</button>}
           </div>}
         </div>}
     </section>

@@ -526,6 +526,8 @@ main.with-bar { padding-bottom: 120px; }
 .define-line span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (hover: hover) { .define-line:hover { background: var(--chip); color: var(--text); } }
 .define-line:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.live-line { color: var(--text); font-weight: 600; }
+.live-line .lv-dot { flex: none; width: 10px; height: 10px; margin: 0 5px; border-radius: 50%; background: #e2584a; box-shadow: 0 0 0 4px rgba(226, 88, 74, .28); }
 .sb-row { all: unset; cursor: pointer; display: flex; gap: 10px; align-items: center; width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 12px; }
 @media (hover: hover) { .sb-row:hover { background: var(--chip); } }
 .sb-row .sb-glass { color: var(--muted); }
