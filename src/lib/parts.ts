@@ -83,10 +83,44 @@ export function playParts(el: HTMLAudioElement, urls: string[], ms: number[], on
     // Every few seconds while it plays, in case the app is closed mid-prayer.
     if (Date.now() - keptAt > 4000) keep()
   }
-  el.ontimeupdate = () => tell(starts[i] + el.currentTime * 1000)
-  el.onplay = () => { sounding(true); on.playing(true) }
+  // Where the sound is in this part, in seconds. An iPhone woken from the
+  // lock screen (after a drive, say) can go on playing while the player's own
+  // clock stands still until the part ends: the bar stood still with it. So
+  // while it plays and its clock stands, the time that went by is counted on.
+  let mark = { t: -1, at: 0 }
+  const here = () => {
+    const t = el.currentTime, at = Date.now()
+    if (el.paused || el.ended || el.seeking || t !== mark.t) { mark = { t, at }; return t }
+    const most = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : (ms[i] || 0) / 1000
+    return Math.max(t, Math.min(most, t + (at - mark.at) / 1000))
+  }
+  // The bar follows the sound by itself too, every half second while it
+  // plays, without waiting on the player to say where it is.
+  let ticker: ReturnType<typeof setInterval> | undefined
+  const ticking = (x: boolean) => {
+    if (x && ticker === undefined) ticker = setInterval(() => { if (!el.paused && want === undefined) tell(starts[i] + here() * 1000) }, 500)
+    if (!x && ticker !== undefined) { clearInterval(ticker); ticker = undefined }
+  }
+  // Back on screen: the page and the player agree again on playing or
+  // paused, and on where it is.
+  const back = () => {
+    if (typeof document === 'undefined' || document.visibilityState !== 'visible') return
+    if (el.ended) return
+    const going = !el.paused
+    sounding(going); ticking(going); on.playing(going)
+    if (want === undefined) tell(starts[i] + here() * 1000)
+  }
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', back)
+  if (typeof window !== 'undefined') window.addEventListener('pageshow', back)
+  const unwatch = () => {
+    ticking(false)
+    if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', back)
+    if (typeof window !== 'undefined') window.removeEventListener('pageshow', back)
+  }
+  el.ontimeupdate = () => { if (want === undefined) tell(starts[i] + here() * 1000) }
+  el.onplay = () => { sounding(true); ticking(true); on.playing(true) }
   // The end of a part isn't a pause: the next part follows.
-  el.onpause = () => { if (!el.ended) { sounding(false); keep(); on.playing(false) } }
+  el.onpause = () => { if (!el.ended) { sounding(false); ticking(false); keep(); on.playing(false) } }
   el.onloadedmetadata = () => {
     if (want === undefined) return
     const at = want
@@ -94,7 +128,8 @@ export function playParts(el: HTMLAudioElement, urls: string[], ms: number[], on
     if (Math.abs(el.currentTime - at) > .25) el.currentTime = at
   }
   el.onended = () => {
-    if (++i >= urls.length) { sounding(false); if (opts.spot) keepSpot(opts.spot); opts.spot = undefined; on.end(); return }
+    mark = { t: -1, at: 0 }
+    if (++i >= urls.length) { unwatch(); sounding(false); if (opts.spot) keepSpot(opts.spot); opts.spot = undefined; on.end(); return }
     el.src = urls[i]; play()
   }
   const seek = (to: number, start = false) => {
@@ -104,6 +139,7 @@ export function playParts(el: HTMLAudioElement, urls: string[], ms: number[], on
     let at = (to - starts[j]) / 1000
     if (Number.isFinite(el.duration) && j === i) at = Math.min(at, Math.max(0, el.duration - .05))
     now = to; on.time(to)
+    mark = { t: -1, at: 0 }
     if (j !== i || start) {
       const going = !el.paused || start
       i = j; want = at; el.src = urls[j]
@@ -119,12 +155,13 @@ export function playParts(el: HTMLAudioElement, urls: string[], ms: number[], on
   else { el.src = urls[0]; play() }
   return {
     pause: () => el.pause(),
-    at: () => want !== undefined ? now : starts[i] + el.currentTime * 1000,
+    at: () => want !== undefined ? now : starts[i] + here() * 1000,
     resume: play,
     seek: to => seek(to),
     // Done with: nothing it says afterwards (a late pause) reaches the page.
     stop() {
       el.ontimeupdate = el.onplay = el.onpause = el.onloadedmetadata = el.onended = null
+      unwatch()
       sounding(false)
       if (!el.ended) keep()
       el.pause()
