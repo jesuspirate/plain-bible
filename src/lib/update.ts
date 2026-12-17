@@ -246,9 +246,11 @@ export function holdUpdate(why: string, on: boolean) {
 // opened on the chapter's top (or the last place read) instead, and only a
 // second tap on the widget found it.
 let tapped = false
-/** Whether this address opens on something a switch right away would lose. */
-export const opensToSomething = (hash: string) =>
-  /^#\/?(?:pray|carry)\b/.test(hash) || /^#\/?read\/[^?]*\?(?:[^#]*&)?(?:v|at)=\d/.test(hash)
+/** Whether this address opens on something a switch right away would lose:
+ *  anything but the plain reader. (A circle's notification opens the app on
+ *  #/circles/…: the app opened on the circle, switched, and came back on
+ *  the reader. On iPhone that was "it refreshes after I open it".) */
+export const opensToSomething = (hash: string) => !/^#?\/?(?:read(?:\/[^?]*)?)?$/.test(hash)
 const openedTo = typeof location !== 'undefined' && opensToSomething(location.hash)
 const users = new Set<() => void>()
 const onUse = (f: () => void) => users.add(f)
@@ -285,8 +287,10 @@ export function heldAway(d: Pick<Document, 'activeElement'> = document) {
  *  reader comes back on its verse; nothing else comes back where it was. So
  *  those wait until you're back on the word. */
 export function openOver(d: Pick<Document, 'querySelector'> = document) {
-  return !!d.querySelector('dialog[open], [role="dialog"], [aria-modal="true"], .sb-open') || !d.querySelector(READING)
+  return !!d.querySelector(OVER) || !d.querySelector(READING)
 }
+/** Anything open over the page. */
+const OVER = 'dialog[open], [role="dialog"], [aria-modal="true"], .sb-open'
 
 /** Switching while you're away is unseen on a phone or a tab behind another.
  *  A Mac's window is only on another desktop (Space) and back in a swipe:
@@ -311,6 +315,10 @@ const TRIED = 'plain-bible:opened-update'
 function justOpened() {
   if (holds.size || tapped || openedTo || typeof performance === 'undefined' || performance.now() > OPENING) return false
   if (document.visibilityState !== 'visible') return false
+  // Something opened by itself in those seconds (the prayer screen or a
+  // circle, from a notification, the widget or a link the app was sent
+  // after it started): the switch would close it again.
+  if (opensToSomething(location.hash) || document.querySelector(OVER)) return false
   try {
     const t = Number(sessionStorage.getItem(TRIED) || 0)
     if (Date.now() - t < 5 * 60 * 1000) return false
