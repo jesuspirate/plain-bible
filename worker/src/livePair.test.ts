@@ -1,0 +1,132 @@
+// A church screen waiting to be added shows 4 digits. Only 9000 codes
+// exist, so wrong guesses are counted by network address: nobody can try
+// them all and take a screen that is waiting in a church.
+import { beforeEach, describe, expect, it } from 'vitest'
+import worker, { LivePair, LiveRoom, LiveScreen, type Env } from './index'
+
+// Node's own modules, loaded by name so the worker's typecheck stays on
+// Workers types alone (as in circleAudio.test.ts).
+interface Sqlite {
+  exec(sql: string): void
+  prepare(sql: string): { get(...a: unknown[]): unknown; all(...a: unknown[]): unknown[]; run(...a: unknown[]): { changes: number | bigint } }
+}
+const node = (name: string) => import(name)
+const { DatabaseSync } = await node('node:sqlite') as { DatabaseSync: new (path: string, o: { enableForeignKeyConstraints: boolean }) => Sqlite }
+const { readdirSync, readFileSync } = await node('node:fs') as { readdirSync(d: URL): string[]; readFileSync(f: URL, e: 'utf8'): string }
+const here = (import.meta as unknown as { url: string }).url
+const sha256 = async (s: string) => btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))))
+  .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+
+/** Enough of D1 over node:sqlite. */
+function d1(sql: Sqlite) {
+  const statement = (query: string, args: unknown[] = []) => ({
+    bind: (...a: unknown[]) => statement(query, a),
+    first: async () => (sql.prepare(query).get(...args) as Record<string, unknown> | undefined) ?? null,
+    all: async () => ({ results: sql.prepare(query).all(...args) }),
+    run: async () => ({ meta: { changes: Number(sql.prepare(query).run(...args).changes) } }),
+  })
+  return {
+    prepare: (query: string) => statement(query),
+    batch: async (list: ReturnType<typeof statement>[]) => { const out = []; for (const s of list) out.push(await s.run()); return out },
+  }
+}
+
+/** Enough of a Durable Object namespace: one object per name, in memory. */
+function namespace(make: (state: unknown) => { fetch(req: Request): Promise<Response> }) {
+  const objects = new Map<string, { fetch(req: Request): Promise<Response> }>()
+  const state = () => {
+    const data = new Map<string, unknown>()
+    return {
+      storage: {
+        get: async (k: string) => structuredClone(data.get(k)),
+        put: async (k: string, v: unknown) => { data.set(k, structuredClone(v)) },
+        deleteAll: async () => { data.clear() },
+        setAlarm: async () => {},
+        deleteAlarm: async () => {},
+      },
+      getWebSockets: () => [],
+    }
+  }
+  return {
+    idFromName: (name: string) => name,
+    get: (name: string) => {
+      if (!objects.has(name)) objects.set(name, make(state()))
+      return { fetch: (url: string, init?: RequestInit) => objects.get(name)!.fetch(new Request(url, init)) }
+    },
+  }
+}
+
+const TOKEN = 'token-of-the-preacher'
+let env: Env
+
+async function call(path: string, body: unknown, ip = '203.0.113.7', auth = false) {
+  const headers: Record<string, string> = { 'CF-Connecting-IP': ip, 'Content-Type': 'application/json' }
+  if (auth) headers.Authorization = `Bearer ${TOKEN}`
+  const ctx = { waitUntil() {}, passThroughOnException() {} }
+  return worker.fetch(new Request(`https://sync.test${path}`, { method: 'POST', body: JSON.stringify(body), headers }), env, ctx as unknown as ExecutionContext)
+}
+
+beforeEach(async () => {
+  const sql = new DatabaseSync(':memory:', { enableForeignKeyConstraints: false })
+  const dir = new URL('../migrations/', here)
+  for (const f of readdirSync(dir).filter(f => f.endsWith('.sql')).sort()) sql.exec(readFileSync(new URL(f, dir), 'utf8'))
+  env = {
+    DB: d1(sql), ORIGINS: '', RP_ID: 'sync.test', RP_NAME: 'test', EMAIL_FROM: '',
+    LIVE: namespace(s => new LiveRoom(s as DurableObjectState)),
+    LIVE_SCREEN: namespace(s => new LiveScreen(s as DurableObjectState)),
+    LIVE_PAIR: namespace(s => new LivePair(s as DurableObjectState)),
+  } as unknown as Env
+  const now = Date.now()
+  sql.prepare('INSERT INTO users (id, created) VALUES (?, ?)').run('u1', now)
+  sql.prepare('INSERT INTO sessions (token_hash, user_id, created, expires) VALUES (?, ?, ?, ?)').run(await sha256(TOKEN), 'u1', now, now + 86_400_000)
+})
+
+async function sermon() {
+  const res = await call('/live', {}, undefined, true)
+  expect(res.status).toBe(200)
+  return res.json() as Promise<{ code: string; key: string }>
+}
+async function waitingScreen() {
+  const res = await call('/live/screen', {}, '198.51.100.9')
+  expect(res.status).toBe(200)
+  return res.json() as Promise<{ pair: string; handle: string; key: string }>
+}
+const wrong = (pair: string) => String(1000 + ((Number(pair) - 1000 + 1) % 9000))
+
+describe('adding a church screen by its 4 digits', () => {
+  it('the right digits add the screen', async () => {
+    const s = await sermon(), screen = await waitingScreen()
+    const res = await call(`/live/${s.code}/screen`, { key: s.key, pair: screen.pair, v: ['BSB'] })
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ handle: screen.handle, skey: screen.key })
+  })
+
+  it('stops guessing after 10 wrong codes in an hour, and the waiting screen is never taken', async () => {
+    const s = await sermon(), screen = await waitingScreen()
+    let guess = screen.pair
+    for (let i = 0; i < 10; i++) {
+      guess = wrong(guess)
+      expect((await call(`/live/${s.code}/screen`, { key: s.key, pair: guess, v: ['BSB'] })).status).toBe(404)
+    }
+    // Even the right digits are refused from here now, and the screen still waits.
+    expect((await call(`/live/${s.code}/screen`, { key: s.key, pair: screen.pair, v: ['BSB'] })).status).toBe(429)
+    // Someone else, from another network, adds it as usual.
+    const res = await call(`/live/${s.code}/screen`, { key: s.key, pair: screen.pair, v: ['BSB'] }, '192.0.2.44')
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ handle: screen.handle, skey: screen.key })
+  })
+
+  it('a code that is not 4 digits counts as a wrong one', async () => {
+    const s = await sermon()
+    for (let i = 0; i < 10; i++) expect((await call(`/live/${s.code}/screen`, { key: s.key, pair: 'x', v: ['BSB'] })).status).toBe(404)
+    expect((await call(`/live/${s.code}/screen`, { key: s.key, pair: '1234', v: ['BSB'] })).status).toBe(429)
+  })
+
+  it('a screen already added is reached by its key, with no limit from wrong digits', async () => {
+    const s = await sermon(), screen = await waitingScreen()
+    let guess = screen.pair
+    for (let i = 0; i < 10; i++) { guess = wrong(guess); await call(`/live/${s.code}/screen`, { key: s.key, pair: guess, v: ['BSB'] }) }
+    const res = await call(`/live/${s.code}/screen`, { key: s.key, handle: screen.handle, skey: screen.key, v: ['BSB'] })
+    expect(res.status).toBe(200)
+  })
+})
