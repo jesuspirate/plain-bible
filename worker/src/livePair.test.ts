@@ -2,7 +2,7 @@
 // exist, so wrong guesses are counted by network address: nobody can try
 // them all and take a screen that is waiting in a church.
 import { beforeEach, describe, expect, it } from 'vitest'
-import worker, { LivePair, LiveRoom, LiveScreen, type Env } from './index'
+import worker, { LivePair, LiveRoom, LiveScreen, SCREEN_DIGITS_PER_HOUR, SERMONS_PER_HOUR, type Env } from './index'
 
 // Node's own modules, loaded by name so the worker's typecheck stays on
 // Workers types alone (as in circleAudio.test.ts).
@@ -58,6 +58,7 @@ function namespace(make: (state: unknown) => { fetch(req: Request): Promise<Resp
 
 const TOKEN = 'token-of-the-preacher'
 let env: Env
+let db: Sqlite
 
 async function call(path: string, body: unknown, ip = '203.0.113.7', auth = false) {
   const headers: Record<string, string> = { 'CF-Connecting-IP': ip, 'Content-Type': 'application/json' }
@@ -67,7 +68,7 @@ async function call(path: string, body: unknown, ip = '203.0.113.7', auth = fals
 }
 
 beforeEach(async () => {
-  const sql = new DatabaseSync(':memory:', { enableForeignKeyConstraints: false })
+  const sql = db = new DatabaseSync(':memory:', { enableForeignKeyConstraints: false })
   const dir = new URL('../migrations/', here)
   for (const f of readdirSync(dir).filter(f => f.endsWith('.sql')).sort()) sql.exec(readFileSync(new URL(f, dir), 'utf8'))
   env = {
@@ -127,6 +128,46 @@ describe('adding a church screen by its 4 digits', () => {
     let guess = screen.pair
     for (let i = 0; i < 10; i++) { guess = wrong(guess); await call(`/live/${s.code}/screen`, { key: s.key, pair: guess, v: ['BSB'] }) }
     const res = await call(`/live/${s.code}/screen`, { key: s.key, handle: screen.handle, skey: screen.key, v: ['BSB'] })
+    expect(res.status).toBe(200)
+  })
+})
+
+// Only 9000 codes exist for each, held half an hour or more: one asker must
+// not be able to hold them all and stop everyone else.
+describe('nobody can hold every live code', () => {
+  const claims = () => (db.prepare('SELECT COUNT(*) AS n FROM live_claims').get() as { n: number }).n
+
+  it('a network gets a limited number of screen digits an hour; another network still gets its own', async () => {
+    for (let i = 0; i < SCREEN_DIGITS_PER_HOUR; i++) expect((await call('/live/screen', {}, '198.51.100.9')).status).toBe(200)
+    const refused = await call('/live/screen', {}, '198.51.100.9')
+    expect(refused.status).toBe(429)
+    // Asking again is still refused, and nothing more is handed out.
+    const before = claims()
+    expect((await call('/live/screen', {}, '198.51.100.9')).status).toBe(429)
+    expect(claims()).toBe(before)
+    // A church elsewhere gets digits, and a preacher can still add that screen.
+    const other = await call('/live/screen', {}, '192.0.2.44')
+    expect(other.status).toBe(200)
+    const screen = await other.json() as { pair: string; handle: string; key: string }
+    const s = await sermon()
+    const res = await call(`/live/${s.code}/screen`, { key: s.key, pair: screen.pair, v: ['BSB'] })
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ handle: screen.handle, skey: screen.key })
+  })
+
+  it('digits asked for over an hour ago no longer count', async () => {
+    for (let i = 0; i < SCREEN_DIGITS_PER_HOUR; i++) expect((await call('/live/screen', {}, '198.51.100.9')).status).toBe(200)
+    expect((await call('/live/screen', {}, '198.51.100.9')).status).toBe(429)
+    db.prepare('UPDATE live_claims SET at = at - 3600001').run()
+    expect((await call('/live/screen', {}, '198.51.100.9')).status).toBe(200)
+  })
+
+  it('an account starts a limited number of sermons an hour, and the ones it started still work', async () => {
+    const first = await sermon()
+    for (let i = 1; i < SERMONS_PER_HOUR; i++) await sermon()
+    expect((await call('/live', {}, undefined, true)).status).toBe(429)
+    const screen = await waitingScreen()
+    const res = await call(`/live/${first.code}/screen`, { key: first.key, pair: screen.pair, v: ['BSB'] })
     expect(res.status).toBe(200)
   })
 })
