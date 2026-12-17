@@ -30,7 +30,11 @@ export function SeekBar({ pos, total, onSeek, live }: { pos: number; total: numb
       frame = requestAnimationFrame(step)
     }
     frame = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(frame)
+    // Back from the lock screen: start the frames again, in case they were
+    // let go of while away (the player's own updates move the bar meanwhile).
+    const back = () => { if (document.visibilityState === 'visible') { cancelAnimationFrame(frame); frame = requestAnimationFrame(step) } }
+    document.addEventListener('visibilitychange', back)
+    return () => { cancelAnimationFrame(frame); document.removeEventListener('visibilitychange', back) }
   }, [live, total])
   // Listened to directly, not with onInput/onChange: once preact/compat is
   // loaded, onChange on an input means every move, and the two raced, leaving

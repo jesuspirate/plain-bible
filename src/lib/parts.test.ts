@@ -102,3 +102,41 @@ describe('playParts', () => {
     expect(spotOf('p:44')).toBeUndefined()
   })
 })
+
+describe('playParts after the lock screen', () => {
+  it('counts on when the player plays on but its clock stands still', () => {
+    vi.useFakeTimers()
+    try {
+      const el = fakeAudio(), times: number[] = []
+      ;(el as any).duration = 60
+      const p = playParts(el, ['a'], [60000], { time: ms => times.push(ms), playing: () => {}, end: () => {}, fail: () => {} })
+      el.currentTime = 10; el.ontimeupdate!(new Event('timeupdate'))
+      expect(p.at()).toBe(10000)
+      // The phone unlocks: still playing, the clock stuck at 10 s.
+      vi.advanceTimersByTime(3000)
+      expect(p.at()).toBeGreaterThanOrEqual(12500)
+      expect(times[times.length - 1]).toBeGreaterThanOrEqual(12500)
+      // Never past the end of the part.
+      vi.advanceTimersByTime(120000)
+      expect(p.at()).toBe(60000)
+      // The clock moves again: it is believed at once.
+      el.currentTime = 30; el.ontimeupdate!(new Event('timeupdate'))
+      expect(p.at()).toBe(30000)
+      p.stop()
+    } finally { vi.useRealTimers() }
+  })
+
+  it('stands still while paused', () => {
+    vi.useFakeTimers()
+    try {
+      const el = fakeAudio()
+      ;(el as any).duration = 60
+      const p = playParts(el, ['a'], [60000], { time: () => {}, playing: () => {}, end: () => {}, fail: () => {} })
+      el.currentTime = 10; el.ontimeupdate!(new Event('timeupdate'))
+      p.pause()
+      vi.advanceTimersByTime(5000)
+      expect(p.at()).toBe(10000)
+      p.stop()
+    } finally { vi.useRealTimers() }
+  })
+})
