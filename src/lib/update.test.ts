@@ -79,11 +79,18 @@ describe('opened to something', () => {
     expect(opensToSomething('#/pray')).toBe(true)
     expect(opensToSomething('#/carry')).toBe(true)
   })
+  it('waits when opened to a circle, an invite or any page but the reader', () => {
+    expect(opensToSomething('#/circles')).toBe(true)
+    expect(opensToSomething('#/circles/abc123')).toBe(true)
+    expect(opensToSomething('#/join/xyz')).toBe(true)
+    expect(opensToSomething('#/settings')).toBe(true)
+    expect(opensToSomething('#/read/KJV/John/3?shared=1')).toBe(true)
+  })
   it('switches right away on a plain opening', () => {
     expect(opensToSomething('')).toBe(false)
     expect(opensToSomething('#/read')).toBe(false)
     expect(opensToSomething('#/read/KJV/Ps/119')).toBe(false)
-    expect(opensToSomething('#/circles')).toBe(false)
+    expect(opensToSomething('#/')).toBe(false)
   })
 })
 
