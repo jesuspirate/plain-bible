@@ -11,6 +11,7 @@ import { Bible } from './lib/data'
 import { formatRef } from './lib/refs'
 import { plain } from './lib/text'
 import { fromStandard } from './lib/versification'
+import { holdUpdate } from './lib/update'
 import { asRef, LivePassage, openRoom, openScreen, screenDigits, screenSelf } from './lib/live'
 import './tv.css'
 
@@ -69,7 +70,9 @@ export function Tv() {
       if (m.now !== undefined) setNow(m.now)
       if (typeof m.n === 'number') setN(m.n)
     }, undefined, true)
-    return r.stop
+    // No update switch (a reload) on the church screen while a sermon is on.
+    holdUpdate('live', true)
+    return () => { r.stop(); holdUpdate('live', false) }
   }, [room?.code])
 
   const full = () => document.documentElement.requestFullscreen?.().catch(() => {})

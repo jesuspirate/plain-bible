@@ -9,7 +9,7 @@ import { SearchBar } from './searchbar'
 import { followSettings, ListenPlayer } from './listen'
 import { Saved } from './saved'
 import { HistoryIcon } from './icons'
-import { applyUpdate, COUNTDOWN, readySince, useUpdate } from './lib/update'
+import { applyUpdate, COUNTDOWN, holdUpdate, readySince, useUpdate } from './lib/update'
 import { loadTrail, onTrail, previous, Trail, visit, Visit } from './lib/history'
 import { formatRef } from './lib/refs'
 import { plain } from './lib/text'
@@ -301,6 +301,16 @@ export function App() {
     }
     addEventListener(STUDY_EVENT, on)
     return () => removeEventListener(STUDY_EVENT, on)
+  }, [])
+  // While a live sermon is on, preaching or following, the app never switches
+  // to a new version by itself: that reload would take people out of it
+  // mid-sermon. It switches once the sermon ends (or the update is tapped).
+  useEffect(() => {
+    const check = () => holdUpdate('live', !!(hosting() || following()))
+    check()
+    addEventListener(LIVE_EVENT, check)
+    const t = setInterval(check, 60_000) // a sermon that ends by itself
+    return () => { removeEventListener(LIVE_EVENT, check); clearInterval(t); holdUpdate('live', false) }
   }, [])
   // Preaching from Study mode and the page started over (an update, the Mac
   // app's web page restarted): back in Study mode on the preached page, not
