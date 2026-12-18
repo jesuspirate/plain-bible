@@ -1,5 +1,6 @@
 import { ComponentChildren } from 'preact'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
+import { noteError } from './lib/errors'
 import { BOOKS, BOOK_INDEX, bookName } from './lib/books'
 import { Bible } from './lib/data'
 import { formatRef, verseRanges } from './lib/refs'
@@ -184,20 +185,47 @@ export function Reader({ route }: { route: Route }) {
   // search result, a lexicon search or a link that opens another version
   // is a visit: it never becomes yours, here or on your other devices.
   const [retry, setRetry] = useState(0)
+  // A weak connection often drops one download and lets the next through.
+  // So a failed load first tries again quietly (after 1, 2, 4 and 8 s) with
+  // "Loading…" still showing, instead of flashing a message that vanishes a
+  // moment later. Only a load that keeps failing says so, calmly.
+  const quiet = useRef({ key: '', tries: 0 })
   useEffect(() => {
     if (parallel.join() !== settings.parallel.join()) update({ parallel })
-    setError('')
+    const key = versions.join() + (settings.strongs ? '#s' : '')
+    // Another Bible: start fresh. The same one trying again keeps any
+    // message on screen until the text arrives, so nothing blinks.
+    if (quiet.current.key !== key) { quiet.current = { key, tries: 0 }; setError('') }
+    let live = true, again: ReturnType<typeof setTimeout> | undefined
     Promise.all(versions.map(v => data.bible(v, tagsFor(v))))
-      .then(bs => setBibles(Object.fromEntries(bs.map(b => [b.id, b]))))
-      .catch(e => setError(navigator.onLine === false || e instanceof TypeError
-        ? t('{version} isn’t saved on this device yet. Connect to the internet once and it stays available offline.', { version: versions.filter(v => !bibles[v]).join(', ') || version })
-        : String(e.message || e)))
+      .then(bs => { if (live) { quiet.current.tries = 0; setError(''); setBibles(Object.fromEntries(bs.map(b => [b.id, b]))) } })
+      .catch(e => {
+        // A newer load (another Bible picked meanwhile) has taken over.
+        if (!live) return
+        noteError(e)
+        const net = navigator.onLine === false || e instanceof TypeError
+        const q = quiet.current
+        // Plainly offline: say so sooner (about 3 s) than for a flaky line.
+        if (q.tries < (navigator.onLine === false ? 2 : 4)) {
+          again = setTimeout(() => setRetry(n => n + 1), 1000 * 2 ** q.tries++)
+          return
+        }
+        setError(net
+          ? t('{version} isn’t saved on this device yet. Connect to the internet once and it stays available offline.', { version: versions.filter(v => !bibles[v]).join(', ') || version })
+          : String(e.message || e))
+      })
+    return () => { live = false; clearTimeout(again) }
   }, [versions.join(), retry, settings.strongs])
+  // Once the message shows, it keeps trying by itself: when the connection
+  // comes back, when the app is opened again, and every 15 s.
   useEffect(() => {
     if (!error) return
     const again = () => setRetry(n => n + 1)
+    const back = () => { if (document.visibilityState === 'visible') again() }
+    const every = setInterval(() => { if (document.visibilityState === 'visible') again() }, 15_000)
     addEventListener('online', again)
-    return () => removeEventListener('online', again)
+    document.addEventListener('visibilitychange', back)
+    return () => { removeEventListener('online', again); document.removeEventListener('visibilitychange', back); clearInterval(every) }
   }, [error])
 
   const loaded = versions.every(v => bibles[v])
@@ -1463,7 +1491,7 @@ export function Reader({ route }: { route: Route }) {
 
   return (
     <div class={'reader' + (picking ? ' picking' : '')} ref={readerEl} style={!loaded && !error && tall.current ? { minHeight: tall.current + 'px' } : undefined}>
-      {error && <div class="center"><p class="error">{error}</p><p><button onClick={() => setRetry(n => n + 1)}>{t('Try again')}</button></p></div>}
+      {error && <div class="center"><p class="muted">{error}</p><p><button onClick={() => setRetry(n => n + 1)}>{t('Try again')}</button></p></div>}
       {!loaded && !error && <p class="muted center wait" style={tall.current ? { position: 'fixed', top: '45%', left: 0, right: 0 } : undefined}>{t('Loading…')}</p>}
       {loaded && rows === 0 && <MissingChapter version={version} bible={primary} book={book} chapter={chapter} verse={target || undefined} parallel={parallel} />}
       {loaded && rows > 0 && target > lastVerse && missClosed !== `${version}/${book}/${chapter}/${target}` && (
