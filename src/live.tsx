@@ -167,9 +167,10 @@ function HostBar({ host, onCode }: { host: Hosting; onCode: () => void }) {
       {failed && <button class="lv-retry" onClick={() => { const h = hosting(); const p = h?.list[h.at]; if (h && p) send(h, p, h.at) }}>{t('Try again')}</button>}
       <span class="lv-now">{host.at >= 0 && host.list[host.at] ? refOf(host.list[host.at]) : ''}</span>
       <button class="lv-round" aria-label={t('Back')} disabled={!back} onClick={() => back && send(host, back, host.at - 1)}><BackIcon size={22} /></button>
-      <button class="primary lv-next" disabled={!next} onClick={() => next && send(host, next, host.at + 1)}>
-        {next ? (host.at < 0 ? t('Start · {ref}', { ref: refOf(next) }) : t('Next · {ref}', { ref: refOf(next) })) : t('Next · {ref}', { ref: '…' })}
-      </button>
+      {/* After the last passage there is nothing next: no pale "Next · …" that looks broken. */}
+      {next && <button class="primary lv-next" onClick={() => send(host, next, host.at + 1)}>
+        {host.at < 0 ? t('Start · {ref}', { ref: refOf(next) }) : t('Next · {ref}', { ref: refOf(next) })}
+      </button>}
       <button class="lv-end" onClick={() => setEnding(true)}>{t('End the sermon')}</button>
     </div>
     {ending && <Card onClose={() => setEnding(false)}>
