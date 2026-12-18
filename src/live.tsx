@@ -8,6 +8,7 @@ import { t } from './i18n'
 import { go, openSettings, openStudy, parseHash, sharedPath, useApp } from './state'
 import { formatRef } from './lib/refs'
 import { overlayOpen } from './lib/overlay'
+import type { Translation } from './lib/data'
 import { BackIcon, CloseIcon } from './icons'
 import { newPage, studyPages } from './lib/study'
 import {
@@ -281,11 +282,17 @@ function ScreenCard({ host, onClose }: { host: Hosting; onClose: () => void }) {
   const [pair, setPair] = useState('')
   const [main, setMain] = useState(settings.version)
   const [second, setSecond] = useState('')
-  const [state, setState] = useState<'' | 'busy' | 'wrong' | 'failed' | 'added'>('')
+  const [state, setState] = useState<'' | 'busy' | 'short' | 'wrong' | 'failed' | 'added'>('')
+  const pairBox = useRef<HTMLInputElement>(null)
   const [known, setKnown] = useState(() => screens().length)
   const bibles = [...catalog.translations].sort((a, b) => a.langName.localeCompare(b.langName) || a.name.localeCompare(b.name))
+  // Two Bibles can carry the same name (KJV and KJV with Apocrypha both say
+  // "King James Version (1769)"): those show their short id too, as the Bible picker does.
+  const label = (b: Translation) => bibles.some(x => x !== b && x.lang === b.lang && x.name === b.name) ? `${b.name} (${b.id})` : b.name
   const add = () => {
-    if (!/^\d{4}$/.test(pair) || state === 'busy') return
+    if (state === 'busy') return
+    // Not greyed out until the code is typed: a tap says what's missing.
+    if (!/^\d{4}$/.test(pair)) { setState('short'); pairBox.current?.focus(); return }
     setState('busy')
     addScreen(host, pair, second && second !== main ? [main, second] : [main])
       .then(() => { setState('added'); setPair(''); setKnown(screens().length) },
@@ -294,13 +301,13 @@ function ScreenCard({ host, onClose }: { host: Hosting; onClose: () => void }) {
   const pick = (value: string, set: (v: string) => void, none?: boolean) => (
     <select class="lv-select" value={value} onChange={e => set((e.target as HTMLSelectElement).value)}>
       {none && <option value="">{t('None')}</option>}
-      {bibles.map(b => <option value={b.id}>{b.langNative} · {b.name}</option>)}
+      {bibles.map(b => <option value={b.id}>{b.langNative} · {label(b)}</option>)}
     </select>
   )
   return <Card onClose={onClose} wide>
     <h2 class="lv-title">{t('Add a screen')}</h2>
     <p class="lv-why">{t('On the TV or projector, open {url}. Type the 4 numbers it shows.', { url: `${location.host}/tv` })}</p>
-    <input class="move-input lv-pair" inputMode="numeric" autoComplete="off" maxLength={4} placeholder="• • • •" value={pair}
+    <input ref={pairBox} class={'move-input lv-pair' + (state === 'short' ? ' lv-want' : '')} inputMode="numeric" autoComplete="off" maxLength={4} placeholder="• • • •" value={pair}
       aria-label={t('Add a screen')}
       onInput={e => { setPair((e.target as HTMLInputElement).value.replace(/\D/g, '').slice(0, 4)); if (state !== 'busy') setState('') }}
       onKeyDown={e => { if (e.key === 'Enter') add() }} />
@@ -311,7 +318,7 @@ function ScreenCard({ host, onClose }: { host: Hosting; onClose: () => void }) {
     {state === 'added' && <p class="lv-why lv-ok">{t('Screen added. Your next sermons show there by themselves.')}</p>}
     {state === 'added' && !pair
       ? <button class="primary lv-big" onClick={onClose}>{t('Done')}</button>
-      : <button class="primary lv-big" disabled={pair.length !== 4 || state === 'busy'} onClick={add}>{t('Add a screen')}</button>}
+      : <button class="primary lv-big" disabled={state === 'busy'} onClick={add}>{t('Add a screen')}</button>}
     {known > 0 && state !== 'busy' && <button class="lv-forget" onClick={() => { saveScreens([]); setKnown(0) }}>{t('Forget the screens')}</button>}
   </Card>
 }
