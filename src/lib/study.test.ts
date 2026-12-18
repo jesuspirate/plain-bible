@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addVerses, folders, recent, inGroup, joinable, joinPages, missingFrom, relatedPages, bothChanged, carryNotes, deleted, fromSealed, insertAt, isEmpty, matches, newPage, newWords, pageFor, passageKey, passageTitle, quote, toSealed, StudyPage } from './study'
+import { addVerses, folders, folderMark, recent, inGroup, joinable, joinPages, missingFrom, relatedPages, bothChanged, carryNotes, deleted, fromSealed, insertAt, isEmpty, matches, newPage, newWords, pageFor, passageKey, passageTitle, quote, toSealed, StudyPage } from './study'
 
 const page = (o: Partial<StudyPage>): StudyPage => ({ id: 'abc123', title: '', text: '', c: 1, t: 1, ...o })
 
@@ -171,6 +171,16 @@ describe('pages started from verses', () => {
     const other = addVerses(page({ title: 'Sunday', text: 'Hello' }), 'Acts', 7, [4], 'Q', [])
     expect(other.v).toBeUndefined()
     expect(other.text).toBe('Hello\n\nQ\n')
+  })
+
+  it('keeps a folder you made, even with no pages in it, and syncs it', () => {
+    const a = { ...newPage(), id: 'a', c: 3, t: 3, g: 'Sermons' }
+    const empty = folderMark('  Youth  ', 5), again = folderMark('Sermons', 1)
+    expect(empty).toMatchObject({ g: 'Youth', k: 'folder' })
+    expect(folders([a], [empty, again]).map(f => [f.name, f.pages.length])).toEqual([['Youth', 0], ['Sermons', 1]])
+    expect(fromSealed('x', toSealed(empty))).toMatchObject({ g: 'Youth', k: 'folder' })
+    expect(fromSealed('x', { ...toSealed(empty), g: '' })).toBeUndefined()
+    expect(fromSealed('x', toSealed(a))?.k).toBeUndefined()
   })
 
   it('lists pages newest first, in your folders, and joins the pages of one chapter', () => {

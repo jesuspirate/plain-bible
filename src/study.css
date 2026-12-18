@@ -259,16 +259,23 @@ button.st-pick-new { flex: none; background: transparent; color: var(--accent); 
   background: var(--chip); color: var(--text); font: 650 17px var(--sans); white-space: nowrap;
 }
 .st-newfolder[aria-expanded='true'] { box-shadow: inset 0 0 0 2px var(--accent); }
-.st-folder { margin: 0 0 10px; }
-.st-frow { display: flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding-inline-end: 6px; }
-.st-fopen { all: unset; cursor: pointer; flex: 1; min-width: 0; min-height: 58px; padding: 0 14px; display: flex; align-items: center; gap: 12px; color: var(--text); }
+.st-folder { margin: 18px 0 12px; position: relative; --fold: color-mix(in srgb, var(--accent) 24%, var(--surface)); }
+/* A folder looks like one: a tinted body with a tab on top, a solid folder
+ * icon and its name in plain letters, so it never reads as a page (pages
+ * are white sheets with names in Bible letters). */
+.st-folder::before { content: ''; position: absolute; top: -10px; inset-inline-start: 14px; width: 92px; height: 14px; border-radius: 9px 9px 0 0; background: var(--fold); }
+.st-frow { position: relative; display: flex; align-items: center; gap: 6px; background: var(--fold); border-radius: 4px 16px 16px 16px; padding-inline-end: 6px; }
+.st-fopen { all: unset; cursor: pointer; flex: 1; min-width: 0; min-height: 62px; padding: 0 14px; display: flex; align-items: center; gap: 12px; color: var(--text); }
 .st-fopen > svg:first-child { color: var(--accent); flex: none; }
-.st-fopen strong { font: 600 18px var(--serif); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.st-count { min-width: 26px; height: 26px; padding: 0 8px; box-sizing: border-box; border-radius: 13px; background: var(--chip); color: var(--muted); font: 600 14px/26px var(--sans); text-align: center; }
-.st-chev { margin-inline-start: auto; color: var(--muted); flex: none; }
-.st-frow .st-round { color: var(--muted); }
-.st-folder.open .st-frow { border-color: var(--accent); }
-.st-inside { margin: 8px 0 0 18px; padding-inline-start: 12px; border-inline-start: 2px solid var(--line); }
+.st-fopen strong { font: 750 18px var(--sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-count { min-width: 28px; height: 28px; padding: 0 9px; box-sizing: border-box; border-radius: 14px; background: var(--accent); color: var(--accent-ink); font: 700 14px/28px var(--sans); text-align: center; }
+.st-chev { margin-inline-start: auto; color: var(--accent); flex: none; }
+.st-frow .st-round { color: var(--accent); }
+.st-folder.open .st-frow { border-radius: 4px 16px 0 0; }
+.st-inside { background: var(--fold); border-radius: 0 0 16px 16px; padding: 2px 10px 2px; }
+.st-inside .st-card:last-child { margin-bottom: 10px; }
+.st-empty { margin: 0; padding: 4px 6px 14px; font: 500 15px var(--sans); }
+.st-pages-h { margin-top: 22px; }
 .st-fopen:focus-visible, .st-newfolder:focus-visible, .st-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 14px; }
 .st-picks { max-height: 45vh; overflow-y: auto; margin: 0 0 12px; display: flex; flex-direction: column; gap: 6px; }
 .st-pick { all: unset; box-sizing: border-box; cursor: pointer; min-height: 50px; padding: 6px 12px; display: flex; align-items: center; gap: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
