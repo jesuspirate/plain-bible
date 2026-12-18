@@ -302,6 +302,16 @@ export function App() {
     addEventListener(STUDY_EVENT, on)
     return () => removeEventListener(STUDY_EVENT, on)
   }, [])
+  // Preaching from Study mode and the page started over (an update, the Mac
+  // app's web page restarted): back in Study mode on the preached page, not
+  // on the reader with only the live bar left. (Study mode notes itself open
+  // in this window; study.tsx.)
+  useEffect(() => {
+    let open = false
+    try { open = sessionStorage.getItem('plain-bible:study-open') === '1' } catch { /* private mode */ }
+    const h = hosting()
+    if (open && h) openStudy(h.page)
+  }, [])
   // "n" on a keyboard opens study mode from the Bible, the way "/" opens search.
   useEffect(() => {
     const on = (e: KeyboardEvent) => {

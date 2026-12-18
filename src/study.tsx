@@ -72,6 +72,9 @@ const runRef = (p: Place, r: number[]) => formatRef({ book: p.book, chapter: p.c
 const quotesOf = (p: Place, vs: number[], verses: string[], lang?: string) =>
   runsOf(vs).map(r => quote(r.map(v => plain(verses[v - 1] ?? '')).join(' '), runRef(p, r), lang)).join('\n')
 
+/** Set in this window while Study mode is open. */
+export const STUDY_OPEN = 'plain-bible:study-open'
+
 export function Study({ start, pageId, bring: brought, onClose }: {
   start?: Place; pageId?: string
   /** Verses picked in the Bible (held Note, or Open in Study mode), with the
@@ -82,7 +85,13 @@ export function Study({ start, pageId, bring: brought, onClose }: {
 }) {
   // A switch to a new version would put you back on the Bible, out of your
   // study page: it waits until you leave Study mode, on screen or away.
-  useEffect(() => { holdUpdate('study', true); return () => holdUpdate('study', false) }, [])
+  // Open is noted for this window: if the page starts over anyway (an update
+  // tapped, the Mac app's web page restarted) during a live sermon, Study mode
+  // opens again by itself (app.tsx). Closing it clears the note.
+  useEffect(() => {
+    holdUpdate('study', true); try { sessionStorage.setItem(STUDY_OPEN, '1') } catch { /* private mode */ }
+    return () => { holdUpdate('study', false); try { sessionStorage.removeItem(STUDY_OPEN) } catch { /* private mode */ } }
+  }, [])
   const { settings, data, byId, marks, setMarks } = useApp()
   const version = settings.version
   const info = byId.get(version)
