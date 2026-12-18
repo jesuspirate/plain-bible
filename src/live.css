@@ -65,7 +65,7 @@
 .lv-pair { align-self: center; width: 7.5em; text-align: center; font: 700 34px var(--sans); letter-spacing: .2em; font-variant-numeric: tabular-nums; }
 .lv-pair.lv-want { border-color: #b3261e; box-shadow: 0 0 0 3px rgba(179, 38, 30, .25); }
 .lv-field { display: flex; flex-direction: column; gap: 6px; text-align: start; font: 600 15px var(--sans); color: var(--muted); }
-.lv-select { min-height: 46px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 16px var(--sans); }
+.lv-select { cursor: pointer; min-height: 52px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 16px var(--sans); }
 .lv-warn { color: #b3261e; }
 .lv-ok { color: var(--text); font-weight: 600; }
 .lv-forget { all: unset; cursor: pointer; align-self: center; min-height: 40px; padding: 0 12px; font: 15px var(--sans); color: var(--muted); text-decoration: underline; }
