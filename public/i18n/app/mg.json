@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "Nivavaka ho anao i {name}",
 "You prayed for {name}": "Nivavaka ho an'i {name} ianao",
 "This device is signed in to another account. Linking switches it to this one.": "Miditra amin'ny kaonty hafa ity fitaovana ity. Ny fampifandraisana dia hamindra azy amin'ity kaonty ity.",
-"If that device uses another account, this one switches to it.": "Raha kaonty hafa no ampiasain'izany fitaovana izany, hifindra any koa ity."
+"If that device uses another account, this one switches to it.": "Raha kaonty hafa no ampiasain'izany fitaovana izany, hifindra any koa ity.",
+"No account with {email} yet.": "Mbola tsy misy kaonty amin'ny {email}.",
+"Already have one? Use the email you made it with.": "Efa manana? Ampiasao ny mailaka nanaovanao azy.",
+"Make a new account": "Hanao kaonty vaovao",
+"Remove {name} from this circle?": "Hesorina amin'ity faribolana ity ve i {name}?",
+"What they shared here goes too. A new invite can bring them back.": "Miala koa izay nozarainy teto. Fanasana vaovao no mety hampiverina azy.",
+"joined {day}": "niditra {day}",
+"Only the one who made this circle can do that.": "Ilay nanao ity faribolana ity ihany no afaka manao izany."
 }

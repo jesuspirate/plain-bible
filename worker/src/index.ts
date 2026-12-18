@@ -425,7 +425,11 @@ async function emailStart(req: Request, env: Env) {
 
 async function emailVerify(req: Request, env: Env) {
   if (!emailOn(env)) throw new HttpError(404, 'Email sign-in isn’t set up yet.')
-  const body = await readJson<{ email: string; code: string }>(req)
+  // `ask`: an address with no account yet makes none at once: the answer
+  // says so (`fresh`) and keeps the code, and the app asks "Make a new
+  // account?" first. A member who typed another address than the one he
+  // signed up with got a second, empty account without knowing (12-18).
+  const body = await readJson<{ email: string; code: string; ask?: boolean }>(req)
   const email = cleanEmail(body.email), digits = String(body.code ?? '').replace(/\D/g, '')
   const hash = await emailHash(env, email), db = env.DB
   // Each try counts, so the code can't be guessed.
@@ -437,6 +441,8 @@ async function emailVerify(req: Request, env: Env) {
   if (!codeHash || codeHash !== row.code_hash) {
     throw new HttpError(400, row.tries >= CODE_TRIES ? expired : 'That code isn’t right. Check the newest email and try again.')
   }
+  if (body.ask && !row.user_id && !await db.prepare('SELECT 1 FROM emails WHERE hash = ?').bind(hash).first())
+    return json({ fresh: true, email: emailHint(email) })
   const used = await db.prepare('DELETE FROM email_codes WHERE hash = ? AND code_hash = ?').bind(hash, codeHash).run()
   if (!used.meta.changes) throw new HttpError(400, expired)
   const owner = await db.prepare('SELECT user_id FROM emails WHERE hash = ?').bind(hash).first<{ user_id: string }>()
@@ -880,6 +886,12 @@ const countUp = (db: D1Database, kind: string) =>
 
 /** leaveCircle, run, with the audio of what they shared gone from R2 too
  *  (and the whole circle's, when it closed). `more`: written with it. */
+/** The one who made a small circle: its first member still in it. */
+async function madeIt(db: D1Database, circle: string, userId: string) {
+  const first = await db.prepare('SELECT user_id FROM circle_members WHERE circle_id = ? ORDER BY joined, rowid LIMIT 1').bind(circle).first<{ user_id: string }>()
+  return first?.user_id === userId
+}
+
 async function leave(env: Env, circle: string, userId: string, more: D1PreparedStatement[] = []) {
   const db = env.DB
   const mine = await db.prepare('SELECT id FROM circle_items WHERE circle_id = ? AND user_id = ? AND chunks > 0').bind(circle, userId).all<{ id: string }>()
@@ -1276,7 +1288,7 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     ctx.waitUntil(moveOldAudio(env, 1).catch(() => {}))
     const [named, members, items, amens, replies, reacts, blocked] = await Promise.all([
       db.prepare('SELECT name FROM circles WHERE id = ?').bind(circle).first<{ name: string }>(),
-      db.prepare('SELECT mid, name, streak FROM circle_members WHERE circle_id = ? ORDER BY joined').bind(circle).all(),
+      db.prepare('SELECT mid, name, streak, joined FROM circle_members WHERE circle_id = ? ORDER BY joined').bind(circle).all(),
       db.prepare(`SELECT i.id, m.mid, i.at, i.body, i.chunks, i.size FROM circle_items i JOIN circle_members m ON m.circle_id = i.circle_id AND m.user_id = i.user_id
         WHERE i.circle_id = ?1 AND (i.chunks = 0 OR i.chunks = (SELECT COUNT(*) FROM circle_chunks k WHERE k.circle_id = ?1 AND k.item = i.id))
         ORDER BY i.at DESC LIMIT 300`).bind(circle).all(),
@@ -1343,12 +1355,17 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     }
   }
   // Open door, the leader takes someone out: the link won't let them back.
+  // A small circle: the one who made it (its first member still in it) can
+  // remove someone, say a second account of the same person, left behind
+  // when they moved phones (12-18). No ban there: a new invite brings them
+  // back. Not in a Remnant, which its Open door's leader looks after.
   if (b === 'members' && c && /^[\w-]{4,20}$/.test(c) && !d && req.method === 'DELETE') {
-    if (!leading) throw new HttpError(403, 'Only the circle’s leader can do that here.')
+    if (door) { if (!leading) throw new HttpError(403, 'Only the circle’s leader can do that here.') }
+    else if (room?.remnant_of || !await madeIt(db, circle, userId)) throw new HttpError(403, 'Only the one who made this circle can do that.')
     const who = await db.prepare('SELECT user_id FROM circle_members WHERE circle_id = ? AND mid = ?').bind(circle, c).first<{ user_id: string }>()
     if (!who || who.user_id === userId) throw new HttpError(404, 'They’re no longer in this circle.')
-    await leave(env, circle, who.user_id,
-      [db.prepare('INSERT INTO circle_door_bans (circle_id, user_id, at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING').bind(circle, who.user_id, now)])
+    await leave(env, circle, who.user_id, door
+      ? [db.prepare('INSERT INTO circle_door_bans (circle_id, user_id, at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING').bind(circle, who.user_id, now)] : [])
     return json({ ok: true })
   }
   // Open door prayer requests: sealed to the leader's key, so only the

@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "Ua pule ʻo {name} nou",
 "You prayed for {name}": "Ua pule ʻoe no {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Ua komo kēia mea hana i kekahi moʻokāki ʻē aʻe. Na ka hoʻopili e hoʻololi iā ia i kēia.",
-"If that device uses another account, this one switches to it.": "Inā he moʻokāki ʻē aʻe ko kēlā mea hana, e hoʻololi kēia iā ia."
+"If that device uses another account, this one switches to it.": "Inā he moʻokāki ʻē aʻe ko kēlā mea hana, e hoʻololi kēia iā ia.",
+"No account with {email} yet.": "ʻAʻohe moʻokāki me {email} i kēia manawa.",
+"Already have one? Use the email you made it with.": "Ua loaʻa kekahi iā ʻoe? E hoʻohana i ka leka uila āu i hana ai.",
+"Make a new account": "Hana i moʻokāki hou",
+"Remove {name} from this circle?": "E wehe iā {name} mai kēia pōʻai?",
+"What they shared here goes too. A new invite can bring them back.": "E hele pū nā mea āna i kaʻana ai ma ʻaneʻi. Hiki i ke kono hou ke hoʻihoʻi mai iā ia.",
+"joined {day}": "komo {day}",
+"Only the one who made this circle can do that.": "Na ka mea nāna i hana i kēia pōʻai wale nō e hana."
 }

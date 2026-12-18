@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} preĝis por vi",
 "You prayed for {name}": "Vi preĝis por {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Ĉi tiu aparato estas ensalutinta en alian konton. Ligi ŝanĝas ĝin al ĉi tiu.",
-"If that device uses another account, this one switches to it.": "Se tiu aparato uzas alian konton, ĉi tiu ŝanĝiĝas al ĝi."
+"If that device uses another account, this one switches to it.": "Se tiu aparato uzas alian konton, ĉi tiu ŝanĝiĝas al ĝi.",
+"No account with {email} yet.": "Ankoraŭ ne estas konto kun {email}.",
+"Already have one? Use the email you made it with.": "Ĉu vi jam havas? Uzu la retpoŝton per kiu vi kreis ĝin.",
+"Make a new account": "Krei novan konton",
+"Remove {name} from this circle?": "Ĉu forigi {name} el ĉi tiu rondo?",
+"What they shared here goes too. A new invite can bring them back.": "Ankaŭ tio, kion ri dividis ĉi tie, foriras. Nova invito povas revenigi rin.",
+"joined {day}": "aliĝis {day}",
+"Only the one who made this circle can do that.": "Nur tiu, kiu kreis ĉi tiun rondon, povas fari tion."
 }

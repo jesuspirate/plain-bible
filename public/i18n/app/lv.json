@@ -1668,5 +1668,12 @@
 "{name} prayed for you": "{name} aizlūdza par tevi",
 "You prayed for {name}": "Tu aizlūdzi par {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Šī ierīce ir pierakstījusies citā kontā. Sasaistot tā pārslēgsies uz šo kontu.",
-"If that device uses another account, this one switches to it.": "Ja tā ierīce izmanto citu kontu, šī pārslēgsies uz to."
+"If that device uses another account, this one switches to it.": "Ja tā ierīce izmanto citu kontu, šī pārslēgsies uz to.",
+"No account with {email} yet.": "Ar {email} vēl nav konta.",
+"Already have one? Use the email you made it with.": "Jau ir? Izmantojiet e-pastu, ar kuru to izveidojāt.",
+"Make a new account": "Izveidot jaunu kontu",
+"Remove {name} from this circle?": "Izņemt {name} no šī loka?",
+"What they shared here goes too. A new invite can bring them back.": "Arī tas, ko šeit dalījās, pazudīs. Jauns ielūgums var atgriezt.",
+"joined {day}": "pievienojās {day}",
+"Only the one who made this circle can do that.": "To var tikai tas, kurš izveidoja šo loku."
 }

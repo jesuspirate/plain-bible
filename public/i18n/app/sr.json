@@ -1668,5 +1668,12 @@
 "{name} prayed for you": "{name} се молио/ла за тебе",
 "You prayed for {name}": "Молио/ла си се за {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Овај уређај је пријављен на други налог. Повезивање га пребацује на овај.",
-"If that device uses another account, this one switches to it.": "Ако тај уређај користи други налог, овај се пребацује на њега."
+"If that device uses another account, this one switches to it.": "Ако тај уређај користи други налог, овај се пребацује на њега.",
+"No account with {email} yet.": "Са адресом {email} још нема налога.",
+"Already have one? Use the email you made it with.": "Већ имате налог? Употребите имејл са којим сте га направили.",
+"Make a new account": "Направи нови налог",
+"Remove {name} from this circle?": "Уклонити {name} из овог круга?",
+"What they shared here goes too. A new invite can bring them back.": "Нестаје и оно што је овде поделио/ла. Нова позивница може да га/је врати.",
+"joined {day}": "придружио/ла се {day}",
+"Only the one who made this circle can do that.": "То може само онај ко је направио овај круг."
 }

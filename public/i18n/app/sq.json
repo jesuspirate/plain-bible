@@ -1575,5 +1575,12 @@
 "{name} prayed for you": "{name} u lut për ty",
 "You prayed for {name}": "U lute për {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Kjo pajisje është e hyrë në një llogari tjetër. Lidhja e kalon në këtë llogari.",
-"If that device uses another account, this one switches to it.": "Nëse ajo pajisje përdor një llogari tjetër, kjo kalon tek ajo."
+"If that device uses another account, this one switches to it.": "Nëse ajo pajisje përdor një llogari tjetër, kjo kalon tek ajo.",
+"No account with {email} yet.": "Ende nuk ka llogari me {email}.",
+"Already have one? Use the email you made it with.": "E keni tashmë? Përdorni email-in me të cilin e krijuat.",
+"Make a new account": "Krijo një llogari të re",
+"Remove {name} from this circle?": "Ta heq {name} nga ky rreth?",
+"What they shared here goes too. A new invite can bring them back.": "Shkon edhe ajo që ka ndarë këtu. Një ftesë e re mund ta kthejë.",
+"joined {day}": "u bashkua më {day}",
+"Only the one who made this circle can do that.": "Këtë mund ta bëjë vetëm ai që e krijoi këtë rreth."
 }

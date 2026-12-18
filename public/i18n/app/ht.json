@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} te priye pou ou",
 "You prayed for {name}": "Ou te priye pou {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Aparèy sa a konekte sou yon lòt kont. Lè w lye l, l ap pase sou kont sa a.",
-"If that device uses another account, this one switches to it.": "Si lòt aparèy la sèvi ak yon lòt kont, sa a ap pase sou li."
+"If that device uses another account, this one switches to it.": "Si lòt aparèy la sèvi ak yon lòt kont, sa a ap pase sou li.",
+"No account with {email} yet.": "Poko gen kont ak {email}.",
+"Already have one? Use the email you made it with.": "Ou gen youn deja? Sèvi ak imèl ou te kreye l la.",
+"Make a new account": "Kreye yon nouvo kont",
+"Remove {name} from this circle?": "Retire {name} nan sèk sa a?",
+"What they shared here goes too. A new invite can bring them back.": "Sa l te pataje la a ale tou. Yon nouvo envitasyon ka fè l tounen.",
+"joined {day}": "antre {day}",
+"Only the one who made this circle can do that.": "Se sèlman moun ki te kreye sèk sa a ki ka fè sa."
 }

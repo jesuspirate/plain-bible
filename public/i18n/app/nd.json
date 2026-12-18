@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "U-{name} ukukhulekele",
 "You prayed for {name}": "Ukhulekele u-{name}",
 "This device is signed in to another account. Linking switches it to this one.": "Lesisetshenziswa singene ku-akhawunti enye. Ukusixhumanisa kuzasiguqulela ku-akhawunti le.",
-"If that device uses another account, this one switches to it.": "Nxa leso sisetshenziswa sisebenzisa enye i-akhawunti, lesi sizaguqukela kuyo."
+"If that device uses another account, this one switches to it.": "Nxa leso sisetshenziswa sisebenzisa enye i-akhawunti, lesi sizaguqukela kuyo.",
+"No account with {email} yet.": "Ayikabi khona i-akhawunti ye-{email}.",
+"Already have one? Use the email you made it with.": "Selulayo? Sebenzisa i-imeyili owayenza ngayo.",
+"Make a new account": "Yenza i-akhawunti entsha",
+"Remove {name} from this circle?": "Susa {name} kulo mbuthano?",
+"What they shared here goes too. A new invite can bring them back.": "Lokho akwabelane lapha lakho kuzahamba. Isimemo esitsha singambuyisa.",
+"joined {day}": "wangena {day}",
+"Only the one who made this circle can do that.": "Nguye kuphela owenza lo mbuthano ongakwenza lokho."
 }

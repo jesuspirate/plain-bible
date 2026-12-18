@@ -1576,5 +1576,12 @@
 "{name} prayed for you": "{name} התפלל עליך",
 "You prayed for {name}": "התפללת על {name}",
 "This device is signed in to another account. Linking switches it to this one.": "המכשיר הזה מחובר לחשבון אחר. הקישור מעביר אותו לחשבון הזה.",
-"If that device uses another account, this one switches to it.": "אם המכשיר ההוא משתמש בחשבון אחר, המכשיר הזה עובר אליו."
+"If that device uses another account, this one switches to it.": "אם המכשיר ההוא משתמש בחשבון אחר, המכשיר הזה עובר אליו.",
+"No account with {email} yet.": "אין עדיין חשבון עם {email}.",
+"Already have one? Use the email you made it with.": "כבר יש לך? השתמשו באימייל שאיתו פתחתם אותו.",
+"Make a new account": "יצירת חשבון חדש",
+"Remove {name} from this circle?": "להסיר את {name} מהמעגל הזה?",
+"What they shared here goes too. A new invite can bring them back.": "גם מה ששיתפו כאן יוסר. הזמנה חדשה יכולה להחזיר אותם.",
+"joined {day}": "הצטרפו ב־{day}",
+"Only the one who made this circle can do that.": "רק מי שיצר את המעגל יכול לעשות זאת."
 }

@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} imádkozott érted",
 "You prayed for {name}": "Imádkoztál érte: {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Ez az eszköz egy másik fiókba van bejelentkezve. Az összekapcsolás erre a fiókra vált.",
-"If that device uses another account, this one switches to it.": "Ha az az eszköz másik fiókot használ, ez arra vált."
+"If that device uses another account, this one switches to it.": "Ha az az eszköz másik fiókot használ, ez arra vált.",
+"No account with {email} yet.": "A(z) {email} címmel még nincs fiók.",
+"Already have one? Use the email you made it with.": "Már van fiókod? Azt az e-mailt használd, amellyel létrehoztad.",
+"Make a new account": "Új fiók létrehozása",
+"Remove {name} from this circle?": "Eltávolítod {name} nevű tagot a körből?",
+"What they shared here goes too. A new invite can bring them back.": "Amit itt megosztott, az is eltűnik. Egy új meghívó visszahozhatja.",
+"joined {day}": "csatlakozott: {day}",
+"Only the one who made this circle can do that.": "Ezt csak a kör létrehozója teheti meg."
 }

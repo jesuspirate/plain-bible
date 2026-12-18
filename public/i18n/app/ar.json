@@ -1733,5 +1733,12 @@
 "{name} prayed for you": "صلّى {name} لأجلك",
 "You prayed for {name}": "صلّيت لأجل {name}",
 "This device is signed in to another account. Linking switches it to this one.": "هذا الجهاز مسجّل الدخول بحساب آخر. الربط ينقله إلى هذا الحساب.",
-"If that device uses another account, this one switches to it.": "إن كان ذلك الجهاز يستخدم حسابًا آخر، ينتقل هذا الجهاز إليه."
+"If that device uses another account, this one switches to it.": "إن كان ذلك الجهاز يستخدم حسابًا آخر، ينتقل هذا الجهاز إليه.",
+"No account with {email} yet.": "لا يوجد حساب بـ {email} بعد.",
+"Already have one? Use the email you made it with.": "لديك حساب؟ استخدم البريد الذي أنشأته به.",
+"Make a new account": "إنشاء حساب جديد",
+"Remove {name} from this circle?": "إزالة {name} من هذه الدائرة؟",
+"What they shared here goes too. A new invite can bring them back.": "ويُحذف ما شاركه هنا أيضًا. دعوة جديدة تعيده.",
+"joined {day}": "انضمّ {day}",
+"Only the one who made this circle can do that.": "فقط من أنشأ هذه الدائرة يستطيع ذلك."
 }

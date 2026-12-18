@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name}님이 당신을 위해 기도했습니다",
 "You prayed for {name}": "{name}님을 위해 기도했습니다",
 "This device is signed in to another account. Linking switches it to this one.": "이 기기는 다른 계정으로 로그인되어 있습니다. 연결하면 이 계정으로 바뀝니다.",
-"If that device uses another account, this one switches to it.": "그 기기가 다른 계정을 쓰면 이 기기도 그 계정으로 바뀝니다."
+"If that device uses another account, this one switches to it.": "그 기기가 다른 계정을 쓰면 이 기기도 그 계정으로 바뀝니다.",
+"No account with {email} yet.": "{email}(으)로 된 계정이 아직 없어요.",
+"Already have one? Use the email you made it with.": "이미 있나요? 계정을 만들 때 쓴 이메일을 쓰세요.",
+"Make a new account": "새 계정 만들기",
+"Remove {name} from this circle?": "{name} 님을 이 모임에서 내보낼까요?",
+"What they shared here goes too. A new invite can bring them back.": "여기서 나눈 것도 함께 사라집니다. 새 초대로 다시 들어올 수 있어요.",
+"joined {day}": "{day} 참여",
+"Only the one who made this circle can do that.": "이 모임을 만든 사람만 할 수 있어요."
 }

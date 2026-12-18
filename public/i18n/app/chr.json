@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} ᏂᎯ ᏣᏓᏙᎵᏍᏔᏅ",
 "You prayed for {name}": "ᏂᎯ ᏣᏓᏙᎵᏍᏔᏅ {name} ᎤᎬᏩᎵ",
 "This device is signed in to another account. Linking switches it to this one.": "ᎯᎠ ᎠᏓᏁᎸ ᏐᎢ ᎠᏂᏴᏫ ᎤᏤᎵ ᎦᏙᎴᏅ. ᎦᏚᏓᎸᏗ ᎯᎠ ᎨᏒ ᎠᏓᏁᏟᏴᏍᏗ.",
-"If that device uses another account, this one switches to it.": "ᎾᏍᎩ ᎠᏓᏁᎸ ᏐᎢ ᎤᏤᎵ ᎢᏳᏍᏗ ᎾᏍᏉ ᎯᎠ ᎠᏓᏁᏟᏴᏍᏗ."
+"If that device uses another account, this one switches to it.": "ᎾᏍᎩ ᎠᏓᏁᎸ ᏐᎢ ᎤᏤᎵ ᎢᏳᏍᏗ ᎾᏍᏉ ᎯᎠ ᎠᏓᏁᏟᏴᏍᏗ.",
+"No account with {email} yet.": "{email} ᎥᏝ ᎠᏏ ᏳᏓᏁᎸ.",
+"Already have one? Use the email you made it with.": "ᏣᎯᏍᏗ? ᎾᏍᎩ ᎪᏪᎵ ᏣᏁᏍᎨᏅ ᏣᏛᎪᏗ.",
+"Make a new account": "ᎢᏤ ᏯᏁᏍᎨᏍᏗ",
+"Remove {name} from this circle?": "{name} ᏣᏄᎪᏫᏍᏗ ᎯᎠ ᎠᏂᎦᏔᎲ?",
+"What they shared here goes too. A new invite can bring them back.": "ᎾᏍᏉ ᎤᏁᎳᏛ ᎠᏂ ᎤᏂᎶᏐᏂ. ᎢᏤ ᎠᏯᏅᎯ ᏛᏂᎷᏥ.",
+"joined {day}": "{day} ᎤᏩᏛᎲ",
+"Only the one who made this circle can do that.": "ᎾᏍᎩ ᎯᎠ ᎠᏂᎦᏔᎲ ᏧᏁᏍᎨᎸ ᎤᏩᏒ ᏰᎵ ᎢᏳᏛᏁᏗ."
 }

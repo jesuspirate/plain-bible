@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} kpeere gị ekpere",
 "You prayed for {name}": "I kpeere {name} ekpere",
 "This device is signed in to another account. Linking switches it to this one.": "Ngwaọrụ a banyere n'akaụntụ ọzọ. Ijikọ ya ga-agbanwe ya gaa n'akaụntụ a.",
-"If that device uses another account, this one switches to it.": "Ọ bụrụ na ngwaọrụ ahụ na-eji akaụntụ ọzọ, nke a ga-agbanwe gaa na ya."
+"If that device uses another account, this one switches to it.": "Ọ bụrụ na ngwaọrụ ahụ na-eji akaụntụ ọzọ, nke a ga-agbanwe gaa na ya.",
+"No account with {email} yet.": "Enweghị akaụntụ nwere {email} ugbu a.",
+"Already have one? Use the email you made it with.": "Ị nwere otu? Jiri email ị ji mepụta ya.",
+"Make a new account": "Mepụta akaụntụ ọhụrụ",
+"Remove {name} from this circle?": "Wepụ {name} na okirikiri a?",
+"What they shared here goes too. A new invite can bring them back.": "Ihe ọ kesara ebe a ga-apụkwa. Òkù ọhụrụ nwere ike ịkpọghachi ya.",
+"joined {day}": "sonyere {day}",
+"Only the one who made this circle can do that.": "Naanị onye mepụtara okirikiri a nwere ike ime nke ahụ."
 }

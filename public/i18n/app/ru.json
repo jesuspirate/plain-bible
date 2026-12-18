@@ -1692,5 +1692,12 @@
 "{name} prayed for you": "{name} помолился(-ась) за вас",
 "You prayed for {name}": "Вы помолились за: {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Это устройство вошло в другой аккаунт. После связывания оно перейдёт на этот.",
-"If that device uses another account, this one switches to it.": "Если то устройство использует другой аккаунт, это перейдёт на него."
+"If that device uses another account, this one switches to it.": "Если то устройство использует другой аккаунт, это перейдёт на него.",
+"No account with {email} yet.": "С адресом {email} пока нет аккаунта.",
+"Already have one? Use the email you made it with.": "Уже есть аккаунт? Используйте почту, с которой его создали.",
+"Make a new account": "Создать новый аккаунт",
+"Remove {name} from this circle?": "Удалить {name} из этого круга?",
+"What they shared here goes too. A new invite can bring them back.": "Всё, чем человек делился здесь, тоже исчезнет. Новое приглашение может вернуть его.",
+"joined {day}": "с {day}",
+"Only the one who made this circle can do that.": "Это может только тот, кто создал этот круг."
 }

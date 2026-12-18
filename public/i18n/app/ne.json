@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} ले तपाईंका लागि प्रार्थना गर्नुभयो",
 "You prayed for {name}": "तपाईंले {name} का लागि प्रार्थना गर्नुभयो",
 "This device is signed in to another account. Linking switches it to this one.": "यो यन्त्र अर्को खातामा साइन इन छ। लिंक गर्दा यो यो खातामा सर्छ।",
-"If that device uses another account, this one switches to it.": "त्यो यन्त्रले अर्को खाता प्रयोग गर्छ भने, यो पनि त्यसमै सर्छ।"
+"If that device uses another account, this one switches to it.": "त्यो यन्त्रले अर्को खाता प्रयोग गर्छ भने, यो पनि त्यसमै सर्छ।",
+"No account with {email} yet.": "{email} बाट अझै कुनै खाता छैन।",
+"Already have one? Use the email you made it with.": "पहिले नै छ? बनाएको इमेल प्रयोग गर्नुहोस्।",
+"Make a new account": "नयाँ खाता बनाउनुहोस्",
+"Remove {name} from this circle?": "{name} लाई यो मण्डलीबाट हटाउने?",
+"What they shared here goes too. A new invite can bring them back.": "उहाँले यहाँ बाँडेको कुरा पनि जान्छ। नयाँ निम्तोले उहाँलाई फर्काउन सक्छ।",
+"joined {day}": "{day} मा जोडिनुभयो",
+"Only the one who made this circle can do that.": "यो मण्डली बनाउनेले मात्र यो गर्न सक्छ।"
 }

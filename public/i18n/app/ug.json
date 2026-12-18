@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} سىز ئۈچۈن دۇئا قىلدى",
 "You prayed for {name}": "سىز {name} ئۈچۈن دۇئا قىلدىڭىز",
 "This device is signed in to another account. Linking switches it to this one.": "بۇ ئۈسكۈنە باشقا ھېسابتا كىرگەن. ئۇلىسىڭىز بۇ ھېسابقا ئالمىشىدۇ.",
-"If that device uses another account, this one switches to it.": "ئۇ ئۈسكۈنە باشقا ھېسابنى ئىشلەتسە، بۇمۇ شۇنىڭغا ئالمىشىدۇ."
+"If that device uses another account, this one switches to it.": "ئۇ ئۈسكۈنە باشقا ھېسابنى ئىشلەتسە، بۇمۇ شۇنىڭغا ئالمىشىدۇ.",
+"No account with {email} yet.": "{email} بىلەن تېخى ھېسابات يوق.",
+"Already have one? Use the email you made it with.": "بۇرۇن بارمۇ؟ قۇرغان ئېلخەتنى ئىشلىتىڭ.",
+"Make a new account": "يېڭى ھېسابات قۇرۇش",
+"Remove {name} from this circle?": "{name} نى بۇ چەمبەردىن چىقىرامسىز؟",
+"What they shared here goes too. A new invite can bring them back.": "ئۇ بۇ يەردە ھەمبەھىرلىگەنلىرىمۇ كېتىدۇ. يېڭى تەكلىپ ئۇنى قايتۇرالايدۇ.",
+"joined {day}": "{day} قوشۇلغان",
+"Only the one who made this circle can do that.": "پەقەت بۇ چەمبەرنى قۇرغان كىشىلا بۇنى قىلالايدۇ."
 }

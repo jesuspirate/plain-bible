@@ -1407,5 +1407,12 @@
 "{name} prayed for you": "{name} a prié pour vous",
 "You prayed for {name}": "Vous avez prié pour {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Cet appareil est connecté à un autre compte. Le relier le fait passer à celui-ci.",
-"If that device uses another account, this one switches to it.": "Si cet autre appareil utilise un autre compte, celui-ci passe à ce compte."
+"If that device uses another account, this one switches to it.": "Si cet autre appareil utilise un autre compte, celui-ci passe à ce compte.",
+"No account with {email} yet.": "Aucun compte avec {email} pour l’instant.",
+"Already have one? Use the email you made it with.": "Vous en avez déjà un ? Utilisez l’e-mail avec lequel vous l’avez créé.",
+"Make a new account": "Créer un nouveau compte",
+"Remove {name} from this circle?": "Retirer {name} de ce cercle ?",
+"What they shared here goes too. A new invite can bring them back.": "Ce que cette personne a partagé ici part aussi. Une nouvelle invitation peut la faire revenir.",
+"joined {day}": "arrivé(e) le {day}",
+"Only the one who made this circle can do that.": "Seule la personne qui a créé ce cercle peut le faire."
 }

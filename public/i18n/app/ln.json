@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} abondelaki yo",
 "You prayed for {name}": "Obondelaki {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Esaleli oyo ekoti na compte mosusu. Kokangisa yango ekobongola yango na compte oyo.",
-"If that device uses another account, this one switches to it.": "Soki esaleli wana ezali kosalela compte mosusu, oyo ekobongwana na yango."
+"If that device uses another account, this one switches to it.": "Soki esaleli wana ezali kosalela compte mosusu, oyo ekobongwana na yango.",
+"No account with {email} yet.": "Naino compte moko te na {email}.",
+"Already have one? Use the email you made it with.": "Ozali na yango kala? Salelá email oyo osalaki yango na yango.",
+"Make a new account": "Kosala compte ya sika",
+"Remove {name} from this circle?": "Kolongola {name} na lisanga oyo?",
+"What they shared here goes too. A new invite can bring them back.": "Oyo akabolaki awa ekokende mpe. Libyangi ya sika ekoki kozongisa ye.",
+"joined {day}": "akotaki {day}",
+"Only the one who made this circle can do that.": "Kaka moto oyo asalaki lisanga oyo nde akoki kosala yango."
 }

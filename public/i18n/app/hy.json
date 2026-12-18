@@ -1575,5 +1575,12 @@
 "{name} prayed for you": "{name}-ն աղոթեց քեզ համար",
 "You prayed for {name}": "Դու աղոթեցիր {name}-ի համար",
 "This device is signed in to another account. Linking switches it to this one.": "Այս սարքը մուտք է գործել այլ հաշվով։ Կապելը այն կփոխի այս հաշվին։",
-"If that device uses another account, this one switches to it.": "Եթե այն սարքը այլ հաշիվ է օգտագործում, այս մեկը կանցնի դրան։"
+"If that device uses another account, this one switches to it.": "Եթե այն սարքը այլ հաշիվ է օգտագործում, այս մեկը կանցնի դրան։",
+"No account with {email} yet.": "{email} հասցեով դեռ հաշիվ չկա։",
+"Already have one? Use the email you made it with.": "Արդեն ունե՞ք։ Օգտագործեք այն էլ. փոստը, որով ստեղծել եք։",
+"Make a new account": "Ստեղծել նոր հաշիվ",
+"Remove {name} from this circle?": "Հեռացնե՞լ {name}-ին այս շրջանից։",
+"What they shared here goes too. A new invite can bring them back.": "Կգնա նաև այն, ինչ նա կիսվել է այստեղ։ Նոր հրավերը կարող է նրան վերադարձնել։",
+"joined {day}": "միացել է {day}",
+"Only the one who made this circle can do that.": "Միայն այս շրջանը ստեղծողը կարող է դա անել։"
 }

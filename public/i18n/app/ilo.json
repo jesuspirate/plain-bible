@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "Inkararagannaka ni {name}",
 "You prayed for {name}": "Inkararagam ni {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Naka-sign in daytoy a device iti sabali nga account. No i-link, mabalbaliwan iti daytoy nga account.",
-"If that device uses another account, this one switches to it.": "No sabali nga account ti us-usaren dayta a device, mabalbaliwan met daytoy iti dayta."
+"If that device uses another account, this one switches to it.": "No sabali nga account ti us-usaren dayta a device, mabalbaliwan met daytoy iti dayta.",
+"No account with {email} yet.": "Awan pay ti account iti {email}.",
+"Already have one? Use the email you made it with.": "Addaanka metten? Usarem ti email a nangaramidam iti dayta.",
+"Make a new account": "Agaramid iti baro nga account",
+"Remove {name} from this circle?": "Ikkaten ni {name} iti daytoy a sirkulo?",
+"What they shared here goes too. A new invite can bring them back.": "Mapukaw met ti imbingayna ditoy. Mabalin a pagsublienna ti baro nga awis.",
+"joined {day}": "simrek {day}",
+"Only the one who made this circle can do that.": "Ti nangaramid laeng iti daytoy a sirkulo ti makaaramid iti dayta."
 }

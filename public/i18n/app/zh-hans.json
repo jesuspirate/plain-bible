@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name}已为你祷告",
 "You prayed for {name}": "你已为{name}祷告",
 "This device is signed in to another account. Linking switches it to this one.": "此设备已登录另一个帐户。关联后会切换到这个帐户。",
-"If that device uses another account, this one switches to it.": "如果那台设备用的是另一个帐户，这台设备会切换过去。"
+"If that device uses another account, this one switches to it.": "如果那台设备用的是另一个帐户，这台设备会切换过去。",
+"No account with {email} yet.": "还没有用 {email} 注册的帐户。",
+"Already have one? Use the email you made it with.": "已经有帐户了？请用当初注册的邮箱。",
+"Make a new account": "创建新帐户",
+"Remove {name} from this circle?": "将 {name} 移出这个圈子？",
+"What they shared here goes too. A new invite can bring them back.": "他在这里分享的内容也会删除。新的邀请可以让他回来。",
+"joined {day}": "{day}加入",
+"Only the one who made this circle can do that.": "只有创建这个圈子的人才能这样做。"
 }

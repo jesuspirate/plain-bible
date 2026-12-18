@@ -1692,5 +1692,12 @@
 "{name} prayed for you": "{name} помолився(-лася) за вас",
 "You prayed for {name}": "Ви помолилися за: {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Цей пристрій увійшов в інший обліковий запис. Після зв’язування він перейде на цей.",
-"If that device uses another account, this one switches to it.": "Якщо той пристрій використовує інший обліковий запис, цей перейде на нього."
+"If that device uses another account, this one switches to it.": "Якщо той пристрій використовує інший обліковий запис, цей перейде на нього.",
+"No account with {email} yet.": "З адресою {email} ще немає облікового запису.",
+"Already have one? Use the email you made it with.": "Уже маєте? Використайте пошту, з якою його створили.",
+"Make a new account": "Створити новий обліковий запис",
+"Remove {name} from this circle?": "Вилучити {name} з цього кола?",
+"What they shared here goes too. A new invite can bring them back.": "Те, чим людина ділилася тут, теж зникне. Нове запрошення може її повернути.",
+"joined {day}": "з {day}",
+"Only the one who made this circle can do that.": "Це може лише той, хто створив це коло."
 }

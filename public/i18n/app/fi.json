@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} rukoili puolestasi",
 "You prayed for {name}": "Rukoilit puolesta: {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Tämä laite on kirjautunut toiselle tilille. Yhdistäminen vaihtaa sen tähän tiliin.",
-"If that device uses another account, this one switches to it.": "Jos se laite käyttää toista tiliä, tämä vaihtuu siihen."
+"If that device uses another account, this one switches to it.": "Jos se laite käyttää toista tiliä, tämä vaihtuu siihen.",
+"No account with {email} yet.": "Osoitteella {email} ei ole vielä tiliä.",
+"Already have one? Use the email you made it with.": "Onko sinulla jo tili? Käytä sähköpostia, jolla teit sen.",
+"Make a new account": "Tee uusi tili",
+"Remove {name} from this circle?": "Poistetaanko {name} tästä piiristä?",
+"What they shared here goes too. A new invite can bring them back.": "Myös hänen tänne jakamansa lähtee. Uusi kutsu tuo hänet takaisin.",
+"joined {day}": "liittyi {day}",
+"Only the one who made this circle can do that.": "Vain piirin tekijä voi tehdä sen."
 }
