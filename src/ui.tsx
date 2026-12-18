@@ -4,6 +4,7 @@ import { LexEntry, Translation } from './lib/data'
 import type { Range } from './lib/query'
 import { segments } from './lib/text'
 import { LIKE, likeMatches } from './lib/like'
+import { lookedFor } from './lib/looked'
 import { useApp } from './state'
 import { CloseIcon } from './icons'
 import { languageName, t } from './i18n'
@@ -176,6 +177,8 @@ export function VersionPicker({ title, selected, multi, onChange, onClose, max =
   const [sel, setSel] = useState(selected)
   const [all, setAll] = useState(!!startAll)
   const f = filter.toLowerCase()
+  // Typed the name of a Bible we can't have (NIV, ESV…): counted, by name only.
+  useEffect(() => { const id = setTimeout(() => lookedFor(f), 900); return () => clearTimeout(id) }, [f])
   const list = useMemo(() => catalog.translations.filter(v =>
     !f || likeMatches(v.id, f) || [v.id, v.name, v.langName, v.langNative, v.lang, languageName(v.lang, v.langName)].some(x => x.toLowerCase().includes(f))), [f])
   const byId = useMemo(() => new Map(catalog.translations.map(v => [v.id, v])), [catalog])

@@ -1925,6 +1925,16 @@ const LANGS = ['en', 'fr', 'es']
 const KEEPS = ['7', '30', '90']
 // The last nine: grace when prayer falls behind (src/lib/tally.ts).
 const TALLIES = ['pr', 'ch', 'sh', 'bm', 'hl', 'nt', 'se', 'wb', 'wa', 'fs', 'fo', 'fh', 'ga', 'fp', 'rs', 'rn', 'bo', 'ra']
+// What's also counted by the Bible open on the device: pray, read, share,
+// highlight, bookmark, note, search.
+const BY_BIBLE = ['pr', 'ch', 'sh', 'hl', 'bm', 'nt', 'se']
+// Bibles still under copyright that people look for by name (src/lib/looked.ts PAID).
+const PAID_NAMES: Record<string, string> = {
+  niv: 'NIV', esv: 'ESV', nlt: 'NLT', nkjv: 'NKJV', csb: 'CSB', nasb: 'NASB', nrsv: 'NRSV', rsv: 'RSV', amp: 'Amplified', msg: 'The Message',
+  cev: 'CEV', gnt: 'Good News', nirv: 'NIrV', net: 'NET', tpt: 'Passion', nabre: 'NABRE', mev: 'MEV', ncv: 'NCV',
+  s21: 'Segond 21', nbs: 'NBS', colombe: 'Colombe', semeur: 'Semeur', pdv: 'Parole de Vie', tob: 'TOB', jerusalem: 'Jérusalem',
+  rvr1960: 'RVR 1960', nvi: 'NVI', ntv: 'NTV', lbla: 'LBLA', dhh: 'DHH',
+}
 // Choices kept on purpose, as the app names them (src/lib/hello.ts CHOICES),
 // with what each is, for the numbers page.
 const CHOICES: [string, string][] = [
@@ -1962,7 +1972,8 @@ async function helloRoute(req: Request, env: Env) {
   if (q.get('start') === '1') counts.push([day, 'start'])
   for (const n of (q.get('kept') ?? '').split(',')) if (KEEPS.includes(n)) counts.push([day, `kept:${n}`])
   const bible = q.get('bible'), on = q.get('on'), h = Number(q.get('h') ?? NaN), wd = Number(q.get('wd') ?? NaN)
-  if (bible && /^[A-Za-z0-9_-]{1,20}$/.test(bible)) counts.push([day, `bible:${bible}`])
+  const bibleOk = !!bible && /^[A-Za-z0-9_-]{1,20}$/.test(bible)
+  if (bibleOk) counts.push([day, `bible:${bible}`])
   if (on && PLATFORMS.some(([id]) => id === on)) counts.push([day, `on:${on}`])
   // Which version of the app it opens (when it was built, and its commit).
   const av = q.get('av')
@@ -1991,8 +2002,18 @@ async function helloRoute(req: Request, env: Env) {
     const n = Number(q.get(k) ?? 0)
     if (!Number.isInteger(n) || n <= 0) continue
     adds.push([at, `total:${k}`, Math.min(n, 500)], [at, `did:${k}`, 1])
+    // The same, by the Bible the device has open (Jet 12-18: what each
+    // Bible's readers do). No id, only the Bible's short name.
+    if (bibleOk && BY_BIBLE.includes(k)) adds.push([at, `didin:${bible}:${k}`, 1], [at, `totalin:${bible}:${k}`, Math.min(n, 500)])
     if (dw.has(k)) adds.push([isoWeek(atDate), `did-week:${k}`, 1])
     if (dm.has(k)) adds.push([at.slice(0, 7), `did-month:${k}`, 1])
+  }
+  // Bibles we can't have (NIV, ESV…) looked for by name in a Bible list
+  // since the last hello (src/lib/looked.ts): each once, by its short id.
+  const looked = [...new Set((q.get('lk') ?? '').split(',').filter(x => PAID_NAMES[x]))].slice(0, 12)
+  if (looked.length) {
+    adds.push([at, 'looked', 1])
+    for (const x of looked) adds.push([at, `looked:${x}`, 1])
   }
   // Listened since the last hello (src/lib/heard.ts): each kind once.
   const said = (k: string, ok: (x: string) => boolean) => [...new Set((q.get(k) ?? '').split(',').filter(ok))].slice(0, 12)
@@ -2598,7 +2619,30 @@ ${reportActs(r)}</div>`).join('')}` : ''
   const choicesHtml = `<section class="metric choices"><h2>Choices kept on purpose <small>share of devices that opened the app, by span · ↑↓ last 7 days against the 7 before</small></h2>${choiceRows.length
     ? `<div class="wide"><table><tr><th>Choice</th>${SPAN_CHOICE.map(([l]) => `<th>${l}</th>`).join('')}</tr>${choiceRows.join('')}</table></div>`
     : '<p class="note">No device has picked one yet. Counts start with the next app update.</p>'}</section>`
-  return statsPage(`${reportList}${leadList}${metricsHtml}${choicesHtml}${found ? `<p class="mark">\u2726 ${esc(found)}</p>` : ''}
+  // ---- What each Bible's readers do (Jet 12-18), last 30 days: for the
+  // Bibles most opened, how many of their device-days prayed, read, shared…
+  // and how many of each. Out of that Bible's own device-days.
+  const BIBLE_COLS: [string, string][] = [['pr', 'Prayed'], ['ch', 'Read'], ['sh', 'Shared'], ['hl', 'Highlighted'], ['bm', 'Bookmarked'], ['nt', 'Notes'], ['se', 'Searched']]
+  const in30 = (kind: string) => between(kind, since30, '9999')
+  const bibleIds = [...byKind.keys()].filter(k => k.startsWith('bible:')).map(k => k.slice(6))
+    .map(id => ({ id, opened: in30(`bible:${id}`) })).filter(b => b.opened).sort((a, b) => b.opened - a.opened).slice(0, 8)
+  const bibleAll = bibleIds.reduce((x, b) => x + b.opened, 0) + [...byKind.keys()].filter(k => k.startsWith('bible:') && !bibleIds.some(b => `bible:${b.id}` === k)).reduce((x, k) => x + in30(k), 0)
+  const anyByBible = [...byKind.keys()].some(k => k.startsWith('didin:'))
+  const bibleRows = bibleIds.map(b => `<tr><td>${esc(b.id)}<br><small>${pct(b.opened, bibleAll)} · ${n(b.opened)}</small></td>${BIBLE_COLS.map(([k]) => {
+    const x = in30(`didin:${b.id}:${k}`), total = in30(`totalin:${b.id}:${k}`)
+    return `<td>${x ? `${pct(x, b.opened)}<br><small>${n(total)}</small>` : '·'}</td>`
+  }).join('')}</tr>`)
+  // Looked for a Bible we can't have, by name (NIV, ESV…), last 30 days:
+  // how many device-days, and which names.
+  const lookedDays = in30('looked'), openedDays = between('day', since30, '9999')
+  const lookedNames = [...byKind.keys()].filter(k => k.startsWith('looked:')).map(k => ({ name: PAID_NAMES[k.slice(7)] ?? k.slice(7), x: in30(k) }))
+    .filter(l => l.x).sort((a, b) => b.x - a.x)
+  const lookedHtml = `<h3>Looked for a Bible we don’t have <small>typed its name in a Bible list, last 30 days</small></h3>${[...byKind.keys()].some(k => k === 'looked')
+    ? `<p class="note"><b>${n(lookedDays)}</b> of ${n(openedDays)} device-days (${pct(lookedDays, openedDays)})${lookedNames.length ? ': ' + lookedNames.map(l => `${esc(l.name)} ${n(l.x)}`).join(' · ') : ''}</p>`
+    : '<p class="note">Nobody yet. This starts counting with this update.</p>'}`
+  const biblesHtml = !bibleIds.length || layout.get('by-bible') === 'hide' ? '' : `<section class="metric choices"><h2>What each Bible’s readers do <small>last 30 days · under each Bible: its share of openings · in each box: share of its device-days that did it, and how many</small></h2>
+<div class="wide"><table><tr><th>Bible</th>${BIBLE_COLS.map(([, l]) => `<th>${l}</th>`).join('')}</tr>${bibleRows.join('')}</table></div>${anyByBible ? '' : '<p class="note">What each Bible’s readers do starts counting with this update, so the boxes fill in from the next days.</p>'}${lookedHtml}</section>`
+  return statsPage(`${reportList}${leadList}${metricsHtml}${biblesHtml}${choicesHtml}${found ? `<p class="mark">\u2726 ${esc(found)}</p>` : ''}
 <details class="more"><summary>Everything else</summary>
 ${sections.slice(0, FIRST).map(sec => sectionHtml(sec, layout)).join('')}
 ${layout.get('table') === 'hide' ? '' : `<h2>Day by day</h2><div class="wide"><table><tr><th>Day</th><th>Opened</th><th>New</th><th>Prayed</th><th>Shared</th><th>Read</th><th>Heard</th></tr>

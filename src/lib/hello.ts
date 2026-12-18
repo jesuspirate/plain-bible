@@ -9,7 +9,8 @@
 // since the last hello (see tally.ts), which day those happened on, how pages
 // turn and whether a wide screen shows one or two pages, and whether anything was listened to,
 // with what kind of voice, in which Bible and language (see heard.ts), and
-// which version of the app it runs (when it was built). The service adds
+// which version of the app it runs (when it was built), and which Bibles
+// we can't have (NIV, ESV…) were looked for by name in a Bible list (looked.ts). The service adds
 // one to a few counters and keeps nothing else, not even the address it
 // came from (on the prayer map, below, only its country). That's enough to tell how many devices open the app each
 // day, week and month, and how many are new.
@@ -25,6 +26,7 @@ import { fromMicrosoftStore, fromPlayStore, inMacApp, inStoreApp, installed, isA
 import { inFedi } from './nostr'
 import { tallies, untally, type Tally } from './tally'
 import { HEARD_KINDS, heardSince, unheard, type Heard } from './heard'
+import { lookedSince, unlooked } from './looked'
 import { UPRIGHT, WIDE } from './spread'
 
 const KEY = 'plain-bible:hello'
@@ -62,7 +64,7 @@ export function platform(): string {
   return isIPhone() || isAndroid() ? 'phone' : 'computer'
 }
 
-export interface Extra { app?: string; version?: string; platform?: string; hour?: number; weekday?: number; tally?: Tally; heard?: Heard; map?: boolean; turn?: string; pages?: 1 | 2; choices?: string[] }
+export interface Extra { app?: string; version?: string; platform?: string; hour?: number; weekday?: number; tally?: Tally; heard?: Heard; map?: boolean; turn?: string; pages?: 1 | 2; choices?: string[]; looked?: string[] }
 
 /** What to tell the service today, or nothing if this device already said
  *  hello today. Also what to keep once it has been told. */
@@ -81,6 +83,8 @@ export function helloQuery(last: Kept | null, now: Seen, home: boolean, lang = '
   const due = KEEPS.filter(n => age >= n && !kept.includes(n))
   if (due.length) { q.set('kept', due.join(',')); kept.push(...due) }
   if (extra.version) q.set('bible', extra.version)
+  // Bibles we don't have that were looked for by name (looked.ts).
+  if (extra.looked?.length) q.set('lk', extra.looked.join(','))
   if (extra.app) q.set('av', extra.app)
   if (extra.platform) q.set('on', extra.platform)
   if (extra.hour !== undefined) q.set('h', String(extra.hour))
@@ -164,8 +168,8 @@ export function hello() {
   if (!SYNC_URL || typeof navigator === 'undefined' || !navigator.onLine) return
   let last: Kept | null = null
   try { last = JSON.parse(localStorage.getItem(KEY) || 'null') } catch { return }
-  const at = new Date(), now = periods(at), tally = tallies(), heard = heardSince()
-  const said = helloQuery(last, now, installed(), savedLang(), { app: __APP_VERSION__, version: savedVersion(), platform: platform(), hour: at.getHours(), weekday: at.getDay(), tally, heard, map: mapOn(), turn: savedTurn(), pages: savedPages(), choices: choicesHere() })
+  const at = new Date(), now = periods(at), tally = tallies(), heard = heardSince(), looked = lookedSince()
+  const said = helloQuery(last, now, installed(), savedLang(), { app: __APP_VERSION__, version: savedVersion(), platform: platform(), hour: at.getHours(), weekday: at.getDay(), tally, heard, map: mapOn(), turn: savedTurn(), pages: savedPages(), choices: choicesHere(), looked })
   if (said === null) return
   fetch(`${SYNC_URL}/hello?${said.q}`, { cache: 'no-store', credentials: 'omit', keepalive: true })
     .then(res => {
@@ -173,6 +177,7 @@ export function hello() {
       try { localStorage.setItem(KEY, JSON.stringify(said.keep)) } catch { /* private mode */ }
       untally(tally)
       unheard(heard)
+      unlooked(looked)
     })
     .catch(() => {})
 }
