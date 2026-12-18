@@ -18,7 +18,7 @@ import { findMentions, findMentionsAt, Mention, MentionAt } from './lib/notelink
 import {
   deleted, dropDraft, insertAt, isEmpty, keepDraft, linesOf, ListKind, matches, newPage, nextMark, quote, recoverDraft, STUDY_EVENT, StudyPage, studyPages,
   toggleList, pageName, pageTime, passageKey, pageFor, carryNotes, runsOf, passageTitle,
-  addVerses, favsFirst, starred, folders, folderOf, recent, inGroup, joinable, joinPages, mergeNotes, missingFrom, relatedPages,
+  addVerses, favsFirst, starred, folders, folderOf, folderMark, recent, inGroup, joinable, joinPages, mergeNotes, missingFrom, relatedPages,
 } from './lib/study'
 import { syncStudy } from './lib/studySync'
 import { hlVars, markKey, notesCovering, tidy } from './lib/marks'
@@ -1530,18 +1530,23 @@ function BookPicker({ bible, place, onPick }: { bible: Bible; place: Place; onPi
 
 function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpen: (p: StudyPage) => void; onNew: () => void; onMoved: (p: StudyPage) => void }) {
   const [pages, setPages] = useState<StudyPage[]>()
+  // Folders you made: kept even with no pages in them yet.
+  const [made, setMade] = useState<StudyPage[]>([])
   const [find, setFind] = useState('')
   // Deleting asks twice: "Delete this page?", then "Are you sure?".
   const [asking, setAsking] = useState<string>()
   const [sure, setSure] = useState(false)
-  const load = () => { studyPages.list().then(setPages).catch(() => setPages([])) }
+  const load = () => {
+    studyPages.list().then(setPages).catch(() => setPages([]))
+    studyPages.folders().then(setMade).catch(() => setMade([]))
+  }
   useEffect(() => { load(); addEventListener(STUDY_EVENT, load); return () => removeEventListener(STUDY_EVENT, load) }, [])
   const all = recent(pages ?? [])
   const finding = !!find.trim()
   const shown = all.filter(p => !finding || matches(p, find))
   // Newest on top. Your favorites first, then your folders, then the rest.
   const favs = shown.filter(p => p.f)
-  const boxes = folders(all)
+  const boxes = folders(all, made)
   const loose = all.filter(p => !p.f && !folderOf(p))
   // One card open at a time: moving a page, naming a folder, making one.
   const [moving, setMoving] = useState<string>()
@@ -1552,8 +1557,13 @@ function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpe
   // The folders you opened, to see their pages.
   const [open, setOpen] = useState<string[]>([])
   const shut = () => { setMoving(undefined); setNaming(undefined); setMaking(false); setPicked([]); setName(''); setAsking(undefined); setSure(false) }
-  const put = async (list: StudyPage[], to: string) => {
+  const put = async (list: StudyPage[], to: string, from?: string) => {
     shut()
+    // Renaming or removing a folder you made: its mark follows.
+    if (from) for (const m of await studyPages.folders().catch(() => [] as StudyPage[])) {
+      if (folderOf(m) !== from) continue
+      if (to.trim()) await studyPages.put(inGroup(m, to), true); else await studyPages.remove(m.id)
+    }
     for (const p of list) {
       // As the device holds it now: nothing deleted meanwhile comes back.
       const kept = await studyPages.get(p.id).catch(() => undefined)
@@ -1641,13 +1651,20 @@ function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpe
         <StarButton on={!!p.f} onClick={() => star(p)} />
         <button class="st-round" onClick={() => { shut(); setAsking(p.id) }} aria-label={t('Delete this page?')}><TrashIcon size={22} /></button>
       </div>
-  // A new folder: its name, and the pages to put in it (a folder is the
-  // pages in it, so it starts with at least one).
+  // A new folder: its name, and the pages to put in it, if any. A folder
+  // you make is kept even with no pages in it.
+  const makeFolder = async () => {
+    const n = name.trim().slice(0, 80), chosen = all.filter(p => picked.includes(p.id))
+    if (!n) return
+    if (!boxes.some(b => b.name === n)) await studyPages.put(folderMark(n), true)
+    setOpen(o => o.includes(n) ? o : [...o, n])
+    await put(chosen, n)
+  }
   const maker = making && <div class="confirm-card st-move" role="dialog" aria-label={t('New folder')}>
     <p class="confirm-title"><strong>{t('New folder')}</strong></p>
     {nameBox()}
-    <p class="muted">{t('Pick the pages to put in it.')}</p>
-    <div class="st-picks">
+    {all.length > 0 && <p class="muted">{t('Pick the pages to put in it.')}</p>}
+    {all.length > 0 && <div class="st-picks">
       {all.map(p => {
         const on = picked.includes(p.id)
         return <button class={'st-pick' + (on ? ' on' : '')} role="checkbox" aria-checked={on} onClick={() => setPicked(l => on ? l.filter(x => x !== p.id) : [...l, p.id])}>
@@ -1655,10 +1672,10 @@ function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpe
           <span class="st-pick-name"><strong>{p.title || day(p.c)}</strong>{folderOf(p) && <span class="muted"> · {folderOf(p)}</span>}</span>
         </button>
       })}
-    </div>
+    </div>}
     <div class="st-two">
       <button onClick={shut}>{t('Cancel')}</button>
-      <button class="primary" disabled={!name.trim() || !picked.length} onClick={() => put(all.filter(p => picked.includes(p.id)), name)}>{t('Save')}</button>
+      <button class="primary" disabled={!name.trim()} onClick={makeFolder}>{t('Save')}</button>
     </div>
   </div>
   const folder = (b: { name: string; pages: StudyPage[] }) => {
@@ -1669,32 +1686,32 @@ function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpe
             {nameBox()}
             <div class="st-two">
               <button onClick={shut}>{t('Cancel')}</button>
-              <button class="primary" disabled={!name.trim() || name.trim() === b.name} onClick={() => put(b.pages, name)}>{t('Save')}</button>
+              <button class="primary" disabled={!name.trim() || name.trim() === b.name} onClick={() => put(b.pages, name, b.name)}>{t('Save')}</button>
             </div>
-            <button class="link st-unfold" onClick={() => put(b.pages, '')}>{t('Remove the folder (the pages stay)')}</button>
+            <button class="link st-unfold" onClick={() => put(b.pages, '', b.name)}>{t('Remove the folder (the pages stay)')}</button>
           </div>
         : <div class="st-frow">
             <button class="st-fopen" aria-expanded={isOpen} onClick={() => setOpen(o => isOpen ? o.filter(x => x !== b.name) : [...o, b.name])}>
-              <FolderIcon open={isOpen} />
+              <FolderIcon open={isOpen} solid size={30} />
               <strong>{b.name}</strong>
-              <span class="st-count">{b.pages.length}</span>
+              {b.pages.length > 0 && <span class="st-count">{b.pages.length}</span>}
               <ChevronIcon down={isOpen} />
             </button>
             <button class="st-round" onClick={() => { shut(); setName(b.name); setNaming(b.name) }} aria-label={`${t('Rename')}: ${b.name}`}><EditIcon size={20} /></button>
           </div>}
-      {isOpen && <div class="st-inside">{b.pages.map(card)}</div>}
+      {isOpen && <div class="st-inside">{b.pages.length ? b.pages.map(card) : <p class="st-empty muted">{t('Hold a page to move it to a folder.')}</p>}</div>}
     </div>
   }
   return (
     <div class="st-list">
       <div class="st-list-top">
         <button class="st-new primary" onClick={onNew}><PlusIcon /> {t('New page')}</button>
-        {all.length > 0 && <button class="st-newfolder" onClick={() => { const was = making; shut(); setMaking(!was) }} aria-expanded={making}><FolderIcon plus /> {t('New folder')}</button>}
+        <button class="st-newfolder" onClick={() => { const was = making; shut(); setMaking(!was) }} aria-expanded={making}><FolderIcon plus /> {t('New folder')}</button>
       </div>
       {maker}
       {all.length > 1 && <input class="st-find" type="search" value={find} placeholder={t('Find in your pages')} aria-label={t('Find in your pages')}
         onInput={e => setFind((e.target as HTMLInputElement).value)} />}
-      {pages && !shown.length && <p class="muted center">{finding ? t('Nothing found.') : t('No pages yet.')}</p>}
+      {pages && !shown.length && !(boxes.length && !finding) && <p class="muted center">{finding ? t('Nothing found.') : t('No pages yet.')}</p>}
       {finding ? shown.map(card) : <>
         {favs.length > 0 && <>
           <h3 class="st-group st-favs"><span><StarIcon on /> {t('Favorites')}</span></h3>
@@ -1704,7 +1721,7 @@ function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpe
           <h3 class="st-group">{t('Folders')}</h3>
           {boxes.map(folder)}
         </>}
-        {(favs.length > 0 || boxes.length > 0) && loose.length > 0 && <h3 class="st-group">{t('Pages')}</h3>}
+        {(favs.length > 0 || boxes.length > 0) && loose.length > 0 && <h3 class="st-group st-pages-h">{t('Pages')}</h3>}
         {joins.filter(j => j.pages.some(p => loose.includes(p))).map(j => {
           const id = `${j.book}.${j.chapter}`, ref = formatRef({ book: j.book, chapter: j.chapter })
           return joining === id
@@ -1726,8 +1743,8 @@ function PageList({ current, onOpen, onNew, onMoved }: { current?: string; onOpe
 }
 
 /** A folder, open or shut, or with a plus to make one. */
-const FolderIcon = ({ open, plus, size = 24 }: { open?: boolean; plus?: boolean; size?: number }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+const FolderIcon = ({ open, plus, solid, size = 24 }: { open?: boolean; plus?: boolean; solid?: boolean; size?: number }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" fill={solid ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     {open
       ? <path d="M3 18V6.5A1.5 1.5 0 0 1 4.5 5h4l2 2.2h7A1.5 1.5 0 0 1 19 8.7V10M3 18l2.6-7.2A1.5 1.5 0 0 1 7 9.8h13.4a1 1 0 0 1 .95 1.3L19 18z" />
       : <path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4l2 2.2h9A1.5 1.5 0 0 1 21 8.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" />}

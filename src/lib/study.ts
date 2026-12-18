@@ -35,6 +35,9 @@ export interface StudyPage {
   g?: string
   /** Kept among your favorites: listed first, with a star. */
   f?: true
+  /** Not a page: a folder you made, named by g, kept even with no pages in
+   *  it. It syncs like a page, so your other devices have the folder too. */
+  k?: 'folder'
 }
 
 /** What travels, sealed: the page without its sync state. */
@@ -58,7 +61,7 @@ export const deleted = (p: Pick<StudyPage, 'st'>, kept: Pick<StudyPage, 'gone'> 
 
 /** The page as it is sent. */
 export const toSealed = (p: StudyPage): SealedPage =>
-  ({ title: p.title, text: p.text, c: p.c, t: p.t, ...(p.at ? { at: p.at } : {}), ...(p.v ? { v: p.v } : {}), ...(p.nn?.length ? { nn: p.nn } : {}), ...(p.g ? { g: p.g } : {}), ...(p.f ? { f: true as const } : {}), ...(p.earlier ? { earlier: p.earlier } : {}) })
+  ({ title: p.title, text: p.text, c: p.c, t: p.t, ...(p.at ? { at: p.at } : {}), ...(p.v ? { v: p.v } : {}), ...(p.nn?.length ? { nn: p.nn } : {}), ...(p.g ? { g: p.g } : {}), ...(p.f ? { f: true as const } : {}), ...(p.k ? { k: p.k } : {}), ...(p.earlier ? { earlier: p.earlier } : {}) })
 
 /** A sealed page as it came back, checked: anything odd in it is dropped. */
 export function fromSealed(id: string, v: unknown): StudyPage | undefined {
@@ -75,6 +78,7 @@ export function fromSealed(id: string, v: unknown): StudyPage | undefined {
   const g = str(o.g, 80).trim()
   if (g) page.g = g
   if (o.f === true) page.f = true
+  if (o.k === 'folder') { if (!g) return; page.k = 'folder' }
   const e = o.earlier as Record<string, unknown> | undefined
   if (e && typeof e === 'object' && num(e.t)) page.earlier = { title: str(e.title, 300), text: str(e.text, 500_000), t: num(e.t) }
   return page
@@ -191,12 +195,18 @@ export const folderOf = (p: Pick<StudyPage, 'g'>) => p.g?.trim() ?? ''
 export const recent = <T extends Pick<StudyPage, 'c'>>(pages: T[]): T[] => [...pages].sort((a, b) => b.c - a.c)
 
 /** Your folders, each with its pages newest first; the folder with the
- *  newest page on top. Pages in no folder aren't in any. */
-export function folders<T extends Pick<StudyPage, 'g' | 'c'>>(pages: T[]): { name: string; pages: T[] }[] {
-  const out = new Map<string, T[]>()
-  for (const p of recent(pages)) { const n = folderOf(p); if (n) out.set(n, [...(out.get(n) ?? []), p]) }
-  return [...out.entries()].map(([name, pages]) => ({ name, pages }))
+ *  newest page (or made last, when it has none yet) on top. Pages in no
+ *  folder aren't in any. Folders you made stay, even with no pages. */
+export function folders<T extends Pick<StudyPage, 'g' | 'c'>>(pages: T[], made: Pick<StudyPage, 'g' | 'c'>[] = []): { name: string; pages: T[] }[] {
+  const out = new Map<string, { at: number; pages: T[] }>()
+  for (const p of recent(pages)) { const n = folderOf(p); if (n) { const f = out.get(n); if (f) f.pages.push(p); else out.set(n, { at: p.c, pages: [p] }) } }
+  for (const m of made) { const n = folderOf(m); if (n && !out.has(n)) out.set(n, { at: m.c, pages: [] }) }
+  return [...out.entries()].sort((a, b) => b[1].at - a[1].at).map(([name, f]) => ({ name, pages: f.pages }))
 }
+
+/** A folder you made, kept even before any page is in it. */
+export const folderMark = (name: string, now = Date.now()): StudyPage =>
+  ({ id: newId(), title: '', text: '', c: now, t: now, g: name.trim().slice(0, 80), k: 'folder' })
 
 /** A page starred, or no longer: a change of its own, so it syncs. */
 export function starred(p: StudyPage, on: boolean, now = Date.now()): StudyPage {
@@ -400,7 +410,9 @@ export const studyPages = {
     return [...out.values()]
   },
   /** The pages you have, newest change first. */
-  list: async () => (await studyPages.all()).filter(p => !p.gone).sort((a, b) => b.t - a.t),
+  list: async () => (await studyPages.all()).filter(p => !p.gone && !p.k).sort((a, b) => b.t - a.t),
+  /** The folders you made (each kept even with no pages in it). */
+  folders: async () => (await studyPages.all()).filter(p => !p.gone && p.k === 'folder'),
   get: async (id: string) => {
     let kept: StudyPage | undefined
     try { kept = await tx<StudyPage | undefined>('readonly', s => s.get(id)) } catch { /* the spare copy */ }
