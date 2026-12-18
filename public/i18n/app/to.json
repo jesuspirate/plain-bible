@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "Naʻe lotu ʻa {name} maʻau",
 "You prayed for {name}": "Naʻá ke lotu maʻa {name}",
 "This device is signed in to another account. Linking switches it to this one.": "ʻOku hū ʻa e meʻangaue ko ʻeni ki ha ʻakauni kehe. Ko hono fakahokohoko ʻe liliu ia ki he ʻakauni ko ʻeni.",
-"If that device uses another account, this one switches to it.": "Kapau ʻoku ngāueʻaki ʻe he meʻangaue ko iá ha ʻakauni kehe, ʻe liliu foki ʻa e meʻangaue ko ʻeni ki ai."
+"If that device uses another account, this one switches to it.": "Kapau ʻoku ngāueʻaki ʻe he meʻangaue ko iá ha ʻakauni kehe, ʻe liliu foki ʻa e meʻangaue ko ʻeni ki ai.",
+"No account with {email} yet.": "ʻOku teʻeki ai ha ʻakauni mo e {email}.",
+"Already have one? Use the email you made it with.": "ʻOku ʻi ai haʻo ʻakauni? Ngāueʻaki ʻa e ʻīmeili naʻá ke faʻu ʻaki ia.",
+"Make a new account": "Faʻu ha ʻakauni foʻou",
+"Remove {name} from this circle?": "Toʻo ʻa {name} mei he siakale ko ʻeni?",
+"What they shared here goes too. A new invite can bring them back.": "ʻE ʻalu foki mo e meʻa naʻa ne vahevahe heni. ʻE lava ke toe fakafoki mai ia ʻe ha fakaafe foʻou.",
+"joined {day}": "kau mai {day}",
+"Only the one who made this circle can do that.": "Ko e tokotaha pē naʻá ne faʻu ʻa e siakale ko ʻeni ʻe lava ke ne fai ia."
 }

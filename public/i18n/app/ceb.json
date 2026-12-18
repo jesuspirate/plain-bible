@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "Giampo ka ni {name}",
 "You prayed for {name}": "Giampo nimo si {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Naka-sign in kini nga device sa laing account. Ang pag-link mobalhin niini ngadto niining account.",
-"If that device uses another account, this one switches to it.": "Kung laing account ang gigamit sa maong device, mobalhin usab kini ngadto niana."
+"If that device uses another account, this one switches to it.": "Kung laing account ang gigamit sa maong device, mobalhin usab kini ngadto niana.",
+"No account with {email} yet.": "Wala pay account sa {email}.",
+"Already have one? Use the email you made it with.": "Aduna na? Gamita ang email nga imong gigamit sa paghimo niini.",
+"Make a new account": "Paghimo ug bag-ong account",
+"Remove {name} from this circle?": "Tangtangon si {name} niining lingin?",
+"What they shared here goes too. A new invite can bring them back.": "Mawala usab ang iyang gipaambit dinhi. Ang bag-ong imbitasyon makabalik niya.",
+"joined {day}": "miapil {day}",
+"Only the one who made this circle can do that.": "Ang naghimo lang niining lingin ang makahimo niana."
 }

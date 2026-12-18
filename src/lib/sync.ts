@@ -372,9 +372,11 @@ export function setPendingEmail(p: PendingEmail | null) {
 /** Email a 6-digit code. With a token, it adds the address to that account. */
 export const sendEmailCode = (email: string, token?: string) =>
   api('/auth/email/start', { method: 'POST', token, body: { email, lang: currentLang() } })
-/** A token to sign in with, or with a token, the address added. */
-export async function verifyEmailCode(email: string, code: string, token?: string) {
-  const r = await api<{ token?: string; added?: boolean; email?: string; passkeys?: number }>('/auth/email/verify', { method: 'POST', token, body: { email, code } })
+/** A token to sign in with, or with a token, the address added. `ask`: an
+ *  address with no account yet makes none, `fresh` says so, and the same
+ *  code then makes it once the person says yes (ask false). */
+export async function verifyEmailCode(email: string, code: string, token?: string, ask = false) {
+  const r = await api<{ token?: string; added?: boolean; email?: string; passkeys?: number; fresh?: boolean }>('/auth/email/verify', { method: 'POST', token, body: { email, code, ...(ask ? { ask } : {}) } })
   if (r.token) { await claim(r.token); setNoPasskey(!r.passkeys); setByEmail(true) }
   return r
 }

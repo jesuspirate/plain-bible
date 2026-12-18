@@ -1575,21 +1575,36 @@ function ReportCard({ circle, item, reply, nameOf, onDone }: {
  *  longer shows for you, and they aren't told. */
 function Blocking({ circle, feed, onChange }: { circle: string; feed: Feed; onChange: () => void }) {
   const [asking, setAsking] = useState<string>()
+  const [removing, setRemoving] = useState<string>()
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
   const others = feed.members.filter(m => m.mid !== feed.me)
   if (!others.length) return null
   const blocked = new Set(feed.blocked ?? [])
+  // The one who made the circle (its first member, as the server orders
+  // them) can also remove someone: a stray second account of the same
+  // person, say. Not in a Remnant, which its Open door's leader looks after.
+  const maker = !feed.remnant && feed.members[0]?.mid === feed.me
+  // Two with the same name (one person's two accounts): when each came in
+  // tells them apart.
+  const twin = (m: { name: string }) => others.filter(o => o.name === m.name).length > 1
   const set = (mid: string, on: boolean) => async () => {
     setBusy(true); setErr('')
     try { await block(circle, mid, on); setAsking(undefined); onChange() } catch (e) { setErr(message(e)) } finally { setBusy(false) }
   }
+  const out = async () => {
+    setBusy(true); setErr('')
+    try { await removeMember(circle, removing!); setRemoving(undefined); onChange() } catch (e) { setErr(message(e)) } finally { setBusy(false) }
+  }
   const who = others.find(m => m.mid === asking)
+  const gone = others.find(m => m.mid === removing)
   return (
     <div class="c-card c-blocking">
       <p class="c-card-title">{t('Block someone')}</p>
       <p class="muted small">{t('You stop seeing what they share or write in this circle. They aren’t told.')}</p>
-      {who ? (
+      {gone ? <SureCard title={t('Remove {name} from this circle?', { name: gone.name })} said={t('What they shared here goes too. A new invite can bring them back.')}
+        del={busy ? t('Removing…') : t('Remove')} keep={t('Keep')} busy={busy} onDelete={out} onKeep={() => setRemoving(undefined)} />
+      : who ? (
         <div class="confirm-card danger" role="alertdialog" aria-labelledby="block-title">
           <p id="block-title" class="confirm-title"><strong>{t('Block {name}?', { name: who.name })}</strong></p>
           <div class="confirm-buttons">
@@ -1600,10 +1615,13 @@ function Blocking({ circle, feed, onChange }: { circle: string; feed: Feed; onCh
       ) : (
         <ul class="c-block-list">
           {others.map(m => (
-            <li><span>{m.name}{blocked.has(m.mid) && <span class="muted small"> · {t('blocked')}</span>}</span>
+            <li><span>{m.name}{blocked.has(m.mid) && <span class="muted small"> · {t('blocked')}</span>}
+              {twin(m) && m.joined && <span class="muted small"> · {t('joined {day}', { day: new Date(m.joined).toLocaleString(locale(), { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) })}</span>}</span>
+              <span class="c-block-acts">
               {blocked.has(m.mid)
                 ? <button class="c-btn small" disabled={busy} onClick={set(m.mid, false)}>{t('Unblock')}</button>
-                : <button class="c-btn small" disabled={busy} onClick={() => setAsking(m.mid)}>{t('Block')}</button>}</li>
+                : <button class="c-btn small" disabled={busy} onClick={() => setAsking(m.mid)}>{t('Block')}</button>}
+              {maker && <button class="c-btn small c-del-quiet" disabled={busy} onClick={() => setRemoving(m.mid)}>{t('Remove')}</button>}</span></li>
           ))}
         </ul>
       )}

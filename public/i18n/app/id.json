@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} sudah mendoakanmu",
 "You prayed for {name}": "Kamu sudah mendoakan {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Perangkat ini masuk dengan akun lain. Menautkan akan mengalihkannya ke akun ini.",
-"If that device uses another account, this one switches to it.": "Jika perangkat itu memakai akun lain, perangkat ini beralih ke akun tersebut."
+"If that device uses another account, this one switches to it.": "Jika perangkat itu memakai akun lain, perangkat ini beralih ke akun tersebut.",
+"No account with {email} yet.": "Belum ada akun dengan {email}.",
+"Already have one? Use the email you made it with.": "Sudah punya? Pakai email yang dipakai saat membuatnya.",
+"Make a new account": "Buat akun baru",
+"Remove {name} from this circle?": "Keluarkan {name} dari lingkaran ini?",
+"What they shared here goes too. A new invite can bring them back.": "Yang dibagikannya di sini ikut hilang. Undangan baru bisa membawanya kembali.",
+"joined {day}": "bergabung {day}",
+"Only the one who made this circle can do that.": "Hanya pembuat lingkaran ini yang bisa melakukannya."
 }

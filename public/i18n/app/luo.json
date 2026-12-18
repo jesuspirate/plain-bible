@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} oselami",
 "You prayed for {name}": "Iselamo ne {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Gimani ni e akaunt machielo. Riwo biro loke e akaunt ni.",
-"If that device uses another account, this one switches to it.": "Ka gino tiyo gi akaunt machielo, ma bende biro lokore e akaunt no."
+"If that device uses another account, this one switches to it.": "Ka gino tiyo gi akaunt machielo, ma bende biro lokore e akaunt no.",
+"No account with {email} yet.": "Pod onge akaunt mar {email}.",
+"Already have one? Use the email you made it with.": "Ni gi moro? Ti gi email ma ne iloso godo.",
+"Make a new account": "Los akaunt manyien",
+"Remove {name} from this circle?": "Golo {name} e chokruok ni?",
+"What they shared here goes too. A new invite can bring them back.": "Gik mane opogo ka bende biro dhi. Gwelo manyien nyalo duoge.",
+"joined {day}": "nodonjo {day}",
+"Only the one who made this circle can do that.": "Ng'at mane oloso chokruok ni kende ema nyalo timo mano."
 }

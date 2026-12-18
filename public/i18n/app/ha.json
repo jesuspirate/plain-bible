@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} ya yi maka addu’a",
 "You prayed for {name}": "Ka yi wa {name} addu’a",
 "This device is signed in to another account. Linking switches it to this one.": "Wannan na'ura tana shiga da wani asusu. Haɗawa zai mayar da ita zuwa wannan asusun.",
-"If that device uses another account, this one switches to it.": "Idan waccan na'urar tana amfani da wani asusu, wannan ma zai koma gare shi."
+"If that device uses another account, this one switches to it.": "Idan waccan na'urar tana amfani da wani asusu, wannan ma zai koma gare shi.",
+"No account with {email} yet.": "Babu asusu da {email} tukuna.",
+"Already have one? Use the email you made it with.": "Kana da shi? Yi amfani da imel ɗin da ka buɗe shi da shi.",
+"Make a new account": "Buɗe sabon asusu",
+"Remove {name} from this circle?": "Cire {name} daga wannan da'irar?",
+"What they shared here goes too. A new invite can bring them back.": "Abin da ya raba a nan ma zai tafi. Sabon gayyata zai iya dawo da shi.",
+"joined {day}": "ya shigo {day}",
+"Only the one who made this circle can do that.": "Wanda ya ƙirƙiri wannan da'irar ne kaɗai zai iya yin hakan."
 }

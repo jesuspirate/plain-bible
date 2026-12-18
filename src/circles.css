@@ -170,6 +170,7 @@ button.c-btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; }
 .c-block-list { list-style: none; margin: 8px 0 0; padding: 0; }
 .c-block-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-top: 1px solid var(--line); }
 .c-block-list .c-btn { min-height: 46px; }
+.c-block-acts { display: flex; gap: 8px; flex-shrink: 0; }
 /* Open door circles */
 .c-sure { margin: 10px 0 4px; }
 .c-sure-row { display: flex; gap: 10px; align-items: stretch; margin-top: 10px; }

@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name}এ আপোনাৰ বাবে প্ৰাৰ্থনা কৰিলে",
 "You prayed for {name}": "আপুনি {name}ৰ বাবে প্ৰাৰ্থনা কৰিলে",
 "This device is signed in to another account. Linking switches it to this one.": "এই ডিভাইচত আন এটা একাউণ্টত চাইন ইন কৰা আছে। সংযোগ কৰিলে ই এই একাউণ্টলৈ সলনি হ'ব।",
-"If that device uses another account, this one switches to it.": "সেই ডিভাইচে আন একাউণ্ট ব্যৱহাৰ কৰিলে, এইটোও তালৈ সলনি হ'ব।"
+"If that device uses another account, this one switches to it.": "সেই ডিভাইচে আন একাউণ্ট ব্যৱহাৰ কৰিলে, এইটোও তালৈ সলনি হ'ব।",
+"No account with {email} yet.": "{email}ৰ কোনো একাউণ্ট এতিয়াও নাই।",
+"Already have one? Use the email you made it with.": "আগতে আছেনে? যি ইমেইলেৰে বনাইছিল সেইটো ব্যৱহাৰ কৰক।",
+"Make a new account": "নতুন একাউণ্ট বনাওক",
+"Remove {name} from this circle?": "{name}ক এই চক্ৰৰ পৰা আঁতৰাবনে?",
+"What they shared here goes too. A new invite can bring them back.": "তেওঁ ইয়াত শ্বেয়াৰ কৰা কথাও যাব। নতুন নিমন্ত্ৰণে তেওঁক ঘূৰাই আনিব পাৰে।",
+"joined {day}": "{day}ত যোগ দিছিল",
+"Only the one who made this circle can do that.": "কেৱল এই চক্ৰ বনোৱাজনেহে এইটো কৰিব পাৰে।"
 }

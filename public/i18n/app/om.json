@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} siif kadhateera",
 "You prayed for {name}": "{name}f kadhatteetta",
 "This device is signed in to another account. Linking switches it to this one.": "Meeshaan kun herrega biraatiin seenee jira. Walqabsiisuun gara herrega kanaatti jijjiira.",
-"If that device uses another account, this one switches to it.": "Meeshaan sun herrega biraa yoo fayyadame, kunis gara isaatti jijjiirama."
+"If that device uses another account, this one switches to it.": "Meeshaan sun herrega biraa yoo fayyadame, kunis gara isaatti jijjiirama.",
+"No account with {email} yet.": "Ammallee herregni {email} hin jiru.",
+"Already have one? Use the email you made it with.": "Duraan qabdaa? Imeelii ittiin uumte fayyadami.",
+"Make a new account": "Herrega haaraa uumi",
+"Remove {name} from this circle?": "{name} marsaa kana keessaa baasuu?",
+"What they shared here goes too. A new invite can bring them back.": "Wanti inni asitti qoode illee ni deema. Afeerraan haaraan isa deebisuu danda'a.",
+"joined {day}": "{day} seene",
+"Only the one who made this circle can do that.": "Kan marsaa kana uume qofatu kana gochuu danda'a."
 }

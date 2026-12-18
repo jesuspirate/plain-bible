@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} ti gbàdúrà fún ọ",
 "You prayed for {name}": "O ti gbàdúrà fún {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Ẹ̀rọ yìí ti wọlé sí àkáǹtì mìíràn. Síso ó pọ̀ yóò yí i padà sí àkáǹtì yìí.",
-"If that device uses another account, this one switches to it.": "Bí ẹ̀rọ yẹn bá ń lo àkáǹtì mìíràn, èyí yóò yí padà sí i."
+"If that device uses another account, this one switches to it.": "Bí ẹ̀rọ yẹn bá ń lo àkáǹtì mìíràn, èyí yóò yí padà sí i.",
+"No account with {email} yet.": "Kò sí àkáǹtì pẹ̀lú {email} síbẹ̀.",
+"Already have one? Use the email you made it with.": "Ṣé o ti ní? Lo ímeèlì tí o fi ṣe é.",
+"Make a new account": "Ṣe àkáǹtì tuntun",
+"Remove {name} from this circle?": "Yọ {name} kúrò nínú àyíká yìí?",
+"What they shared here goes too. A new invite can bring them back.": "Ohun tí ó pín níbí náà yóò lọ. Ìpè tuntun lè mú un padà.",
+"joined {day}": "wọlé {day}",
+"Only the one who made this circle can do that.": "Ẹni tí ó ṣe àyíká yìí nìkan ló lè ṣe é."
 }

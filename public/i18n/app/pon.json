@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} kapakapki uhk",
 "You prayed for {name}": "Ke kapakapki {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Mesihn wet ududki pehn ehu akaunt teyo. Kapatapata pahn wekidala ong akaunt wet.",
-"If that device uses another account, this one switches to it.": "Ma mesihn mwo kin doadoahngki akaunt teyo, met pil pahn wekidala ong ie."
+"If that device uses another account, this one switches to it.": "Ma mesihn mwo kin doadoahngki akaunt teyo, met pil pahn wekidala ong ie.",
+"No account with {email} yet.": "Sohte mie akaunt me {email} met.",
+"Already have one? Use the email you made it with.": "Mie omw ehu? Doadoahngki email me ke wiahda ki.",
+"Make a new account": "Wiahda akaunt kapw",
+"Remove {name} from this circle?": "Kesehsang {name} sang sapwellime pwihn?",
+"What they shared here goes too. A new invite can bring them back.": "Me e kihweng wasaht pil pahn mwemweitla. Luhk kapw kak kapwurehdo.",
+"joined {day}": "pedolong {day}",
+"Only the one who made this circle can do that.": "Ihte me wiahda pwihn wet me kak wia met."
 }

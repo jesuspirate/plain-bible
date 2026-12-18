@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} உங்களுக்காக ஜெபித்தார்",
 "You prayed for {name}": "நீங்கள் {name}க்காக ஜெபித்தீர்கள்",
 "This device is signed in to another account. Linking switches it to this one.": "இந்தச் சாதனம் வேறொரு கணக்கில் உள்நுழைந்துள்ளது. இணைத்தால் இது இந்தக் கணக்கிற்கு மாறும்.",
-"If that device uses another account, this one switches to it.": "அந்தச் சாதனம் வேறு கணக்கைப் பயன்படுத்தினால், இதுவும் அதற்கு மாறும்."
+"If that device uses another account, this one switches to it.": "அந்தச் சாதனம் வேறு கணக்கைப் பயன்படுத்தினால், இதுவும் அதற்கு மாறும்.",
+"No account with {email} yet.": "{email} உடன் இன்னும் கணக்கு இல்லை.",
+"Already have one? Use the email you made it with.": "ஏற்கனவே உள்ளதா? அதை உருவாக்கிய மின்னஞ்சலைப் பயன்படுத்துங்கள்.",
+"Make a new account": "புதிய கணக்கை உருவாக்கு",
+"Remove {name} from this circle?": "{name} ஐ இந்த வட்டத்திலிருந்து நீக்கவா?",
+"What they shared here goes too. A new invite can bring them back.": "அவர் இங்கே பகிர்ந்ததும் போகும். புதிய அழைப்பு அவரைத் திரும்பக் கொண்டுவரலாம்.",
+"joined {day}": "{day} சேர்ந்தார்",
+"Only the one who made this circle can do that.": "இந்த வட்டத்தை உருவாக்கியவர் மட்டுமே இதைச் செய்ய முடியும்."
 }

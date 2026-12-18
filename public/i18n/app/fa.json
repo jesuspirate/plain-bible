@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} برای شما دعا کرد",
 "You prayed for {name}": "شما برای {name} دعا کردید",
 "This device is signed in to another account. Linking switches it to this one.": "این دستگاه با حساب دیگری وارد شده است. پیوند دادن آن را به این حساب می‌برد.",
-"If that device uses another account, this one switches to it.": "اگر آن دستگاه از حساب دیگری استفاده کند، این دستگاه به آن می‌رود."
+"If that device uses another account, this one switches to it.": "اگر آن دستگاه از حساب دیگری استفاده کند، این دستگاه به آن می‌رود.",
+"No account with {email} yet.": "هنوز حسابی با {email} وجود ندارد.",
+"Already have one? Use the email you made it with.": "از قبل حساب دارید؟ از ایمیلی استفاده کنید که با آن ساختید.",
+"Make a new account": "ساختن حساب تازه",
+"Remove {name} from this circle?": "{name} از این حلقه برداشته شود؟",
+"What they shared here goes too. A new invite can bring them back.": "آنچه اینجا هم‌رسانی کرده هم می‌رود. دعوت تازه او را برمی‌گرداند.",
+"joined {day}": "پیوست {day}",
+"Only the one who made this circle can do that.": "فقط سازندهٔ این حلقه می‌تواند این کار را بکند."
 }

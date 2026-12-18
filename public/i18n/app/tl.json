@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "Ipinanalangin ka ni {name}",
 "You prayed for {name}": "Ipinanalangin mo si {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Naka-sign in ang device na ito sa ibang account. Ililipat ito ng pag-link sa account na ito.",
-"If that device uses another account, this one switches to it.": "Kung ibang account ang gamit ng device na iyon, lilipat din dito roon."
+"If that device uses another account, this one switches to it.": "Kung ibang account ang gamit ng device na iyon, lilipat din dito roon.",
+"No account with {email} yet.": "Wala pang account sa {email}.",
+"Already have one? Use the email you made it with.": "Mayroon ka na? Gamitin ang email na ginamit mo sa paggawa nito.",
+"Make a new account": "Gumawa ng bagong account",
+"Remove {name} from this circle?": "Alisin si {name} sa bilog na ito?",
+"What they shared here goes too. A new invite can bring them back.": "Mawawala rin ang ibinahagi niya rito. Maibabalik siya ng bagong imbitasyon.",
+"joined {day}": "sumali {day}",
+"Only the one who made this circle can do that.": "Ang gumawa lang ng bilog na ito ang makagagawa niyan."
 }

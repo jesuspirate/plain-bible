@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "Ghuee {name} son oo",
 "You prayed for {name}": "Ghuee oo son {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Ta'n jeshaght shoh sinyit stiagh ayns coontey elley. Ta kiangley dy chaghlaa eh gys y choontey shoh.",
-"If that device uses another account, this one switches to it.": "My ta'n jeshaght shen gymmydey coontey elley, chaghlaa yn jeshaght shoh huggey."
+"If that device uses another account, this one switches to it.": "My ta'n jeshaght shen gymmydey coontey elley, chaghlaa yn jeshaght shoh huggey.",
+"No account with {email} yet.": "Cha nel coontey lesh {email} foast.",
+"Already have one? Use the email you made it with.": "Ta fer ayd hannah? Jean ymmyd jeh'n post-l'ectragh ren oo eh lesh.",
+"Make a new account": "Jean coontey noa",
+"Remove {name} from this circle?": "Scughey {name} ass y chiarkyl shoh?",
+"What they shared here goes too. A new invite can bring them back.": "Ta ny ren ad soilshaghey ayns shoh goll myrgeddin. Ver cuirrey noa ad er ash.",
+"joined {day}": "haink stiagh {day}",
+"Only the one who made this circle can do that.": "Cha vod agh y fer ren y chiarkyl shoh shen y yannoo."
 }

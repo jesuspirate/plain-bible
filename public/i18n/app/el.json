@@ -1575,5 +1575,12 @@
 "{name} prayed for you": "Ο/Η {name} προσευχήθηκε για σένα",
 "You prayed for {name}": "Προσευχήθηκες για {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Αυτή η συσκευή είναι συνδεδεμένη σε άλλο λογαριασμό. Η σύνδεση τη μεταφέρει σε αυτόν.",
-"If that device uses another account, this one switches to it.": "Αν εκείνη η συσκευή χρησιμοποιεί άλλο λογαριασμό, αυτή περνά σε εκείνον."
+"If that device uses another account, this one switches to it.": "Αν εκείνη η συσκευή χρησιμοποιεί άλλο λογαριασμό, αυτή περνά σε εκείνον.",
+"No account with {email} yet.": "Δεν υπάρχει ακόμη λογαριασμός με {email}.",
+"Already have one? Use the email you made it with.": "Έχετε ήδη; Χρησιμοποιήστε το email με το οποίο τον φτιάξατε.",
+"Make a new account": "Νέος λογαριασμός",
+"Remove {name} from this circle?": "Αφαίρεση του/της {name} από αυτόν τον κύκλο;",
+"What they shared here goes too. A new invite can bring them back.": "Φεύγουν και όσα μοιράστηκε εδώ. Μια νέα πρόσκληση μπορεί να τον/την φέρει πίσω.",
+"joined {day}": "μπήκε {day}",
+"Only the one who made this circle can do that.": "Μόνο όποιος έφτιαξε αυτόν τον κύκλο μπορεί να το κάνει."
 }

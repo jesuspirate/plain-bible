@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} amekuombea",
 "You prayed for {name}": "Umemwombea {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Kifaa hiki kimeingia kwa akaunti nyingine. Kukiunganisha kutakihamishia kwenye akaunti hii.",
-"If that device uses another account, this one switches to it.": "Kama kifaa hicho kinatumia akaunti nyingine, hiki kitahamia kwake."
+"If that device uses another account, this one switches to it.": "Kama kifaa hicho kinatumia akaunti nyingine, hiki kitahamia kwake.",
+"No account with {email} yet.": "Bado hakuna akaunti ya {email}.",
+"Already have one? Use the email you made it with.": "Tayari unayo? Tumia barua pepe uliyoifungua nayo.",
+"Make a new account": "Fungua akaunti mpya",
+"Remove {name} from this circle?": "Umwondoe {name} kwenye mduara huu?",
+"What they shared here goes too. A new invite can bring them back.": "Alichoshiriki hapa nacho kitaondoka. Mwaliko mpya unaweza kumrudisha.",
+"joined {day}": "alijiunga {day}",
+"Only the one who made this circle can do that.": "Aliyeunda mduara huu pekee ndiye anaweza kufanya hivyo."
 }

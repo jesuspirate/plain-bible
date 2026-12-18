@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name}さんがあなたのために祈りました",
 "You prayed for {name}": "{name}さんのために祈りました",
 "This device is signed in to another account. Linking switches it to this one.": "このデバイスは別のアカウントでサインインしています。リンクするとこのアカウントに切り替わります。",
-"If that device uses another account, this one switches to it.": "そのデバイスが別のアカウントを使っている場合、こちらもそのアカウントに切り替わります。"
+"If that device uses another account, this one switches to it.": "そのデバイスが別のアカウントを使っている場合、こちらもそのアカウントに切り替わります。",
+"No account with {email} yet.": "{email} のアカウントはまだありません。",
+"Already have one? Use the email you made it with.": "すでにお持ちですか？作成したときのメールを使ってください。",
+"Make a new account": "新しいアカウントを作る",
+"Remove {name} from this circle?": "{name} をこのサークルから外しますか？",
+"What they shared here goes too. A new invite can bring them back.": "ここで共有したものも消えます。新しい招待で戻れます。",
+"joined {day}": "{day}に参加",
+"Only the one who made this circle can do that.": "サークルを作った人だけができます。"
 }

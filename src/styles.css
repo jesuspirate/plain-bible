@@ -836,6 +836,7 @@ button.danger, .set-row.danger { color: #b3261e; }
 .email-code { margin-top: 12px; }
 .email-code form .move-input { flex: 1 1 14em; width: auto; }
 .email-code .move-input.code { flex: 0 1 9em; font-variant-numeric: tabular-nums; }
+.email-code.confirm-card .confirm-title { overflow-wrap: anywhere; }
 .email-code .move-input.code:not(:placeholder-shown) { letter-spacing: 3px; }
 .email-code .row:last-of-type { margin-top: 0; }
 

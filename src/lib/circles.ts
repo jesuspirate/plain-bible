@@ -51,7 +51,8 @@ export type Shared =
 /** `remnant`: this circle is the Remnant (prayer team) of that Open door circle. */
 export interface CircleInfo { id: string; name: string; members: number; door?: 'lead' | 'member'; remnant?: string }
 /** `streak`: the days they read and prayed, if they show their streaks here. */
-export interface Member { mid: string; name: string; streak?: Days }
+/** `joined`: when they came in (feeds kept by older versions have none). */
+export interface Member { mid: string; name: string; streak?: Days; joined?: number }
 export interface Reply { id: string; by: string; at: number; text: string }
 /** The reactions besides 🙏 (which is `amens`): love, strength, and
  *  encouragement. Sealed, so only the circle knows which were given. */
@@ -469,7 +470,7 @@ export const keptFeed = (circle: string) => meta.get<Feed>(`circle:${circle}`)
 export async function loadFeed(circle: string): Promise<Feed> {
   const key = await keyOf(circle)
   const r = await api<{
-    me: string; name?: string | null; members: { mid: string; name: string; streak?: string | null }[]; items: { id: string; mid: string; at: number; body: string; chunks: number }[]
+    me: string; name?: string | null; members: { mid: string; name: string; streak?: string | null; joined?: number }[]; items: { id: string; mid: string; at: number; body: string; chunks: number }[]
     amens: { item: string; mid: string; at?: number }[]; replies?: { item: string; id: string; mid: string; at: number; body: string }[]
     reacts?: { item: string; mid: string; at: number; body: string }[]; blocked?: string[]; door?: Door; remnant?: Remnant
   }>(`/circles/${circle}`, { token: token() })
@@ -478,7 +479,7 @@ export async function loadFeed(circle: string): Promise<Feed> {
   const shown = <T extends { mid: string }>(rows: T[]) => rows.filter(x => !blocked.has(x.mid))
   r.items = shown(r.items); r.amens = shown(r.amens); r.replies = shown(r.replies ?? []); r.reacts = shown(r.reacts ?? [])
   const members: Member[] = await Promise.all(r.members.map(async m => ({
-    mid: m.mid, name: text(await openJson(key, m.name, `${circle}/me`).catch(() => ''), 60) || 'Someone',
+    mid: m.mid, name: text(await openJson(key, m.name, `${circle}/me`).catch(() => ''), 60) || 'Someone', ...(m.joined ? { joined: m.joined } : {}),
     ...(m.streak ? { streak: fromShared(await openJson(key, m.streak, `${circle}/streak/${m.mid}`).catch(() => undefined)) } : {}),
   })))
   const amens = new Map<string, string[]>(), amenAt = new Map<string, Record<string, number>>()

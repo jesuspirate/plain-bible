@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} က သင့်အတွက် ဆုတောင်းပေးခဲ့သည်",
 "You prayed for {name}": "သင် {name} အတွက် ဆုတောင်းပေးခဲ့သည်",
 "This device is signed in to another account. Linking switches it to this one.": "ဤစက်သည် အခြားအကောင့်ဖြင့် ဝင်ထားသည်။ ချိတ်ဆက်လျှင် ဤအကောင့်သို့ ပြောင်းသွားမည်။",
-"If that device uses another account, this one switches to it.": "ထိုစက်က အခြားအကောင့်ကို သုံးနေလျှင် ဤစက်လည်း ထိုအကောင့်သို့ ပြောင်းမည်။"
+"If that device uses another account, this one switches to it.": "ထိုစက်က အခြားအကောင့်ကို သုံးနေလျှင် ဤစက်လည်း ထိုအကောင့်သို့ ပြောင်းမည်။",
+"No account with {email} yet.": "{email} ဖြင့် အကောင့် မရှိသေးပါ။",
+"Already have one? Use the email you made it with.": "ရှိပြီးသားလား။ ဖွင့်ခဲ့သည့် အီးမေးလ်ကို သုံးပါ။",
+"Make a new account": "အကောင့်အသစ် ဖွင့်ရန်",
+"Remove {name} from this circle?": "{name} ကို ဤအဝိုင်းမှ ဖယ်မလား။",
+"What they shared here goes too. A new invite can bring them back.": "ဤနေရာတွင် မျှဝေခဲ့သည်များလည်း ပါသွားမည်။ ဖိတ်ကြားချက်အသစ်ဖြင့် ပြန်ဝင်နိုင်သည်။",
+"joined {day}": "{day} တွင် ဝင်ခဲ့",
+"Only the one who made this circle can do that.": "ဤအဝိုင်းကို ဖွင့်သူသာ ပြုလုပ်နိုင်သည်။"
 }

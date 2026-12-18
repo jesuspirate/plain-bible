@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} akusabidde",
 "You prayed for {name}": "Wasabidde {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Ekyuma kino kiyingidde mu akawunti endala. Okukiyunga kijja kukikyusa kidde ku akawunti eno.",
-"If that device uses another account, this one switches to it.": "Ekyuma ekyo bwe kiba kikozesa akawunti endala, kino kijja kukyuka kidde ku yo."
+"If that device uses another account, this one switches to it.": "Ekyuma ekyo bwe kiba kikozesa akawunti endala, kino kijja kukyuka kidde ku yo.",
+"No account with {email} yet.": "Tewannaba kubaawo akawunti ya {email}.",
+"Already have one? Use the email you made it with.": "Olina dda? Kozesa email gye wagikozesa.",
+"Make a new account": "Kola akawunti empya",
+"Remove {name} from this circle?": "Ggyamu {name} mu kibiina kino?",
+"What they shared here goes too. A new invite can bring them back.": "Bye yagabana wano nabyo bijja kuggwaawo. Okuyitibwa okupya kuyinza okumukomyawo.",
+"joined {day}": "yayingira {day}",
+"Only the one who made this circle can do that.": "Eyakola ekibiina kino yekka y'asobola okukikola."
 }

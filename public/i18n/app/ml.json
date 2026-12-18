@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} നിങ്ങൾക്കായി പ്രാർത്ഥിച്ചു",
 "You prayed for {name}": "നിങ്ങൾ {name}-നു വേണ്ടി പ്രാർത്ഥിച്ചു",
 "This device is signed in to another account. Linking switches it to this one.": "ഈ ഉപകരണം മറ്റൊരു അക്കൗണ്ടിൽ സൈൻ ഇൻ ആണ്. ലിങ്ക് ചെയ്താൽ ഇത് ഈ അക്കൗണ്ടിലേക്ക് മാറും.",
-"If that device uses another account, this one switches to it.": "ആ ഉപകരണം മറ്റൊരു അക്കൗണ്ട് ഉപയോഗിക്കുന്നുവെങ്കിൽ, ഇതും അതിലേക്ക് മാറും."
+"If that device uses another account, this one switches to it.": "ആ ഉപകരണം മറ്റൊരു അക്കൗണ്ട് ഉപയോഗിക്കുന്നുവെങ്കിൽ, ഇതും അതിലേക്ക് മാറും.",
+"No account with {email} yet.": "{email} ഉപയോഗിച്ച് ഇതുവരെ അക്കൗണ്ട് ഇല്ല.",
+"Already have one? Use the email you made it with.": "നേരത്തേ ഉണ്ടോ? അത് ഉണ്ടാക്കിയ ഇമെയിൽ ഉപയോഗിക്കുക.",
+"Make a new account": "പുതിയ അക്കൗണ്ട് ഉണ്ടാക്കുക",
+"Remove {name} from this circle?": "{name}-നെ ഈ വൃത്തത്തിൽ നിന്ന് നീക്കണോ?",
+"What they shared here goes too. A new invite can bring them back.": "അവർ ഇവിടെ പങ്കിട്ടതും പോകും. പുതിയ ക്ഷണം അവരെ തിരികെ കൊണ്ടുവരാം.",
+"joined {day}": "{day} ചേർന്നു",
+"Only the one who made this circle can do that.": "ഈ വൃത്തം ഉണ്ടാക്കിയ ആൾക്ക് മാത്രമേ അത് ചെയ്യാനാകൂ."
 }

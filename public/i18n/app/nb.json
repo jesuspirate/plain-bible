@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} har bedt for deg",
 "You prayed for {name}": "Du har bedt for {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Denne enheten er logget inn på en annen konto. Å koble den bytter til denne kontoen.",
-"If that device uses another account, this one switches to it.": "Hvis den enheten bruker en annen konto, bytter denne til den."
+"If that device uses another account, this one switches to it.": "Hvis den enheten bruker en annen konto, bytter denne til den.",
+"No account with {email} yet.": "Det finnes ingen konto med {email} ennå.",
+"Already have one? Use the email you made it with.": "Har du allerede en? Bruk e-posten du opprettet den med.",
+"Make a new account": "Opprett en ny konto",
+"Remove {name} from this circle?": "Fjerne {name} fra denne sirkelen?",
+"What they shared here goes too. A new invite can bring them back.": "Det de har delt her, forsvinner også. En ny invitasjon kan bringe dem tilbake.",
+"joined {day}": "ble med {day}",
+"Only the one who made this circle can do that.": "Bare den som opprettet sirkelen, kan gjøre det."
 }

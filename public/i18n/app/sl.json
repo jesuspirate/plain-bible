@@ -1692,5 +1692,12 @@
 "{name} prayed for you": "{name} je molil(a) zate",
 "You prayed for {name}": "Molil(a) si za {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Ta naprava je prijavljena v drug račun. Povezava jo preklopi na ta račun.",
-"If that device uses another account, this one switches to it.": "Če ta druga naprava uporablja drug račun, se ta preklopi nanj."
+"If that device uses another account, this one switches to it.": "Če ta druga naprava uporablja drug račun, se ta preklopi nanj.",
+"No account with {email} yet.": "Z naslovom {email} še ni računa.",
+"Already have one? Use the email you made it with.": "Ga že imate? Uporabite e-pošto, s katero ste ga ustvarili.",
+"Make a new account": "Ustvari nov račun",
+"Remove {name} from this circle?": "Odstranim {name} iz tega kroga?",
+"What they shared here goes too. A new invite can bring them back.": "Izgine tudi, kar je tu delil(a). Novo povabilo ga/jo lahko vrne.",
+"joined {day}": "pridružen(a) {day}",
+"Only the one who made this circle can do that.": "To lahko stori le tisti, ki je ustvaril ta krog."
 }

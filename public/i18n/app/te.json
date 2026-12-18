@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} మీ కోసం ప్రార్థించారు",
 "You prayed for {name}": "మీరు {name} కోసం ప్రార్థించారు",
 "This device is signed in to another account. Linking switches it to this one.": "ఈ పరికరం వేరే ఖాతాలో సైన్ ఇన్ అయి ఉంది. లింక్ చేస్తే ఇది ఈ ఖాతాకు మారుతుంది.",
-"If that device uses another account, this one switches to it.": "ఆ పరికరం వేరే ఖాతా వాడితే, ఇది కూడా దానికి మారుతుంది."
+"If that device uses another account, this one switches to it.": "ఆ పరికరం వేరే ఖాతా వాడితే, ఇది కూడా దానికి మారుతుంది.",
+"No account with {email} yet.": "{email}తో ఇంకా ఖాతా లేదు.",
+"Already have one? Use the email you made it with.": "ఇప్పటికే ఉందా? దాన్ని చేసిన ఈమెయిల్ వాడండి.",
+"Make a new account": "కొత్త ఖాతా చేయండి",
+"Remove {name} from this circle?": "{name}ను ఈ వృత్తం నుండి తీసేయాలా?",
+"What they shared here goes too. A new invite can bring them back.": "వారు ఇక్కడ పంచుకున్నది కూడా పోతుంది. కొత్త ఆహ్వానం వారిని తిరిగి తీసుకురాగలదు.",
+"joined {day}": "{day}న చేరారు",
+"Only the one who made this circle can do that.": "ఈ వృత్తం చేసినవారు మాత్రమే దీన్ని చేయగలరు."
 }

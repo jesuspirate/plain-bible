@@ -1692,5 +1692,12 @@
 "{name} prayed for you": "{name} se za tebe pomodlil(a)",
 "You prayed for {name}": "Pomodlil(a) ses za {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Toto zařízení je přihlášené k jinému účtu. Propojením se přepne na tento účet.",
-"If that device uses another account, this one switches to it.": "Pokud to zařízení používá jiný účet, toto se na něj přepne."
+"If that device uses another account, this one switches to it.": "Pokud to zařízení používá jiný účet, toto se na něj přepne.",
+"No account with {email} yet.": "S adresou {email} zatím žádný účet není.",
+"Already have one? Use the email you made it with.": "Už účet máte? Použijte e-mail, se kterým jste ho založili.",
+"Make a new account": "Vytvořit nový účet",
+"Remove {name} from this circle?": "Odebrat {name} z tohoto kruhu?",
+"What they shared here goes too. A new invite can bring them back.": "Zmizí i to, co tu sdílel(a). Nová pozvánka ho/ji může vrátit.",
+"joined {day}": "přidal(a) se {day}",
+"Only the one who made this circle can do that.": "To může jen ten, kdo tento kruh založil."
 }

@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} abɔ mpae ama wo",
 "You prayed for {name}": "Woabɔ mpae ama {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Wɔde akawnt foforo ahyɛ afiri yi mu. Sɛ wode bɔ mu a, ɛbɛsesa akɔ akawnt yi so.",
-"If that device uses another account, this one switches to it.": "Sɛ afiri no de akawnt foforo di dwuma a, eyi nso bɛsesa akɔ so."
+"If that device uses another account, this one switches to it.": "Sɛ afiri no de akawnt foforo di dwuma a, eyi nso bɛsesa akɔ so.",
+"No account with {email} yet.": "Akawnt biara nni hɔ a ɛde {email} da so.",
+"Already have one? Use the email you made it with.": "Wowɔ bi dedaw? Fa email a wode bɔɔ no no di dwuma.",
+"Make a new account": "Bɔ akawnt foforo",
+"Remove {name} from this circle?": "Yi {name} fi kuw yi mu?",
+"What they shared here goes too. A new invite can bring them back.": "Nea ɔkyɛɛ wɔ ha no nso bɛkɔ. Nsato foforo betumi de no aba bio.",
+"joined {day}": "bɛkaa ho {day}",
+"Only the one who made this circle can do that.": "Nea ɔbɔɔ kuw yi nkutoo na obetumi ayɛ saa."
 }

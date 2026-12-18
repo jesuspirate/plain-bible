@@ -310,8 +310,14 @@ export function EmailCode({ token, onToken, onAdded }: { token?: string; onToken
     const place = box.current?.closest('.settings-sheet') ? 'settings' : /^#\/?(circles|join)/.test(location.hash) ? 'page' : 'circles'
     setPendingEmail({ email: email.trim(), at: Date.now(), adding: !!token, place })
   })
-  const check = (c: string) => act('check', async () => {
-    const r = await verifyEmailCode(email.trim(), c, token)
+  // No account with this address yet: ask before making one. A second,
+  // empty account made by a mistyped or other address is how a member ended
+  // up in his circle twice (12-18).
+  const [fresh, setFresh] = useState<{ code: string; hint: string }>()
+  const check = (c: string, make = false) => act('check', async () => {
+    const r = await verifyEmailCode(email.trim(), c, token, !token && !make)
+    if (r.fresh) { setFresh({ code: c, hint: r.email ?? email.trim() }); return }
+    setFresh(undefined)
     setPendingEmail(null)
     if (r.token) onToken?.(r.token)
     else if (r.added) onAdded?.(r.email ?? '')
@@ -329,6 +335,17 @@ export function EmailCode({ token, onToken, onAdded }: { token?: string; onToken
     </div>
   )
   const digits = code.replace(/\D/g, '')
+  if (fresh) return (
+    <div class="email-code confirm-card" role="alertdialog" aria-labelledby="fresh-title">
+      <p id="fresh-title" class="confirm-title"><strong>{t('No account with {email} yet.', { email: email.trim() })}</strong></p>
+      <p class="muted small">{t('Already have one? Use the email you made it with.')}</p>
+      <div class="confirm-buttons">
+        <button class="primary" disabled={!!working} onClick={() => check(fresh.code, true)}>{working === 'check' ? t('Checking…') : t('Make a new account')}</button>
+        <button disabled={!!working} onClick={() => { setFresh(undefined); setSent(false); setCode(''); setMsg(''); setPendingEmail(null) }}>{t('Use another email')}</button>
+      </div>
+      {msg && <p class="note">{msg}</p>}
+    </div>
+  )
   return (
     <div class="email-code">
       <p class="muted small">{tj('We emailed a 6-digit code to {email}. It can take a minute; look in spam too.', { email: <strong>{email.trim()}</strong> })}</p>

@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} nĩakũhoeire",
 "You prayed for {name}": "Nĩwahoeire {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Kĩndũ gĩkĩ kĩrĩ thĩinĩ wa akaunti ĩngĩ. Gũkĩnyitithania nĩgũgũkĩgarũra gĩthiĩ akaunti ĩno.",
-"If that device uses another account, this one switches to it.": "Kĩndũ kĩu kĩngĩkorwo kĩrahũthĩra akaunti ĩngĩ, gĩkĩ nĩgĩgũgarũrũka gĩthiĩ kuo."
+"If that device uses another account, this one switches to it.": "Kĩndũ kĩu kĩngĩkorwo kĩrahũthĩra akaunti ĩngĩ, gĩkĩ nĩgĩgũgarũrũka gĩthiĩ kuo.",
+"No account with {email} yet.": "Gũtirĩ akaunti ya {email} rĩu.",
+"Already have one? Use the email you made it with.": "Ũrĩ nayo? Hũthĩra email ĩrĩa wamĩũmbire nayo.",
+"Make a new account": "Ũmba akaunti njerũ",
+"Remove {name} from this circle?": "Ũrute {name} gĩkundi-inĩ gĩkĩ?",
+"What they shared here goes too. A new invite can bring them back.": "Kĩrĩa aagayanire haha o nakĩo nĩgĩkũthiĩ. Gĩtĩo kĩerũ no kĩmũcookie.",
+"joined {day}": "aatoonyire {day}",
+"Only the one who made this circle can do that.": "No ũrĩa wombire gĩkundi gĩkĩ wiki ũngĩhota gwĩka ũguo."
 }

@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} نوێژی بۆ کردیت",
 "You prayed for {name}": "تۆ نوێژت بۆ {name} کرد",
 "This device is signed in to another account. Linking switches it to this one.": "ئەم ئامێرە بە هەژمارێکی تر چووەتە ژوورەوە. بەستنەوە دەیگۆڕێت بۆ ئەم هەژمارە.",
-"If that device uses another account, this one switches to it.": "ئەگەر ئەو ئامێرە هەژمارێکی تر بەکاربهێنێت، ئەمیش دەگۆڕێت بۆ ئەو."
+"If that device uses another account, this one switches to it.": "ئەگەر ئەو ئامێرە هەژمارێکی تر بەکاربهێنێت، ئەمیش دەگۆڕێت بۆ ئەو.",
+"No account with {email} yet.": "هێشتا هیچ هەژمارێک بە {email} نییە.",
+"Already have one? Use the email you made it with.": "پێشتر هەتە؟ ئەو ئیمەیڵە بەکاربهێنە کە پێی دروستت کرد.",
+"Make a new account": "دروستکردنی هەژمارێکی نوێ",
+"Remove {name} from this circle?": "{name} لەم بازنەیە لابدرێت؟",
+"What they shared here goes too. A new invite can bring them back.": "ئەوەی لێرە هاوبەشی کردووە ئەویش دەڕوات. بانگهێشتێکی نوێ دەیگەڕێنێتەوە.",
+"joined {day}": "لە {day} هاتە ناو",
+"Only the one who made this circle can do that.": "تەنها ئەو کەسەی ئەم بازنەیەی دروست کردووە دەتوانێت ئەوە بکات."
 }

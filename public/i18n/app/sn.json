@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} akunamatira",
 "You prayed for {name}": "Wanamatira {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Chishandiso ichi chakapinda muakaundi imwe. Kuchibatanidza kuchachichinjira kuakaundi iyi.",
-"If that device uses another account, this one switches to it.": "Kana chishandiso ichocho chichishandisa imwe akaundi, ichi chinochinjirawo kwairi."
+"If that device uses another account, this one switches to it.": "Kana chishandiso ichocho chichishandisa imwe akaundi, ichi chinochinjirawo kwairi.",
+"No account with {email} yet.": "Hapasati pane akaundi ine {email}.",
+"Already have one? Use the email you made it with.": "Une imwe kare? Shandisa email yawakaigadzira nayo.",
+"Make a new account": "Gadzira akaundi itsva",
+"Remove {name} from this circle?": "Bvisa {name} mudenderedzwa iri?",
+"What they shared here goes too. A new invite can bring them back.": "Zvaakagovana pano zvinoendawo. Kukoka kutsva kunogona kumudzosa.",
+"joined {day}": "akapinda {day}",
+"Only the one who made this circle can do that.": "Uyo akagadzira denderedzwa iri chete ndiye anogona kuzviita."
 }

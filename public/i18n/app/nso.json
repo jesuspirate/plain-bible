@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} o go rapeletše",
 "You prayed for {name}": "O rapeletše {name}",
 "This device is signed in to another account. Linking switches it to this one.": "Sedirišwa se se tsene ka akhaonte ye nngwe. Go se kopanya go tla se fetošetša go akhaonte ye.",
-"If that device uses another account, this one switches to it.": "Ge sedirišwa seo se šomiša akhaonte ye nngwe, se se tla fetogela go yona."
+"If that device uses another account, this one switches to it.": "Ge sedirišwa seo se šomiša akhaonte ye nngwe, se se tla fetogela go yona.",
+"No account with {email} yet.": "Ga go sa na akhaonte ya {email}.",
+"Already have one? Use the email you made it with.": "O šetše o na le yona? Šomiša imeile yeo o e dirilego ka yona.",
+"Make a new account": "Dira akhaonte ye mpsha",
+"Remove {name} from this circle?": "Ntšha {name} sedikodikong se?",
+"What they shared here goes too. A new invite can bring them back.": "Seo a se abelanego mo le sona se tla tloga. Taletšo ye mpsha e ka mo bušetša.",
+"joined {day}": "o tsene {day}",
+"Only the one who made this circle can do that.": "Ke yo a dirilego sedikodiko se fela yo a ka dirago seo."
 }

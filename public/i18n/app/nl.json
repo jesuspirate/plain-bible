@@ -1572,5 +1572,12 @@
 "{name} prayed for you": "{name} heeft voor je gebeden",
 "You prayed for {name}": "Je hebt voor {name} gebeden",
 "This device is signed in to another account. Linking switches it to this one.": "Dit apparaat is aangemeld bij een ander account. Koppelen schakelt het over naar dit account.",
-"If that device uses another account, this one switches to it.": "Gebruikt dat apparaat een ander account, dan schakelt dit apparaat daarnaar over."
+"If that device uses another account, this one switches to it.": "Gebruikt dat apparaat een ander account, dan schakelt dit apparaat daarnaar over.",
+"No account with {email} yet.": "Er is nog geen account met {email}.",
+"Already have one? Use the email you made it with.": "Heb je er al een? Gebruik het e-mailadres waarmee je het maakte.",
+"Make a new account": "Nieuw account maken",
+"Remove {name} from this circle?": "{name} uit deze kring halen?",
+"What they shared here goes too. A new invite can bring them back.": "Wat diegene hier deelde, verdwijnt ook. Een nieuwe uitnodiging brengt diegene terug.",
+"joined {day}": "lid sinds {day}",
+"Only the one who made this circle can do that.": "Alleen wie deze kring maakte, kan dat doen."
 }
