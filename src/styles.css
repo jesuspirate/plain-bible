@@ -1144,6 +1144,7 @@ html.updating::after, html.arriving::after { opacity: 1; visibility: visible; po
 .version-note { opacity: .8; }
 /* For now: why the app started over (lib/restarts.ts). */
 .version-trail { align-self: stretch; margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--chip); color: var(--text); font: 12px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; text-align: start; -webkit-user-select: text; user-select: text; }
+.version-diag { align-self: stretch; margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--accent); color: var(--text); font-size: 14px; line-height: 1.4; text-align: center; }
 .version-line.ready .version-note { color: var(--accent); font-weight: 600; opacity: 1; }
 
 /* ---- Settings: a sheet over the word, which stays in view above it ---- */

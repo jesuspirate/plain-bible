@@ -1579,5 +1579,6 @@
 "Remove {name} from this circle?": "將 {name} 移出這個圈子？",
 "What they shared here goes too. A new invite can bring them back.": "他在這裡分享的內容也會刪除。新的邀請可以讓他回來。",
 "joined {day}": "{day}加入",
-"Only the one who made this circle can do that.": "只有建立這個圈子的人才能這樣做。"
+"Only the one who made this circle can do that.": "只有建立這個圈子的人才能這樣做。",
+"Troubleshooting is on for this device. When you’re done, tap the version 7 times to turn it off.": "此裝置已開啟疑難排解。完成後，點按版本號 7 次即可關閉。"
 }
