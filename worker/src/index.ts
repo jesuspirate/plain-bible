@@ -442,7 +442,10 @@ async function emailVerify(req: Request, env: Env) {
     throw new HttpError(400, row.tries >= CODE_TRIES ? expired : 'That code isn’t right. Check the newest email and try again.')
   }
   if (body.ask && !row.user_id && !await db.prepare('SELECT 1 FROM emails WHERE hash = ?').bind(hash).first())
+  {
+    await countWay(db, 'email:fresh')
     return json({ fresh: true, email: emailHint(email) })
+  }
   const used = await db.prepare('DELETE FROM email_codes WHERE hash = ? AND code_hash = ?').bind(hash, codeHash).run()
   if (!used.meta.changes) throw new HttpError(400, expired)
   const owner = await db.prepare('SELECT user_id FROM emails WHERE hash = ?').bind(hash).first<{ user_id: string }>()
@@ -462,6 +465,7 @@ async function emailVerify(req: Request, env: Env) {
   }
   if (owner) {
     const n = await db.prepare('SELECT COUNT(*) AS n FROM credentials WHERE user_id = ?').bind(owner.user_id).first<{ n: number }>()
+    await countWay(db, 'in:email')
     return json({ token: await newSession(env, owner.user_id), passkeys: n?.n ?? 0 })
   }
   // An address not seen before makes a new account.
@@ -470,6 +474,7 @@ async function emailVerify(req: Request, env: Env) {
     db.prepare('INSERT INTO users (id, created) VALUES (?, ?)').bind(userId, now),
     db.prepare('INSERT INTO emails (hash, user_id, hint, created) VALUES (?, ?, ?, ?)').bind(hash, userId, hint, now),
   ])
+  await countWay(db, 'made:email')
   return json({ token: await newSession(env, userId), created: true, passkeys: 0 })
 }
 
@@ -526,6 +531,7 @@ async function nostrVerify(req: Request, env: Env) {
       db.prepare('SELECT COUNT(*) AS n FROM credentials WHERE user_id = ?').bind(owner.user_id).first<{ n: number }>(),
       db.prepare('UPDATE nostr_keys SET last_used = ? WHERE pubkey = ?').bind(now, pubkey).run(),
     ])
+    await countWay(db, 'in:nostr')
     return json({ token: await newSession(env, owner.user_id), passkeys: n?.n ?? 0, pubkey })
   }
   // A key not seen before makes a new account, a limited number per address.
@@ -539,6 +545,7 @@ async function nostrVerify(req: Request, env: Env) {
     db.prepare('INSERT INTO users (id, created) VALUES (?, ?)').bind(userId, now),
     db.prepare('INSERT INTO nostr_keys (pubkey, user_id, created, last_used) VALUES (?, ?, ?, ?)').bind(pubkey, userId, now, now),
   ])
+  await countWay(db, 'made:nostr')
   return json({ token: await newSession(env, userId), created: true, passkeys: 0, pubkey })
 }
 
@@ -883,6 +890,12 @@ const capOf = async (db: D1Database, circle: string) =>
 /** One more of an anonymous daily count (on the /stats page). */
 const countUp = (db: D1Database, kind: string) =>
   db.prepare('INSERT INTO hello (period, kind, n) VALUES (?, ?, 1) ON CONFLICT (period, kind) DO UPDATE SET n = n + 1').bind(new Date().toISOString().slice(0, 10), kind).run()
+
+/** Which way people sign in, for the /stats page: only how many, by day.
+ *  `in:` a sign-in to an account that was there, `made:` a new account,
+ *  `email:fresh` the "No account with this email yet" card. A count that
+ *  fails never fails the sign-in. */
+const countWay = (db: D1Database, kind: string) => countUp(db, kind).catch(() => {})
 
 /** leaveCircle, run, with the audio of what they shared gone from R2 too
  *  (and the whole circle's, when it closed). `more`: written with it. */
@@ -2412,6 +2425,20 @@ ${reportActs(r)}</div>`).join('')}` : ''
   const prayers = helloSpans('total:pr'), joins = helloSpans('door:join'), asks = helloSpans('door:ask'), doorPrayed = helloSpans('door:prayed')
   const prayDevices = [get(yesterday, 'did:pr'), get(weekId, 'did-week:pr'), get(day.slice(0, 7), 'did-month:pr')]
   const remnantsNow = (await env.DB.prepare('SELECT COUNT(*) AS n FROM circles WHERE remnant_of IS NOT NULL').first<{ n: number }>())?.n ?? 0
+  // Which way in: sign-ins and new accounts by passkey, email, Fedi's Nostr
+  // key, or a link/code from another device (counted since 12-18). "Ever"
+  // is the accounts as they stand now, by what they can sign in with.
+  const WAYS = [['passkey', 'passkey'], ['email', 'email'], ['nostr', 'Fedi'], ['link', 'link or code']] as const
+  const waySpans = (pre: string) => WAYS.map(([k]) => helloSpans(`${pre}:${k}`))
+  const signIns = waySpans('in'), made = waySpans('made'), freshAsked = helloSpans('email:fresh')
+  const byWay = (rows: Four[], i: number) => WAYS.map(([, label], w) => rows[w][i] ? `${n(rows[w][i])} ${label}` : '').filter(Boolean).join(' · ')
+  const total = (rows: Four[], i: number) => rows.reduce((t, r) => t + r[i], 0)
+  const have = await env.DB.prepare(`SELECT COUNT(*) AS all_n,
+      SUM(EXISTS (SELECT 1 FROM credentials c WHERE c.user_id = u.id)) AS pk,
+      SUM(EXISTS (SELECT 1 FROM emails e WHERE e.user_id = u.id)) AS em,
+      SUM(EXISTS (SELECT 1 FROM emails e WHERE e.user_id = u.id) AND NOT EXISTS (SELECT 1 FROM credentials c WHERE c.user_id = u.id)) AS em_only,
+      SUM(EXISTS (SELECT 1 FROM nostr_keys k WHERE k.user_id = u.id)) AS ns FROM users u`)
+    .first<{ all_n: number; pk: number | null; em: number | null; em_only: number | null; ns: number | null }>()
   const SPANS = ['Yesterday', 'This week', 'This month', 'Ever']
   interface Metric { name: string; what: string; cells: { v: number; sub: string }[] }
   const plural = (x: number, one: string, more = one + 's') => `${n(x)} ${x === 1 ? one : more}`
@@ -2423,6 +2450,13 @@ ${reportActs(r)}</div>`).join('')}` : ''
       { v: get(weekId, 'week'), sub: `${n(sum('new', monday))} new` },
       { v: get(day.slice(0, 7), 'month'), sub: `${n(sum('new', monthStart))} new` },
       { v: ever, sub: own ? `not counting your own ${n(own)}` : 'since the count began' },
+    ] },
+    { name: 'Sign-ins', what: 'which way people came in', cells: [
+      ...[0, 1, 2, 3].map(i => ({ v: total(signIns, i), sub: byWay(signIns, i) })),
+    ] },
+    { name: 'New accounts', what: 'and how each was made', cells: [
+      ...[0, 1, 2].map(i => ({ v: total(made, i), sub: [byWay(made, i), freshAsked[i] ? `${n(freshAsked[i])} asked “no account yet”` : ''].filter(Boolean).join(' · ') })),
+      { v: have?.all_n ?? 0, sub: `${n(have?.pk ?? 0)} with a passkey · ${n(have?.em ?? 0)} with email (${n(have?.em_only ?? 0)} email only)${have?.ns ? ` · ${n(have.ns)} Fedi` : ''}` },
     ] },
     { name: 'Prayer map', what: 'countries with someone praying', cells: [
       { v: countriesIn(yesterday, day), sub: '' }, { v: countriesIn(monday), sub: '' }, { v: countriesIn(monthStart), sub: '' },
@@ -2926,6 +2960,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
           .bind(credential.id, ch.user_id, b64url.encode(credential.publicKey), credential.counter,
             credential.transports ? JSON.stringify(credential.transports) : null, now, rpID, KNOWN[v.registrationInfo.aaguid] ?? null),
       ])
+      if (isNew) await countWay(env.DB, 'made:passkey')
       return json({ token: isNew ? await newSession(env, ch.user_id, credential.id) : undefined, added: !isNew })
     }
 
@@ -2937,6 +2972,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
 
     case 'POST /auth/login/verify': {
       const cred = await assertion(env, await readJson<{ challengeId: string; response: AuthenticationResponseJSON }>(req), origin, rpID)
+      await countWay(env.DB, 'in:passkey')
       return json({ token: await newSession(env, cred.user_id, cred.id) })
     }
 
@@ -3009,6 +3045,8 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     // address inside a move, so signing out on one doesn't sign out both.
     case 'POST /auth/handoff': {
       const userId = await session(req, env)
+      // A link or a 6-digit code for another device of the same account.
+      await countWay(env.DB, 'in:link')
       return json({ token: await newSession(env, userId) })
     }
 

@@ -46,7 +46,7 @@ beforeEach(async () => {
   sql = new DatabaseSync(':memory:')
   const dir = 'worker/migrations/'
   for (const f of readdirSync(dir).filter(f => f.endsWith('.sql')).sort()) sql.exec(readFileSync(dir + f, 'utf8'))
-  env = { DB: d1(sql), RP_ID: 'example.com', RP_NAME: 'Test', ORIGINS: 'https://example.com', EMAIL_FROM: 'test@example.com', RESEND_API_KEY: 'x', EMAIL_SECRET: SECRET } as Env
+  env = { DB: d1(sql), RP_ID: 'example.com', RP_NAME: 'Test', ORIGINS: 'https://example.com', EMAIL_FROM: 'test@example.com', RESEND_API_KEY: 'x', EMAIL_SECRET: SECRET, STATS_KEY: 'word' } as Env
   const now = Date.now()
   for (const [u, tok] of [['maker', 'maker-tok'], ['friend', 'friend-tok'], ['stray', 'stray-tok']]) {
     sql.prepare('INSERT INTO users (id, created) VALUES (?, ?)').run(u, now)
@@ -102,5 +102,30 @@ describe('removing someone from a small circle', () => {
   it('tells when each one came in', async () => {
     const feed = await (await call('GET', `/circles/${SMALL}`, 'maker-tok')).json() as { members: { mid: string; joined: number }[] }
     expect(feed.members.every(m => typeof m.joined === 'number')).toBe(true)
+  })
+})
+
+describe('which way people sign in, on the stats page', () => {
+  const counted = (kind: string) => (sql.prepare('SELECT SUM(n) AS n FROM hello WHERE kind = ?').get(kind) as { n: number | null }).n ?? 0
+  it('counts the card, the new account and a later sign-in by email', async () => {
+    await codeFor('new@example.com', '123456')
+    await call('POST', '/auth/email/verify', undefined, { email: 'new@example.com', code: '123456', ask: true })
+    await call('POST', '/auth/email/verify', undefined, { email: 'new@example.com', code: '123456' })
+    await codeFor('new@example.com', '222222')
+    await call('POST', '/auth/email/verify', undefined, { email: 'new@example.com', code: '222222', ask: true })
+    expect([counted('email:fresh'), counted('made:email'), counted('in:email')]).toEqual([1, 1, 1])
+  })
+  it('counts a link or code for another device', async () => {
+    expect((await call('POST', '/auth/handoff', 'maker-tok')).status).toBe(200)
+    expect(counted('in:link')).toBe(1)
+  })
+  it('shows them on the page', async () => {
+    sql.prepare("INSERT INTO hello (period, kind, n) VALUES (?, 'in:email', 3), (?, 'in:passkey', 9), (?, 'made:passkey', 2)").run(...Array(3).fill(new Date().toISOString().slice(0, 10)))
+    const res = await worker.fetch(new Request('https://sync.example/stats', { method: 'POST', body: new URLSearchParams({ key: 'word' }) }), env, { waitUntil() {} } as unknown as ExecutionContext)
+    const html = await res.text()
+    expect(res.status).toBe(200)
+    expect(html).toContain('Sign-ins')
+    expect(html).toContain('9 passkey · 3 email')
+    expect(html).toContain('New accounts')
   })
 })
