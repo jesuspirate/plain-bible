@@ -98,4 +98,9 @@ describe('choices kept on purpose', async () => {
     expect(q.get('op')).toBe('vp,tm')
     expect(new URLSearchParams(helloQuery(null, periods(new Date('2026-12-16T10:00:00Z')), false, 'en', {})!.q).has('op')).toBe(false)
   })
+  it('tells which paid Bibles were looked for by name', () => {
+    const now = { day: '2026-12-18', week: '2026-W51', month: '2026-12' }
+    expect(helloQuery(null, now, false, 'en', { looked: ['niv', 'esv'] })!.q).toContain('lk=niv%2Cesv')
+    expect(helloQuery(null, now, false, 'en', { looked: [] })!.q).not.toContain('lk=')
+  })
 })

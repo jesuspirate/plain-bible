@@ -4,6 +4,7 @@ import { loadPlace } from './lib/place'
 import { go, readPath, useApp } from './state'
 import { BackIcon } from './icons'
 import { LIKE, likeMatches } from './lib/like'
+import { lookedFor } from './lib/looked'
 import { languageName, t, tn } from './i18n'
 
 const CACHE = 'bible-data'
@@ -25,6 +26,8 @@ export function Versions({ inSheet }: { inSheet?: boolean } = {}) {
   useEffect(() => { cachedIds().then(setOffline); document.title = t('Versions') + ' · My Quiet Bible' }, [])
 
   const f = filter.toLowerCase()
+  // Typed the name of a Bible we can't have (NIV, ESV…): counted, by name only.
+  useEffect(() => { const id = setTimeout(() => lookedFor(f), 900); return () => clearTimeout(id) }, [f])
   const groups = useMemo(() => {
     const m = new Map<string, Translation[]>()
     for (const v of catalog.translations) {
