@@ -1570,5 +1570,7 @@
 "Pages": "Matlakala",
 "Hold a page to move it to a folder.": "Swara letlakala go le iša foltareng.",
 "{name} prayed for you": "{name} o go rapeletše",
-"You prayed for {name}": "O rapeletše {name}"
+"You prayed for {name}": "O rapeletše {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Sedirišwa se se tsene ka akhaonte ye nngwe. Go se kopanya go tla se fetošetša go akhaonte ye.",
+"If that device uses another account, this one switches to it.": "Ge sedirišwa seo se šomiša akhaonte ye nngwe, se se tla fetogela go yona."
 }

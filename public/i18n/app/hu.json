@@ -1570,5 +1570,7 @@
 "Pages": "Oldalak",
 "Hold a page to move it to a folder.": "Tarts lenyomva egy oldalt, hogy mappába tedd.",
 "{name} prayed for you": "{name} imádkozott érted",
-"You prayed for {name}": "Imádkoztál érte: {name}"
+"You prayed for {name}": "Imádkoztál érte: {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Ez az eszköz egy másik fiókba van bejelentkezve. Az összekapcsolás erre a fiókra vált.",
+"If that device uses another account, this one switches to it.": "Ha az az eszköz másik fiókot használ, ez arra vált."
 }

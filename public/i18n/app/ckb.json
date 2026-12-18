@@ -1570,5 +1570,7 @@
 "Pages": "پەڕەکان",
 "Hold a page to move it to a folder.": "پەڕەیەک ڕابگرە بۆ گواستنەوەی بۆ بوخچەیەک.",
 "{name} prayed for you": "{name} نوێژی بۆ کردیت",
-"You prayed for {name}": "تۆ نوێژت بۆ {name} کرد"
+"You prayed for {name}": "تۆ نوێژت بۆ {name} کرد",
+"This device is signed in to another account. Linking switches it to this one.": "ئەم ئامێرە بە هەژمارێکی تر چووەتە ژوورەوە. بەستنەوە دەیگۆڕێت بۆ ئەم هەژمارە.",
+"If that device uses another account, this one switches to it.": "ئەگەر ئەو ئامێرە هەژمارێکی تر بەکاربهێنێت، ئەمیش دەگۆڕێت بۆ ئەو."
 }

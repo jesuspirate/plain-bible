@@ -1570,5 +1570,7 @@
 "Pages": "Fuulota",
 "Hold a page to move it to a folder.": "Kuusaatti dabarsuuf fuula tokko qabadhu.",
 "{name} prayed for you": "{name} siif kadhateera",
-"You prayed for {name}": "{name}f kadhatteetta"
+"You prayed for {name}": "{name}f kadhatteetta",
+"This device is signed in to another account. Linking switches it to this one.": "Meeshaan kun herrega biraatiin seenee jira. Walqabsiisuun gara herrega kanaatti jijjiira.",
+"If that device uses another account, this one switches to it.": "Meeshaan sun herrega biraa yoo fayyadame, kunis gara isaatti jijjiirama."
 }

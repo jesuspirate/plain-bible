@@ -1570,5 +1570,7 @@
 "Pages": "Duillagyn",
 "Hold a page to move it to a folder.": "Cum duillag dy scughey eh gys fillag.",
 "{name} prayed for you": "Ghuee {name} son oo",
-"You prayed for {name}": "Ghuee oo son {name}"
+"You prayed for {name}": "Ghuee oo son {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Ta'n jeshaght shoh sinyit stiagh ayns coontey elley. Ta kiangley dy chaghlaa eh gys y choontey shoh.",
+"If that device uses another account, this one switches to it.": "My ta'n jeshaght shen gymmydey coontey elley, chaghlaa yn jeshaght shoh huggey."
 }

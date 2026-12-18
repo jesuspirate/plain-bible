@@ -1570,5 +1570,7 @@
 "Pages": "Pejy",
 "Hold a page to move it to a folder.": "Tazomy ny pejy iray mba hamindrana azy any amin'ny lahatahiry.",
 "{name} prayed for you": "Nivavaka ho anao i {name}",
-"You prayed for {name}": "Nivavaka ho an'i {name} ianao"
+"You prayed for {name}": "Nivavaka ho an'i {name} ianao",
+"This device is signed in to another account. Linking switches it to this one.": "Miditra amin'ny kaonty hafa ity fitaovana ity. Ny fampifandraisana dia hamindra azy amin'ity kaonty ity.",
+"If that device uses another account, this one switches to it.": "Raha kaonty hafa no ampiasain'izany fitaovana izany, hifindra any koa ity."
 }

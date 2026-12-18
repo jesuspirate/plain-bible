@@ -1690,5 +1690,7 @@
 "Pages": "Страницы",
 "Hold a page to move it to a folder.": "Удерживайте страницу, чтобы переложить её в папку.",
 "{name} prayed for you": "{name} помолился(-ась) за вас",
-"You prayed for {name}": "Вы помолились за: {name}"
+"You prayed for {name}": "Вы помолились за: {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Это устройство вошло в другой аккаунт. После связывания оно перейдёт на этот.",
+"If that device uses another account, this one switches to it.": "Если то устройство использует другой аккаунт, это перейдёт на него."
 }

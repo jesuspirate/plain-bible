@@ -1570,5 +1570,7 @@
 "Pages": "صفحه‌ها",
 "Hold a page to move it to a folder.": "یک صفحه را نگه دارید تا به پوشه‌ای ببرید.",
 "{name} prayed for you": "{name} برای شما دعا کرد",
-"You prayed for {name}": "شما برای {name} دعا کردید"
+"You prayed for {name}": "شما برای {name} دعا کردید",
+"This device is signed in to another account. Linking switches it to this one.": "این دستگاه با حساب دیگری وارد شده است. پیوند دادن آن را به این حساب می‌برد.",
+"If that device uses another account, this one switches to it.": "اگر آن دستگاه از حساب دیگری استفاده کند، این دستگاه به آن می‌رود."
 }

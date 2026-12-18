@@ -1570,5 +1570,7 @@
 "Pages": "പേജുകൾ",
 "Hold a page to move it to a folder.": "ഫോൾഡറിലേക്ക് മാറ്റാൻ ഒരു പേജ് അമർത്തിപ്പിടിക്കുക.",
 "{name} prayed for you": "{name} നിങ്ങൾക്കായി പ്രാർത്ഥിച്ചു",
-"You prayed for {name}": "നിങ്ങൾ {name}-നു വേണ്ടി പ്രാർത്ഥിച്ചു"
+"You prayed for {name}": "നിങ്ങൾ {name}-നു വേണ്ടി പ്രാർത്ഥിച്ചു",
+"This device is signed in to another account. Linking switches it to this one.": "ഈ ഉപകരണം മറ്റൊരു അക്കൗണ്ടിൽ സൈൻ ഇൻ ആണ്. ലിങ്ക് ചെയ്താൽ ഇത് ഈ അക്കൗണ്ടിലേക്ക് മാറും.",
+"If that device uses another account, this one switches to it.": "ആ ഉപകരണം മറ്റൊരു അക്കൗണ്ട് ഉപയോഗിക്കുന്നുവെങ്കിൽ, ഇതും അതിലേക്ക് മാറും."
 }

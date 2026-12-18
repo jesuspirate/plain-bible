@@ -101,8 +101,10 @@ export function PendingDeviceCode() {
 }
 
 /** On a device that isn't signed in: type the code, compare four digits,
- *  wait for Allow, then start over signed in. */
-export function EnterDeviceCode() {
+ *  wait for Allow, then start over signed in. `switching`: this device is
+ *  signed in already; a code from another account switches it over (see
+ *  applyMove), a code from the same one changes nothing. */
+export function EnterDeviceCode({ switching = false }: { switching?: boolean }) {
   const [text, setText] = useState('')
   const [typed, setTyped] = useState<import('./lib/devicecode').Typed>()
   const [busy, setBusy] = useState(false)
@@ -137,6 +139,7 @@ export function EnterDeviceCode() {
   return (
     <div class="dc-enter">
       <p class="muted small">{t('On a device where you’re signed in, open Settings → Account → Link another device. Type the code it shows:')}</p>
+      {switching && <p class="muted small">{t('If that device uses another account, this one switches to it.')}</p>}
       <form class="row wrap" onSubmit={e => { e.preventDefault(); send() }}>
         <input class="move-input dc-input" value={digits} inputMode="numeric" autoComplete="one-time-code" maxLength={7} placeholder={t('6-digit code')}
           aria-label={t('The 6-digit code')} onInput={e => { setText((e.target as HTMLInputElement).value); setMsg('') }} />

@@ -1570,5 +1570,7 @@
 "Pages": "Shafuka",
 "Hold a page to move it to a folder.": "Riƙe shafi don matsar da shi zuwa babban fayil.",
 "{name} prayed for you": "{name} ya yi maka addu’a",
-"You prayed for {name}": "Ka yi wa {name} addu’a"
+"You prayed for {name}": "Ka yi wa {name} addu’a",
+"This device is signed in to another account. Linking switches it to this one.": "Wannan na'ura tana shiga da wani asusu. Haɗawa zai mayar da ita zuwa wannan asusun.",
+"If that device uses another account, this one switches to it.": "Idan waccan na'urar tana amfani da wani asusu, wannan ma zai koma gare shi."
 }

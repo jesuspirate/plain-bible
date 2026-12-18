@@ -1574,5 +1574,7 @@
 "Pages": "דפים",
 "Hold a page to move it to a folder.": "החזיקו דף כדי להעביר אותו לתיקייה.",
 "{name} prayed for you": "{name} התפלל עליך",
-"You prayed for {name}": "התפללת על {name}"
+"You prayed for {name}": "התפללת על {name}",
+"This device is signed in to another account. Linking switches it to this one.": "המכשיר הזה מחובר לחשבון אחר. הקישור מעביר אותו לחשבון הזה.",
+"If that device uses another account, this one switches to it.": "אם המכשיר ההוא משתמש בחשבון אחר, המכשיר הזה עובר אליו."
 }

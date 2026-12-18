@@ -1570,5 +1570,7 @@
 "Pages": "Pagine",
 "Hold a page to move it to a folder.": "Tieni premuta una pagina per spostarla in una cartella.",
 "{name} prayed for you": "{name} ha pregato per te",
-"You prayed for {name}": "Hai pregato per {name}"
+"You prayed for {name}": "Hai pregato per {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Questo dispositivo ha già aperto un altro account. Collegandolo passa a questo.",
+"If that device uses another account, this one switches to it.": "Se quel dispositivo usa un altro account, questo passa a quello."
 }

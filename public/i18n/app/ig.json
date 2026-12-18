@@ -1570,5 +1570,7 @@
 "Pages": "Ibe",
 "Hold a page to move it to a folder.": "Jide ibe ka ịkpafe ya na folda.",
 "{name} prayed for you": "{name} kpeere gị ekpere",
-"You prayed for {name}": "I kpeere {name} ekpere"
+"You prayed for {name}": "I kpeere {name} ekpere",
+"This device is signed in to another account. Linking switches it to this one.": "Ngwaọrụ a banyere n'akaụntụ ọzọ. Ijikọ ya ga-agbanwe ya gaa n'akaụntụ a.",
+"If that device uses another account, this one switches to it.": "Ọ bụrụ na ngwaọrụ ahụ na-eji akaụntụ ọzọ, nke a ga-agbanwe gaa na ya."
 }

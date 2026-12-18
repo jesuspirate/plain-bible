@@ -1570,5 +1570,7 @@
 "Pages": "పేజీలు",
 "Hold a page to move it to a folder.": "పేజీని ఫోల్డర్‌కు తరలించడానికి నొక్కి పట్టుకోండి.",
 "{name} prayed for you": "{name} మీ కోసం ప్రార్థించారు",
-"You prayed for {name}": "మీరు {name} కోసం ప్రార్థించారు"
+"You prayed for {name}": "మీరు {name} కోసం ప్రార్థించారు",
+"This device is signed in to another account. Linking switches it to this one.": "ఈ పరికరం వేరే ఖాతాలో సైన్ ఇన్ అయి ఉంది. లింక్ చేస్తే ఇది ఈ ఖాతాకు మారుతుంది.",
+"If that device uses another account, this one switches to it.": "ఆ పరికరం వేరే ఖాతా వాడితే, ఇది కూడా దానికి మారుతుంది."
 }

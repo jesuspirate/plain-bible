@@ -19,7 +19,7 @@ export function Arriving({ link }: { link: { id: string; key: string } }) {
   const leave = useLeave(undefined, 'fade')
   const [step, setStep] = useState(() => t('Checking the link…'))
   const [error, setError] = useState('')
-  const [ask, setAsk] = useState<{ got: Awaited<ReturnType<typeof fetchMove>>; email: string | null; signedIn: boolean }>()
+  const [ask, setAsk] = useState<{ got: Awaited<ReturnType<typeof fetchMove>>; email: string | null; signedIn: boolean; other: boolean }>()
   const toBible = () => { history.replaceState(null, '', location.pathname + '#/read'); noteRestart('moved from another device'); location.reload() }
   const check = () => {
     setError(''); setStep(t('Checking the link…'))
@@ -41,7 +41,9 @@ export function Arriving({ link }: { link: { id: string; key: string } }) {
     <div ref={leave} class="move-ask">
       <div class="confirm-card move-ask-card" role="alertdialog" aria-labelledby="move-ask-title">
         <p id="move-ask-title" class="confirm-title"><strong>{t('Link this device to an account?')}</strong></p>
-        <p>{ask.signedIn
+        <p>{ask.other
+          ? t('This device is signed in to another account. Linking switches it to this one.')
+          : ask.signedIn
           ? t('You’re already signed in on this device, and you stay signed in. The link only adds what it carries.')
           : t('This link signs this device in to a My Quiet Bible account. From then on, your highlights, notes and prayers here sync to that account.')}</p>
         {ask.email && <p>{tj('The account: {email}', { email: <strong>{ask.email}</strong> })}</p>}

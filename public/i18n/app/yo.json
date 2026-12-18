@@ -1570,5 +1570,7 @@
 "Pages": "Àwọn ojú-ìwé",
 "Hold a page to move it to a folder.": "Di ojú-ìwé kan mú láti gbé e lọ sí fódà.",
 "{name} prayed for you": "{name} ti gbàdúrà fún ọ",
-"You prayed for {name}": "O ti gbàdúrà fún {name}"
+"You prayed for {name}": "O ti gbàdúrà fún {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Ẹ̀rọ yìí ti wọlé sí àkáǹtì mìíràn. Síso ó pọ̀ yóò yí i padà sí àkáǹtì yìí.",
+"If that device uses another account, this one switches to it.": "Bí ẹ̀rọ yẹn bá ń lo àkáǹtì mìíràn, èyí yóò yí padà sí i."
 }

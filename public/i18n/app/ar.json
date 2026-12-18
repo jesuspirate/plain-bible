@@ -1731,5 +1731,7 @@
 "Pages": "الصفحات",
 "Hold a page to move it to a folder.": "اضغط مطولاً على صفحة لنقلها إلى مجلد.",
 "{name} prayed for you": "صلّى {name} لأجلك",
-"You prayed for {name}": "صلّيت لأجل {name}"
+"You prayed for {name}": "صلّيت لأجل {name}",
+"This device is signed in to another account. Linking switches it to this one.": "هذا الجهاز مسجّل الدخول بحساب آخر. الربط ينقله إلى هذا الحساب.",
+"If that device uses another account, this one switches to it.": "إن كان ذلك الجهاز يستخدم حسابًا آخر، ينتقل هذا الجهاز إليه."
 }

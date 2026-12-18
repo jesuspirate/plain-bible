@@ -1570,5 +1570,7 @@
 "Pages": "Empapula",
 "Hold a page to move it to a folder.": "Kwata ku lupapula okulutwala mu kiterekero.",
 "{name} prayed for you": "{name} akusabidde",
-"You prayed for {name}": "Wasabidde {name}"
+"You prayed for {name}": "Wasabidde {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Ekyuma kino kiyingidde mu akawunti endala. Okukiyunga kijja kukikyusa kidde ku akawunti eno.",
+"If that device uses another account, this one switches to it.": "Ekyuma ekyo bwe kiba kikozesa akawunti endala, kino kijja kukyuka kidde ku yo."
 }

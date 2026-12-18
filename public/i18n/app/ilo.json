@@ -1570,5 +1570,7 @@
 "Pages": "Dagiti panid",
 "Hold a page to move it to a folder.": "Pidutenyo ti maysa a panid tapno maiyalis iti folder.",
 "{name} prayed for you": "Inkararagannaka ni {name}",
-"You prayed for {name}": "Inkararagam ni {name}"
+"You prayed for {name}": "Inkararagam ni {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Naka-sign in daytoy a device iti sabali nga account. No i-link, mabalbaliwan iti daytoy nga account.",
+"If that device uses another account, this one switches to it.": "No sabali nga account ti us-usaren dayta a device, mabalbaliwan met daytoy iti dayta."
 }

@@ -1666,5 +1666,7 @@
 "Pages": "Stranice",
 "Hold a page to move it to a folder.": "Držite stranicu da biste je premjestili u mapu.",
 "{name} prayed for you": "{name} je molio/la za tebe",
-"You prayed for {name}": "Molio/la si za {name}"
+"You prayed for {name}": "Molio/la si za {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Ovaj je uređaj prijavljen na drugi račun. Povezivanje ga prebacuje na ovaj.",
+"If that device uses another account, this one switches to it.": "Ako taj uređaj koristi drugi račun, ovaj se prebacuje na njega."
 }

@@ -1573,5 +1573,7 @@
 "Pages": "Faqet",
 "Hold a page to move it to a folder.": "Mbaj shtypur një faqe për ta çuar në një dosje.",
 "{name} prayed for you": "{name} u lut për ty",
-"You prayed for {name}": "U lute për {name}"
+"You prayed for {name}": "U lute për {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Kjo pajisje është e hyrë në një llogari tjetër. Lidhja e kalon në këtë llogari.",
+"If that device uses another account, this one switches to it.": "Nëse ajo pajisje përdor një llogari tjetër, kjo kalon tek ajo."
 }

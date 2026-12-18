@@ -1690,5 +1690,7 @@
 "Pages": "Stránky",
 "Hold a page to move it to a folder.": "Podržte stránku a přesuňte ji do složky.",
 "{name} prayed for you": "{name} se za tebe pomodlil(a)",
-"You prayed for {name}": "Pomodlil(a) ses za {name}"
+"You prayed for {name}": "Pomodlil(a) ses za {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Toto zařízení je přihlášené k jinému účtu. Propojením se přepne na tento účet.",
+"If that device uses another account, this one switches to it.": "Pokud to zařízení používá jiný účet, toto se na něj přepne."
 }

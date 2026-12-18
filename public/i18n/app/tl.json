@@ -1570,5 +1570,7 @@
 "Pages": "Mga pahina",
 "Hold a page to move it to a folder.": "Pindutin nang matagal ang isang pahina para ilipat ito sa folder.",
 "{name} prayed for you": "Ipinanalangin ka ni {name}",
-"You prayed for {name}": "Ipinanalangin mo si {name}"
+"You prayed for {name}": "Ipinanalangin mo si {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Naka-sign in ang device na ito sa ibang account. Ililipat ito ng pag-link sa account na ito.",
+"If that device uses another account, this one switches to it.": "Kung ibang account ang gamit ng device na iyon, lilipat din dito roon."
 }

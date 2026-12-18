@@ -28,6 +28,7 @@ import { AskApproval } from './approve'
 import { startOver } from './lib/prayerSync'
 import { markKey, newNoteId, notesCovering, setNote, tidy } from './lib/marks'
 import { canShare, copyText } from './lib/native'
+import { inOtherApp } from './lib/install'
 import { ASK_PRAYED, go, openCircles, openSettings, pickVerses, prayFor, takeCircleBack, type CircleSpot, prayedNowFor, prayerPrayedNowFor, readPath, Route, ShareRequest, useApp } from './state'
 import { hasNews, leadNews, leadSeen, markSeen, seenAt, useCircleNews } from './lib/circleNews'
 import { byDay, dayOf } from './lib/circleDays'
@@ -740,8 +741,10 @@ function PasteInvite() {
 // A phone's browser, not the app on its Home Screen. Links always open
 // there (an iPhone never opens one in a Home Screen app), and the two keep
 // separate accounts, so joining here would leave the app outside the circle.
+// Not inside a store app (the Huawei and Amazon app is its own WebView, never
+// "standalone"): there the invite already opened in the app.
 const inBrowser = () => !((navigator as { standalone?: boolean }).standalone === true || matchMedia('(display-mode: standalone)').matches)
-  && matchMedia('(pointer: coarse)').matches
+  && !inOtherApp() && matchMedia('(pointer: coarse)').matches
 
 function OpenInApp() {
   const [copied, setCopied] = useState(false)

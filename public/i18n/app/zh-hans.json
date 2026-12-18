@@ -1570,5 +1570,7 @@
 "Pages": "页面",
 "Hold a page to move it to a folder.": "长按页面可移到文件夹。",
 "{name} prayed for you": "{name}已为你祷告",
-"You prayed for {name}": "你已为{name}祷告"
+"You prayed for {name}": "你已为{name}祷告",
+"This device is signed in to another account. Linking switches it to this one.": "此设备已登录另一个帐户。关联后会切换到这个帐户。",
+"If that device uses another account, this one switches to it.": "如果那台设备用的是另一个帐户，这台设备会切换过去。"
 }
