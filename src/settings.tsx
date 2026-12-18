@@ -18,6 +18,7 @@ import { copyText } from './lib/native'
 import { fromPlayStore, inStoreApp, homeScreenHelps, isAndroid, isIPhone, openHomeScreen } from './lib/install'
 import { checkForUpdate, updateTrail, useUpdate } from './lib/update'
 import { restartLines } from './lib/restarts'
+import { diagnosticsOn, setDiagnostics, tapCounter } from './lib/diagnostics'
 import { hasContent, hlVars, yellowHidden } from './lib/marks'
 import { QUICK, draw, penAllowed } from './lib/pen'
 import { AccountSection } from './account'
@@ -37,29 +38,40 @@ import { currentLang, deviceLang, intlTag, LANGS, locale, N_, t, tj } from './i1
 // The version, quietly at the very bottom of Settings. Tap it to copy it
 // (handy for reporting a problem). The line under it is the whole update:
 // it looks for a new version and switches to it if there is one, or says
-// you're up to date.
+// you're up to date. Seven taps on the version in a row show (or hide) the
+// troubleshooting readout under it, on this device only (lib/diagnostics).
 function VersionLine() {
   const state = useUpdate()
   const [copied, setCopied] = useState(false)
+  const [trailCopied, setTrailCopied] = useState(false)
+  const [diag, setDiag] = useState(diagnosticsOn)
+  const taps = useRef(tapCounter())
   const version = `My Quiet Bible ${__BUILD__}`
-  const restarts = restartLines()
   const copy = async () => {
+    if (taps.current(Date.now())) { setDiagnostics(!diag); setDiag(!diag) }
     try { await copyText(version); setCopied(true); setTimeout(() => setCopied(false), 1500) } catch { /* nothing to do */ }
   }
   const note = t({ idle: N_('Tap to check for updates'), checking: N_('Checking…'), ready: N_('New version: tap to update'), current: N_('Up to date'), offline: N_('Offline, try later') }[state])
   return (
     <div class={'version-line' + (state === 'ready' ? ' ready' : '')}>
       <button class="version-copy" onClick={copy} aria-label={t('Version {build}. Tap to copy', { build: __BUILD__ })}>{copied ? t('Copied ✓') : t('Version {build}', { build: __BUILD__ })}</button>
-      {/* What an in-app browser (Fedi) gives the page, to tell why its sign-in shows or not. */}
       <button class="version-note" disabled={state === 'checking'} onClick={() => checkForUpdate()}>
         {state === 'checking' ? <SpinnerIcon size={14} class="spin" /> : <RefreshIcon size={14} />} {note}
       </button>
-      {/* For now: each time the app started over by itself, and why, to
-          find out what makes it refresh at random. Not translated; it goes
-          away again once that is known. */}
-      <pre class="version-trail">{'Updater:\n' + updateTrail().join('\n') + (restarts.length ? '\n\nStarted over:\n' + restarts.join('\n') : '')}</pre>
+      {diag && <Diagnostics copied={trailCopied} onCopy={async text => {
+        try { await copyText(version + '\n\n' + text); setTrailCopied(true); setTimeout(() => setTrailCopied(false), 1500) } catch { /* nothing to do */ }
+      }} />}
     </div>
   )
+}
+
+/** For troubleshooting someone's device: what the updater did, and each time
+ *  the app started over and why. Not translated: it is read by whoever helps.
+ *  Tap it to copy it all, to paste into an email. */
+function Diagnostics({ copied, onCopy }: { copied: boolean; onCopy: (text: string) => void }) {
+  const restarts = restartLines()
+  const text = 'Updater:\n' + updateTrail().join('\n') + (restarts.length ? '\n\nStarted over:\n' + restarts.join('\n') : '')
+  return <pre class="version-trail" onClick={() => onCopy(text)}>{copied ? t('Copied ✓') + '\n\n' : ''}{text}</pre>
 }
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
