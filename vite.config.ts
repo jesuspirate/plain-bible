@@ -119,6 +119,9 @@ const themedManifests: Plugin = {
   },
 }
 
+// A navigation to a file (last path part has an ending that isn't .html), with or without ?query.
+const NOT_A_PAGE = /^[^?]*\/[^/?]+\.(?!html?(?:\?|$))[^/?.]+(?:\?.*)?$/i
+
 export default defineConfig({
   define: { __BUILD__: JSON.stringify(BUILD), __APP_VERSION__: JSON.stringify(APP_VERSION) },
   // Relative base works on a custom domain and on a GitHub Pages project path.
@@ -154,9 +157,11 @@ export default defineConfig({
         // /tv is the church screen's short address: its own small page sends it to /#/tv.
         // Nor is /stats, the easy address for the private numbers page (.github/workflows/deploy.yml).
         // Nor are the site's own files for Apple and Google (/.well-known/) or any other file
-        // opened as a page (a .json, .txt, .xml): the app answering there finds none of its
-        // own scripts (base './') and shows "didn't start properly".
-        navigateFallbackDenylist: [/\/welcome$/, /\/support$/, /\/thanks$/, /\/churches$/, /\/tv\/?$/, /\/stats\/?$/, /\/\.well-known\//, /\.(json|txt|xml|webmanifest)$/i],
+        // opened as a page (a .pdf such as the church cards, a .json, .txt, .xml, a picture):
+        // the app answering there finds none of its own scripts (base './') and shows
+        // "didn't start properly". Any address whose last part has a file ending other
+        // than .html is a file, never the app. (Workbox tests the path plus any ?query.)
+        navigateFallbackDenylist: [/\/welcome$/, /\/support$/, /\/thanks$/, /\/churches$/, /\/tv\/?$/, /\/stats\/?$/, /\/\.well-known\//, NOT_A_PAGE],
         runtimeCaching: [
           {
             // Bibles you open, or save from the Versions page, stay available offline,
