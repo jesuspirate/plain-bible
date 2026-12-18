@@ -1579,5 +1579,6 @@
 "Remove {name} from this circle?": "Eltávolítod {name} nevű tagot a körből?",
 "What they shared here goes too. A new invite can bring them back.": "Amit itt megosztott, az is eltűnik. Egy új meghívó visszahozhatja.",
 "joined {day}": "csatlakozott: {day}",
-"Only the one who made this circle can do that.": "Ezt csak a kör létrehozója teheti meg."
+"Only the one who made this circle can do that.": "Ezt csak a kör létrehozója teheti meg.",
+"Troubleshooting is on for this device. When you’re done, tap the version 7 times to turn it off.": "A hibaelhárítás be van kapcsolva ezen az eszközön. Ha végzett, koppintson 7-szer a verzióra a kikapcsoláshoz."
 }

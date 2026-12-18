@@ -71,7 +71,12 @@ function VersionLine() {
 function Diagnostics({ copied, onCopy }: { copied: boolean; onCopy: (text: string) => void }) {
   const restarts = restartLines()
   const text = 'Updater:\n' + updateTrail().join('\n') + (restarts.length ? '\n\nStarted over:\n' + restarts.join('\n') : '')
-  return <pre class="version-trail" onClick={() => onCopy(text)}>{copied ? t('Copied ✓') + '\n\n' : ''}{text}</pre>
+  return (
+    <>
+      <p class="version-diag">{t('Troubleshooting is on for this device. When you’re done, tap the version 7 times to turn it off.')}</p>
+      <pre class="version-trail" onClick={() => onCopy(text)}>{copied ? t('Copied ✓') + '\n\n' : ''}{text}</pre>
+    </>
+  )
 }
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
