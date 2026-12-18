@@ -2808,12 +2808,33 @@ async function pointLink(env: Env, userId: string, room?: string) {
 }
 const doPost = (stub: DurableObjectStub, action: string, body: unknown) => stub.fetch(`https://live/${action}`, { method: 'POST', body: JSON.stringify(body) })
 
+// Only 9000 four-digit codes exist for sermons and for waiting screens, each
+// held for half an hour or more, so one asker must not be able to take them
+// all: screens' digits are limited by network address (no account is
+// needed), sermons by account. A waiting screen asks about twice an hour.
+export const SCREEN_DIGITS_PER_HOUR = 30
+export const SERMONS_PER_HOUR = 12
+/** Refuses (429) once `who` has had `max` codes in the last hour (in words the app already translates). */
+async function liveLimit(env: Env, who: string, max: number) {
+  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM live_claims WHERE who = ? AND at > ?').bind(who, Date.now() - HOUR).first<{ n: number }>()
+  if ((n?.n ?? 0) >= max) throw new HttpError(429, 'Too many links from here. Try again in an hour.')
+}
+async function liveClaimed(env: Env, who: string) {
+  const db = env.DB, now = Date.now()
+  await db.batch([
+    db.prepare('DELETE FROM live_claims WHERE at < ?').bind(now - HOUR),
+    db.prepare('INSERT INTO live_claims (who, at) VALUES (?, ?)').bind(who, now),
+  ])
+}
+
 /** A church screen asks for 4 digits to show; the preacher types them (Add a screen). */
 async function screenRoute(req: Request, env: Env, parts: string[]): Promise<Response> {
   if (!env.LIVE_SCREEN || !env.LIVE_PAIR) throw new HttpError(503, 'Something went wrong')
   if (parts.length !== 0 || req.method !== 'POST') throw new HttpError(404, 'Not found')
   // A screen already made asks for new digits (they last half an hour) with its own key.
   const was = await readJson<{ handle?: string; key?: string }>(req).catch(() => ({} as { handle?: string; key?: string }))
+  const who = 'screen:' + await ipKey(req, env)
+  await liveLimit(env, who, SCREEN_DIGITS_PER_HOUR)
   let handle = random(16), key = random(24)
   if (typeof was.handle === 'string' && SCREEN_HANDLE.test(was.handle) && typeof was.key === 'string'
     && (await doPost(liveScreen(env, was.handle), 'check', { key: was.key })).ok) { handle = was.handle; key = was.key }
@@ -2821,7 +2842,10 @@ async function screenRoute(req: Request, env: Env, parts: string[]): Promise<Res
   for (let i = 0; i < 12; i++) {
     const pair = newCode()
     const res = await doPost(livePair(env, pair), 'claim', { handle, key })
-    if (res.ok) return json({ pair, handle, key, until: (await res.json<{ until: number }>()).until })
+    if (res.ok) {
+      await liveClaimed(env, who)
+      return json({ pair, handle, key, until: (await res.json<{ until: number }>()).until })
+    }
   }
   throw new HttpError(503, 'Something went wrong')
 }
@@ -2869,11 +2893,13 @@ async function liveRoute(req: Request, env: Env, parts: string[]): Promise<Respo
   // A preacher starts one: a free code and the key that moves it.
   if (parts.length === 0 && req.method === 'POST') {
     const userId = await session(req, env)
+    await liveLimit(env, 'user:' + userId, SERMONS_PER_HOUR)
     const key = random(24)
     for (let i = 0; i < 12; i++) {
       const code = newCode()
       const res = await liveRoom(env, code).fetch('https://live/claim', { method: 'POST', body: JSON.stringify({ owner: userId, key }) })
       if (res.ok) {
+        await liveClaimed(env, 'user:' + userId)
         const ends = (await res.json<{ ends: number }>()).ends
         // People who scanned the lasting square early join now.
         const handle = await pointLink(env, userId, code).catch(() => null)
