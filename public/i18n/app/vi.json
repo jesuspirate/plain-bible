@@ -1570,5 +1570,7 @@
 "Pages": "Trang",
 "Hold a page to move it to a folder.": "Nhấn giữ một trang để chuyển vào thư mục.",
 "{name} prayed for you": "{name} đã cầu nguyện cho bạn",
-"You prayed for {name}": "Bạn đã cầu nguyện cho {name}"
+"You prayed for {name}": "Bạn đã cầu nguyện cho {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Thiết bị này đang đăng nhập tài khoản khác. Liên kết sẽ chuyển nó sang tài khoản này.",
+"If that device uses another account, this one switches to it.": "Nếu thiết bị kia dùng tài khoản khác, thiết bị này sẽ chuyển sang tài khoản đó."
 }

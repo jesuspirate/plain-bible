@@ -52,6 +52,8 @@ export interface MovedIn {
   kept?: boolean
   /** The move came from a different account than the one signed in here. */
   otherAccount?: boolean
+  /** That other account was signed out here, for the link's account. */
+  switched?: boolean
 }
 
 const enc = new TextEncoder(), dec = new TextDecoder()
@@ -250,23 +252,48 @@ async function whose(token: string) {
 }
 
 /** Before a link is taken in: which account it signs in to (its email
- *  hint, where it has one), and whether this device is signed in already. */
-export async function linkAccount(bundle: Bundle): Promise<{ email: string | null; signedIn: boolean }> {
+ *  hint, where it has one), and whether this device is signed in already,
+ *  and to another account (then taking the link switches it, see applyMove). */
+export async function linkAccount(bundle: Bundle): Promise<{ email: string | null; signedIn: boolean; other: boolean }> {
   const cameToken = parse<{ token?: string }>(bundle.local[ACCOUNT], {}).token
   const a = cameToken ? await api<{ email: string | null }>('/account', { token: cameToken }).catch(() => undefined) : undefined
-  return { email: a?.email ?? null, signedIn: !!loadAccount() }
+  const own = loadAccount()
+  const other = !!own && !!cameToken && await otherAccount(own.token, cameToken).catch(() => false)
+  return { email: a?.email ?? null, signedIn: !!own, other }
+}
+
+/** Whether two sign-ins belong to different accounts. Throws when that
+ *  can't be told (offline), so no sign-in is dropped on a guess. */
+async function otherAccount(own: string, came: string) {
+  const [a, b] = await Promise.all([whose(own), whose(came)])
+  if (!a || !b) throw new SyncError('You’re offline. Try again once you’re connected.')
+  return a !== b
 }
 
 /** Put a move on this device, joining what's here (see mergeLocal). A
- *  sign-in here stays, and so do the prayer key and circles here. */
+ *  sign-in here to the same account stays, and so do the prayer key and
+ *  circles here. Signed in here to ANOTHER account, the device switches to
+ *  the link's account: you made the link (or typed the code) on your other
+ *  device to use that account here. Keeping the one here left the person in
+ *  a second, empty account with no circles, told "This device is linked"
+ *  (a Huawei app member, 12-18, who then joined his circle twice). What's
+ *  yours here (highlights, notes, prayers) stays and syncs to it; the other
+ *  account's sign-in, keys and circles go, as at sign-out. */
 export async function applyMove(bundle: Bundle, list: Prayer[]): Promise<MovedIn> {
-  const own = loadAccount()
+  let own = loadAccount()
   const cameToken = parse<{ token?: string }>(bundle.local[ACCOUNT], {}).token
+  let switched = false
+  if (own && cameToken && await otherAccount(own.token, cameToken)) {
+    api('/auth/logout', { method: 'POST', token: own.token }).catch(() => {})
+    await (await import('./signout')).forgetAccount()
+    own = null
+    switched = true
+  }
   let same = !own
   if (own && cameToken) {
-    const [a, b] = await Promise.all([whose(own.token), whose(cameToken)])
-    same = !!a && a === b
-    // This device keeps its own sign-in, so the one that came isn't needed.
+    // The same account: this device keeps its own sign-in, so the one that
+    // came isn't needed.
+    same = true
     api('/auth/logout', { method: 'POST', token: cameToken }).catch(() => {})
   } else if (cameToken) await claim(cameToken)
   const get = (k: string) => localStorage.getItem(k)
@@ -287,7 +314,7 @@ export async function applyMove(bundle: Bundle, list: Prayer[]): Promise<MovedIn
   try { marks = Object.keys(JSON.parse(bundle.local[MARKS] || '{}')).length } catch { /* ignore */ }
   const info: MovedIn = {
     at: Date.now(), from: bundle.from, marks, prayers: list.length, kind: bundle.kind ?? 'move',
-    account: !own && !!bundle.local[ACCOUNT], kept: !!own, otherAccount: !!own && !!cameToken && !same, prayerKey: takeKey,
+    account: !own && !!bundle.local[ACCOUNT], kept: !!own, otherAccount: false, switched, prayerKey: takeKey,
   }
   localStorage.setItem(MOVED_IN, JSON.stringify(info))
   return info

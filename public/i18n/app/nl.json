@@ -1570,5 +1570,7 @@
 "Pages": "Pagina's",
 "Hold a page to move it to a folder.": "Houd een pagina vast om hem naar een map te verplaatsen.",
 "{name} prayed for you": "{name} heeft voor je gebeden",
-"You prayed for {name}": "Je hebt voor {name} gebeden"
+"You prayed for {name}": "Je hebt voor {name} gebeden",
+"This device is signed in to another account. Linking switches it to this one.": "Dit apparaat is aangemeld bij een ander account. Koppelen schakelt het over naar dit account.",
+"If that device uses another account, this one switches to it.": "Gebruikt dat apparaat een ander account, dan schakelt dit apparaat daarnaar over."
 }

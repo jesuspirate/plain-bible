@@ -1570,5 +1570,7 @@
 "Pages": "Mikanda",
 "Hold a page to move it to a folder.": "Simba lokasa moko mpo na kotia yango na dosye.",
 "{name} prayed for you": "{name} abondelaki yo",
-"You prayed for {name}": "Obondelaki {name}"
+"You prayed for {name}": "Obondelaki {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Esaleli oyo ekoti na compte mosusu. Kokangisa yango ekobongola yango na compte oyo.",
+"If that device uses another account, this one switches to it.": "Soki esaleli wana ezali kosalela compte mosusu, oyo ekobongwana na yango."
 }

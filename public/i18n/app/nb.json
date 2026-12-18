@@ -1570,5 +1570,7 @@
 "Pages": "Sider",
 "Hold a page to move it to a folder.": "Hold på en side for å flytte den til en mappe.",
 "{name} prayed for you": "{name} har bedt for deg",
-"You prayed for {name}": "Du har bedt for {name}"
+"You prayed for {name}": "Du har bedt for {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Denne enheten er logget inn på en annen konto. Å koble den bytter til denne kontoen.",
+"If that device uses another account, this one switches to it.": "Hvis den enheten bruker en annen konto, bytter denne til den."
 }

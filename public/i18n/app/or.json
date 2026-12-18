@@ -1570,5 +1570,7 @@
 "Pages": "ପୃଷ୍ଠାଗୁଡ଼ିକ",
 "Hold a page to move it to a folder.": "ଫୋଲ୍ଡରକୁ ନେବାକୁ ଏକ ପୃଷ୍ଠା ଦବାଇ ରଖନ୍ତୁ।",
 "{name} prayed for you": "{name} ଆପଣଙ୍କ ପାଇଁ ପ୍ରାର୍ଥନା କଲେ",
-"You prayed for {name}": "ଆପଣ {name} ପାଇଁ ପ୍ରାର୍ଥନା କଲେ"
+"You prayed for {name}": "ଆପଣ {name} ପାଇଁ ପ୍ରାର୍ଥନା କଲେ",
+"This device is signed in to another account. Linking switches it to this one.": "ଏହି ଡିଭାଇସ୍ ଅନ୍ୟ ଏକ ଆକାଉଣ୍ଟରେ ସାଇନ୍ ଇନ୍ ଅଛି। ଲିଙ୍କ କଲେ ଏହା ଏହି ଆକାଉଣ୍ଟକୁ ବଦଳିଯିବ।",
+"If that device uses another account, this one switches to it.": "ସେହି ଡିଭାଇସ୍ ଅନ୍ୟ ଆକାଉଣ୍ଟ ବ୍ୟବହାର କରୁଥିଲେ, ଏହା ମଧ୍ୟ ତାହାକୁ ବଦଳିଯିବ।"
 }

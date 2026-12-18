@@ -1666,5 +1666,7 @@
 "Pages": "Странице",
 "Hold a page to move it to a folder.": "Држите страницу да бисте је преместили у фасциклу.",
 "{name} prayed for you": "{name} се молио/ла за тебе",
-"You prayed for {name}": "Молио/ла си се за {name}"
+"You prayed for {name}": "Молио/ла си се за {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Овај уређај је пријављен на други налог. Повезивање га пребацује на овај.",
+"If that device uses another account, this one switches to it.": "Ако тај уређај користи други налог, овај се пребацује на њега."
 }

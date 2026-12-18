@@ -1570,5 +1570,7 @@
 "Pages": "Pali kan",
 "Hold a page to move it to a folder.": "Kolokol pali ehu pwe en kamwekid ong nan pwoaren.",
 "{name} prayed for you": "{name} kapakapki uhk",
-"You prayed for {name}": "Ke kapakapki {name}"
+"You prayed for {name}": "Ke kapakapki {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Mesihn wet ududki pehn ehu akaunt teyo. Kapatapata pahn wekidala ong akaunt wet.",
+"If that device uses another account, this one switches to it.": "Ma mesihn mwo kin doadoahngki akaunt teyo, met pil pahn wekidala ong ie."
 }

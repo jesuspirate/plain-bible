@@ -1690,5 +1690,7 @@
 "Pages": "Сторінки",
 "Hold a page to move it to a folder.": "Утримуйте сторінку, щоб перенести її в теку.",
 "{name} prayed for you": "{name} помолився(-лася) за вас",
-"You prayed for {name}": "Ви помолилися за: {name}"
+"You prayed for {name}": "Ви помолилися за: {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Цей пристрій увійшов в інший обліковий запис. Після зв’язування він перейде на цей.",
+"If that device uses another account, this one switches to it.": "Якщо той пристрій використовує інший обліковий запис, цей перейде на нього."
 }

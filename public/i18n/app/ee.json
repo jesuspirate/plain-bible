@@ -1570,5 +1570,7 @@
 "Pages": "Axawo",
 "Hold a page to move it to a folder.": "Te axa aɖe ɖe anyi nàɖe eyi faɛl me.",
 "{name} prayed for you": "{name} do gbe ɖa ɖe ŋuwò",
-"You prayed for {name}": "Èdo gbe ɖa ɖe {name} ŋu"
+"You prayed for {name}": "Èdo gbe ɖa ɖe {name} ŋu",
+"This device is signed in to another account. Linking switches it to this one.": "Wode ŋkɔ le akɔnta bubu me le mɔ̃ sia dzi. Ne èdo wo ɖe wo nɔewo ŋu la, atrɔ ayi akɔnta sia dzi.",
+"If that device uses another account, this one switches to it.": "Ne mɔ̃ ma le akɔnta bubu zãm la, esia hã atrɔ ayi edzi."
 }

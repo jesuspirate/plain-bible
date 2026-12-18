@@ -1570,5 +1570,7 @@
 "Pages": "페이지",
 "Hold a page to move it to a folder.": "페이지를 길게 누르면 폴더로 옮길 수 있어요.",
 "{name} prayed for you": "{name}님이 당신을 위해 기도했습니다",
-"You prayed for {name}": "{name}님을 위해 기도했습니다"
+"You prayed for {name}": "{name}님을 위해 기도했습니다",
+"This device is signed in to another account. Linking switches it to this one.": "이 기기는 다른 계정으로 로그인되어 있습니다. 연결하면 이 계정으로 바뀝니다.",
+"If that device uses another account, this one switches to it.": "그 기기가 다른 계정을 쓰면 이 기기도 그 계정으로 바뀝니다."
 }

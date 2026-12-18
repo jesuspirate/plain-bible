@@ -1666,5 +1666,7 @@
 "Pages": "Lapas",
 "Hold a page to move it to a folder.": "Turiet lapu, lai to pārvietotu uz mapi.",
 "{name} prayed for you": "{name} aizlūdza par tevi",
-"You prayed for {name}": "Tu aizlūdzi par {name}"
+"You prayed for {name}": "Tu aizlūdzi par {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Šī ierīce ir pierakstījusies citā kontā. Sasaistot tā pārslēgsies uz šo kontu.",
+"If that device uses another account, this one switches to it.": "Ja tā ierīce izmanto citu kontu, šī pārslēgsies uz to."
 }

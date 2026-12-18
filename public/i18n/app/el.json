@@ -1573,5 +1573,7 @@
 "Pages": "Σελίδες",
 "Hold a page to move it to a folder.": "Κράτησε πατημένη μια σελίδα για να τη βάλεις σε φάκελο.",
 "{name} prayed for you": "Ο/Η {name} προσευχήθηκε για σένα",
-"You prayed for {name}": "Προσευχήθηκες για {name}"
+"You prayed for {name}": "Προσευχήθηκες για {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Αυτή η συσκευή είναι συνδεδεμένη σε άλλο λογαριασμό. Η σύνδεση τη μεταφέρει σε αυτόν.",
+"If that device uses another account, this one switches to it.": "Αν εκείνη η συσκευή χρησιμοποιεί άλλο λογαριασμό, αυτή περνά σε εκείνον."
 }

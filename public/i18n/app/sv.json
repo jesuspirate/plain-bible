@@ -1570,5 +1570,7 @@
 "Pages": "Sidor",
 "Hold a page to move it to a folder.": "Håll på en sida för att flytta den till en mapp.",
 "{name} prayed for you": "{name} har bett för dig",
-"You prayed for {name}": "Du har bett för {name}"
+"You prayed for {name}": "Du har bett för {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Den här enheten är inloggad på ett annat konto. Att länka byter till det här kontot.",
+"If that device uses another account, this one switches to it.": "Om den enheten använder ett annat konto byter den här till det."
 }

@@ -1570,5 +1570,7 @@
 "Pages": "Paj",
 "Hold a page to move it to a folder.": "Kenbe yon paj pou deplase l nan yon dosye.",
 "{name} prayed for you": "{name} te priye pou ou",
-"You prayed for {name}": "Ou te priye pou {name}"
+"You prayed for {name}": "Ou te priye pou {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Aparèy sa a konekte sou yon lòt kont. Lè w lye l, l ap pase sou kont sa a.",
+"If that device uses another account, this one switches to it.": "Si lòt aparèy la sèvi ak yon lòt kont, sa a ap pase sou li."
 }

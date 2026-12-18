@@ -1570,5 +1570,7 @@
 "Pages": "पाने",
 "Hold a page to move it to a folder.": "पान फोल्डरमध्ये हलवण्यासाठी ते दाबून ठेवा.",
 "{name} prayed for you": "{name} यांनी तुमच्यासाठी प्रार्थना केली",
-"You prayed for {name}": "तुम्ही {name} साठी प्रार्थना केली"
+"You prayed for {name}": "तुम्ही {name} साठी प्रार्थना केली",
+"This device is signed in to another account. Linking switches it to this one.": "हे डिव्हाइस दुसऱ्या खात्यात साइन इन आहे. लिंक केल्यास ते या खात्यावर जाईल.",
+"If that device uses another account, this one switches to it.": "ते डिव्हाइस दुसरे खाते वापरत असल्यास, हेही त्या खात्यावर जाईल."
 }

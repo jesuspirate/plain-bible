@@ -1570,5 +1570,7 @@
 "Pages": "ᏗᎪᏪᎸ",
 "Hold a page to move it to a folder.": "ᏘᏂᏴ ᎪᏪᎸ ᏗᏟᏃᏮᏗ ᏫᏗᏣᏅᏗ.",
 "{name} prayed for you": "{name} ᏂᎯ ᏣᏓᏙᎵᏍᏔᏅ",
-"You prayed for {name}": "ᏂᎯ ᏣᏓᏙᎵᏍᏔᏅ {name} ᎤᎬᏩᎵ"
+"You prayed for {name}": "ᏂᎯ ᏣᏓᏙᎵᏍᏔᏅ {name} ᎤᎬᏩᎵ",
+"This device is signed in to another account. Linking switches it to this one.": "ᎯᎠ ᎠᏓᏁᎸ ᏐᎢ ᎠᏂᏴᏫ ᎤᏤᎵ ᎦᏙᎴᏅ. ᎦᏚᏓᎸᏗ ᎯᎠ ᎨᏒ ᎠᏓᏁᏟᏴᏍᏗ.",
+"If that device uses another account, this one switches to it.": "ᎾᏍᎩ ᎠᏓᏁᎸ ᏐᎢ ᎤᏤᎵ ᎢᏳᏍᏗ ᎾᏍᏉ ᎯᎠ ᎠᏓᏁᏟᏴᏍᏗ."
 }

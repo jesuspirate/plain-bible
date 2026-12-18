@@ -1570,5 +1570,7 @@
 "Pages": "Nā ʻaoʻao",
 "Hold a page to move it to a folder.": "E paʻa i kekahi ʻaoʻao e hoʻoneʻe i kahi waihona.",
 "{name} prayed for you": "Ua pule ʻo {name} nou",
-"You prayed for {name}": "Ua pule ʻoe no {name}"
+"You prayed for {name}": "Ua pule ʻoe no {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Ua komo kēia mea hana i kekahi moʻokāki ʻē aʻe. Na ka hoʻopili e hoʻololi iā ia i kēia.",
+"If that device uses another account, this one switches to it.": "Inā he moʻokāki ʻē aʻe ko kēlā mea hana, e hoʻololi kēia iā ia."
 }

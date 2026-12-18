@@ -768,6 +768,13 @@ export function AccountSection() {
         </button>}
         {email && info?.email && !!keys && <button class="set-row" onClick={() => setAskDrop(true)} disabled={!!working}><span class="set-icon" aria-hidden="true"><MailIcon size={24} /></span><span class="set-label">{t('Remove email')}</span></button>}
       </div>
+      {/* Signed in here to the wrong account (a second, empty one made by
+          email): the code from the device with the right one switches this
+          one over. Before, only a signed-out device could type it. */}
+      <details class="account-more">
+        <summary>{t('Signed in on another device?')}</summary>
+        <EnterDeviceCode switching />
+      </details>
       {askDrop && <div class="confirm-card" role="alertdialog" aria-labelledby="drop-title">
         <p id="drop-title" class="confirm-title"><strong>{t('Stop signing in with this email? You’ll sign in with your passkey only.')}</strong></p>
         <div class="confirm-buttons">

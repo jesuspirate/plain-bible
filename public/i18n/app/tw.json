@@ -1570,5 +1570,7 @@
 "Pages": "Nkrataafa",
 "Hold a page to move it to a folder.": "Kura krataafa mu na fa kɔ fɔlda mu.",
 "{name} prayed for you": "{name} abɔ mpae ama wo",
-"You prayed for {name}": "Woabɔ mpae ama {name}"
+"You prayed for {name}": "Woabɔ mpae ama {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Wɔde akawnt foforo ahyɛ afiri yi mu. Sɛ wode bɔ mu a, ɛbɛsesa akɔ akawnt yi so.",
+"If that device uses another account, this one switches to it.": "Sɛ afiri no de akawnt foforo di dwuma a, eyi nso bɛsesa akɔ so."
 }

@@ -1570,5 +1570,7 @@
 "Pages": "Amakhasi",
 "Hold a page to move it to a folder.": "Bamba ikhasi ukuze ulisuse liye efolda.",
 "{name} prayed for you": "U-{name} ukukhulekele",
-"You prayed for {name}": "Ukhulekele u-{name}"
+"You prayed for {name}": "Ukhulekele u-{name}",
+"This device is signed in to another account. Linking switches it to this one.": "Lesisetshenziswa singene ku-akhawunti enye. Ukusixhumanisa kuzasiguqulela ku-akhawunti le.",
+"If that device uses another account, this one switches to it.": "Nxa leso sisetshenziswa sisebenzisa enye i-akhawunti, lesi sizaguqukela kuyo."
 }

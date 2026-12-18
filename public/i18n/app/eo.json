@@ -1570,5 +1570,7 @@
 "Pages": "Paĝoj",
 "Hold a page to move it to a folder.": "Tenu paĝon premita por movi ĝin en dosierujon.",
 "{name} prayed for you": "{name} preĝis por vi",
-"You prayed for {name}": "Vi preĝis por {name}"
+"You prayed for {name}": "Vi preĝis por {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Ĉi tiu aparato estas ensalutinta en alian konton. Ligi ŝanĝas ĝin al ĉi tiu.",
+"If that device uses another account, this one switches to it.": "Se tiu aparato uzas alian konton, ĉi tiu ŝanĝiĝas al ĝi."
 }

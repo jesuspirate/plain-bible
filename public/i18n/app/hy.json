@@ -1573,5 +1573,7 @@
 "Pages": "Էջեր",
 "Hold a page to move it to a folder.": "Պահեք էջը՝ այն թղթապանակ տեղափոխելու համար։",
 "{name} prayed for you": "{name}-ն աղոթեց քեզ համար",
-"You prayed for {name}": "Դու աղոթեցիր {name}-ի համար"
+"You prayed for {name}": "Դու աղոթեցիր {name}-ի համար",
+"This device is signed in to another account. Linking switches it to this one.": "Այս սարքը մուտք է գործել այլ հաշվով։ Կապելը այն կփոխի այս հաշվին։",
+"If that device uses another account, this one switches to it.": "Եթե այն սարքը այլ հաշիվ է օգտագործում, այս մեկը կանցնի դրան։"
 }

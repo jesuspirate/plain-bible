@@ -1690,5 +1690,7 @@
 "Pages": "Strani",
 "Hold a page to move it to a folder.": "Pridržite stran, da jo premaknete v mapo.",
 "{name} prayed for you": "{name} je molil(a) zate",
-"You prayed for {name}": "Molil(a) si za {name}"
+"You prayed for {name}": "Molil(a) si za {name}",
+"This device is signed in to another account. Linking switches it to this one.": "Ta naprava je prijavljena v drug račun. Povezava jo preklopi na ta račun.",
+"If that device uses another account, this one switches to it.": "Če ta druga naprava uporablja drug račun, se ta preklopi nanj."
 }
