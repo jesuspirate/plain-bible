@@ -295,7 +295,8 @@ button.st-pick-new { flex: none; background: transparent; color: var(--accent); 
 .st-marks .st-ref { position: relative; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .st-marks .st-q { position: relative; }
 .st-marks .st-q::before { content: ''; position: absolute; inset-inline-start: -12px; top: .3em; bottom: .3em; width: 3px; border-radius: 2px; background: var(--mark); }
-.st-go {
+/* Not .st-go: that is the search form at the top (two rules with one name put the search box under a brown pill, Dec 18). */
+.st-jump {
   all: unset; position: absolute; z-index: 3; top: calc(100% + 6px); inset-inline-start: 0; pointer-events: auto; cursor: pointer; white-space: nowrap;
   min-height: 46px; padding: 0 18px; border-radius: 23px; display: inline-flex; align-items: center;
   background: var(--accent); color: var(--accent-ink); font: 600 16px var(--sans); box-shadow: 0 4px 14px rgba(0,0,0,.18);

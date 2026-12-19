@@ -1454,7 +1454,7 @@ function PageMarks({ text, cur, onGo }: { text: string; cur: number; onGo: (m: M
 }
 
 function GoButton({ m, onGo }: { m: MentionAt; onGo: (m: Mention) => void }) {
-  return <button type="button" class="st-go" tabIndex={-1}
+  return <button type="button" class="st-jump" tabIndex={-1}
     // Keeps the cursor in the page until the tap is done.
     onPointerDown={e => e.preventDefault()} onMouseDown={e => e.preventDefault()}
     onClick={() => onGo(m)}>{t('Go to {ref}', { ref: formatRef({ book: m.book, chapter: m.chapter, verse: m.from, ...(m.to && m.to !== m.from ? { verseEnd: m.to } : {}) }) })}</button>
