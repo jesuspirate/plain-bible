@@ -10,6 +10,7 @@ import { go, readPath, useApp, useRoute } from './state'
 import { recentVersions, rememberVersion, VersionPicker } from './ui'
 import { useLeave } from './motion'
 import { t } from './i18n'
+import { useHoverPeek } from './hoverpeek'
 
 export function VersionSwitch() {
   const route = useRoute()
@@ -48,6 +49,8 @@ export function VersionSwitch() {
     else go('read/' + v)
   }
 
+  const hover = useHoverPeek(!!peek, show, () => setPeek(undefined))
+
   useEffect(() => { setPeek(undefined) }, [route.path.join('/')])
   useEffect(() => {
     if (!peek) return
@@ -74,14 +77,16 @@ export function VersionSwitch() {
       <button ref={btn} type="button" class={'sb-version' + (peek ? ' on' : '')} aria-expanded={!!peek}
         aria-label={before ? t('Switch to {version}. Hold for your Bibles', { version: before }) : t('Bible versions')}
         title={before ? t('Switch to {version} · hold for more', { version: before }) : t('Bible versions')}
-        onPointerDown={down} onPointerUp={up} onPointerLeave={up} onPointerCancel={up}
+        onPointerDown={down} onPointerUp={up} onPointerLeave={e => { up(); hover.onPointerLeave(e) }} onPointerCancel={up}
+        onPointerEnter={hover.onPointerEnter}
         onContextMenu={e => { e.preventDefault(); up(); show() }}
-        onClick={() => { const held = hold.current?.fired; hold.current = undefined; if (held) return; if (before) choose(before); else if (peek) setPeek(undefined); else show() }}>
+        onClick={() => { hover.cancel(); const held = hold.current?.fired; hold.current = undefined; if (held) return; if (before) choose(before); else if (peek) setPeek(undefined); else show() }}>
         <span class="sb-version-id">{version}</span>
       </button>
       {/* Out of the bar: its glass would hold anything fixed inside it. */}
       {peek && createPortal(
         <div ref={leave} class="peek vpeek up" role="dialog" aria-label={t('Bible versions')}
+          onPointerEnter={hover.onPointerEnter} onPointerLeave={hover.onPointerLeave}
           style={{ bottom: peek.bottom + 'px', right: peek.right + 'px' }}>
           {yours.map(id => (
             <button class={'vpeek-row' + (id === version ? ' on' : '')} aria-current={id === version} onClick={() => choose(id)}>

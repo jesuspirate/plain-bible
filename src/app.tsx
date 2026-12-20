@@ -8,7 +8,8 @@ import { Versions } from './versions'
 import { SearchBar } from './searchbar'
 import { followSettings, ListenPlayer } from './listen'
 import { Saved } from './saved'
-import { HistoryIcon } from './icons'
+import { BookmarkIcon, GlobeIcon, HistoryIcon, LayoutIcon, SpeakerIcon, StudyIcon } from './icons'
+import { useHoverPeek } from './hoverpeek'
 import { applyUpdate, COUNTDOWN, holdUpdate, readySince, useUpdate } from './lib/update'
 import { loadTrail, onTrail, previous, Trail, visit, Visit } from './lib/history'
 import { formatRef } from './lib/refs'
@@ -718,17 +719,51 @@ function ReaderRoute({ route }: { route: Route }) {
 }
 
 // The one button in the top right corner: everything else lives behind it.
+// With a mouse resting on it, the main Settings pages show in a small list
+// below it, one click from each (the button itself still opens Settings).
 function ProfileButton({ onOpen }: { onOpen: () => void }) {
   const { sync } = useApp()
+  const route = useRoute()
   const on = !!sync.account
+  const [peek, setPeek] = useState(false)
+  const hover = useHoverPeek(peek, () => setPeek(true), () => setPeek(false))
+  const leave = useLeave()
+  useEffect(() => { setPeek(false) }, [route.path.join('/')])
+  useEffect(() => {
+    if (!peek) return
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setPeek(false) }
+    const away = () => setPeek(false)
+    addEventListener('keydown', esc); addEventListener('scroll', away, { passive: true })
+    return () => { removeEventListener('keydown', esc); removeEventListener('scroll', away) }
+  }, [peek])
+  const to = (page?: string) => () => { setPeek(false); openSettings(page) }
+  const person = (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <circle cx="12" cy="8.6" r="3.9" fill="currentColor" />
+      <path d="M4.6 19.4c1.2-3.6 4-5.4 7.4-5.4s6.2 1.8 7.4 5.4" fill="currentColor" />
+    </svg>
+  )
   return (
-    <button class={'profile-btn' + (on ? ' synced' : '')} onClick={onOpen}
-      aria-label={on ? t('Settings and account. Sync is on') : t('Settings and account')} title={t('Settings')}>
-      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-        <circle cx="12" cy="8.6" r="3.9" fill="currentColor" />
-        <path d="M4.6 19.4c1.2-3.6 4-5.4 7.4-5.4s6.2 1.8 7.4 5.4" fill="currentColor" />
-      </svg>
-    </button>
+    <div class="profile" onPointerEnter={hover.onPointerEnter} onPointerLeave={hover.onPointerLeave}>
+      <button class={'profile-btn' + (on ? ' synced' : '')} onClick={() => { hover.cancel(); setPeek(false); onOpen() }}
+        aria-label={on ? t('Settings and account. Sync is on') : t('Settings and account')}>
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <circle cx="12" cy="8.6" r="3.9" fill="currentColor" />
+          <path d="M4.6 19.4c1.2-3.6 4-5.4 7.4-5.4s6.2 1.8 7.4 5.4" fill="currentColor" />
+        </svg>
+      </button>
+      {peek && (
+        <div ref={leave} class="peek ppeek" role="menu" aria-label={t('Settings')}>
+          <button role="menuitem" class="ppeek-row" onClick={to('saved')}><BookmarkIcon size={22} />{t('Saved')}</button>
+          <button role="menuitem" class="ppeek-row" onClick={() => { setPeek(false); openStudy() }}><StudyIcon size={22} />{t('Study mode')}</button>
+          {sync.enabled && <button role="menuitem" class="ppeek-row" onClick={to('sync')}>{person}{on ? t('Account') : t('Sign in or sign up')}</button>}
+          <button role="menuitem" class="ppeek-row" onClick={to('audio')}><SpeakerIcon size={22} />{t('Audio')}</button>
+          <button role="menuitem" class="ppeek-row" onClick={to('reading')}><LayoutIcon size={22} />{t('Font and layout')}</button>
+          <button role="menuitem" class="ppeek-row" onClick={to('language')}><GlobeIcon size={22} />{t('Language')}</button>
+          <button role="menuitem" class="vpeek-all" onClick={to()}>{t('Settings')} <span aria-hidden="true">›</span></button>
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -761,6 +796,7 @@ function HistoryButton({ route }: { route: Route }) {
   const version = reading && byId.has(route.path[1]) ? route.path[1] : settings.version
   const parallel = (reading && route.params.get('p')?.split(',')) || []
   const goTo = (p: Visit) => { setPeek(false); go(resumePath(version, p.book, p.chapter, p.verse, parallel)) }
+  const hover = useHoverPeek(peek, () => setPeek(true), () => setPeek(false))
 
   useEffect(() => { setPeek(false) }, [route.path.join('/')])
   useEffect(() => {
@@ -781,19 +817,20 @@ function HistoryButton({ route }: { route: Route }) {
       setTimeout(() => removeEventListener('click', stop, { capture: true }), 600)
     }
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setPeek(false) }
-    const timer = setTimeout(() => setPeek(false), 8000)
+    // Opened by a resting mouse, it closes as the mouse leaves instead.
+    const timer = hover.byHover.current ? 0 : setTimeout(() => setPeek(false), 8000)
     addEventListener('pointerdown', away); addEventListener('keydown', esc); addEventListener('scroll', away as never, { passive: true })
     return () => { clearTimeout(timer); removeEventListener('pointerdown', away); removeEventListener('keydown', esc); removeEventListener('scroll', away as never) }
   }, [peek])
 
   const first = places[0]
   return (
-    <div class="history" ref={box}>
+    <div class="history" ref={box} onPointerEnter={hover.onPointerEnter} onPointerLeave={hover.onPointerLeave}>
       <button class={'history-btn' + (peek ? ' on' : '') + (first ? '' : ' idle')} aria-expanded={peek}
-        aria-label={first ? t('Back to {place}. Hold for recent places', { place: placeName(first) }) : t('Reading history')} title={first ? t('Back to {place} · hold for more', { place: placeName(first) }) : undefined}
+        aria-label={first ? t('Back to {place}. Hold for recent places', { place: placeName(first) }) : t('Reading history')}
         onPointerDown={down} onPointerUp={up} onPointerLeave={up} onPointerCancel={up}
         onContextMenu={e => { e.preventDefault(); up(); setPeek(true) }}
-        onClick={() => { if (hold.current?.fired) return; if (first) goTo(first); else setPeek(p => !p) }}>
+        onClick={() => { hover.cancel(); if (hold.current?.fired) return; if (first) goTo(first); else setPeek(p => !p) }}>
         <HistoryIcon size={26} />
       </button>
       {peek && (
