@@ -91,6 +91,7 @@
 "macStore": "Sa Mac:",
 "msStore": "{svg}<span><small>Kuhaa sa</small> Microsoft Store</span>",
 "orZap": "O gikan sa Zapstore, usa ka app store nga walay Google:",
+"orBrowser": "O, nga walay Google Play, gikan sa Chrome:",
 "zapStore": "{svg}<span><small>Kuhaa sa</small> Zapstore</span>",
 "orFire": "Sa Fire tablet o Huawei nga telepono:",
 "amazonStore": "{svg}<span><small>Kuhaa sa</small> Amazon Appstore</span>",

@@ -91,6 +91,7 @@
 "macStore": "Në Mac:",
 "msStore": "{svg}<span><small>Shkarkoje në</small> Microsoft Store</span>",
 "orZap": "Ose nga Zapstore, një dyqan aplikacionesh pa Google:",
+"orBrowser": "Ose, pa Google Play, nga Chrome:",
 "zapStore": "{svg}<span><small>Shkarkoje në</small> Zapstore</span>",
 "orFire": "Në një tablet Fire ose telefon Huawei:",
 "amazonStore": "{svg}<span><small>Shkarkoje në</small> Amazon Appstore</span>",

@@ -91,6 +91,7 @@
 "macStore": "Trên Mac:",
 "msStore": "{svg}<span><small>Tải về từ</small> Microsoft Store</span>",
 "orZap": "Hoặc từ Zapstore, kho ứng dụng không có Google:",
+"orBrowser": "Hoặc, không qua Google Play, từ Chrome:",
 "zapStore": "{svg}<span><small>Tải về từ</small> Zapstore</span>",
 "orFire": "Trên máy tính bảng Fire hoặc điện thoại Huawei:",
 "amazonStore": "{svg}<span><small>Tải về từ</small> Amazon Appstore</span>",

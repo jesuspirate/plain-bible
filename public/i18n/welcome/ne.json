@@ -91,6 +91,7 @@
 "macStore": "Mac मा:",
 "msStore": "{svg}<span><small>प्राप्त गर्नुहोस्</small> Microsoft Store बाट</span>",
 "orZap": "वा Google बिनाको एप स्टोर Zapstore बाट:",
+"orBrowser": "वा, Google Play बिना, Chrome बाट:",
 "zapStore": "{svg}<span><small>प्राप्त गर्नुहोस्</small> Zapstore</span>",
 "orFire": "Fire ट्याब्लेट वा Huawei फोनमा:",
 "amazonStore": "{svg}<span><small>प्राप्त गर्नुहोस्</small> Amazon Appstore</span>",

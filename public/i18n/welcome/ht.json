@@ -91,6 +91,7 @@
 "macStore": "Sou yon Mac:",
 "msStore": "{svg}<span><small>Telechaje sou</small> Microsoft Store</span>",
 "orZap": "Oswa nan Zapstore, yon magazen aplikasyon san Google:",
+"orBrowser": "Oswa, san Google Play, apati Chrome:",
 "zapStore": "{svg}<span><small>Telechaje sou</small> Zapstore</span>",
 "orFire": "Sou yon tablèt Fire oswa yon telefòn Huawei:",
 "amazonStore": "{svg}<span><small>Telechaje sou</small> Amazon Appstore</span>",

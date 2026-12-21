@@ -91,6 +91,7 @@
 "macStore": "Mac वर:",
 "msStore": "{svg}<span><small>मिळवा</small> Microsoft Store वरून</span>",
 "orZap": "किंवा Google शिवायच्या ॲप स्टोअर Zapstore वरून:",
+"orBrowser": "किंवा, Google Play शिवाय, Chrome मधून:",
 "zapStore": "{svg}<span><small>मिळवा</small> Zapstore</span>",
 "orFire": "Fire टॅबलेट किंवा Huawei फोनवर:",
 "amazonStore": "{svg}<span><small>मिळवा</small> Amazon Appstore</span>",

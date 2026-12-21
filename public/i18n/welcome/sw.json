@@ -91,6 +91,7 @@
 "macStore": "Kwenye Mac:",
 "msStore": "{svg}<span><small>Pakua kwenye</small> Microsoft Store</span>",
 "orZap": "Au kutoka Zapstore, duka la programu lisilo na Google:",
+"orBrowser": "Au, bila Google Play, kutoka Chrome:",
 "zapStore": "{svg}<span><small>Pakua kwenye</small> Zapstore</span>",
 "orFire": "Kwenye kishikwambi cha Fire au simu ya Huawei:",
 "amazonStore": "{svg}<span><small>Pakua kwenye</small> Amazon Appstore</span>",

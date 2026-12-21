@@ -91,6 +91,7 @@
 "macStore": "Mac では：",
 "msStore": "{svg}<span><small>入手先</small> Microsoft Store</span>",
 "orZap": "または、Google を使わないアプリストア Zapstore から：",
+"orBrowser": "または Google Play を使わずに、Chrome から：",
 "zapStore": "{svg}<span><small>入手先</small> Zapstore</span>",
 "orFire": "Fire タブレットや Huawei のスマホなら：",
 "amazonStore": "{svg}<span><small>入手先</small> Amazon Appstore</span>",

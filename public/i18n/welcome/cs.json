@@ -91,6 +91,7 @@
 "macStore": "Na Macu:",
 "msStore": "{svg}<span><small>Získejte v</small> Microsoft Store</span>",
 "orZap": "Nebo ze Zapstore, obchodu s aplikacemi bez Googlu:",
+"orBrowser": "Nebo bez Google Play, z Chromu:",
 "zapStore": "{svg}<span><small>Získejte v</small> Zapstore</span>",
 "orFire": "Na tabletu Fire nebo telefonu Huawei:",
 "amazonStore": "{svg}<span><small>Získejte v</small> Amazon Appstore</span>",

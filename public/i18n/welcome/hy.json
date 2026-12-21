@@ -91,6 +91,7 @@
 "macStore": "Mac-ում՝",
 "msStore": "{svg}<span><small>Ներբեռնեք՝</small> Microsoft Store</span>",
 "orZap": "Կամ Zapstore-ից՝ առանց Google-ի հավելվածների խանութից՝",
+"orBrowser": "Կամ, առանց Google Play-ի, Chrome-ից․",
 "zapStore": "{svg}<span><small>Ներբեռնեք՝</small> Zapstore</span>",
 "orFire": "Fire պլանշետում կամ Huawei հեռախոսում՝",
 "amazonStore": "{svg}<span><small>Ներբեռնեք՝</small> Amazon Appstore</span>",

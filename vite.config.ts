@@ -152,7 +152,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png}', 'i18n/*/{fr,es}.json'],
         // The picture for shared links is for other apps to fetch, not part of the offline Bible.
         // Nor is the QR drawing, which only the support page loads, and only once Bitcoin is set up there.
-        globIgnores: ['share.png', '**/qrcode-*.js'],
+        // Nor are the app stores' badges (public/badges): only the welcome page shows them, one per store in the reader's language.
+        globIgnores: ['share.png', '**/qrcode-*.js', 'badges/**'],
         // /welcome and /support without the slash are the site's redirects to the pages, not ones the app should answer for.
         // /tv is the church screen's short address: its own small page sends it to /#/tv.
         // Nor is /stats, the easy address for the private numbers page (.github/workflows/deploy.yml).

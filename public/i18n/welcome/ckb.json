@@ -91,6 +91,7 @@
 "macStore": "لەسەر ماک:",
 "msStore": "{svg}<span><small>وەریبگرە لە</small> Microsoft Store</span>",
 "orZap": "یان لە Zapstore، فرۆشگایەکی ئەپ بێ Google:",
+"orBrowser": "یان، بەبێ Google Play، لە Chromeەوە:",
 "zapStore": "{svg}<span><small>وەریبگرە لە</small> Zapstore</span>",
 "orFire": "لەسەر تابلێتی Fire یان مۆبایلی Huawei:",
 "amazonStore": "{svg}<span><small>وەریبگرە لە</small> Amazon Appstore</span>",
