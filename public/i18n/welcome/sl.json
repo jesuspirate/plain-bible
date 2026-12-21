@@ -91,6 +91,7 @@
 "macStore": "Na Macu:",
 "msStore": "{svg}<span><small>Prenesite iz</small> Microsoft Store</span>",
 "orZap": "Ali iz trgovine Zapstore, trgovine z aplikacijami brez Googla:",
+"orBrowser": "Ali brez Google Playa, iz Chroma:",
 "zapStore": "{svg}<span><small>Prenesite iz</small> Zapstore</span>",
 "orFire": "Na tablici Fire ali telefonu Huawei:",
 "amazonStore": "{svg}<span><small>Prenesite iz</small> Amazon Appstore</span>",

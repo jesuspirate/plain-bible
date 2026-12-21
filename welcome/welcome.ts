@@ -197,11 +197,40 @@ async function applyLang(l: Lang, remember: boolean) {
   showVerse(l in VERSES ? l : l === 'zh-hant' ? 'zh' : chip === 'fr' || chip === 'es' ? 'en' : chip)
   shown(l, word('language'))
   // Apple's and Google's own pages, in the same language.
+  badges(l)
   for (const el of $$<HTMLAnchorElement>('[data-help]')) el.href = el.dataset.help === 'apple' ? appleHelp(l) : google(el.dataset.help === 'android' ? 'Android' : 'Desktop', l)
   wireLinks()
   root.classList.remove('i18n-wait')
   // The Bible starts in this language too, the first time (src/state.ts).
   if (remember) set(LANG_KEY, l)
+}
+
+// ---- the stores' own badges (public/badges/<store>/<lang>), as each store
+// asks: their artwork untouched, in the reader's language where the store
+// makes one, else in English. Zapstore's comes in English only. ----
+const BADGES: Record<string, { ext: string; langs: string }> = {
+  apple: { ext: 'svg', langs: 'bn cs da de el es fi fr gu he hr hu id it ja kn ko lv ml mr nb nl nn or pa pl pt ru sl sv ta te tl uk vi zh-hans zh-hant' },
+  google: { ext: 'png', langs: 'ar bn cs da de el es fa fi fr gu he hi hr hu hy id it ja kn ko lv ml mr my nb ne nl nn pa pl pt ru sl sq sr sv sw ta te tl uk vi zh-hans zh-hant' },
+  ms: { ext: 'svg', langs: 'ar as bn cs da de el es fa fi fr gu he hi hr hu hy id it ja kn ko lv ml mr ne nl or pa pl pt ru sl sq sr sv ta te tl ug uk vi zh-hans zh-hant' },
+  amazon: { ext: 'png', langs: 'de es fr it ja pt' },
+  zapstore: { ext: 'svg', langs: '' },
+}
+const BADGE_ALT = new Map($$<HTMLImageElement>('[data-badge] img').map(img => [img, img.alt]))
+function badges(l: Lang) {
+  // The words a reader of the page hears for the badge: the page's own,
+  // without the drawing ("Get it on Zapstore" names Google Play too).
+  const said = (k: string) => {
+    const w = (words as Record<string, unknown>)[k === 'googlePlay' ? 'zapStore' : k]
+    if (typeof w !== 'string') return undefined
+    const text = w.replace(/\{svg\}/g, '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()
+    return k === 'googlePlay' ? text.replace('Zapstore', 'Google Play') : text
+  }
+  for (const [img, en] of BADGE_ALT) {
+    const a = img.parentElement as HTMLAnchorElement, b = BADGES[a.dataset.badge!]
+    const lang = b.langs.split(' ').includes(l) ? l : 'en'
+    img.src = new URL(`../badges/${a.dataset.badge}/${lang}.${b.ext}`, location.href).href
+    img.alt = (l !== 'en' && said(a.dataset.alt!)) || en
+  }
 }
 
 // ---- Home Screen: the steps for the device in hand first ----

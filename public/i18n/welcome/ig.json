@@ -91,6 +91,7 @@
 "macStore": "Na Mac:",
 "msStore": "{svg}<span><small>Budata na</small> Microsoft Store</span>",
 "orZap": "Ma ọ bụ site na Zapstore, ụlọ ahịa ngwa na-enweghị Google:",
+"orBrowser": "Ma ọ bụ, n’enweghị Google Play, site na Chrome:",
 "zapStore": "{svg}<span><small>Budata na</small> Zapstore</span>",
 "orFire": "Na tablet Fire ma ọ bụ ekwentị Huawei:",
 "amazonStore": "{svg}<span><small>Budata na</small> Amazon Appstore</span>",

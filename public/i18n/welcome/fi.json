@@ -91,6 +91,7 @@
 "macStore": "Macilla:",
 "msStore": "{svg}<span><small>Lataa</small> Microsoft Storesta</span>",
 "orZap": "Tai Zapstoresta, sovelluskaupasta ilman Googlea:",
+"orBrowser": "Tai ilman Google Playta, Chromesta:",
 "zapStore": "{svg}<span><small>Lataa</small> Zapstore</span>",
 "orFire": "Fire-tabletilla tai Huawei-puhelimella:",
 "amazonStore": "{svg}<span><small>Lataa</small> Amazon Appstore</span>",

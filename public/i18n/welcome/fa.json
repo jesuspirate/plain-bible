@@ -91,6 +91,7 @@
 "macStore": "روی مک:",
 "msStore": "{svg}<span><small>دریافت از</small> Microsoft Store</span>",
 "orZap": "یا از Zapstore، یک فروشگاه برنامه بدون Google:",
+"orBrowser": "یا، بدون Google Play، از Chrome:",
 "zapStore": "{svg}<span><small>دریافت از</small> Zapstore</span>",
 "orFire": "در تبلت Fire یا گوشی Huawei:",
 "amazonStore": "{svg}<span><small>دریافت از</small> Amazon Appstore</span>",

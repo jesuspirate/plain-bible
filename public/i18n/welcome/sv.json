@@ -91,6 +91,7 @@
 "macStore": "På en Mac:",
 "msStore": "{svg}<span><small>Hämta i</small> Microsoft Store</span>",
 "orZap": "Eller från Zapstore, en appbutik utan Google:",
+"orBrowser": "Eller, utan Google Play, från Chrome:",
 "zapStore": "{svg}<span><small>Hämta i</small> Zapstore</span>",
 "orFire": "På en Fire-surfplatta eller en Huawei-telefon:",
 "amazonStore": "{svg}<span><small>Hämta i</small> Amazon Appstore</span>",

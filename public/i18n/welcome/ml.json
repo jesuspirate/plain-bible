@@ -91,6 +91,7 @@
 "macStore": "Mac-ൽ:",
 "msStore": "{svg}<span><small>ഇതിൽ നിന്ന് നേടുക</small> Microsoft Store</span>",
 "orZap": "അല്ലെങ്കിൽ Google ഇല്ലാത്ത ആപ്പ് സ്റ്റോറായ Zapstore-ൽ നിന്ന്:",
+"orBrowser": "അല്ലെങ്കിൽ, Google Play ഇല്ലാതെ, Chrome-ൽ നിന്ന്:",
 "zapStore": "{svg}<span><small>ഇതിൽ നിന്ന് നേടുക</small> Zapstore</span>",
 "orFire": "Fire ടാബ്‌ലെറ്റിലോ Huawei ഫോണിലോ:",
 "amazonStore": "{svg}<span><small>ഇതിൽ നിന്ന് നേടുക</small> Amazon Appstore</span>",

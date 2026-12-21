@@ -104,6 +104,7 @@
 "macStore": "Sur Mac :",
 "msStore": "{svg}<span><small>Télécharger dans le</small> Microsoft Store</span>",
 "orZap": "Ou depuis Zapstore, une boutique d’applications sans Google :",
+"orBrowser": "Ou, sans Google Play, depuis Chrome :",
 "zapStore": "{svg}<span><small>Disponible sur</small> Zapstore</span>",
 "orFire": "Sur une tablette Fire ou un téléphone Huawei :",
 "amazonStore": "{svg}<span><small>Disponible sur</small> Amazon Appstore</span>",

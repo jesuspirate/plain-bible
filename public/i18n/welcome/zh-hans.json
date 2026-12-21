@@ -91,6 +91,7 @@
 "macStore": "在 Mac 上：",
 "msStore": "{svg}<span><small>获取自</small> Microsoft Store</span>",
 "orZap": "或从 Zapstore（不依赖 Google 的应用商店）获取：",
+"orBrowser": "或者不通过 Google Play，从 Chrome 添加：",
 "zapStore": "{svg}<span><small>获取自</small> Zapstore</span>",
 "orFire": "在 Fire 平板或华为手机上：",
 "amazonStore": "{svg}<span><small>获取自</small> Amazon Appstore</span>",

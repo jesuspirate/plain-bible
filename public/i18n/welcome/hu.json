@@ -91,6 +91,7 @@
 "macStore": "Macen:",
 "msStore": "{svg}<span><small>Letöltés a</small> Microsoft Store-ból</span>",
 "orZap": "Vagy a Zapstore-ból, a Google nélküli alkalmazásboltból:",
+"orBrowser": "Vagy Google Play nélkül, a Chrome-ból:",
 "zapStore": "{svg}<span><small>Letöltés a</small> Zapstore</span>",
 "orFire": "Fire táblagépen vagy Huawei telefonon:",
 "amazonStore": "{svg}<span><small>Letöltés a</small> Amazon Appstore</span>",

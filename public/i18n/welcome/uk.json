@@ -91,6 +91,7 @@
 "macStore": "На Mac:",
 "msStore": "{svg}<span><small>Завантажте з</small> Microsoft Store</span>",
 "orZap": "Або з Zapstore, магазину застосунків без Google:",
+"orBrowser": "Або без Google Play, із Chrome:",
 "zapStore": "{svg}<span><small>Завантажте з</small> Zapstore</span>",
 "orFire": "На планшеті Fire або телефоні Huawei:",
 "amazonStore": "{svg}<span><small>Завантажте з</small> Amazon Appstore</span>",

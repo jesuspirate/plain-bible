@@ -91,6 +91,7 @@
 "macStore": "Mac တွင် —",
 "msStore": "{svg}<span><small>Get it from</small> Microsoft Store</span>",
 "orZap": "သို့မဟုတ် Google မပါသော app store ဖြစ်သည့် Zapstore မှ —",
+"orBrowser": "သို့မဟုတ် Google Play မပါဘဲ Chrome မှ:",
 "zapStore": "{svg}<span><small>Get it from</small> Zapstore</span>",
 "orFire": "Fire tablet သို့မဟုတ် Huawei ဖုန်းတွင် —",
 "amazonStore": "{svg}<span><small>Get it from</small> Amazon Appstore</span>",

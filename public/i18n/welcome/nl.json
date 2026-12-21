@@ -91,6 +91,7 @@
 "macStore": "Op een Mac:",
 "msStore": "{svg}<span><small>Download in de</small> Microsoft Store</span>",
 "orZap": "Of via Zapstore, een appwinkel zonder Google:",
+"orBrowser": "Of, zonder Google Play, via Chrome:",
 "zapStore": "{svg}<span><small>Download in de</small> Zapstore</span>",
 "orFire": "Op een Fire-tablet of een Huawei-telefoon:",
 "amazonStore": "{svg}<span><small>Download in de</small> Amazon Appstore</span>",
