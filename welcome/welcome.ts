@@ -207,13 +207,15 @@ async function applyLang(l: Lang, remember: boolean) {
 
 // ---- the stores' own badges (public/badges/<store>/<lang>), as each store
 // asks: their artwork untouched, in the reader's language where the store
-// makes one, else in English. Zapstore's comes in English only. ----
+// makes one, else in English. Zapstore's comes in
+// English only, and Huawei's is the English one made in AppGallery Connect. ----
 const BADGES: Record<string, { ext: string; langs: string }> = {
   apple: { ext: 'svg', langs: 'bn cs da de el es fi fr gu he hr hu id it ja kn ko lv ml mr nb nl nn or pa pl pt ru sl sv ta te tl uk vi zh-hans zh-hant' },
   google: { ext: 'png', langs: 'ar bn cs da de el es fa fi fr gu he hi hr hu hy id it ja kn ko lv ml mr my nb ne nl nn pa pl pt ru sl sq sr sv sw ta te tl uk vi zh-hans zh-hant' },
   ms: { ext: 'svg', langs: 'ar as bn cs da de el es fa fi fr gu he hi hr hu hy id it ja kn ko lv ml mr ne nl or pa pl pt ru sl sq sr sv ta te tl ug uk vi zh-hans zh-hant' },
   amazon: { ext: 'png', langs: 'de es fr it ja pt' },
   zapstore: { ext: 'svg', langs: '' },
+  huawei: { ext: 'png', langs: '' },
 }
 const BADGE_ALT = new Map($$<HTMLImageElement>('[data-badge] img').map(img => [img, img.alt]))
 function badges(l: Lang) {
