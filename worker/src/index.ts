@@ -301,12 +301,12 @@ const CODE_MAIL = {
 }
 
 async function sendCode(env: Env, to: string, code: string, lang?: string) {
-  const w = CODE_MAIL[lang as keyof typeof CODE_MAIL] ?? CODE_MAIL.en
+  const w = lang && Object.hasOwn(CODE_MAIL, lang) ? CODE_MAIL[lang as keyof typeof CODE_MAIL] : CODE_MAIL.en
   const type = w.type.replace('{min}', String(CODE_MINUTES))
   // Plain and link-free on purpose: mail filters trust short transactional
   // mail with a matching text part, and no tracking or links to judge.
   const text = `${w.is} ${code}\n\n${type}\n\n${w.ignore}\n\n— My Quiet Bible`
-  const html = `<!doctype html><html lang="${lang && lang in CODE_MAIL ? lang : 'en'}"><head><meta charset="utf-8"><title>My Quiet Bible</title></head>
+  const html = `<!doctype html><html lang="${lang && Object.hasOwn(CODE_MAIL, lang) ? lang : 'en'}"><head><meta charset="utf-8"><title>My Quiet Bible</title></head>
 <body><div style="font-family:Georgia,serif;font-size:17px;line-height:1.5;color:#3b2f22">
 <p>${w.is}</p><p style="font-size:32px;letter-spacing:6px;margin:8px 0 16px"><strong>${code}</strong></p>
 <p>${type}</p>
@@ -1950,6 +1950,9 @@ const TURNS = ['stack', 'slide', 'off']
 const HEARD_MODES = ['listen', 'along']
 // Who reads aloud (src/lib/recordings.ts ids, the phone's voice, or nobody).
 const VOICES: Record<string, string> = { hays: 'Barry Hays (BSB)', david: 'David (KJV)', tresor: 'Trésor Sonore (LSG)', voice: 'The phone’s voice', silent: 'No voice (highlight only)' }
+/** What a list calls `id`, or the id itself when it isn't on it. Only the
+ *  list's own names: a plain object also answers to "constructor". */
+const listed = (names: Record<string, string>, id: string) => Object.hasOwn(names, id) ? names[id] : id
 const PLATFORMS: [string, string][] = [['ios', 'iPhone & iPad app'], ['mac', 'Mac app'], ['android', 'Android app'], ['windows', 'Windows app'], ['fedi', 'In Fedi'], ['phone', 'Phone browser'], ['computer', 'Computer browser']]
 const isLang = (l: string | null | undefined): l is string => !!l && /^[a-z]{2,3}(-han[st])?$/.test(l)
 const regionName = (c: string) => { try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(c) ?? c } catch { return c } }
@@ -2010,7 +2013,7 @@ async function helloRoute(req: Request, env: Env) {
   }
   // Bibles we can't have (NIV, ESV…) looked for by name in a Bible list
   // since the last hello (src/lib/looked.ts): each once, by its short id.
-  const looked = [...new Set((q.get('lk') ?? '').split(',').filter(x => PAID_NAMES[x]))].slice(0, 12)
+  const looked = [...new Set((q.get('lk') ?? '').split(',').filter(x => Object.hasOwn(PAID_NAMES, x)))].slice(0, 12)
   if (looked.length) {
     adds.push([at, 'looked', 1])
     for (const x of looked) adds.push([at, `looked:${x}`, 1])
@@ -2550,7 +2553,7 @@ ${reportActs(r)}</div>`).join('')}` : ''
       { id: 'heard-share', label: 'Of all openings', value: pct(sum('heard', since30), sum('day', since30)), sub: 'daily hellos with listening, last 30 days', zero: !sum('heard', since30) },
     ], groups: [
       { id: 'heard-how', title: 'Listen or Read along', tiles: split('heard:', id => id === 'listen' ? 'Listen (picked verses)' : 'Read along', 6, 'listening day') },
-      { id: 'heard-by', title: 'Voices', tiles: split('heardby:', id => VOICES[id] ?? id, 6, 'listening day') },
+      { id: 'heard-by', title: 'Voices', tiles: split('heardby:', id => listed(VOICES, id), 6, 'listening day') },
       { id: 'heard-in', title: 'Bibles listened to', tiles: split('heardin:', id => id, 6, 'listening day') },
       { id: 'heard-lang', title: 'Languages listened in', tiles: split('heardlang:', langName, 6, 'listening day') },
     ] },
@@ -2635,7 +2638,7 @@ ${reportActs(r)}</div>`).join('')}` : ''
   // Looked for a Bible we can't have, by name (NIV, ESV…), last 30 days:
   // how many device-days, and which names.
   const lookedDays = in30('looked'), openedDays = between('day', since30, '9999')
-  const lookedNames = [...byKind.keys()].filter(k => k.startsWith('looked:')).map(k => ({ name: PAID_NAMES[k.slice(7)] ?? k.slice(7), x: in30(k) }))
+  const lookedNames = [...byKind.keys()].filter(k => k.startsWith('looked:')).map(k => ({ name: listed(PAID_NAMES, k.slice(7)), x: in30(k) }))
     .filter(l => l.x).sort((a, b) => b.x - a.x)
   const lookedHtml = `<h3>Looked for a Bible we don’t have <small>typed its name in a Bible list, last 30 days</small></h3>${[...byKind.keys()].some(k => k === 'looked')
     ? `<p class="note"><b>${n(lookedDays)}</b> of ${n(openedDays)} device-days (${pct(lookedDays, openedDays)})${lookedNames.length ? ': ' + lookedNames.map(l => `${esc(l.name)} ${n(l.x)}`).join(' · ') : ''}</p>`
