@@ -164,7 +164,7 @@ const savedPages = (): 1 | 2 | undefined => {
 
 /** Say hello, at most once a day, and only once the app has settled, so it
  *  never slows the start. Offline, it waits for another day it's online. */
-export function hello() {
+export function hello(tries = 0) {
   if (!SYNC_URL || typeof navigator === 'undefined' || !navigator.onLine) return
   let last: Kept | null = null
   try { last = JSON.parse(localStorage.getItem(KEY) || 'null') } catch { return }
@@ -173,6 +173,9 @@ export function hello() {
   if (said === null) return
   fetch(`${SYNC_URL}/hello?${said.q}`, { cache: 'no-store', credentials: 'omit', keepalive: true })
     .then(res => {
+      // Many devices behind one connection at once (a church's Wi-Fi): wait a
+      // few minutes, each its own while, and say it again.
+      if (res.status === 429 && tries < 3) setTimeout(() => hello(tries + 1), 60_000 + Math.random() * 180_000)
       if (!res.ok) return
       try { localStorage.setItem(KEY, JSON.stringify(said.keep)) } catch { /* private mode */ }
       untally(tally)

@@ -43,6 +43,17 @@ if ! npx wrangler r2 bucket info "$AUDIO" >/dev/null 2>&1 && ! npx wrangler r2 b
   echo "No R2 storage for $AUDIO: deploying without recorded readings." >&2
   sed -i '/^\[\[r2_buckets\]\]/,/^bucket_name/d' wrangler.toml
 fi
+# The Bibles the daily hello may count (worker/src/known.ts): any in the
+# catalog this build made that the list doesn't have yet. None is taken out.
+if [ -f ../public/data/catalog.json ]; then
+  node -e '
+    const fs = require("fs"), at = "src/bibles.json", had = JSON.parse(fs.readFileSync(at, "utf8")), all = { ...had }
+    for (const v of JSON.parse(fs.readFileSync("../public/data/catalog.json", "utf8")).translations) all[v.id] = v.lang
+    fs.writeFileSync(at, JSON.stringify(all, null, 2) + "\n")
+    const added = Object.keys(all).filter(id => !(id in had))
+    if (added.length) console.error("New Bibles to count (add them to worker/src/bibles.json too): " + added.join(", "))
+  ' >&2
+fi
 out=$(npx wrangler deploy 2>&1) || { echo "$out" >&2; exit 1; }
 echo "$out" >&2
 

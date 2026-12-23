@@ -3,7 +3,7 @@
 // settings). No passwords, no tracking, and email addresses are never
 // stored, only a fingerprint of them. The app works fully without it.
 import { startDailyPost } from './daily'
-import { APP_VERSION, byVersion } from './versions'
+import { byVersion } from './versions'
 import { originAllowed, passkeyDomain } from './origins'
 import {
   generateAuthenticationOptions, generateRegistrationOptions,
@@ -18,6 +18,7 @@ import { suggestionMail } from './suggest'
 import { CARD_ID, CARD_MAX, cardId, isCard } from './card'
 import { litCountries, MAP_DAYS, MAP_FLOOR, prayedIn } from './world'
 import { hasMarks } from './hasMarks'
+import { isAppLang, isAppVersion, isBible, isBibleLang, VERSIONS_A_DAY } from './known'
 import { cleanVersions, LIVE_CODE, newCode, SCREEN_HANDLE } from './live'
 export { LiveRoom, LiveScreen, LivePair } from './live'
 
@@ -61,6 +62,8 @@ export interface Env {
   /** Church screens (live.ts): one per screen, and the 4 digits it shows while waiting. */
   LIVE_SCREEN?: DurableObjectNamespace
   LIVE_PAIR?: DurableObjectNamespace
+  /** How many daily hellos one connection may send a minute (wrangler.toml). */
+  HELLO_LIMIT?: RateLimit
 }
 
 const DAY = 86_400_000
@@ -1275,7 +1278,7 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
   // Asking to lead an Open door circle. The app's maker says yes on /stats.
   if (a === 'lead' && !b && req.method === 'POST') {
     const { note, lang } = await readJson<{ note: string; lang?: string }>(req)
-    const words = typeof lang === 'string' && isLang(lang) ? lang : 'en'
+    const words = isAppLang(lang) ? lang : 'en'
     const said = typeof note === 'string' ? note.trim().slice(0, 300) : ''
     if (!said) throw new HttpError(400, 'Bad request')
     const was = await db.prepare('SELECT allowed FROM door_leaders WHERE user_id = ?').bind(userId).first<{ allowed: number | null }>()
@@ -1954,13 +1957,21 @@ const VOICES: Record<string, string> = { hays: 'Barry Hays (BSB)', david: 'David
  *  list's own names: a plain object also answers to "constructor". */
 const listed = (names: Record<string, string>, id: string) => Object.hasOwn(names, id) ? names[id] : id
 const PLATFORMS: [string, string][] = [['ios', 'iPhone & iPad app'], ['mac', 'Mac app'], ['android', 'Android app'], ['windows', 'Windows app'], ['fedi', 'In Fedi'], ['phone', 'Phone browser'], ['computer', 'Computer browser']]
-const isLang = (l: string | null | undefined): l is string => !!l && /^[a-z]{2,3}(-han[st])?$/.test(l)
 const regionName = (c: string) => { try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(c) ?? c } catch { return c } }
 const langName = (l: string) => { try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(l.replace(/-(han[st])$/, (_, x: string) => '-' + x[0].toUpperCase() + x.slice(1))) ?? l } catch { return l } }
 
 async function helloRoute(req: Request, env: Env) {
   // Only the app itself counts (a stray visit to the address doesn't).
   if (!allowed(env, req.headers.get('Origin') ?? '')) throw new HttpError(403, 'Not from the app')
+  // Far more hellos from one connection than a full church opening the app
+  // at once: the app tries again a little later (src/lib/hello.ts), so
+  // nobody's count is lost. Cloudflare's limiter keeps a fingerprint of the
+  // address for about a minute; nothing goes in the database. If the limiter
+  // itself fails, count as usual.
+  if (env.HELLO_LIMIT) {
+    const { success } = await env.HELLO_LIMIT.limit({ key: await ipKey(req, env) }).catch(() => ({ success: true }))
+    if (!success) return json({ ok: false }, 429)
+  }
   const q = new URL(req.url).searchParams, now = new Date()
   const day = now.toISOString().slice(0, 10)
   const counts: [string, string][] = [[day, 'day']]
@@ -1969,18 +1980,18 @@ async function helloRoute(req: Request, env: Env) {
   if (q.get('week') === '1') counts.push([isoWeek(now), 'week'])
   if (q.get('month') === '1') counts.push([day.slice(0, 7), 'month'])
   const lang = q.get('lang')
-  if (isLang(lang)) counts.push([day, `lang:${lang}`])
+  if (isAppLang(lang)) counts.push([day, `lang:${lang}`])
   // Since its first hello under this count, and still opening a week, a
   // month, three months later (each told once by the device).
   if (q.get('start') === '1') counts.push([day, 'start'])
   for (const n of (q.get('kept') ?? '').split(',')) if (KEEPS.includes(n)) counts.push([day, `kept:${n}`])
   const bible = q.get('bible'), on = q.get('on'), h = Number(q.get('h') ?? NaN), wd = Number(q.get('wd') ?? NaN)
-  const bibleOk = !!bible && /^[A-Za-z0-9_-]{1,20}$/.test(bible)
+  const bibleOk = isBible(bible)
   if (bibleOk) counts.push([day, `bible:${bible}`])
   if (on && PLATFORMS.some(([id]) => id === on)) counts.push([day, `on:${on}`])
   // Which version of the app it opens (when it was built, and its commit).
   const av = q.get('av')
-  if (av && APP_VERSION.test(av)) counts.push([day, `app:${av}`])
+  const version = isAppVersion(av, now.getTime()) ? `app:${av}` : undefined
   if (Number.isInteger(h) && h >= 0 && h < 24) counts.push([day, `hour:${h}`])
   if (Number.isInteger(wd) && wd >= 0 && wd < 7) counts.push([day, `wd:${wd}`])
   // How pages turn on one page (Stack, Side by side, None), and on a screen
@@ -2026,18 +2037,24 @@ async function helloRoute(req: Request, env: Env) {
     if (q.get('aw') === '1') adds.push([isoWeek(atDate), 'heard-week', 1])
     if (q.get('amo') === '1') adds.push([at.slice(0, 7), 'heard-month', 1])
     for (const m of modes) adds.push([at, `heard:${m}`, 1])
-    const id = (x: string) => /^[A-Za-z0-9_-]{1,20}$/.test(x)
-    for (const x of said('as', id)) adds.push([at, `heardby:${x}`, 1])
-    for (const x of said('ab', id)) adds.push([at, `heardin:${x}`, 1])
-    for (const x of said('al', x => /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(x))) adds.push([at, `heardlang:${x}`, 1])
+    for (const x of said('as', x => Object.hasOwn(VOICES, x))) adds.push([at, `heardby:${x}`, 1])
+    for (const x of said('ab', isBible)) adds.push([at, `heardin:${x}`, 1])
+    for (const x of said('al', isBibleLang)) adds.push([at, `heardlang:${x}`, 1])
   }
   // The prayer map: prayed, and counting on the map (at most once in any 7
   // days, see src/lib/hello.ts). Only the country Cloudflare guesses from the
   // address is kept, added to that day's count; never the address itself.
   const cc = prayedIn(req, q)
   if (cc) adds.push([day, `prayedin:${cc}`, 1])
-  await env.DB.batch(adds.map(([period, kind, n]) =>
-    env.DB.prepare('INSERT INTO hello (period, kind, n) VALUES (?, ?, ?) ON CONFLICT (period, kind) DO UPDATE SET n = n + excluded.n').bind(period, kind, n)))
+  const writes = adds.map(([period, kind, n]) =>
+    env.DB.prepare('INSERT INTO hello (period, kind, n) VALUES (?, ?, ?) ON CONFLICT (period, kind) DO UPDATE SET n = n + excluded.n').bind(period, kind, n))
+  // A version already seen today always counts; a new one only while the day
+  // has room (known.ts VERSIONS_A_DAY).
+  if (version) writes.push(env.DB.prepare(`INSERT INTO hello (period, kind, n) SELECT ?1, ?2, 1
+    WHERE EXISTS (SELECT 1 FROM hello WHERE period = ?1 AND kind = ?2)
+      OR (SELECT COUNT(*) FROM hello WHERE period = ?1 AND kind >= 'app:' AND kind < 'app;') < ?3
+    ON CONFLICT (period, kind) DO UPDATE SET n = n + 1`).bind(day, version, VERSIONS_A_DAY))
+  await env.DB.batch(writes)
   return json({ ok: true })
 }
 
