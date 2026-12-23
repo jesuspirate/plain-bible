@@ -598,6 +598,7 @@ function CircleList() {
       {!arranging && <div class="c-foot">
         {key
           ? <><p class="c-key"><code>{key.replace(/-/g, '-​')}</code></p>
+            <p><button class="link small" onClick={() => copyText(key).then(() => setMsg(t('Copied.')), () => {})}>{t('Copy')}</button></p>
             <p class="muted small">{t('Only needed on a device whose passkey can’t unlock your circles. Keep it private: it opens your circles and your synced prayers.')}</p></>
           : <button class="link small" onClick={() => accountKeyCode().then(k => setKey(k || t('Open a circle on this device first.')))}>{t('Show my key')}</button>}
       </div>}
