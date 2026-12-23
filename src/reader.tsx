@@ -14,7 +14,8 @@ import { go, parseHash, prayHere, MARK_HERE, setPrayHere, canShareInCircles as i
 import { TURN_EVENT, watchReading } from './lib/streaks'
 import { toggleVerse, verseLabel } from './lib/prayerVerses'
 import { LexiconSheet, Sheet, VerseText } from './ui'
-import { DefinePill, DefineSheet, dictLangFor, useSelectedWord } from './define'
+import { mouseNow } from './lib/mouse'
+import { DefinePill, DefineSheet, dictLangFor, useClickedWord, useSelectedWord } from './define'
 import { toStandard } from './lib/versification'
 import { useRecording } from './lib/recordMode'
 import { BookmarkIcon, CircleIcon, CloseIcon, CompareIcon, CopyIcon, FacebookIcon, LinkIcon, NoteIcon, ReadIcon, ShareIcon, SpeakerIcon, StudyIcon, TurnIcon, WhatsAppIcon, XIcon } from './icons'
@@ -802,7 +803,8 @@ export function Reader({ route }: { route: Route }) {
   }, [book, chapter, marks])
   // One tap selects a verse; a quick second tap on it instead highlights it
   // in the color you used last, or takes its highlight off.
-  const lastTap = useRef<{ v: number; t: number; before: number[] }>()
+  const clicked = useClickedWord(`${version} ${book} ${chapter}`)
+  const lastTap = useRef<{ v: number; t: number; before: number[]; word?: boolean }>()
   // Reading aloud: a tap waiting to see if a second one follows, and a hold that just bookmarked.
   const TAP2 = 320
   const aloudTap = useRef<{ v: number; t: number; timer: number }>()
@@ -903,15 +905,16 @@ export function Reader({ route }: { route: Route }) {
     if (held.current) { held.current = false; return }
     if ((e.target as HTMLElement).closest('.w') && settings.strongs) return
     // With a mouse, a double click on the words picks a word (for its
-    // meaning), so a triple click is the quick highlight there: the verse in
-    // the color you used last, or its highlight taken off, as a double tap
-    // does on a phone. The words the clicks picked are let go.
+    // meaning, below), so a triple click is the quick highlight there: the
+    // verse in the color you used last, or its highlight taken off, as a
+    // double tap does on a phone. The word the clicks picked is let go.
     if (fine && e.detail === 3) {
       getSelection()?.removeAllRanges()
       // On the number (no words to pick) the double click already did it.
       const prev = lastTap.current
       lastTap.current = undefined
       if (prev?.v !== v) return
+      clicked.drop()
       setSelected(prev.before)
       toggleHighlight(v)
       return
@@ -925,8 +928,16 @@ export function Reader({ route }: { route: Route }) {
       sel!.removeAllRanges()
     }
     const now = Date.now(), prev = lastTap.current
-    if (prev && prev.v === v && now - prev.t < 350) {
+    if (prev && prev.v === v && (now - prev.t < 350 || (e.detail === 2 && mouseNow()))) {
+      // The double click with a mouse: its word, with the bar the first
+      // click opened put away again.
+      if (mouseNow() && !prev.word && clicked.pick(e)) {
+        lastTap.current = { v, t: now, before: prev.before, word: true }
+        setSelected(prev.before)
+        return
+      }
       lastTap.current = undefined
+      clicked.drop()
       setSelected(prev.before)
       toggleHighlight(v)
       return
@@ -1357,7 +1368,8 @@ export function Reader({ route }: { route: Route }) {
   const rows = loaded ? Math.max(...versions.map(v => bibles[v].books[book]?.[chapter - 1]?.length ?? 0)) : 0
   const showStrongs = settings.strongs
   // Hold a word (or double click it) and "Define" offers its meaning.
-  const picked = useSelectedWord(() => article.current)
+  const heldWord = useSelectedWord(() => article.current)
+  const picked = clicked.word ?? heldWord
   const [defining, setDefining] = useState<{ word: string; lang: string | undefined }>()
   const info = byId.get(version)
 
@@ -1540,7 +1552,7 @@ export function Reader({ route }: { route: Route }) {
 
       {picked && !defining && !selected.length && !picking && <DefinePill word={picked.word} onDefine={() => {
         setDefining({ word: picked.word, lang: picked.lang ?? byId.get(version)?.lang })
-        getSelection()?.removeAllRanges()
+        clicked.drop(); getSelection()?.removeAllRanges()
       }} />}
       {defining && <DefineSheet word={defining.word} lang={dictLangFor(defining.lang)}
         version={versions.find(v => byId.get(v)?.lang === defining.lang) ?? version} onClose={() => setDefining(undefined)} />}

@@ -4,6 +4,7 @@ import { Sheet } from './ui'
 import { go } from './state'
 import { currentLang, t } from './i18n'
 import { useLeave } from './motion'
+import { rangeOf, textNodes } from './lib/stroke'
 
 /** The dictionary in the Bible's own language when there is one, else in
  *  the app's language. */
@@ -12,8 +13,8 @@ export const dictLangFor = (bibleLang: string | undefined): DictLang =>
 
 /** The word selected in the Bible's text, if just one word is, and the
  *  language of the version it's in when the page says (side by side
- *  versions). On a phone you hold a word to select it; with a mouse,
- *  double click it. */
+ *  versions). This is a finger's way, holding a word; for a double click
+ *  with a mouse see useClickedWord. */
 export function useSelectedWord(within: () => HTMLElement | null | undefined): { word: string; lang?: string } | undefined {
   const [word, setWord] = useState<{ word: string; lang?: string }>()
   useEffect(() => {
@@ -63,6 +64,55 @@ export function useSelectedWord(within: () => HTMLElement | null | undefined): {
     }
   }, [])
   return word
+}
+
+/** The word of a verse under a point on the screen, and where it stands. */
+export function wordAt(vt: Element, x: number, y: number): { word: string; range: Range } | undefined {
+  const text = textNodes(vt).map(n => n.data).join('')
+  for (const m of text.matchAll(/\p{L}[\p{L}\p{M}]*(?:['’ʼ‑-]\p{L}[\p{L}\p{M}]*)*/gu)) {
+    const range = rangeOf(vt, m.index, m.index + m[0].length)
+    const on = [...range.getClientRects()].some(r => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom)
+    if (on) return isWord(m[0]) ? { word: cleanWord(m[0]), range } : undefined
+  }
+  return undefined
+}
+
+type Highlights = { set(name: string, h: unknown): void; delete(name: string): void }
+
+/** The word double clicked with a mouse. With a mouse no words can be
+ *  selected (lib/mouse.ts), so it's found by where the click was and tinted
+ *  here. Esc, a click anywhere else or another chapter (`page`) lets it go. */
+export function useClickedWord(page: string) {
+  const [word, setWord] = useState<{ word: string; lang?: string }>()
+  const tint = (range?: Range) => {
+    const all = (CSS as unknown as { highlights?: Highlights }).highlights
+    const Make = (window as unknown as { Highlight?: new (r: Range) => unknown }).Highlight
+    if (!all || !Make) return
+    if (range) all.set('picked-word', new Make(range)); else all.delete('picked-word')
+  }
+  const drop = () => { tint(); setWord(undefined) }
+  /** Whether there was a word under the click. */
+  const pick = (e: MouseEvent) => {
+    const vt = (e.target as Element | null)?.closest?.('.vt')
+    const at = vt && wordAt(vt, e.clientX, e.clientY)
+    if (!at) return false
+    tint(at.range)
+    setWord({ word: at.word, lang: vt.closest<HTMLElement>('.chapter [lang]')?.lang })
+    return true
+  }
+  useEffect(() => drop, [page])
+  useEffect(() => {
+    if (!word) return
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || document.querySelector('dialog[open]') || document.activeElement?.closest('input, textarea, [contenteditable]')) return
+      e.stopPropagation(); drop()
+    }
+    const down = (e: PointerEvent) => { if (!(e.target as Element | null)?.closest?.('.define-pill')) drop() }
+    document.addEventListener('keydown', key, true)
+    document.addEventListener('pointerdown', down, true)
+    return () => { document.removeEventListener('keydown', key, true); document.removeEventListener('pointerdown', down, true) }
+  }, [word])
+  return { word, pick, drop }
 }
 
 /** The big glass button offered over the page while one word is selected. */

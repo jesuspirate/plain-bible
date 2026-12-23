@@ -10,6 +10,7 @@ import { savedLang, setLang, t } from './i18n'
 import { noteError, watchErrors } from './lib/errors'
 import { logStart, noteRestart } from './lib/restarts'
 import { watchScreenWidth } from './lib/screenWidth'
+import { watchMouse } from './lib/mouse'
 import { canSuggest, SuggestPage } from './suggest'
 
 // The reader puts you back on your verse itself; the browser's own scroll
@@ -21,6 +22,7 @@ document.getElementById('boot-stuck')?.remove()
 
 watchErrors()
 watchScreenWidth()
+watchMouse()
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 

@@ -51,6 +51,16 @@ html, body, header.top, main, .sb { -webkit-user-select: none; user-select: none
    words and the writing fields pick there. */
 .study .st-vbtn, .study .st-para .st-v, .study .st-hit { -webkit-user-select: text; user-select: text; }
 .study :where(textarea, [contenteditable], input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit])) { cursor: text; }
+/* With a mouse (lib/mouse.ts), no words anywhere are text to drag over, so the
+   pointer never turns into the text cursor except in the fields you type in.
+   Double click still offers a word's meaning (define.tsx), and the verse bar
+   copies verses. !important so that no rule, here or added later, brings it
+   back for one spot. */
+html.mouse :not(input, textarea, [contenteditable], [contenteditable] *) { -webkit-user-select: none !important; user-select: none !important; }
+html.mouse :is(textarea, [contenteditable]:not([contenteditable="false"]), input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit], [type=color], [type=file])) { -webkit-user-select: text !important; user-select: text !important; cursor: text; }
+:where(html.mouse) :where(main > *, #app > *, .reader > *):where(:not(a, button, select, input, textarea)) { cursor: default; }
+/* The word a double click picked, for its meaning. */
+::highlight(picked-word) { background: color-mix(in srgb, var(--accent) 30%, transparent); }
 a { color: var(--accent); }
 button, select, input { font: inherit; color: inherit; }
 button, select {
@@ -1454,7 +1464,7 @@ html.spread-on .reader > .pager, html.spread-on .reader > .credit, html.spread-o
    and pages still works. */
 html.spread-on .reader { cursor: default; -webkit-user-select: none; user-select: none; }
 /* (:where adds no weight, so every rule already on these still wins.) */
-:where(html.spread-on .reader > :not(.spread-box)) { cursor: auto; -webkit-user-select: text; user-select: text; }
+:where(html.spread-on .reader > :not(.spread-box)) { -webkit-user-select: text; user-select: text; }
 /* Not while reading aloud, when no words can be picked (.reading-aloud). */
 :where(html.spread-on:not(.reading-aloud) .spread-flow .vt) { -webkit-user-select: text; user-select: text; }
 .spread-box {
