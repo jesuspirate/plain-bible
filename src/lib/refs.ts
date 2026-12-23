@@ -29,7 +29,7 @@ export function spoken(input: string): string {
   const out: string[] = []
   let n: number | undefined
   const flush = () => { if (n !== undefined) out.push(String(n)); n = undefined }
-  for (const w of s.split(/[\s-]+/)) {
+  for (const w of s.split(/[\s\-–—]+/)) {
     if (w in NUMBERS) {
       const v = NUMBERS[w], last = n === undefined ? -1 : n % 100
       if (n !== undefined && v === 20 && last === 4) n += 76 // quatre-vingt
@@ -48,7 +48,10 @@ export function spoken(input: string): string {
     .replace(/\b(verses?|versets?|vv?)\b/g, ':')
     .replace(/(\d)\s*(to|through|thru|a|au|jusqu a|jusqu au)\s*(\d)/g, '$1-$3')
     .replace(/(\d)\s+:\s*/g, '$1:').replace(/\s+/g, ' ').trim()
-    .replace(/(\d+) (\d+)$/, '$1:$2') // "john 3 16" 
+    // Chapter, verse and last verse, however they are set apart:
+    // "deut 18 15 22" (typed "18-15-22"), "deut 18:15 22", "john 3 16-18".
+    .replace(/(\d+)[ :.,]+(\d+)[ :.,-]+(\d+)$/, '$1:$2-$3')
+    .replace(/(\d+) (\d+)$/, '$1:$2') // "john 3 16"
 }
 
 /** Is there such a chapter (and verse) in the Bible you read? */
@@ -71,14 +74,15 @@ export function refChoices(input: string, has?: Has): Ref[] {
 }
 
 function parseWritten(input: string, has?: Has): Ref[] {
-  const m = input.trim().match(/^((?:[1-4]|i{1,3}|iv)?\s*[\p{L}][\p{L}. ]*?)\s*(\d+)?(?:\s*[:.]\s*(\d+)(?:\s*[-–]\s*(\d+))?)?$/iu)
+  const m = input.trim().match(/^((?:[1-4]|i{1,3}|iv)?\s*[\p{L}][\p{L}. ]*?)\s*(\d+)?(?:\s*[:.,]\s*(\d+)(?:\s*[-–—]\s*(\d+))?)?$/iu)
   if (!m) return []
   const books = findBooks(m[1])
   const refs = books.map(book => {
     if (!m[2]) return { book, chapter: 1 }
     const ref: Ref = { book, chapter: +m[2] }
     if (m[3]) ref.verse = +m[3]
-    if (m[4]) ref.verseEnd = +m[4]
+    // "18:15-2" is "18:15-22" half typed: stay on verse 15 until then.
+    if (m[4] && +m[4] >= +m[3]) ref.verseEnd = +m[4]
     return ref
   })
   if (refs.length < 2 || !has) return refs
