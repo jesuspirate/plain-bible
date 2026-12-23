@@ -14,7 +14,7 @@ import { clearRecent, loadRecent, rememberSearch } from './lib/recentSearch'
 import { plain } from './lib/text'
 import { call } from './searchClient'
 import type { PageResponse, PageVerse, SearchResponse } from './search.worker'
-import { go, inCircles, openCircles, openPrayer, openSettings, openStudy, readHere, readPath, SEARCH_EVENT, TONES, trips, useApp } from './state'
+import { go, inCircles, openCircles, openPrayer, openSettings, openStudy, readHere, readPath, SEARCH_EVENT, searchCleared, TONES, trips, useApp } from './state'
 import { circlesWithNews, useCircleNews } from './lib/circleNews'
 import { SYNC_URL } from './lib/sync'
 import { BookmarkIcon, CircleIcon, CloseIcon, HistoryIcon, ReadIcon, StudyIcon } from './icons'
@@ -795,7 +795,7 @@ export function SearchBar({ here, mini, above }: {
       setLeft(x)
       try { localStorage.setItem(LEFT, JSON.stringify(x)) } catch { /* ignore */ }
     }
-    setTrail(undefined); setQ('')
+    setTrail(undefined); setQ(''); searchCleared()
   }
   // Back on the result you left: its verse, the strip, the list as it was.
   const resume = () => {
@@ -973,7 +973,7 @@ export function SearchBar({ here, mini, above }: {
           <Glass />
           <input ref={input} id="sb-input" type="search" enterKeyHint={ref ? 'go' : 'search'} value={q} aria-label={mini && !open ? t('Search') : t('Search {version} or go to a passage', { version })}
             placeholder={here && !open ? fitPlace(input.current, fieldW, here.book, ` ${here.chapter}${settings.versionPill && shown !== version ? ` · ${shown}` : ''}`) : t('Words or John 3:16')}
-            onFocus={() => setOpen(true)} onTouchStart={onFieldTouchStart} onTouchEnd={onFieldTouchEnd} onInput={e => setQ((e.target as HTMLInputElement).value)}
+            onFocus={() => setOpen(true)} onTouchStart={onFieldTouchStart} onTouchEnd={onFieldTouchEnd} onInput={e => { const v = (e.target as HTMLInputElement).value; if (trimmed && !v.trim()) searchCleared(); setQ(v) }}
             onKeyDown={onFieldKeyDown} onKeyUp={onFieldKeyUp} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellcheck={false} />
           {/* Without the switcher (the usual case), the Bible you're reading
               is named here in quiet letters, so it is always in view. A tap
@@ -981,7 +981,7 @@ export function SearchBar({ here, mini, above }: {
           {!open && !mini && here && !settings.versionPill && <label for="sb-input" class="sb-ver" dir="ltr">{shown}</label>}
           {!open && !mini && here && settings.versionPill && <VersionSwitch />}
           {!open && !mini && here && settings.alongPill && <AlongButton />}
-          {q && !listening && <button type="button" class="sb-clear" aria-label={t('Clear')} onClick={() => { setQ(''); input.current?.focus() }}>✕</button>}
+          {q && !listening && <button type="button" class="sb-clear" aria-label={t('Clear')} onClick={() => { setQ(''); searchCleared(); input.current?.focus() }}>✕</button>}
           {(!q || listening) && open && (IOS_APP || speechRecognition()) && (
             <button type="button" class={'sb-mic' + (listening ? ' on' : '')} onClick={listen}
               aria-label={listening ? t('Stop listening') : t('Search by voice')} title={listening ? t('Stop listening') : t('Search by voice')}>

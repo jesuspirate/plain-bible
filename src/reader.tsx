@@ -10,7 +10,7 @@ import { touch as touchTrail } from './lib/history'
 import { chapterNotes, LinkedNote, linkNotes, NoteLinks, related } from './lib/notelinks'
 import { plain } from './lib/text'
 import { canShare, copyText, holdTap, share, shareLink } from './lib/native'
-import { go, parseHash, prayHere, MARK_HERE, setPrayHere, canShareInCircles as inCircles, openPrayer, backToCircle, openSearch, PICK_EVENT, pickVerses, READ_HERE_EVENT, VERSE_BAR_EVENT, prayOver, versePick, readPath, Route, sharedPath, shareWithCircle, useApp, versesPicked, versesUnpicked, prayingOver, PRAYING_EVENT, openStudy, QUICK_NOTE_EVENT, takeQuickNote } from './state'
+import { go, parseHash, prayHere, MARK_HERE, setPrayHere, canShareInCircles as inCircles, openPrayer, backToCircle, openSearch, SEARCH_CLEARED, PICK_EVENT, pickVerses, READ_HERE_EVENT, VERSE_BAR_EVENT, prayOver, versePick, readPath, Route, sharedPath, shareWithCircle, useApp, versesPicked, versesUnpicked, prayingOver, PRAYING_EVENT, openStudy, QUICK_NOTE_EVENT, takeQuickNote } from './state'
 import { TURN_EVENT, watchReading } from './lib/streaks'
 import { toggleVerse, verseLabel } from './lib/prayerVerses'
 import { LexiconSheet, Sheet, VerseText } from './ui'
@@ -483,6 +483,19 @@ export function Reader({ route }: { route: Route }) {
     return () => { clearTimeout(arm); removeEventListener('click', letGo); if (gone) { clearTimeout(gone); setGlow(0) } }
   }, [glow, goneN])
   useEffect(() => { if (glow && selected.includes(glow)) setGlow(0) }, [selected])
+  // Clearing the search lets go of everything it marked, the numbers too
+  // (a tap on the page leaves those), until the next landing.
+  const litAt = `${book}/${chapter}/${target}/${goneN}`
+  const [unmarked, setUnmarked] = useState('')
+  useEffect(() => {
+    const on = () => {
+      setUnmarked(litAt); setGlow(0)
+      // A reload doesn't bring them back either.
+      if (/[?&]v=/.test(location.hash)) history.replaceState(history.state, '', withoutVerse(location.hash))
+    }
+    addEventListener(SEARCH_CLEARED, on)
+    return () => removeEventListener(SEARCH_CLEARED, on)
+  }, [litAt])
   useEffect(() => { if (glow && marks[markKey(book, chapter, glow)]?.c) setGlow(0) }, [marks])
   // Verses you select are offered if you go to pray soon after.
   // A new highlight sweeps in quickly, or slowly like a marker in your hand
@@ -1395,7 +1408,7 @@ export function Reader({ route }: { route: Route }) {
     // drawn in; in other versions the whole verse is highlighted.
     const partial = (v: number) => { const m = mark(v); return !!(m?.c && m.r?.length && versions.includes(m.v!)) }
     const part = (v: number, ver: string) => { const m = mark(v); return partial(v) && m!.v === ver ? m!.r : undefined }
-    const cls = (base: string, v: number) => base + (live && pen && mark(v)?.c && penOn(markKey(b, c, v)) ? ' hl-draw' : '') + (live && glow && v >= glow && v <= targetEnd && (targetEnd > glow || !mark(v)?.c) && !selected.includes(v) ? (leaving ? ' target leaving' : ' target') : '') + (live && target && v >= target && v <= targetEnd ? ' vmark' : '') + (mark(v)?.c ? (partial(v) ? ' hlp' : ' hl') : '') + (mark(v)?.b ? ' bm' : '') + (live && (selected.includes(v) || pickedHere.includes(v) || overHere.includes(v)) ? ' picked' : '') + (live && overHere.includes(v) ? ' praying-over' : '')
+    const cls = (base: string, v: number) => base + (live && pen && mark(v)?.c && penOn(markKey(b, c, v)) ? ' hl-draw' : '') + (live && glow && v >= glow && v <= targetEnd && (targetEnd > glow || !mark(v)?.c) && !selected.includes(v) ? (leaving ? ' target leaving' : ' target') : '') + (live && target && unmarked !== litAt && v >= target && v <= targetEnd ? ' vmark' : '') + (mark(v)?.c ? (partial(v) ? ' hlp' : ' hl') : '') + (mark(v)?.b ? ' bm' : '') + (live && (selected.includes(v) || pickedHere.includes(v) || overHere.includes(v)) ? ' picked' : '') + (live && overHere.includes(v) ? ' praying-over' : '')
     const verse = (v: number) => live
       ? { id: 'v' + v, onClick: (e: MouseEvent) => tapVerse(e, v), onMouseDown: fine ? (e: MouseEvent) => { if (e.detail === 3) e.preventDefault() } : undefined }
       : { id: undefined, onClick: undefined, onMouseDown: undefined }

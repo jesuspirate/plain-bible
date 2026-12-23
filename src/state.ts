@@ -266,6 +266,11 @@ export function takeQuickNote(book: string, chapter: number): number[] | undefin
 export const SEARCH_EVENT = 'plain-bible:search'
 export const openSearch = () => window.dispatchEvent(new Event(SEARCH_EVENT))
 
+/** The search was cleared (its ✕, its words deleted, or "End this search"):
+ *  the page lets go of the verses the last one landed on. */
+export const SEARCH_CLEARED = 'plain-bible:search-cleared'
+export const searchCleared = () => window.dispatchEvent(new Event(SEARCH_CLEARED))
+
 /** The guided tour: a few calm steps over the reader, shown once to someone
  *  new, and again from Settings whenever asked. */
 /** Show me, under Audio in Settings: Settings close and the reader opens the
