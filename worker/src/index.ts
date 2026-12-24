@@ -1982,9 +1982,10 @@ async function helloRoute(req: Request, env: Env) {
   const lang = q.get('lang')
   if (isAppLang(lang)) counts.push([day, `lang:${lang}`])
   // Since its first hello under this count, and still opening a week, a
-  // month, three months later (each told once by the device).
+  // month, three months later (each told once by the device, so counted once
+  // here: a long list of the same one must not become thousands of writes).
   if (q.get('start') === '1') counts.push([day, 'start'])
-  for (const n of (q.get('kept') ?? '').split(',')) if (KEEPS.includes(n)) counts.push([day, `kept:${n}`])
+  for (const n of new Set((q.get('kept') ?? '').split(','))) if (KEEPS.includes(n)) counts.push([day, `kept:${n}`])
   const bible = q.get('bible'), on = q.get('on'), h = Number(q.get('h') ?? NaN), wd = Number(q.get('wd') ?? NaN)
   const bibleOk = isBible(bible)
   if (bibleOk) counts.push([day, `bible:${bible}`])
