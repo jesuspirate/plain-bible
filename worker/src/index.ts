@@ -938,7 +938,7 @@ function leaveCircle(db: D1Database, circle: string, userId: string) {
     db.prepare('DELETE FROM push_circles WHERE circle_id = ?1 AND endpoint IN (SELECT endpoint FROM push_subs WHERE user_id = ?2)').bind(circle, userId),
     // The leader of an Open door circle leaving closes it, for everyone.
     db.prepare('DELETE FROM circle_members WHERE circle_id = ?1 AND EXISTS (SELECT 1 FROM circles WHERE id = ?1 AND leader = ?2)').bind(circle, userId),
-    ...['circle_chunks', 'circle_amens', 'circle_reacts', 'circle_replies', 'circle_items', 'circle_invites', 'circle_blocks', 'circle_requests', 'circle_request_prayers', 'circle_door_bans', 'circle_codes', 'push_circles', 'remnant_invites', 'door_names'].map(t =>
+    ...['circle_chunks', 'circle_amens', 'circle_reacts', 'circle_replies', 'circle_items', 'circle_invites', 'circle_blocks', 'circle_requests', 'circle_request_prayers', 'circle_door_bans', 'circle_codes', 'push_circles', 'remnant_invites', 'door_names', 'circle_loud'].map(t =>
       db.prepare(`DELETE FROM ${t} WHERE circle_id = ?1 AND NOT EXISTS (SELECT 1 FROM circle_members WHERE circle_id = ?1)`).bind(circle)),
     db.prepare('DELETE FROM circles WHERE id = ?1 AND NOT EXISTS (SELECT 1 FROM circle_members WHERE circle_id = ?1)').bind(circle),
     // An Open door that closed takes its Remnant's link to it along.
@@ -955,9 +955,22 @@ const PUSH_GAP = 2 * 60_000
 /** A Pray for me request rings loud (past the two-minute gap, with a sound)
  *  only while its sender hasn't sent much else there lately: at most three
  *  things in six hours, so it can't be used to ring a circle over and over.
- *  After that it is an ordinary quiet notice. */
-const helpOk = async (db: D1Database, table: 'circle_items' | 'circle_requests', circle: string, userId: string, now: number) =>
-  ((await db.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE circle_id = ? AND user_id = ? AND at > ?`).bind(circle, userId, now - 6 * 3600_000).first<{ n: number }>())?.n ?? 0) <= 3
+ *  After that it is an ordinary quiet notice. The loud ones are also counted
+ *  on their own (circle_loud), or deleting each request and sending another
+ *  would start the count again. */
+const LOUD_MAX = 3
+const LOUD_MS = 6 * 3600_000
+async function helpOk(db: D1Database, table: 'circle_items' | 'circle_requests', circle: string, userId: string, now: number) {
+  const since = now - LOUD_MS
+  const there = await db.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE circle_id = ? AND user_id = ? AND at > ?`).bind(circle, userId, since).first<{ n: number }>()
+  if ((there?.n ?? 0) > LOUD_MAX) return false
+  await db.prepare('DELETE FROM circle_loud WHERE at <= ?').bind(since).run()
+  // The check and the write are one statement, so requests sent side by side
+  // can't all ring.
+  const res = await db.prepare(`INSERT INTO circle_loud (circle_id, user_id, at) SELECT ?1, ?2, ?3
+    WHERE (SELECT COUNT(*) FROM circle_loud WHERE circle_id = ?1 AND user_id = ?2 AND at > ?4) < ?5`).bind(circle, userId, now, since, LOUD_MAX).run()
+  return !!res.meta.changes
+}
 const vapid = (env: Env): Vapid | undefined => {
   if (!env.VAPID_KEY) return undefined
   try { return { jwk: JSON.parse(env.VAPID_KEY), subject: 'mailto:hello@myquietbible.com' } } catch { return undefined }
@@ -1766,8 +1779,10 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     if (r2) ctx.waitUntil(moveOldAudio(env, 1).catch(() => {}))
     // The last piece of a prayer's audio: now the others can hear it.
     if (res.meta.changes && ((await db.prepare('SELECT COUNT(*) AS n FROM circle_chunks WHERE circle_id = ? AND item = ?').bind(circle, item).first<{ n: number }>())?.n === it.chunks)) {
-      // A voice Pray for me rings loud, as a written one does.
-      ctx.waitUntil(notifyCircle(env, circle, userId, undefined, it.help === 1))
+      // A voice Pray for me rings loud, as a written one does. Once: a piece
+      // taken out (too big, above) and sent again completes it again.
+      const loud = it.help === 1 && !!(await db.prepare('UPDATE circle_items SET help = NULL WHERE circle_id = ? AND id = ? AND help = 1').bind(circle, item).run()).meta.changes
+      ctx.waitUntil(notifyCircle(env, circle, userId, undefined, loud))
     }
     return json({ ok: true })
   }
@@ -3188,7 +3203,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
       const circles = await env.DB.prepare('SELECT circle_id FROM circle_members WHERE user_id = ?').bind(userId).all<{ circle_id: string }>()
       for (const c of circles.results) await leave(env, c.circle_id, userId)
       await env.DB.prepare('DELETE FROM push_circles WHERE endpoint IN (SELECT endpoint FROM push_subs WHERE user_id = ?)').bind(userId).run()
-      await env.DB.batch(['circle_replies', 'circle_amens', 'circle_reacts', 'circle_invites', 'remnant_invites', 'circle_blocks', 'circle_requests', 'circle_request_prayers', 'door_leaders', 'prayer_chunks', 'prayer_parts', 'prayer_gone', 'study_pages', 'prayer_wraps', 'prayer_keys', 'data', 'emails', 'email_codes', 'nostr_keys', 'approvals', 'push_subs', 'sessions', 'credentials', 'challenges'].map(t =>
+      await env.DB.batch(['circle_replies', 'circle_amens', 'circle_reacts', 'circle_invites', 'remnant_invites', 'circle_blocks', 'circle_requests', 'circle_request_prayers', 'circle_loud', 'door_leaders', 'prayer_chunks', 'prayer_parts', 'prayer_gone', 'study_pages', 'prayer_wraps', 'prayer_keys', 'data', 'emails', 'email_codes', 'nostr_keys', 'approvals', 'push_subs', 'sessions', 'credentials', 'challenges'].map(t =>
         env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(userId)).concat(
         env.DB.prepare('DELETE FROM users WHERE id = ?').bind(userId)))
       await dropAudio(env, prayerKey(userId, '').slice(0, -1))
