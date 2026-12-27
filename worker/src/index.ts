@@ -875,6 +875,20 @@ const PRAYED_N = `((SELECT COUNT(*) FROM circle_request_prayers p WHERE p.circle
     WHERE p.circle_id = q.circle_id AND p.id = q.id AND p.user_id = d.leader) THEN 1 ELSE 0 END))`
 const sealedText = (v: unknown, max = SEALED_MAX) => typeof v === 'string' && v.length > 0 && v.length <= max && /^[\w-]+$/.test(v)
 
+/** A guess at a code, counted as a wrong one before it's looked up and taken
+ *  back out (`right`) when it wasn't. The limit's check and its write are one
+ *  statement, so guesses sent side by side can't all slip under it. */
+async function guess(db: D1Database, table: 'circle_code_misses' | 'device_code_misses' | 'live_pair_misses', who: string, now: number) {
+  const by = table === 'circle_code_misses' ? 'user_id' : 'ip'
+  const row = await db.prepare(`INSERT INTO ${table} (${by}, at) SELECT ?1, ?2
+    WHERE (SELECT COUNT(*) FROM ${table} WHERE ${by} = ?1 AND at > ?3) < ?4 RETURNING rowid AS id`).bind(who, now, now - HOUR, CODE_MISSES).first<{ id: number }>()
+  if (!row) throw new HttpError(429, 'Too many wrong codes. Try again in an hour.')
+  return {
+    right: () => db.prepare(`DELETE FROM ${table} WHERE rowid = ?`).bind(row.id).run(),
+    wrong: () => db.prepare(`DELETE FROM ${table} WHERE at < ?`).bind(now - HOUR).run(),
+  }
+}
+
 /** The member's row in the circle, or 404 (not 403: a stranger can't tell
  *  whether the circle exists). */
 async function membership(db: D1Database, circle: string, userId: string) {
@@ -1152,19 +1166,16 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     if (!b && req.method === 'POST') {
       const { code, pub, label } = await readJson<{ code: string; pub: string; label: string }>(req)
       if (typeof code !== 'string' || !/^\d{6}$/.test(code) || !sealedText(pub, 200) || typeof label !== 'string' || label.length > 60) throw new HttpError(400, 'Bad request')
-      const misses = await db.prepare('SELECT COUNT(*) AS n FROM circle_code_misses WHERE user_id = ? AND at > ?').bind(userId, now - HOUR).first<{ n: number }>()
-      if ((misses?.n ?? 0) >= CODE_MISSES) throw new HttpError(429, 'Too many wrong codes. Try again in an hour.')
+      const tried = await guess(db, 'circle_code_misses', userId, now)
       // The same ask again (a second tap, or a retry after a dropped answer)
       // finds its own request and changes nothing.
       const row = await db.prepare('UPDATE circle_codes SET joiner = ?, pub = ?, label = ? WHERE code = ? AND (joiner IS NULL OR (joiner = ? AND pub = ?)) AND expires > ? RETURNING code')
         .bind(userId, pub, label, code, userId, pub, now).first()
       if (!row) {
-        await db.batch([
-          db.prepare('DELETE FROM circle_code_misses WHERE at < ?').bind(now - HOUR),
-          db.prepare('INSERT INTO circle_code_misses (user_id, at) VALUES (?, ?)').bind(userId, now),
-        ])
+        await tried.wrong()
         throw new HttpError(404, 'That code isn’t right, or it has expired. Check it and try again.')
       }
+      await tried.right()
       return json({ ok: true })
     }
     if (!b || !/^\d{6}$/.test(b) || d) throw new HttpError(404, 'Not found')
@@ -1850,18 +1861,15 @@ async function deviceCodeRoute(req: Request, env: Env, parts: string[]): Promise
     const { pub, label } = await readJson<{ pub: string; label: string }>(req)
     if (!sealedText(pub, 200) || typeof label !== 'string' || label.length > 60) throw new HttpError(400, 'Bad request')
     const ip = await ipKey(req, env)
-    const misses = await db.prepare('SELECT COUNT(*) AS n FROM device_code_misses WHERE ip = ? AND at > ?').bind(ip, now - HOUR).first<{ n: number }>()
-    if ((misses?.n ?? 0) >= CODE_MISSES) throw new HttpError(429, 'Too many wrong codes. Try again in an hour.')
+    const tried = await guess(db, 'device_code_misses', ip, now)
     // The same ask again (a second tap, a retry) finds its own request.
     const row = await db.prepare('UPDATE device_codes SET pub = ?, label = ? WHERE code = ? AND (pub IS NULL OR pub = ?) AND expires > ? RETURNING code')
       .bind(pub, label, code, pub, now).first()
     if (!row) {
-      await db.batch([
-        db.prepare('DELETE FROM device_code_misses WHERE at < ?').bind(now - HOUR),
-        db.prepare('INSERT INTO device_code_misses (ip, at) VALUES (?, ?)').bind(ip, now),
-      ])
+      await tried.wrong()
       throw new HttpError(404, 'That code isn’t right, or it has expired. Check it and try again.')
     }
+    await tried.right()
     return json({ ok: true })
   }
   if (req.method === 'POST' && step === 'take') {
@@ -2254,7 +2262,7 @@ async function statsRoute(req: Request, env: Env) {
 <label>Your word<input type="password" name="key" autocomplete="current-password" autofocus required></label>
 <button type="submit">Show the numbers</button></form>`, error ? 403 : 200)
   if (req.method === 'GET') return form()
-  const ip = req.headers.get('CF-Connecting-IP') ?? '', at = Date.now()
+  const ip = normIp(req.headers.get('CF-Connecting-IP') ?? ''), at = Date.now()
   if (statsMisses.size > 500) {
     for (const [k, ts] of statsMisses) {
       const keep = ts.filter(t => at - t < 60_000)
@@ -2264,12 +2272,14 @@ async function statsRoute(req: Request, env: Env) {
   const recent = (statsMisses.get(ip) ?? []).filter(t => at - t < 60_000)
   if (recent.length) statsMisses.set(ip, recent); else statsMisses.delete(ip)
   if (recent.length >= 5) return form('Too many tries. Wait a minute.')
+  // Counted before anything is waited for, so tries sent side by side can't
+  // all slip under the limit. The right word is taken back out.
+  statsMisses.set(ip, [...recent, at])
   const sent = await req.formData().catch(() => null)
   const key = String(sent?.get('key') ?? '')
-  if (!(await same(key, env.STATS_KEY))) {
-    statsMisses.set(ip, [...recent, at])
-    return form('That word isn’t right.')
-  }
+  if (!(await same(key, env.STATS_KEY))) return form('That word isn’t right.')
+  const tries = statsMisses.get(ip) ?? [], mine = tries.indexOf(at)
+  if (mine >= 0) statsMisses.set(ip, tries.filter((_, i) => i !== mine))
   const act = String(sent?.get('act') ?? ''), which = String(sent?.get('report') ?? '')
   // Removing and taking someone out are two steps: the first press only asks.
   const asking = act === 'ask-remove' || act === 'ask-out' ? act : ''
@@ -2882,17 +2892,13 @@ async function sermonOnScreen(req: Request, env: Env, code: string): Promise<Res
   if (typeof body.pair === 'string') {
     // Only 9000 codes: wrong ones are counted by network address, like the
     // device codes, so nobody can try them all and take a church's screen.
-    const db = env.DB, now = Date.now(), ip = await ipKey(req, env)
-    const misses = await db.prepare('SELECT COUNT(*) AS n FROM live_pair_misses WHERE ip = ? AND at > ?').bind(ip, now - HOUR).first<{ n: number }>()
-    if ((misses?.n ?? 0) >= CODE_MISSES) throw new HttpError(429, 'Too many wrong codes. Try again in an hour.')
+    const tried = await guess(env.DB, 'live_pair_misses', await ipKey(req, env), Date.now())
     const res = LIVE_CODE.test(body.pair) ? await doPost(livePair(env, body.pair), 'take', {}) : null
     if (!res?.ok) {
-      await db.batch([
-        db.prepare('DELETE FROM live_pair_misses WHERE at < ?').bind(now - HOUR),
-        db.prepare('INSERT INTO live_pair_misses (ip, at) VALUES (?, ?)').bind(ip, now),
-      ])
+      await tried.wrong()
       throw new HttpError(404, 'Not found')
     }
+    await tried.right()
     ;({ handle, key: skey } = await res.json<{ handle: string; key: string }>())
   }
   if (typeof handle !== 'string' || !SCREEN_HANDLE.test(handle) || typeof skey !== 'string') throw new HttpError(400, 'Bad request')
