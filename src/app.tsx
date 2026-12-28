@@ -8,8 +8,9 @@ import { Versions } from './versions'
 import { SearchBar } from './searchbar'
 import { followSettings, ListenPlayer } from './listen'
 import { Saved } from './saved'
-import { BookmarkIcon, GlobeIcon, HistoryIcon, LayoutIcon, SpeakerIcon, StudyIcon } from './icons'
-import { useHoverPeek } from './hoverpeek'
+import { HistoryIcon } from './icons'
+import { CLOSE_AFTER, CLOSE_AFTER_STEPS, useHoverPeek } from './hoverpeek'
+import { SettingsLists } from './settingslists'
 import { applyUpdate, COUNTDOWN, holdUpdate, readySince, useUpdate } from './lib/update'
 import { loadTrail, onTrail, previous, Trail, visit, Visit } from './lib/history'
 import { formatRef } from './lib/refs'
@@ -720,23 +721,29 @@ function ReaderRoute({ route }: { route: Route }) {
 
 // The one button in the top right corner: everything else lives behind it.
 // With a mouse resting on it, the main Settings pages show in a small list
-// below it, one click from each (the button itself still opens Settings).
+// below it, one click from each (the button itself still opens Settings),
+// and further lists open beside that one (settingslists.tsx).
 function ProfileButton({ onOpen }: { onOpen: () => void }) {
   const { sync } = useApp()
   const route = useRoute()
   const on = !!sync.account
   const [peek, setPeek] = useState(false)
-  const hover = useHoverPeek(peek, () => setPeek(true), () => setPeek(false))
-  const leave = useLeave()
+  const list = useRef<HTMLDivElement>(null)
+  const hover = useHoverPeek(peek, () => setPeek(true), () => setPeek(false), () => list.current?.querySelector('.psub') ? CLOSE_AFTER_STEPS : CLOSE_AFTER)
+  const leave = useLeave(list)
+  // A choice made in the lists shows on the page at once, and the lists stay
+  // open to try another. The page may move a little as its words change
+  // shape: that is not someone scrolling away from the lists.
+  const pickedAt = useRef(0)
+  const picked = () => { hover.cancel(); pickedAt.current = Date.now() }
   useEffect(() => { setPeek(false) }, [route.path.join('/')])
   useEffect(() => {
     if (!peek) return
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setPeek(false) }
-    const away = () => setPeek(false)
+    const away = () => { if (Date.now() - pickedAt.current > 1000) setPeek(false) }
     addEventListener('keydown', esc); addEventListener('scroll', away, { passive: true })
     return () => { removeEventListener('keydown', esc); removeEventListener('scroll', away) }
   }, [peek])
-  const to = (page?: string) => () => { setPeek(false); openSettings(page) }
   const person = (
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
       <circle cx="12" cy="8.6" r="3.9" fill="currentColor" />
@@ -752,17 +759,7 @@ function ProfileButton({ onOpen }: { onOpen: () => void }) {
           <path d="M4.6 19.4c1.2-3.6 4-5.4 7.4-5.4s6.2 1.8 7.4 5.4" fill="currentColor" />
         </svg>
       </button>
-      {peek && (
-        <div ref={leave} class="peek ppeek" role="menu" aria-label={t('Settings')}>
-          <button role="menuitem" class="ppeek-row" onClick={to('saved')}><BookmarkIcon size={22} />{t('Saved')}</button>
-          <button role="menuitem" class="ppeek-row" onClick={() => { setPeek(false); openStudy() }}><StudyIcon size={22} />{t('Study mode')}</button>
-          {sync.enabled && <button role="menuitem" class="ppeek-row" onClick={to('sync')}>{person}{on ? t('Account') : t('Sign in or sign up')}</button>}
-          <button role="menuitem" class="ppeek-row" onClick={to('audio')}><SpeakerIcon size={22} />{t('Audio')}</button>
-          <button role="menuitem" class="ppeek-row" onClick={to('reading')}><LayoutIcon size={22} />{t('Font and layout')}</button>
-          <button role="menuitem" class="ppeek-row" onClick={to('language')}><GlobeIcon size={22} />{t('Language')}</button>
-          <button role="menuitem" class="vpeek-all" onClick={to()}>{t('Settings')} <span aria-hidden="true">›</span></button>
-        </div>
-      )}
+      {peek && <SettingsLists box={leave} person={person} onPick={picked} onClose={() => setPeek(false)} />}
     </div>
   )
 }

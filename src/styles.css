@@ -156,7 +156,29 @@ header.top {
 .peek.ppeek { width: min(280px, calc(100vw - 24px)); }
 .peek .ppeek-row { flex-direction: row; align-items: center; gap: 14px; min-height: 46px; padding: 4px 14px; font: 500 17px var(--sans); }
 .peek .ppeek-row svg { color: var(--accent); flex: none; }
-@media (hover: hover) { .peek .ppeek-row:hover { background: var(--chip); } }
+/* The row the mouse is on, told by the lists themselves rather than :hover: on
+   the way to a list beside it the mouse crosses other rows, and the one it
+   came from stays lit (settingslists.tsx). */
+.peek .ppeek-row.hot, .peek .vpeek-all.hot { background: var(--chip); }
+/* Rows that open a list to the left have a small arrow pointing there. In
+   right-to-left languages too: the lists always hang at the right edge. */
+.ppeek.steps .ppeek-row { position: relative; padding-left: 30px; }
+.peek .ppeek-row .ppeek-to { position: absolute; left: 8px; color: var(--muted); }
+.ppeek-row.hot .ppeek-to { color: var(--accent); }
+/* The next list: beside its row, a little over the edge of the one it came
+   from, so there is no gap for the mouse to fall into. */
+.peek.psub { position: absolute; top: 0; right: calc(100% - 5px); width: max-content; min-width: 220px; max-width: 290px; animation-name: peek-side; transform-origin: 100% 20%; }
+/* In a short window they reach down to the search bar: they go over it. */
+header.top:has(.psub) { z-index: 46; }
+@keyframes peek-side { from { opacity: 0; transform: translateX(8px); } }
+.psub .ppeek-row { gap: 10px; }
+.peek .psub.picks .ppeek-row { padding-left: 14px; }
+@media (hover: hover) { .psub.picks .ppeek-row:hover { background: var(--chip); } }
+.ppeek-row .ppeek-name { flex: 1; min-width: 0; }
+.ppeek-row.on { font-weight: 650; }
+.ppeek-row .ppeek-tick { flex: none; width: 20px; height: 20px; }
+.ppeek-kicker { margin: 8px 14px 2px; font: 600 13px var(--sans); color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .peek.psub { animation: none; } }
 header.top nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 header.top nav a { padding: 6px 10px; border-radius: 8px; color: var(--text); text-decoration: none; white-space: nowrap; }
 header.top nav a.on { color: var(--text); background: var(--chip); }
