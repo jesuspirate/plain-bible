@@ -82,6 +82,18 @@ beforeEach(async () => {
   sql.prepare('INSERT INTO sessions (token_hash, user_id, created, expires) VALUES (?, ?, ?, ?)').run(await sha256(TOKEN), 'u1', now, now + 86_400_000)
 })
 
+/** The real database answers over a network, so requests overlap: here too,
+ *  each answer comes a moment after it was worked out. */
+function slowDatabase() {
+  const later = () => new Promise(done => setTimeout(done, 5))
+  const slow = (st: ReturnType<ReturnType<typeof d1>['prepare']>): typeof st => ({
+    bind: (...a) => slow(st.bind(...a)), first: async () => { const r = await st.first(); await later(); return r },
+    all: async () => { const r = await st.all(); await later(); return r }, run: async () => { const r = await st.run(); await later(); return r },
+  })
+  const quick = d1(db)
+  env = { ...env, DB: { ...quick, prepare: (q: string) => slow(quick.prepare(q)) } as unknown as D1Database }
+}
+
 async function sermon() {
   const res = await call('/live', {}, undefined, true)
   expect(res.status).toBe(200)
@@ -117,6 +129,24 @@ describe('adding a church screen by its 4 digits', () => {
     expect(await res.json()).toEqual({ handle: screen.handle, skey: screen.key })
   })
 
+  it('guesses sent side by side are held to the same 10', async () => {
+    const s = await sermon(), screen = await waitingScreen()
+    slowDatabase()
+    const guesses = Array.from({ length: 40 }, (_, i) => String(1000 + ((Number(screen.pair) - 1000 + 1 + i) % 9000)))
+    const said = await Promise.all(guesses.map(pair => call(`/live/${s.code}/screen`, { key: s.key, pair, v: ['BSB'] }).then(r => r.status)))
+    expect(said.filter(x => x === 404)).toHaveLength(10)
+    expect(said.filter(x => x === 429)).toHaveLength(30)
+  })
+
+  it('screens added with the right digits are not counted as wrong ones', async () => {
+    const s = await sermon()
+    for (let i = 0; i < 12; i++) {
+      const screen = await waitingScreen()
+      expect((await call(`/live/${s.code}/screen`, { key: s.key, pair: screen.pair, v: ['BSB'] })).status).toBe(200)
+    }
+    expect(db.prepare('SELECT COUNT(*) AS n FROM live_pair_misses').get()).toEqual({ n: 0 })
+  })
+
   it('a code that is not 4 digits counts as a wrong one', async () => {
     const s = await sermon()
     for (let i = 0; i < 10; i++) expect((await call(`/live/${s.code}/screen`, { key: s.key, pair: 'x', v: ['BSB'] })).status).toBe(404)
@@ -129,6 +159,28 @@ describe('adding a church screen by its 4 digits', () => {
     for (let i = 0; i < 10; i++) { guess = wrong(guess); await call(`/live/${s.code}/screen`, { key: s.key, pair: guess, v: ['BSB'] }) }
     const res = await call(`/live/${s.code}/screen`, { key: s.key, handle: screen.handle, skey: screen.key, v: ['BSB'] })
     expect(res.status).toBe(200)
+  })
+})
+
+// The 6 digits for another device, and for joining a circle, hold to the same
+// ten wrong ones an hour, however fast they are sent.
+describe('6-digit codes sent side by side', () => {
+  const ask = { pub: 'p'.repeat(87), label: 'Phone' }
+  const both: [string, (code: string) => Promise<Response>, string][] = [
+    ['another device', code => call(`/devicecode/${code}/ask`, ask), 'device_code_misses'],
+    ['joining a circle', code => call('/circles/code', { ...ask, code }, undefined, true), 'circle_code_misses'],
+  ]
+  for (const [name, send, table] of both) it(name, async () => {
+    const now = Date.now()
+    db.prepare('INSERT INTO device_codes (code, user_id, created, expires) VALUES (?, ?, ?, ?)').run('999999', 'u1', now, now + 60_000)
+    db.prepare('INSERT INTO circle_codes (code, circle_id, user_id, created, expires) VALUES (?, ?, ?, ?, ?)').run('999999', 'circle-1', 'u2', now, now + 60_000)
+    slowDatabase()
+    // The right code is let through and isn't counted.
+    expect((await send('999999')).status).toBe(200)
+    expect(db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get()).toEqual({ n: 0 })
+    const said = await Promise.all(Array.from({ length: 40 }, (_, i) => send(String(100000 + i)).then(r => r.status)))
+    expect(said.filter(x => x === 404)).toHaveLength(10)
+    expect(said.filter(x => x === 429)).toHaveLength(30)
   })
 })
 
