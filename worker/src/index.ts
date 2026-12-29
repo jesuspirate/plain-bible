@@ -129,6 +129,20 @@ async function ipKey(req: Request, env?: Env) {
   return (await sha256('ip:' + ip)).slice(0, 22)
 }
 
+/** Counts one more request against its limits, or gives null when one of them
+ *  is reached. The check and the write are one statement, so requests sent
+ *  side by side can't all slip under. `is`: whose; a limit with no `by` is for
+ *  everyone together. Answers with the way to take it back out. */
+async function countOne(db: D1Database, table: 'email_sends' | 'suggest_sends' | 'card_sends' | 'live_claims', is: Record<string, string>, now: number,
+  limits: { by?: string; ms: number; max: number }[]) {
+  const cols = Object.keys(is), args: (string | number)[] = [...Object.values(is), now]
+  const arg = (v: number) => `?${args.push(v)}`
+  const room = limits.map(l => `(SELECT COUNT(*) FROM ${table} WHERE ${l.by ? `${l.by} = ?${cols.indexOf(l.by) + 1} AND ` : ''}at > ${arg(now - l.ms)}) < ${arg(l.max)}`)
+  const row = await db.prepare(`INSERT INTO ${table} (${cols.join(', ')}, at) SELECT ${[...cols, 'at'].map((_, i) => `?${i + 1}`).join(', ')}
+    WHERE ${room.join(' AND ')} RETURNING rowid AS id`).bind(...args).first<{ id: number }>()
+  return row && { undo: () => db.prepare(`DELETE FROM ${table} WHERE rowid = ?`).bind(row.id).run() }
+}
+
 // ---------------------------------------------------------------------------
 // HTTP plumbing
 
@@ -373,17 +387,10 @@ async function suggestRoute(req: Request, env: Env) {
   }
   const { mail } = made
   const db = env.DB, now = Date.now(), ip = await ipKey(req, env)
-  const [here, all] = await Promise.all([
-    db.prepare('SELECT COUNT(*) AS n, COUNT(CASE WHEN at > ? THEN 1 END) AS h FROM suggest_sends WHERE ip = ? AND at > ?').bind(now - HOUR, ip, now - DAY).first<{ n: number; h: number }>(),
-    db.prepare('SELECT COUNT(*) AS n FROM suggest_sends WHERE at > ?').bind(now - DAY).first<{ n: number }>(),
-  ])
-  if ((here?.h ?? 0) >= SUGGEST_PER_HOUR || (here?.n ?? 0) >= SUGGEST_PER_DAY || (all?.n ?? 0) >= SUGGEST_ALL_PER_DAY) {
+  if (!await countOne(db, 'suggest_sends', { ip }, now, [{ by: 'ip', ms: HOUR, max: SUGGEST_PER_HOUR }, { by: 'ip', ms: DAY, max: SUGGEST_PER_DAY }, { ms: DAY, max: SUGGEST_ALL_PER_DAY }])) {
     throw new HttpError(429, 'Too many messages for now. Please try again tomorrow.')
   }
-  await db.batch([
-    db.prepare('DELETE FROM suggest_sends WHERE at < ?').bind(now - DAY),
-    db.prepare('INSERT INTO suggest_sends (ip, at) VALUES (?, ?)').bind(ip, now),
-  ])
+  await db.prepare('DELETE FROM suggest_sends WHERE at < ?').bind(now - DAY).run()
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
@@ -405,19 +412,21 @@ async function emailStart(req: Request, env: Env) {
   const body = await readJson<{ email: string; lang?: string }>(req)
   const email = cleanEmail(body.email)
   const hash = await emailHash(env, email), now = Date.now(), db = env.DB, ip = await ipKey(req, env)
-  const [mine, all, here] = await Promise.all([
-    db.prepare('SELECT COUNT(*) AS n FROM email_sends WHERE hash = ? AND at > ?').bind(hash, now - 3_600_000).first<{ n: number }>(),
-    db.prepare('SELECT COUNT(*) AS n FROM email_sends WHERE at > ?').bind(now - DAY).first<{ n: number }>(),
-    db.prepare('SELECT COUNT(*) AS n, COUNT(CASE WHEN at > ? THEN 1 END) AS h FROM email_sends WHERE ip = ? AND at > ?').bind(now - 3_600_000, ip, now - DAY).first<{ n: number; h: number }>(),
-  ])
-  if ((mine?.n ?? 0) >= SENDS_PER_HOUR) throw new HttpError(429, 'Several codes were already sent to this address. Use the newest one, or try again in an hour.')
-  if ((here?.h ?? 0) >= IP_SENDS_PER_HOUR || (here?.n ?? 0) >= IP_SENDS_PER_DAY) throw new HttpError(429, 'Too many sign-in emails from here. Try again later, or use a passkey.')
-  if ((all?.n ?? 0) >= SENDS_PER_DAY) throw new HttpError(429, 'Too many sign-in emails today. Please try again tomorrow, or use a passkey.')
+  if (!await countOne(db, 'email_sends', { hash, ip }, now, [{ by: 'hash', ms: HOUR, max: SENDS_PER_HOUR },
+    { by: 'ip', ms: HOUR, max: IP_SENDS_PER_HOUR }, { by: 'ip', ms: DAY, max: IP_SENDS_PER_DAY }, { ms: DAY, max: SENDS_PER_DAY }])) {
+    // Which limit it was, for the words.
+    const [mine, here] = await Promise.all([
+      db.prepare('SELECT COUNT(*) AS n FROM email_sends WHERE hash = ? AND at > ?').bind(hash, now - HOUR).first<{ n: number }>(),
+      db.prepare('SELECT COUNT(*) AS n, COUNT(CASE WHEN at > ? THEN 1 END) AS h FROM email_sends WHERE ip = ? AND at > ?').bind(now - HOUR, ip, now - DAY).first<{ n: number; h: number }>(),
+    ])
+    if ((mine?.n ?? 0) >= SENDS_PER_HOUR) throw new HttpError(429, 'Several codes were already sent to this address. Use the newest one, or try again in an hour.')
+    if ((here?.h ?? 0) >= IP_SENDS_PER_HOUR || (here?.n ?? 0) >= IP_SENDS_PER_DAY) throw new HttpError(429, 'Too many sign-in emails from here. Try again later, or use a passkey.')
+    throw new HttpError(429, 'Too many sign-in emails today. Please try again tomorrow, or use a passkey.')
+  }
   const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1_000_000).padStart(6, '0')
   await db.batch([
     db.prepare('DELETE FROM email_sends WHERE at < ?').bind(now - DAY),
     db.prepare('DELETE FROM email_codes WHERE expires < ?').bind(now),
-    db.prepare('INSERT INTO email_sends (hash, at, ip) VALUES (?, ?, ?)').bind(hash, now, ip),
     db.prepare(`INSERT INTO email_codes (hash, code_hash, user_id, tries, expires) VALUES (?, ?, ?, 0, ?)
       ON CONFLICT(hash) DO UPDATE SET code_hash = excluded.code_hash, user_id = excluded.user_id, tries = 0, expires = excluded.expires`)
       .bind(hash, await sha256(`${hash}:${code}`), adding, now + CODE_MINUTES * 60_000),
@@ -2772,25 +2781,18 @@ async function cardSend(req: Request, env: Env): Promise<Response> {
   if (!allowed(env, req.headers.get('Origin') ?? '')) throw new HttpError(403, 'Not from the app')
   if (Number(req.headers.get('Content-Length') ?? 0) > CARD_MAX) throw new HttpError(413, 'Too large')
   const db = env.DB, now = Date.now(), ip = await ipKey(req, env)
-  const [here, all] = await Promise.all([
-    db.prepare('SELECT COUNT(*) AS n, COUNT(CASE WHEN at > ? THEN 1 END) AS h FROM card_sends WHERE ip = ? AND at > ?').bind(now - 3_600_000, ip, now - DAY).first<{ n: number; h: number }>(),
-    db.prepare('SELECT COUNT(*) AS n FROM card_sends WHERE at > ?').bind(now - DAY).first<{ n: number }>(),
-  ])
-  if ((here?.h ?? 0) >= CARDS_PER_HOUR || (here?.n ?? 0) >= CARDS_PER_DAY || (all?.n ?? 0) >= CARDS_ALL_PER_DAY) {
-    throw new HttpError(429, 'Too many links from here. Try again in an hour.')
-  }
   const body = new Uint8Array(await req.arrayBuffer())
   if (body.byteLength > CARD_MAX) throw new HttpError(413, 'Too large')
   if (!isCard(body)) throw new HttpError(400, 'Bad request')
+  if (!await countOne(db, 'card_sends', { ip }, now, [{ by: 'ip', ms: HOUR, max: CARDS_PER_HOUR }, { by: 'ip', ms: DAY, max: CARDS_PER_DAY }, { ms: DAY, max: CARDS_ALL_PER_DAY }])) {
+    throw new HttpError(429, 'Too many links from here. Try again in an hour.')
+  }
   const id = await cardId(body), key = `cards/${id}.png`
   // The same verse in the same look is the same picture: kept once.
   if (!await env.AUDIO.head(key)) {
     await env.AUDIO.put(key, body, { httpMetadata: { contentType: 'image/png', cacheControl: 'public, max-age=31536000, immutable' } })
   }
-  await db.batch([
-    db.prepare('DELETE FROM card_sends WHERE at < ?').bind(now - DAY),
-    db.prepare('INSERT INTO card_sends (ip, at) VALUES (?, ?)').bind(ip, now),
-  ])
+  await db.prepare('DELETE FROM card_sends WHERE at < ?').bind(now - DAY).run()
   return json({ id })
 }
 
@@ -2834,17 +2836,14 @@ const doPost = (stub: DurableObjectStub, action: string, body: unknown) => stub.
 // needed), sermons by account. A waiting screen asks about twice an hour.
 export const SCREEN_DIGITS_PER_HOUR = 30
 export const SERMONS_PER_HOUR = 12
-/** Refuses (429) once `who` has had `max` codes in the last hour (in words the app already translates). */
-async function liveLimit(env: Env, who: string, max: number) {
-  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM live_claims WHERE who = ? AND at > ?').bind(who, Date.now() - HOUR).first<{ n: number }>()
-  if ((n?.n ?? 0) >= max) throw new HttpError(429, 'Too many links from here. Try again in an hour.')
-}
-async function liveClaimed(env: Env, who: string) {
+/** Counts one more code for `who`, or refuses (429) once they've had `max` in
+ *  the last hour (in words the app already translates). */
+async function liveClaim(env: Env, who: string, max: number) {
   const db = env.DB, now = Date.now()
-  await db.batch([
-    db.prepare('DELETE FROM live_claims WHERE at < ?').bind(now - HOUR),
-    db.prepare('INSERT INTO live_claims (who, at) VALUES (?, ?)').bind(who, now),
-  ])
+  const claim = await countOne(db, 'live_claims', { who }, now, [{ by: 'who', ms: HOUR, max }])
+  if (!claim) throw new HttpError(429, 'Too many links from here. Try again in an hour.')
+  await db.prepare('DELETE FROM live_claims WHERE at < ?').bind(now - HOUR).run()
+  return claim
 }
 
 /** A church screen asks for 4 digits to show; the preacher types them (Add a screen). */
@@ -2854,19 +2853,18 @@ async function screenRoute(req: Request, env: Env, parts: string[]): Promise<Res
   // A screen already made asks for new digits (they last half an hour) with its own key.
   const was = await readJson<{ handle?: string; key?: string }>(req).catch(() => ({} as { handle?: string; key?: string }))
   const who = 'screen:' + await ipKey(req, env)
-  await liveLimit(env, who, SCREEN_DIGITS_PER_HOUR)
+  const claim = await liveClaim(env, who, SCREEN_DIGITS_PER_HOUR)
   let handle = random(16), key = random(24)
   if (typeof was.handle === 'string' && SCREEN_HANDLE.test(was.handle) && typeof was.key === 'string'
     && (await doPost(liveScreen(env, was.handle), 'check', { key: was.key })).ok) { handle = was.handle; key = was.key }
-  else if (!(await doPost(liveScreen(env, handle), 'init', { key })).ok) throw new HttpError(503, 'Something went wrong')
+  else if (!(await doPost(liveScreen(env, handle), 'init', { key })).ok) { await claim.undo(); throw new HttpError(503, 'Something went wrong') }
   for (let i = 0; i < 12; i++) {
     const pair = newCode()
     const res = await doPost(livePair(env, pair), 'claim', { handle, key })
-    if (res.ok) {
-      await liveClaimed(env, who)
-      return json({ pair, handle, key, until: (await res.json<{ until: number }>()).until })
-    }
+    if (res.ok) return json({ pair, handle, key, until: (await res.json<{ until: number }>()).until })
   }
+  // No code was had, so none is counted.
+  await claim.undo()
   throw new HttpError(503, 'Something went wrong')
 }
 
@@ -2913,19 +2911,19 @@ async function liveRoute(req: Request, env: Env, parts: string[]): Promise<Respo
   // A preacher starts one: a free code and the key that moves it.
   if (parts.length === 0 && req.method === 'POST') {
     const userId = await session(req, env)
-    await liveLimit(env, 'user:' + userId, SERMONS_PER_HOUR)
+    const claim = await liveClaim(env, 'user:' + userId, SERMONS_PER_HOUR)
     const key = random(24)
     for (let i = 0; i < 12; i++) {
       const code = newCode()
       const res = await liveRoom(env, code).fetch('https://live/claim', { method: 'POST', body: JSON.stringify({ owner: userId, key }) })
       if (res.ok) {
-        await liveClaimed(env, 'user:' + userId)
         const ends = (await res.json<{ ends: number }>()).ends
         // People who scanned the lasting square early join now.
         const handle = await pointLink(env, userId, code).catch(() => null)
         return json({ code, key, ends, handle })
       }
     }
+    await claim.undo()
     throw new HttpError(503, 'Something went wrong')
   }
   const [code, action = 'get'] = parts
