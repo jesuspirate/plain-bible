@@ -60,6 +60,14 @@ describe('names the daily hello is counted under', () => {
     expect(count('day')).toBe(31)
     for (const like of ['bible:%', 'lang:%', 'app:%', 'didin:%', 'totalin:%', 'heardby:%', 'heardin:%', 'heardlang:%']) expect(rows(like), like).toBe(0)
   })
+  it('counts each "still opening it" mark once, however often it is repeated', async () => {
+    let writes = 0
+    const db = env.DB, batch = db.batch.bind(db)
+    env.DB = { prepare: db.prepare.bind(db), batch: (stmts: D1PreparedStatement[]) => { writes = stmts.length; return batch(stmts) } } as unknown as D1Database
+    expect((await hello(`kept=${Array(4000).fill('7').join(',')},30`)).status).toBe(200)
+    expect(writes).toBe(3)
+    for (const k of ['day', 'kept:7', 'kept:30']) expect(count(k), k).toBe(1)
+  })
   it('counts only so many different app versions a day, and those it has go on counting', async () => {
     const real = `${minute(1)}-abc1234`
     await hello(`av=${real}`)
