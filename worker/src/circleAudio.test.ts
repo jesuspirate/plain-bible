@@ -178,6 +178,47 @@ describe('a voice Pray for me', () => {
     } finally { restore() }
   })
 
+  it('rings loud once, even when a piece is taken out and sent again', async () => {
+    try {
+      const path = `/circles/${CIRCLE}/items/${VOICE}`
+      await call('PUT', path, JSON.stringify({ body: 'sealed-body', chunks: 1, size: 10, help: true }))
+      for (let i = 0; i < 4; i++) {
+        expect((await call('PUT', `${path}/0`, new Uint8Array(10))).status).toBe(200)
+        expect((await call('PUT', `${path}/0`, new Uint8Array(5000))).status).toBe(413)
+      }
+      expect(sent.filter(s => s.body.h === 1)).toHaveLength(1)
+    } finally { restore() }
+  })
+
+  it('rings loud at most three times in six hours, even when each request is deleted', async () => {
+    const ask = async (i: number) => {
+      const path = `/circles/${CIRCLE}/items/item-asked-0${i}`
+      expect((await call('PUT', path, JSON.stringify({ body: 'sealed-body', chunks: 0, size: 0, help: true }))).status).toBe(200)
+      expect((await call('DELETE', path)).status).toBe(200)
+    }
+    try {
+      for (let i = 0; i < 8; i++) await ask(i)
+      expect(sent.filter(s => s.body.h === 1)).toHaveLength(3)
+      // Six hours later it may ring again, and the old count is gone.
+      sql.prepare('UPDATE circle_loud SET at = at - ?').run(6 * 3_600_000)
+      await ask(8)
+      expect(sent.filter(s => s.body.h === 1)).toHaveLength(4)
+      expect(sql.prepare('SELECT COUNT(*) AS n FROM circle_loud').get()).toEqual({ n: 1 })
+    } finally { restore() }
+  })
+
+  it('an Open door leader is rung at most three times too, by one person deleting and asking again', async () => {
+    try {
+      sql.prepare('UPDATE circles SET leader = ? WHERE id = ?').run('u2', CIRCLE)
+      for (let i = 0; i < 8; i++) {
+        const path = `/circles/${CIRCLE}/requests/request-0${i}`
+        expect((await call('PUT', path, JSON.stringify({ epk: 'epk', body: 'sealed-body', help: true }))).status).toBe(200)
+        expect((await call('DELETE', path)).status).toBe(200)
+      }
+      expect(sent.filter(s => s.body.h === 1)).toHaveLength(3)
+    } finally { restore() }
+  })
+
   it('a test notice goes only to a phone the server has for this account, with what Apple said', async () => {
     const MINE = 'b'.repeat(64)
     const test = async () => await (await call('POST', '/push/test', JSON.stringify({ sub: { apns: MINE, env: 'production' }, text: 'It works' }))).json() as { known: boolean }
