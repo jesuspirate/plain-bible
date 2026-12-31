@@ -175,9 +175,13 @@
       <!-- The app in a minute, on every device. Nothing loads until it is played. -->
       <section id="film" aria-labelledby="film-h">
         <h2 id="film-h" data-t="filmH">See it in one minute</h2>
-        <video class="film" controls playsinline tabindex="0" preload="none" poster="../welcome-img/demo-poster.webp" width="720" height="1280" aria-labelledby="film-h">
-          <source src="../welcome-img/demo.mp4" type="video/mp4" />
-        </video>
+        <div class="film-box">
+          <video class="film" controls playsinline tabindex="0" preload="none" poster="../welcome-img/demo-poster.webp" width="720" height="1280" aria-labelledby="film-h">
+            <source src="../welcome-img/demo.mp4" type="video/mp4" />
+          </video>
+          <!-- One drawn button to start it; welcome.ts shows it and puts the browser's own controls away until the film has played. -->
+          <button type="button" class="film-play" aria-labelledby="film-h" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.3-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6z" fill="currentColor" /></svg></span></button>
+        </div>
       </section>
 
       <!-- Two ways in: the daily habit, and the desk (journal, Study mode, a church's open door). -->

@@ -78,10 +78,16 @@
       </symbol>
     </svg>
 
-    <header class="top">
+    <header class="top compact inner">
       <!-- In a Home Screen app there is no browser Back button: this is the way back. -->
-      <a class="back" href="../#/read" data-t="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>Back to the Bible</a>
+      <a class="back" href="../#/read"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg><svg class="back-lamp" aria-hidden="true"><use href="#lamp" /></svg><span data-t="back">Back to the Bible</span></a>
       <div class="pickers">
+        <!-- On a phone the three themes are one small list, so the way back and the pickers fit on one line. -->
+        <select class="theme-pick" aria-label="Theme" data-t-label="theme">
+          <option value="light" data-t="light">Light</option>
+          <option value="sepia" data-t="sepia">Sepia</option>
+          <option value="dark" data-t="dark">Dark</option>
+        </select>
         <div class="themes" role="group" aria-label="Theme" data-t-label="theme">
           <button type="button" data-theme="light" aria-pressed="false" data-t="light">Light</button>
           <button type="button" data-theme="sepia" aria-pressed="false" data-t="sepia">Sepia</button>
@@ -98,6 +104,7 @@
 
     <main>
       <section class="thanks-hero">
+        <div class="lamp" aria-hidden="true"><svg><use href="#lamp" /></svg></div>
         <p class="kicker">My Quiet Bible</p>
         <h1 data-t="lead">Thank you for keeping the lamp lit.</h1>
         <p class="sub" data-t="sub">Your gift keeps a quiet Bible free for everyone. It pays for the servers, so tonight someone, somewhere, can open the Bible, pray, and share it with the people they love.</p>
@@ -129,8 +136,6 @@
         <p class="note private" data-t="private">We never show who gave or how much. The badge is yours, to share or to keep.</p>
         <a class="btn primary" href="../#/read" data-t="open">Open the Bible</a>
       </section>
-    </main>
-
     </main>
 
     <footer>

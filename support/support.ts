@@ -5,7 +5,7 @@ import '@fontsource-variable/literata'
 import '@fontsource-variable/inter'
 import '../welcome/welcome.css'
 import './support.css'
-import { known, langPicker, loadWords, type Lang } from '../welcome/pageLang'
+import { dissolve, known, langPicker, loadWords, type Lang } from '../welcome/pageLang'
 
 const COLORS = { light: '#faf8f3', sepia: '#f4ecd8', dark: '#16161a' } as const
 type Theme = keyof typeof COLORS
@@ -21,10 +21,14 @@ function applyTheme(t: Theme, remember: boolean) {
   root.dataset.theme = t
   $<HTMLMetaElement>('meta[name="theme-color"]')!.content = COLORS[t]
   for (const b of $$<HTMLButtonElement>('.themes button[data-theme]')) b.setAttribute('aria-pressed', String(b.dataset.theme === t))
+  const pick = $<HTMLSelectElement>('.theme-pick')
+  if (pick) pick.value = t
   if (remember) set('plain-bible:welcome-theme', t)
 }
 applyTheme((root.dataset.theme as Theme) || 'sepia', false)
-for (const b of $$<HTMLButtonElement>('.themes button[data-theme]')) b.addEventListener('click', () => applyTheme(b.dataset.theme as Theme, true))
+for (const b of $$<HTMLButtonElement>('.themes button[data-theme]')) b.addEventListener('click', () => dissolve(() => applyTheme(b.dataset.theme as Theme, true)))
+// On a phone the three are one small list (welcome.css).
+$<HTMLSelectElement>('.theme-pick')?.addEventListener('change', e => { const t = (e.target as HTMLSelectElement).value as Theme; dissolve(() => applyTheme(t, true)) })
 
 // ---- words: English as written in index.html, the others loaded when read (welcome/pageLang.ts) ----
 const description = $<HTMLMetaElement>('meta[name="description"]')!

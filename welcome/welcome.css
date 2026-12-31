@@ -1,6 +1,7 @@
 /* The welcome page: the same colors, fonts and shapes as the app, so it
    reads as the first page of it, not a different site. Type is large and
-   buttons are big, for tired eyes. */
+   buttons are big, for tired eyes. The support, churches and thank-you
+   pages start from this sheet too. */
 :root {
   --bg: #faf8f3; --surface: #ffffff; --text: #22211f; --muted: #6b675f; --line: #e4dfd4;
   --accent: #7a4b1e; --accent-ink: #ffffff; --mark: #fde9a6; --mark-ink: #22211f; --chip: #f1ece1;
@@ -9,39 +10,86 @@
   --soft: #57534c;
   --rim-light: #fff; --rim-dark: rgba(0,0,0,.32);
   --glass-tint: color-mix(in srgb, var(--surface) 55%, transparent);
+  /* Shadows are cast in a warm brown, never grey: a card sits just above the page, a button a little higher. */
+  --shade: 74 52 22;
+  --card-shadow: 0 1px 2px rgb(var(--shade) / .05), 0 16px 32px -22px rgb(var(--shade) / .3);
+  --lift-shadow: 0 2px 5px rgb(var(--shade) / .1), 0 18px 34px -18px rgb(var(--shade) / .45);
+  /* The soft disc behind an icon, and the warm wash behind a line that matters. */
+  --tile: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  --warm: color-mix(in srgb, var(--glow) 20%, var(--surface));
+  --lamplight: 15%;
   --serif: 'Literata Variable', Georgia, 'Noto Serif', serif;
   --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  /* Drawn icons, colored by the text they sit in (masks). They turn around in right-to-left pages. */
+  --i-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15M13.5 6l6 6-6 6'/%3E%3C/svg%3E");
+  --i-out: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 16.5l9-9M9 7.5h7.5V15'/%3E%3C/svg%3E");
+  --i-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10.5l5 5 5-5M5 20h14'/%3E%3C/svg%3E");
+  --i-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.6l4.6 4.6L19 7.4'/%3E%3C/svg%3E");
+  --i-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 :root[data-theme='sepia'] {
   --bg: #f4ecd8; --surface: #fbf5e6; --text: #3b2f22; --muted: #7a6a55; --line: #e0d3b6; --chip: #ebe0c6; --mark: #f2d88b;
   --bowl: #3b2f22; --rim-light: #fffcf2; --rim-dark: rgba(70,45,15,.38); --soft: #5e503d;
+  --shade: 92 62 20; --lamplight: 20%;
 }
 :root[data-theme='dark'] {
   --bg: #16161a; --surface: #1f1f24; --text: #e6e3dc; --muted: #9a958b; --line: #2f2f36;
   --accent: #e0a96d; --accent-ink: #16161a; --mark: #5a4a1a; --mark-ink: #fff3cf; --chip: #2a2a31;
   --flame: #e0a96d; --bowl: #e6e3dc; --glow: #e0a96d; --soft: #b4afa4;
   --rim-light: rgba(255,255,255,.62); --rim-dark: rgba(0,0,0,.8); --glass-tint: rgba(62,62,72,.66);
+  /* In the dark a card is lit along its top edge instead of casting a shadow. */
+  --shade: 0 0 0;
+  --card-shadow: inset 0 1px 0 rgb(255 255 255 / .05), 0 18px 36px -24px rgb(0 0 0 / .9);
+  --lift-shadow: 0 2px 6px rgb(0 0 0 / .4), 0 18px 34px -16px rgb(0 0 0 / .8);
+  --tile: color-mix(in srgb, var(--accent) 13%, var(--surface));
+  --warm: color-mix(in srgb, var(--glow) 11%, var(--surface));
+  --lamplight: 9%;
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
-html { background: var(--bg); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 20px/1.55 var(--sans); overflow-x: hidden; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+/* A word longer than its line (some languages have many) breaks instead of pushing the page sideways. */
+body {
+  margin: 0; color: var(--text); font: 20px/1.55 var(--sans); overflow-x: hidden; overflow-wrap: break-word;
+  /* Lamplight: a wide, quiet warmth on the page behind the lamp at the top. */
+  background: radial-gradient(ellipse min(780px, 110vw) 470px at calc(50% - min(24vw, 290px)) 230px, color-mix(in srgb, var(--glow) var(--lamplight), transparent), transparent) no-repeat, var(--bg);
+}
+:root[dir='rtl'] body { background: radial-gradient(ellipse min(780px, 110vw) 470px at calc(50% + min(24vw, 290px)) 230px, color-mix(in srgb, var(--glow) var(--lamplight), transparent), transparent) no-repeat, var(--bg); }
 @media (min-width: 900px) { body { font-size: 21px; } }
-a { color: var(--accent); }
+::selection { background: var(--mark); color: var(--mark-ink); }
+a { color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .18em; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.01em; }
-h2 { font-size: 36px; line-height: 1.15; margin: 0 0 10px; }
-@media (min-width: 900px) { h2 { font-size: 44px; } }
-.section-sub { font-size: 21px; max-width: 32em; margin: 0 0 26px; }
+/* Anything laid out in a row or a grid may shrink to its box: long words wrap inside it. */
+:where(main, header, footer) :where(div, section, article, figure, figcaption, nav, ul, ol, li, p, span, strong, a, label, input, h1, h2, h3, blockquote) { min-width: 0; }
+/* Words set in a row beside an icon (a button, a tick, a link) may break too, or the row could not shrink. */
+.btn, .cmp > div > *, .way-more a, .gave a, .official a, .give strong, footer nav a, .back, .seg button, .chips button, .themes button { overflow-wrap: anywhere; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.015em; text-wrap: balance; }
+/* Long words in a heading break at a syllable where the browser knows the language; short ones never do. */
+h1, h2, h3, .lead, .cmp, .btn, .hero .ticks, .kicker {
+  -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 11 5 5; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5;
+}
+p, li { text-wrap: pretty; }
+h2 { font-size: clamp(30px, 8.7vw, 36px); line-height: 1.14; margin: 0 0 22px; }
+@media (min-width: 900px) { h2 { font-size: 44px; margin-bottom: 26px; } }
+/* The line under a heading belongs to it. */
+h2 + .section-sub { margin-top: -10px; }
+.section-sub { font-size: 21px; max-width: 32em; margin: 0 0 28px; }
 .note { color: var(--soft); font-size: 18px; margin: 14px 0 0; max-width: 36em; }
-.official { font-size: 18px; font-weight: 600; margin: 14px 0 0; }
+.official { font-size: 18px; font-weight: 600; margin: 8px 0 0; }
+/* A link on a line of its own is as easy to tap as a button. */
+.official a, .gave a { display: inline-flex; align-items: center; min-height: 46px; }
 .or.zap-or { margin-top: 36px; }
-section { padding: 44px 0; border-top: 1px solid var(--line); }
-section.hero { border-top: none; }
-@media (min-width: 900px) { section { padding: 64px 0; } }
+/* Parts are set apart by air and one fine line that fades at both ends. */
+section { position: relative; padding: 52px 0; }
+section::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--line) 14%, var(--line) 86%, transparent);
+}
+section.hero::before { content: none; }
+@media (min-width: 900px) { section { padding: 80px 0; } }
 
 /* ---- top ---- */
 .top {
@@ -49,16 +97,19 @@ section.hero { border-top: none; }
   display: flex; align-items: center; justify-content: flex-end; gap: 12px;
   max-width: 1120px; margin: 0 auto; padding: 14px 20px; padding-top: max(14px, env(safe-area-inset-top));
 }
-.themes { display: inline-flex; flex: none; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
-.themes button { all: unset; cursor: pointer; display: inline-grid; place-items: center; min-height: 46px; padding: 0 15px; border-radius: 999px; font: 600 17px var(--sans); color: var(--soft); -webkit-tap-highlight-color: transparent; }
+.themes { display: inline-flex; flex: none; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); box-shadow: 0 1px 2px rgb(var(--shade) / .04); }
+.themes button { all: unset; cursor: pointer; display: inline-grid; place-items: center; min-height: 46px; padding: 0 15px; border-radius: 999px; font: 600 17px var(--sans); color: var(--soft); -webkit-tap-highlight-color: transparent; transition: background-color .18s, color .18s; }
 .themes button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .themes button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+@media (hover: hover) { .themes button:not([aria-pressed='true']):hover, .more-lang:not(.on):hover { color: var(--text); background: var(--chip); } }
 /* Theme and language side by side; on a phone, language goes under theme. */
 .pickers { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .langs button { padding: 0 13px; }
-/* The other languages: a 🌐 pill over a plain list, showing the code of the one in use. */
-.more-lang { position: relative; display: inline-grid; grid-auto-flow: column; place-items: center; gap: 4px; min-height: 46px; padding: 0 13px; border-radius: 999px; font: 600 17px var(--sans); color: var(--soft); cursor: pointer; }
+/* The other languages: a globe pill over a plain list, showing the code of the one in use. */
+.more-lang { position: relative; display: inline-grid; grid-auto-flow: column; place-items: center; gap: 6px; min-height: 46px; padding: 0 13px; border-radius: 999px; font: 600 17px var(--sans); color: var(--soft); cursor: pointer; transition: background-color .18s, color .18s; }
 .more-lang.on { background: var(--text); color: var(--bg); }
+/* The globe is drawn, so it looks the same on every device and takes the color of its pill. */
+.more-lang > span:first-child { width: 21px; height: 21px; overflow: hidden; font-size: 0; background: currentColor; -webkit-mask: var(--i-globe) center / contain no-repeat; mask: var(--i-globe) center / contain no-repeat; }
 .more-lang select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 17px; }
 .more-lang:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
 .more-lang[hidden] { display: none; }
@@ -69,69 +120,104 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 }
 
 /* ---- hero ---- */
-.hero { display: grid; gap: 44px; align-items: center; padding-top: 20px; }
-@media (min-width: 900px) { .hero { grid-template-columns: 1.1fr .9fr; gap: 64px; padding: 48px 0 72px; } }
+.hero { display: grid; gap: 40px; align-items: center; padding-top: 20px; }
+/* The drawn phone takes what it needs; the words and the two buttons get the rest, so the buttons share a line in most languages. */
+@media (min-width: 900px) { .hero { grid-template-columns: minmax(0, 1.35fr) minmax(340px, .65fr); gap: 56px; padding: 44px 0 92px; } }
+/* A small laptop or a tablet on its side: a little less air, so the two buttons still share a line. */
+@media (min-width: 900px) and (max-width: 1099px) { .hero { gap: 40px; } .hero .btn { padding-inline: 24px; } }
 .lamp { position: relative; width: 120px; height: 120px; margin: 0 0 6px -8px; }
 .lamp svg { position: relative; width: 100%; height: 100%; }
 /* A soft warm light behind the flame, breathing slowly. */
 .lamp::before {
-  content: ''; position: absolute; left: 50%; top: 42%; width: 150%; height: 150%; transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 38%, transparent), transparent 70%);
+  content: ''; position: absolute; left: 50%; top: 42%; width: 170%; height: 170%; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 44%, transparent), color-mix(in srgb, var(--glow) 14%, transparent) 46%, transparent 72%);
   animation: breathe 5s ease-in-out infinite;
 }
 @keyframes breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 @media (min-width: 900px) { .lamp { width: 150px; height: 150px; margin-left: -10px; } }
-h1 { font-size: 54px; line-height: 1.02; margin: 4px 0 10px; }
+:root[dir='rtl'] .lamp { margin-left: 0; margin-right: -8px; }
+h1 { font-size: 54px; line-height: 1.02; letter-spacing: -.022em; margin: 4px 0 10px; }
 @media (min-width: 900px) { h1 { font-size: 72px; } }
-.lead { font: 400 28px/1.3 var(--serif); margin: 0 0 14px; }
+.lead { font: 400 28px/1.3 var(--serif); margin: 0 0 14px; text-wrap: balance; }
 @media (min-width: 900px) { .lead { font-size: 33px; } }
 .sub { font-size: 21px; line-height: 1.5; max-width: 26em; margin: 0 0 28px; }
 @media (min-width: 900px) { .sub { font-size: 23px; } }
 /* Read, pray, share, repeat: the four words big, what each means after it. */
-.rhythm { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 12px; max-width: 30em; }
-.rhythm li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; font-size: 21px; line-height: 1.4; }
-.rhythm li > svg, .rhythm .emoji { width: 36px; height: 36px; color: var(--accent); }
-.rhythm .emoji { font: 28px/36px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; text-align: center; }
-.rhythm li > span { padding-top: 3px; }
+.rhythm { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 14px; max-width: 30em; }
+.rhythm li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: center; font-size: 21px; line-height: 1.4; }
+/* Each of the four has its sign on a soft disc, as the rows in the app's Settings do. */
+.rhythm li > svg, .rhythm .emoji { width: 52px; height: 52px; border-radius: 50%; background: var(--tile); color: var(--accent); }
+.rhythm li > svg { padding: 11px; }
+.rhythm .emoji { font: 27px/52px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; text-align: center; }
 .rhythm strong { font: 700 23px var(--sans); }
 @media (min-width: 900px) { .rhythm li { font-size: 22px; } }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 62px; padding: 0 30px; border-radius: 31px;
-  border: 2px solid var(--line); background: var(--surface); color: var(--text); font: 700 20px var(--sans); text-decoration: none;
-  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 62px; padding: 10px 30px; border-radius: 31px;
+  border: 2px solid var(--line); background: var(--surface); color: var(--text); font: 700 20px/1.2 var(--sans); text-decoration: none; text-align: center;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; box-shadow: 0 1px 2px rgb(var(--shade) / .05);
+  transition: transform .16s ease, box-shadow .2s ease, border-color .2s ease, filter .2s ease;
 }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 18px rgba(0,0,0,.16); }
+.btn.primary {
+  background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), var(--lift-shadow);
+}
 .btn:active { transform: scale(.97); }
-@media (hover: hover) { .btn:hover { filter: brightness(1.06); } .btn:not(.primary):hover { border-color: var(--muted); } }
+@media (hover: hover) {
+  .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn:active { transform: scale(.97); }
+  .btn:not(.primary):hover { border-color: var(--muted); }
+}
+/* What a button does, drawn beside its words: an arrow on the way into the Bible,
+   an arrow out for another website, an arrow down for what lands on this device. */
+.btn::after, .btn::before, .way-more a::after, .gave a::after, .give strong::after, .card-dl span::after {
+  flex: none; width: 1.1em; height: 1.1em; background: currentColor;
+  -webkit-mask: var(--i-arrow) center / contain no-repeat; mask: var(--i-arrow) center / contain no-repeat;
+}
+.btn[href*='#/']::after { content: ''; transition: transform .2s ease; }
+.btn.primary[target='_blank']::after { content: ''; -webkit-mask-image: var(--i-out); mask-image: var(--i-out); }
+/* The arrow down sits in the line of words, so it stays beside the first word when
+   a long label takes two lines (a flex item would be left alone at the edge). */
+.btn[href='#install'], .btn[data-install] { display: inline-block; padding-block: 17px; }
+.btn[href='#install']::before, .btn[data-install]::before { content: ''; display: inline-block; vertical-align: -.18em; margin-inline-end: 10px; -webkit-mask-image: var(--i-down); mask-image: var(--i-down); }
+@media (hover: hover) { .btn[href*='#/']:hover::after { transform: translateX(3px); } }
+:root[dir='rtl'] :is(.btn, .way-more a, .gave a, .give strong)::after { transform: scaleX(-1); }
 .hint { color: var(--soft); font-size: 18px; margin: 16px 0 0; }
 
 /* ---- the reader, drawn ---- */
 .phone {
-  justify-self: center; width: min(340px, 100%); padding: 11px; border-radius: 46px;
-  background: #1c1b19; box-shadow: 0 30px 60px rgba(0,0,0,.28), inset 0 0 0 2px #3a3835;
+  justify-self: center; width: min(340px, 100%); padding: 11px; border-radius: 48px;
+  background: #1c1b19; box-shadow: 0 2px 4px rgb(var(--shade) / .2), 0 44px 70px -34px rgb(var(--shade) / .6), 0 20px 34px -22px rgb(var(--shade) / .4), inset 0 0 0 2px #3a3835;
 }
-.screen { position: relative; overflow: hidden; height: 660px; border-radius: 36px; background: var(--bg); color: var(--text); }
-@media (max-width: 899px) { .phone { width: min(320px, 100%); } .screen { height: 440px; } }
+/* In the dark the reader is what gives light. */
+:root[data-theme='dark'] .phone { box-shadow: 0 0 0 1px rgb(255 255 255 / .07), 0 0 90px -18px color-mix(in srgb, var(--glow) 34%, transparent), 0 40px 70px -34px #000, inset 0 0 0 2px #3a3835; }
+.screen { position: relative; overflow: hidden; height: 660px; border-radius: 37px; background: var(--bg); color: var(--text); }
+@media (max-width: 899px) {
+  .phone { width: min(320px, 100%); }
+  .screen { height: 452px; }
+  /* A shorter screen starts one verse later, so the lamp verse shows whole above the bar. */
+  .m-chapter p:first-of-type { display: none; }
+}
 .m-top { display: flex; align-items: center; gap: 8px; padding: 22px 16px 10px; border-bottom: 1px solid var(--line); background: var(--bg); }
-.m-brand { font: 600 18px var(--serif); margin-right: auto; }
+.m-brand { font: 600 18px var(--serif); margin-inline-end: auto; }
 .m-ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--muted); }
 .m-person { color: var(--text); background: var(--chip); border: 1px solid var(--line); }
 /* The Bible versions button, as in the app: the version you read, in a pill. */
 .m-ver { display: grid; place-items: center; height: 42px; padding: 0 13px; border-radius: 21px; color: var(--text); background: var(--chip); border: 1px solid var(--line); font: 700 15px var(--sans); letter-spacing: .02em; }
 .m-chapter { padding: 8px 20px 100px; font: 17px/1.7 var(--serif); }
 .m-title { text-align: center; margin: 14px 0 16px; line-height: 1.1; }
-.m-book { display: block; font: 600 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.m-book { display: block; font: 600 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
 .m-num { display: block; font-size: 32px; font-weight: 500; margin-top: 4px; }
 .m-chapter p { margin: 0; padding: 2px 0; }
-.m-chapter sup { font: 600 10px var(--sans); color: var(--muted); margin-right: 4px; line-height: 0; }
-.m-chapter mark { background: var(--mark); color: var(--mark-ink); border-radius: 3px; padding: 0 2px; }
-.m-bar { position: absolute; left: 14px; right: 14px; bottom: 16px; display: flex; align-items: center; gap: 9px; }
+.m-chapter sup { font: 600 10px var(--sans); color: var(--soft); margin-inline-end: 4px; line-height: 0; }
+.m-chapter mark { background: var(--mark); color: var(--mark-ink); border-radius: 4px; padding: 1px 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* The bar keeps its order in every language, as in the app: search, circles, and 🙏 on the right. */
+.m-bar { position: absolute; left: 14px; right: 14px; bottom: 16px; display: flex; align-items: center; gap: 9px; direction: ltr; }
 .m-field, .m-circles, .m-pray { position: relative; box-shadow: 0 10px 30px rgba(0,0,0,.14); }
 .m-field {
   flex: 1; display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 16px; border-radius: 25px;
   background: var(--glass-tint); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
-  font: 16px var(--sans); color: var(--text); text-shadow: 0 0 6px var(--surface), 0 0 2px var(--surface); white-space: nowrap;
+  font: 16px var(--sans); color: var(--text); text-shadow: 0 0 6px var(--surface), 0 0 2px var(--surface); white-space: nowrap; min-width: 0; overflow: hidden;
 }
 .m-field svg { flex: none; filter: drop-shadow(0 0 3px var(--surface)); }
 .m-circles {
@@ -162,13 +248,19 @@ h1 { font-size: 54px; line-height: 1.02; margin: 4px 0 10px; }
 .m-tip::after { content: ''; position: absolute; right: 24px; top: 100%; border: 7px solid transparent; border-top-color: var(--text); }
 
 /* ---- pray, and pray together: the two things to see first ---- */
-.spots { display: grid; gap: 18px; }
+.spots { display: grid; gap: 20px; }
 .spot {
-  display: grid; gap: 20px 32px; align-items: center; padding: 28px 24px; border: 1px solid var(--line); border-radius: 28px; background: var(--surface);
+  display: grid; gap: 22px 36px; align-items: center; padding: 30px 22px; border: 1px solid var(--line); border-radius: 30px; background: var(--surface);
+  box-shadow: var(--card-shadow);
 }
-@media (min-width: 760px) { .spot { grid-template-columns: 240px 1fr; padding: 40px 44px; } }
+@media (min-width: 760px) {
+  .spot { grid-template-columns: 240px minmax(0, 1fr); align-items: start; padding: 46px 48px; }
+  /* The picture stays beside the heading and the verse, not halfway down the card. */
+  .spot-art { margin-top: 18px; }
+}
 .spot h2 { margin-bottom: 12px; }
-.spot p { margin: 0 0 14px; font-size: 21px; }
+.spot p { margin: 0 0 16px; font-size: 21px; }
+.spot > div > :last-child { margin-bottom: 0; }
 .spot-art { display: grid; place-items: center; min-height: 160px; }
 .big-pray {
   display: grid; place-items: center; width: 150px; height: 150px; border-radius: 50%;
@@ -181,16 +273,24 @@ h1 { font-size: 54px; line-height: 1.02; margin: 4px 0 10px; }
 /* The verse stands alone: centred, with air around it, so the eye can rest. */
 .spot .spot-verse { margin: 26px auto 30px; max-width: 30em; text-align: center; text-wrap: balance; font: italic 400 22px/1.5 var(--serif); }
 .spot-verse cite { display: block; margin-top: 10px; font: 600 15px var(--sans); font-style: normal; letter-spacing: .04em; color: var(--soft); }
-/* The Open door: a code to scan from a computer; a phone just taps the button. */
-.door-qr { display: block; width: 190px; padding: 14px; border-radius: 22px; background: #fff; color: #000; box-shadow: 0 0 0 1px var(--line); }
+:root[dir='rtl'] .spot .spot-verse { font-style: normal; }
+/* The Open door: a hand held out, so it is the warmest card on the page. */
+.spot.door { background: linear-gradient(to bottom, var(--warm), var(--surface) 78%); border-color: color-mix(in srgb, var(--glow) 34%, var(--line)); }
+.door h2 { margin-bottom: 14px; }
+/* A code to scan from a computer; a phone just taps the button. */
+.door-qr { display: block; width: 190px; padding: 14px; border-radius: 22px; background: #fff; color: #000; box-shadow: 0 0 0 1px var(--line), var(--card-shadow); }
 .door-qr svg { display: block; width: 100%; height: auto; }
 .door-scan { margin: 12px 0 0 !important; font-size: 17px !important; color: var(--soft); text-align: center; }
 @media (max-width: 759px) { .door .spot-art { display: none; } }
-.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 19px; }
-.ticks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
-.ticks li::before { content: '✓'; color: var(--accent); font-weight: 800; }
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 38em; font-size: 19px; }
+.ticks li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 11px; }
+/* A drawn tick, in the color of the buttons. */
+.ticks li::before {
+  content: ''; width: 28px; height: 28px; margin-top: .02em; background: var(--accent);
+  -webkit-mask: var(--i-check) center / contain no-repeat; mask: var(--i-check) center / contain no-repeat;
+}
 /* A circle, drawn: one shared prayer and its answers. */
-.m-circle { width: 230px; padding: 14px; border-radius: 22px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 14px 30px rgba(0,0,0,.12); }
+.m-circle { width: 230px; padding: 14px; border-radius: 22px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 14px 30px rgb(var(--shade) / .16); }
 .mc-head { display: flex; align-items: center; gap: 8px; font: 700 18px var(--sans); margin-bottom: 12px; }
 .mc-head svg { width: 28px; height: 28px; color: var(--accent); }
 .mc-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
@@ -203,19 +303,19 @@ h1 { font-size: 54px; line-height: 1.02; margin: 4px 0 10px; }
 .mc-react span { padding: 4px 10px; border-radius: 999px; background: var(--chip); font: 600 14px var(--sans); }
 
 /* ---- the verse ---- */
-.verse-card { margin: 0 0 18px; padding: 28px 28px 24px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); }
-@media (min-width: 900px) { .verse-card { padding: 40px 44px 32px; } }
-.verse-card blockquote { margin: 0; font: 400 28px/1.4 var(--serif); }
+.verse-card { margin: 0 0 20px; padding: 30px 26px 26px; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); box-shadow: var(--card-shadow); }
+@media (min-width: 900px) { .verse-card { padding: 44px 48px 36px; } }
+.verse-card blockquote { margin: 0; font: 400 28px/1.4 var(--serif); text-wrap: balance; }
 @media (min-width: 900px) { .verse-card blockquote { font-size: 36px; } }
 .verse-card blockquote[lang='he'] { font-family: 'Noto Serif Hebrew', 'Frank Ruehl CLM', David, 'Times New Roman', var(--serif); direction: rtl; }
 .verse-card blockquote[lang|='zh'] { font-family: 'Noto Serif CJK TC', 'Noto Serif TC', 'Songti TC', 'PingFang TC', 'Microsoft JhengHei', var(--serif); }
 .vn { font: 600 .55em var(--sans); color: var(--soft); vertical-align: super; margin-right: 6px; }
 blockquote[lang='he'] .vn { margin: 0 0 0 6px; }
-.verse-card figcaption { margin-top: 14px; font: 500 18px var(--sans); color: var(--soft); }
+.verse-card figcaption { margin-top: 16px; font: 500 18px var(--sans); color: var(--soft); }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chips button {
-  all: unset; cursor: pointer; min-height: 48px; padding: 0 18px; border-radius: 999px; background: var(--chip); color: var(--text);
-  font: 600 18px var(--sans); -webkit-tap-highlight-color: transparent;
+  all: unset; cursor: pointer; min-height: 48px; padding: 0 19px; border-radius: 999px; background: var(--chip); color: var(--text);
+  font: 600 18px var(--sans); -webkit-tap-highlight-color: transparent; transition: background-color .18s, color .18s, box-shadow .18s;
 }
 .chips button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .chips button[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); }
@@ -224,22 +324,30 @@ blockquote[lang='he'] .vn { margin: 0 0 0 6px; }
 /* ---- cards, as the rows in Settings ---- */
 .cards { display: grid; gap: 14px; }
 @media (min-width: 760px) {
-  .cards { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .cards { grid-template-columns: 1fr 1fr; gap: 20px; }
   /* An odd card out takes the whole row, so two columns never leave a hole. */
   .cards > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .cards > .card:last-child:nth-child(odd) p { max-width: 36em; }
 }
 .card {
   /* Rows stay their own height when a card is stretched to match the one beside it. */
-  display: grid; grid-template-columns: 44px 1fr; gap: 4px 16px; align-items: start; align-content: start;
-  padding: 22px 22px 24px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface);
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; align-items: start; align-content: start;
+  padding: 24px 22px 26px; border: 1px solid var(--line); border-radius: 26px; background: var(--surface); box-shadow: var(--card-shadow);
 }
-.card > svg, .card .emoji, .card .aa { grid-row: span 2; width: 40px; height: 40px; color: var(--accent); margin-top: 2px; }
-.card .emoji { font: 34px/40px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; text-align: center; }
-.card .aa { font: 500 30px/40px var(--serif); text-align: center; }
-.card h3 { margin: 0; font: 700 22px/1.25 var(--sans); }
-.card p { margin: 4px 0 0; font-size: 19px; line-height: 1.5; }
+@media (min-width: 900px) { .card { padding: 28px 28px 30px; } }
+.card > svg, .card .emoji, .card .aa { grid-row: span 2; width: 52px; height: 52px; border-radius: 50%; background: var(--tile); color: var(--accent); }
+.card > svg { padding: 12px; }
+.card .emoji { font: 28px/52px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; text-align: center; }
+.card .aa { font: 500 25px/52px var(--serif); text-align: center; }
+.card h3 { margin: 0; padding-top: 2px; font: 700 22px/1.25 var(--sans); letter-spacing: -.01em; }
+.card p { margin: 6px 0 0; font-size: 19px; line-height: 1.5; color: var(--soft); }
 @media (min-width: 900px) { .card p { font-size: 20px; } }
+/* On a phone the words take the card's whole width under the sign and the name, so a card is shorter. */
+@media (max-width: 599px) {
+  .card > svg, .card .emoji, .card .aa { grid-row: auto; }
+  .card h3 { align-self: center; padding-top: 0; }
+  .card p { grid-column: 1 / -1; margin-top: 10px; }
+}
 
 /* ---- what isn't ---- */
 .nots { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 12px; max-width: 36em; font: 500 24px/1.35 var(--serif); }
@@ -248,43 +356,53 @@ blockquote[lang='he'] .vn { margin: 0 0 0 6px; }
 .nots li::before { content: ''; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); transform: translateY(-3px); }
 
 /* ---- home screen ---- */
-.seg { display: inline-flex; flex-wrap: wrap; max-width: 100%; padding: 4px; margin: 4px 0 24px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
-.seg button { all: unset; cursor: pointer; min-height: 48px; padding: 0 20px; border-radius: 999px; font: 600 18px var(--sans); color: var(--text); text-align: center; -webkit-tap-highlight-color: transparent; }
+.seg { display: inline-flex; flex-wrap: wrap; max-width: 100%; padding: 4px; margin: 4px 0 26px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); box-shadow: 0 1px 2px rgb(var(--shade) / .04); }
+.seg button { all: unset; cursor: pointer; display: inline-grid; place-items: center; min-height: 50px; padding: 0 22px; border-radius: 999px; font: 600 18px var(--sans); color: var(--text); text-align: center; -webkit-tap-highlight-color: transparent; transition: background-color .18s, color .18s; }
 .seg button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .seg button[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); }
+@media (hover: hover) { .seg button:not([aria-pressed='true']):hover { background: var(--chip); } }
 @media (max-width: 520px) { .seg { display: flex; width: 100%; } .seg button { flex: 1; padding: 0 8px; font-size: 17px; } }
-.steps { counter-reset: step; list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; max-width: 36em; }
-.steps li { counter-increment: step; display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: start; font-size: 21px; line-height: 1.45; }
+.steps { counter-reset: step; list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; max-width: 36em; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 16px; align-items: start; font-size: 21px; line-height: 1.45; }
 .steps li::before {
   content: counter(step); display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
-  background: var(--text); color: var(--bg); font: 700 21px var(--sans);
+  background: var(--text); color: var(--bg); font: 700 21px var(--sans); font-variant-numeric: tabular-nums;
 }
 .steps li > span { padding-top: 7px; }
 .steps a { font-weight: 700; }
 svg.inline { width: 1.2em; height: 1.2em; vertical-align: -.25em; margin: 0 1px 0 3px; color: var(--accent); }
 /* An icon keeps the word or the comma after it on its line. */
-.nb { white-space: nowrap; }
+/* Keeps a drawn icon on the line of the word it belongs to. One unit while it
+   fits on a line; in a language where it's longer than the line, it wraps inside. */
+.nb { display: inline-block; max-width: 100%; }
 /* The stores' own badges (public/badges), shown as they come: all the same height
    (Huawei asks that its badge be no smaller than the others). */
-.store-badge { display: inline-block; margin: 0 0 20px; line-height: 0; }
+.store-badge { display: inline-block; margin: 0 0 20px; line-height: 0; border-radius: 10px; transition: transform .16s ease; }
 .store-badge img { display: block; height: 56px; width: auto; max-width: 100%; }
 .store-badge:active { transform: scale(.97); }
+@media (hover: hover) { .store-badge:hover { transform: translateY(-1px); } .store-badge:active { transform: scale(.97); } }
 .badges { display: flex; flex-wrap: wrap; gap: 0 12px; }
 .or { margin: 0 0 18px; font-size: 19px; color: var(--soft); }
 .install-now { margin: 0 0 26px; }
 .installed { font-weight: 700; margin: 0 0 22px; }
 
 /* ---- closing ---- */
-.closing { text-align: center; padding-bottom: 56px; }
-.closing .lamp { margin: 0 auto 4px; width: 96px; height: 96px; }
-.closing .lead { margin: 0 auto 6px; max-width: 20em; }
-.closing .ref { margin: 0 0 26px; color: var(--soft); font: 500 18px var(--sans); }
+.closing { text-align: center; padding: 64px 0 68px; }
+@media (min-width: 900px) { .closing { padding: 96px 0 100px; } }
+.closing .lamp, :root[dir='rtl'] .closing .lamp { margin: 0 auto 10px; width: 108px; height: 108px; }
+.closing .lead { margin: 0 auto 8px; max-width: 20em; }
+.closing .ref { margin: 0 0 8px; color: var(--soft); font: 500 18px var(--sans); }
+.closing .btn { margin-top: 22px; }
 
-footer { max-width: 1120px; margin: 0 auto; padding: 28px 20px calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--soft); font-size: 18px; }
-.foot-brand { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--text); font: 600 20px var(--serif); }
-.foot-brand svg { width: 28px; height: 28px; }
-footer nav { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0 0 12px; }
-footer nav a { font-weight: 600; }
+footer { position: relative; max-width: 1120px; margin: 0 auto; padding: 32px 20px calc(44px + env(safe-area-inset-bottom)); color: var(--soft); font-size: 18px; }
+footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(to right, transparent, var(--line) 14%, var(--line) 86%, transparent); }
+.foot-brand { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; color: var(--text); font: 600 20px var(--serif); }
+.foot-brand svg { width: 30px; height: 30px; flex: none; }
+/* Each link is a full finger tall; the row starts flush with the name above it. */
+footer nav { display: flex; flex-wrap: wrap; gap: 0 6px; margin: 0 -10px 8px; }
+footer nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; min-height: 46px; padding: 0 10px; border-radius: 12px; font-weight: 600; }
+@media (hover: hover) { footer nav a:hover { background: var(--chip); } }
+footer nav a { padding-block: 6px; line-height: 1.3; }
 .foot-note { margin: 0; max-width: 40em; }
 @media (max-width: 899px) { footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)); } }
 
@@ -320,86 +438,155 @@ footer nav a { font-weight: 600; }
   html { scroll-behavior: auto; }
   .lamp::before { animation: none; opacity: .8; }
   .big-pray { animation: none; }
-  .float { transition: none; }
+  .float, .btn, .btn::after, .store-badge { transition: none; }
 }
 
 /* ---- the way in, on the first screen ---- */
-/* The lamp and the name in the top bar on a phone; below, in the hero, on wide screens. */
-.brand { display: none; align-items: center; gap: 6px; margin-inline-end: auto; min-width: 0; font: 600 18px var(--serif); white-space: nowrap; }
-.brand svg { width: 36px; height: 36px; flex: none; }
+/* The lamp and the name in the top bar on a phone; below, in the hero, on wide screens.
+   When the pickers leave no room for the name (a long word for the theme), it steps
+   out whole and the lamp stays: it wraps to a second line that the bar does not show. */
+.brand {
+  display: none; flex: 1 1 0; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 0 6px; height: 40px; min-width: 36px; overflow: hidden;
+  margin-inline-end: auto; font: 600 18px/40px var(--serif); white-space: nowrap;
+}
+.brand svg { width: 36px; height: 36px; margin: 2px 0; flex: none; }
+.brand span { flex: none; }
 .theme-pick {
-  display: none; appearance: none; -webkit-appearance: none; min-height: 46px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px;
-  background: var(--surface); color: var(--text); font: 600 17px var(--sans); text-align: center; text-align-last: center; cursor: pointer;
+  display: none; appearance: none; -webkit-appearance: none; min-height: 46px; max-width: 9.5em; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--text); font: 600 17px var(--sans); text-align: center; text-align-last: center; text-overflow: ellipsis; cursor: pointer;
+  box-shadow: 0 1px 2px rgb(var(--shade) / .04);
 }
 .theme-pick:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.promise { font-size: 21px; line-height: 1.45; max-width: 24em; margin: 0 0 24px; color: var(--soft); }
-.hero .ticks { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; max-width: 30em; font: 600 18px/1.3 var(--sans); }
-.hero .ticks li { display: flex; gap: 8px; align-items: baseline; }
-.hero .ticks li::before { content: ''; flex: none; width: 9px; height: 16px; border: solid var(--accent); border-width: 0 3px 3px 0; transform: translateY(-2px) rotate(45deg); margin-inline: 4px 4px; }
+.promise { font-size: 21px; line-height: 1.45; max-width: 24em; margin: 0 0 26px; color: var(--soft); }
+/* What is not in the way: four short lines, each with a drawn tick. */
+.hero .ticks { margin: 24px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 10px 28px; max-width: 30em; font: 600 18px/1.3 var(--sans); }
+.hero .ticks li { display: flex; gap: 7px; align-items: baseline; }
+.hero .ticks li::before { flex: none; width: 26px; height: 26px; margin: 0; align-self: flex-start; transform: translateY(-.06em); }
 @media (min-width: 900px) { .promise { font-size: 23px; } .hero .ticks { font-size: 19px; } }
 @media (max-width: 899px) {
-  .top.compact { justify-content: space-between; padding-bottom: 6px; }
+  .top.compact { justify-content: space-between; gap: 8px; padding-bottom: 6px; }
   .compact .brand { display: flex; }
-  .compact .pickers { flex-wrap: nowrap; }
-  .compact .theme-pick { display: block; }
+  .compact .pickers { flex: none; flex-wrap: nowrap; gap: 6px; }
+  .compact .theme-pick { display: block; padding: 0 13px; }
   .compact .themes:not(.langs), .compact .langs button { display: none; }
   .compact .langs { padding: 0; }
-  .compact .more-lang, .compact .more-lang.on { background: none; color: var(--text); padding: 0 14px; }
-  .compact .more-lang > span:first-child { display: none; }
-  .compact .theme-pick { padding: 0 13px; }
-  .compact .pickers { gap: 6px; }
+  .compact .more-lang, .compact .more-lang.on { background: none; color: var(--text); padding: 0 13px; }
+  /* The globe is drawn once welcome.ts has seen that the name fits beside it. The other pages' bars hold no name. */
+  .compact:not(.roomy):not(.inner) .more-lang > span:first-child { display: none; }
   /* The name is in the bar above: here it stays for screen readers only. */
   .hero .lamp { display: none; }
   .hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .hero { padding-top: 14px; gap: 30px; }
-  .hero .lead { font: 600 38px/1.12 var(--serif); letter-spacing: -.01em; margin: 6px 0 12px; }
-  .promise { margin-bottom: 20px; }
+  .hero { padding-top: 14px; gap: 32px; }
+  .hero .lead { font: 600 clamp(31px, 9.7vw, 38px)/1.12 var(--serif); letter-spacing: -.015em; margin: 6px 0 12px; }
+  .promise { margin-bottom: 22px; }
+}
+/* On a phone the first button is as wide as the screen, and the other one
+   waits under the ticks, so the Bible itself peeks in sooner. */
+@media (max-width: 599px) {
   .hero .cta .btn { width: 100%; }
   .hero .cta .btn.primary { min-height: 66px; font-size: 22px; }
-  /* The other button waits under the ticks, so the Bible itself peeks in sooner. */
   .hero-text { display: flex; flex-direction: column; }
   .hero .cta { display: contents; }
-  .hero .ticks { order: 1; margin: 18px 0 0; }
-  .hero .cta .btn:not(.primary) { order: 2; margin-top: 20px; }
+  /* Two to a line; a line whose longest word needs more than half the screen takes a line of its own. */
+  .hero .ticks { order: 1; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 10px 14px; }
+  .hero .ticks li { flex: 1 1 calc(50% - 7px); min-width: auto; max-width: 100%; overflow-wrap: break-word; }
+  .hero .cta .btn:not(.primary) { order: 2; margin-top: 22px; padding-inline: 18px; }
 }
-@media (max-width: 370px) { .brand span { display: none; } .hero .lead { font-size: 33px; } .hero .ticks { font-size: 16px; } }
+@media (max-width: 599px) { .btn { padding-inline: 22px; gap: 8px; } .btn::after, .btn::before { width: 1em; height: 1em; } .btn[href='#install']::before, .btn[data-install]::before { margin-inline-end: 8px; } }
+@media (max-width: 389px) { .hero .btn[href='#install']::before { content: none; } }
+@media (max-width: 374px) {
+  .hero .ticks { font-size: 16px; }
+  /* No room for the globe beside the name: the language's letters say enough. */
+  .compact .more-lang > span:first-child { display: none; }
+}
 .more-lang:not(.on) .more-code { display: none; }
 @media (max-width: 899px) { .compact .more-lang .more-code { display: inline; } }
 
 /* ---- the app in a minute ---- */
 #film { text-align: center; }
-.film { display: block; width: min(100%, 340px); height: auto; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 28px; border: 10px solid #0b0b0c; background: #22150b; box-shadow: 0 18px 44px rgba(0, 0, 0, .22); }
+.film-box { position: relative; width: min(100%, 340px); margin: 0 auto; }
+.film { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 40px; border: 10px solid #141312; background: #22150b; box-shadow: 0 2px 4px rgb(var(--shade) / .2), 0 40px 64px -34px rgb(var(--shade) / .6), 0 18px 30px -20px rgb(var(--shade) / .38), inset 0 0 0 2px #3a3835; }
+:root[data-theme='dark'] .film { box-shadow: 0 0 0 1px rgb(255 255 255 / .07), 0 40px 64px -34px #000; }
 .film:not([controls]) { cursor: pointer; }
+/* One drawn button starts the film: the whole picture is the button, the disc shows where to tap.
+   The browser's own controls come once it has played (welcome.ts). */
+.film-play { all: unset; position: absolute; inset: 0; display: grid; place-items: center; border-radius: 40px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.film-play[hidden] { display: none; }
+.film-play span {
+  display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: rgb(255 250 240 / .95); color: #5b3614;
+  box-shadow: 0 0 0 10px rgb(255 250 240 / .16), 0 14px 34px rgb(0 0 0 / .5); transition: transform .2s ease, box-shadow .2s ease;
+}
+.film-play svg { width: 40px; height: 40px; margin-left: 5px; }
+.film-play:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.film-play:active span { transform: scale(.94); }
+@media (hover: hover) { .film-play:hover span { transform: scale(1.06); box-shadow: 0 0 0 14px rgb(255 250 240 / .18), 0 14px 34px rgb(0 0 0 / .5); } .film-play:active span { transform: scale(.94); } }
 
 /* ---- two ways in ---- */
 .ways { display: grid; gap: 16px; }
 @media (min-width: 760px) { .ways { grid-template-columns: 1fr 1fr; gap: 20px; } .way.wide { grid-column: 1 / -1; } }
-.way { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 24px 22px; display: flex; flex-direction: column; }
-@media (min-width: 900px) { .way { padding: 32px 34px; } }
-.kicker { margin: 0 0 8px; font: 700 15px var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+.way { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 26px 22px; display: flex; flex-direction: column; box-shadow: var(--card-shadow); }
+@media (min-width: 900px) { .way { padding: 36px 38px; } }
+/* The small line over a heading: what this part is for. */
+.kicker { margin: 0 0 10px; font: 700 14px/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+/* Letters that join (Arabic, Persian, Uyghur, Kurdish) must never be spaced apart. */
+:root[dir='rtl'] :is(.kicker, .m-book, .cmp-head > *) { letter-spacing: 0; }
 .way h3 { font-size: 26px; line-height: 1.2; margin: 0 0 12px; font-weight: 600; }
 @media (min-width: 900px) { .way h3 { font-size: 30px; } }
 .way > p:not(.kicker) { margin: 0; color: var(--soft); max-width: 34em; }
-.way .rhythm { margin: 4px 0 0; }
+.way > p:not(.kicker) + p:not(.kicker) { margin-top: 12px; }
+.way .rhythm { margin: 6px 0 0; max-width: none; }
 /* Side by side, the first card is as tall as the journal's picture: its four
-   lines share that height evenly instead of leaving it empty underneath. */
-@media (min-width: 760px) { .way .rhythm { flex: 1; align-content: space-evenly; padding: 8px 0; } .way .rhythm li { font-size: 24px; grid-template-columns: 52px 1fr; gap: 18px; } .way .rhythm li > svg, .way .rhythm .emoji { width: 46px; height: 46px; } .way .rhythm .emoji { font-size: 36px; line-height: 46px; } .way .rhythm strong { font-size: 26px; } .way .rhythm li > span { padding-top: 6px; } }
-.way > p.way-more { margin: 16px 0 0; font-weight: 700; }
-.way-more a::after { content: ' →'; }
+   lines share that height as four even rows with a fine line between them. */
+@media (min-width: 760px) {
+  .way .rhythm { flex: 1; grid-auto-rows: 1fr; gap: 0; margin-top: 10px; }
+  .way .rhythm li { font-size: 23px; grid-template-columns: 60px minmax(0, 1fr); gap: 20px; padding: 14px 0; }
+  .way .rhythm li + li { border-top: 1px solid var(--line); }
+  .way .rhythm li > svg, .way .rhythm .emoji { width: 60px; height: 60px; }
+  .way .rhythm li > svg { padding: 13px; }
+  .way .rhythm .emoji { font-size: 32px; line-height: 60px; }
+  .way .rhythm strong { font-size: 25px; }
+}
+/* The way on to the page for churches: a link that looks like something to press. */
+.way > p.way-more { margin: 20px 0 0; }
+.way-more a {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 22px; border-radius: 26px; border: 2px solid var(--line);
+  background: var(--bg); color: var(--text); font-weight: 700; text-decoration: none; transition: transform .16s ease, border-color .2s ease;
+}
+.way-more a::after, .gave a::after { content: ''; margin-inline-start: 2px; color: var(--accent); }
+@media (hover: hover) { .way-more a:hover { border-color: var(--muted); transform: translateY(-1px); } }
+.way-more a:active { transform: scale(.97); }
 .way picture { display: contents; }
-.way img { display: block; width: 100%; height: auto; margin-top: 20px; border-radius: 14px; border: 1px solid var(--line); }
+.way img { display: block; width: 100%; height: auto; margin-top: 22px; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 12px 26px -16px rgb(var(--shade) / .35); }
 .way:not(.wide) img { max-width: 420px; align-self: center; }
+/* The journal's picture stops mid-list: its end fades away instead of being cut. */
+.way:not(.wide) img { border-bottom: 0; border-radius: 16px 16px 0 0; box-shadow: none; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+/* The pictures of the app were taken in Sepia. In Dark they are turned dark too, so
+   nothing on the page glares; in Light their paper is whitened to match. */
+:root[data-theme='dark'] .way img { filter: invert(.93) hue-rotate(180deg) saturate(.62) brightness(1.02); border-color: transparent; box-shadow: none; }
+:root[data-theme='light'] .way img { filter: saturate(.55) brightness(1.03); }
 
 /* ---- nothing in the way ---- */
-.cmp { display: grid; gap: 8px; max-width: 44em; margin: 0 0 26px; }
-.cmp > div { display: grid; grid-template-columns: 1fr 1fr; }
-.cmp > div > * { padding: 14px 14px; font: 500 18px/1.3 var(--sans); }
-.cmp > div > :first-child { background: var(--chip); color: var(--soft); border-radius: 16px 0 0 16px; }
-.cmp > div > :last-child { background: var(--surface); border: 2px solid var(--accent); border-inline-start: 0; border-radius: 0 16px 16px 0; font-weight: 700; }
-[dir='rtl'] .cmp > div > :first-child { border-radius: 0 16px 16px 0; }
-[dir='rtl'] .cmp > div > :last-child { border-radius: 16px 0 0 16px; }
-.cmp .cmp-head > * { background: none !important; border: 0 !important; padding: 0 14px 2px; font: 700 14px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
-@media (min-width: 900px) { .cmp > div > * { font-size: 21px; padding: 18px 22px; } }
-.guilt { font: 500 24px/1.35 var(--serif); margin: 0 0 22px; }
-@media (min-width: 900px) { .guilt { font-size: 28px; } }
-.btn { text-align: center; }
+.cmp { display: grid; gap: 10px; max-width: 44em; margin: 0 0 30px; }
+.cmp > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.cmp > div > * { display: flex; align-items: center; padding: 14px 14px; font: 500 18px/1.3 var(--sans); }
+.cmp > div > :first-child { background: var(--chip); color: var(--soft); border-radius: 18px 0 0 18px; }
+.cmp > div > :last-child { background: var(--surface); border: 2px solid var(--accent); border-inline-start: 0; border-radius: 0 18px 18px 0; font-weight: 700; box-shadow: var(--card-shadow); }
+[dir='rtl'] .cmp > div > :first-child { border-radius: 0 18px 18px 0; }
+[dir='rtl'] .cmp > div > :last-child { border-radius: 18px 0 0 18px; }
+.cmp .cmp-head > * { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 14px 2px; font: 700 14px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.cmp .cmp-head > :last-child { color: var(--accent); }
+@media (min-width: 900px) { .cmp > div > * { font-size: 21px; padding: 18px 22px; } .cmp .cmp-head > * { padding: 0 22px 2px; } }
+/* The kindest line on the page, set apart on a warm wash so it is not missed. */
+.guilt {
+  max-width: 33.85em; margin: 0 0 30px; padding: 26px 24px; border-radius: 26px; text-align: center; text-wrap: balance;
+  background: var(--warm); font: 500 26px/1.35 var(--serif);
+}
+@media (min-width: 900px) { .guilt { font-size: 30px; padding: 34px 36px; max-width: 30.8em; } }
+/* The privacy page, as a link you can press. */
+#whats-not > p > a[href$='privacy.html'] {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 24px; border: 2px solid var(--line);
+  background: var(--surface); color: var(--text); font-weight: 700; text-decoration: none;
+}
+@media (hover: hover) { #whats-not > p > a[href$='privacy.html']:hover { border-color: var(--muted); } }
+#whats-not > p { margin: 0 0 22px; }
+#whats-not > .section-sub { margin-bottom: 0; }
