@@ -1,16 +1,17 @@
 /* Circles: loaded with the circles page or the share sheet. */
 .circles { max-width: 40rem; margin: 0 auto; padding: 8px 16px 24px; }
 .circles h1 { margin: 6px 0 4px; }
-.c-btn { min-height: 46px; padding: 10px 18px; border-radius: 12px; font: 600 16px var(--sans); }
+.c-btn { min-height: 46px; padding: 10px 18px; border-radius: 14px; font: 600 16px var(--sans); }
+.c-btn:active:not(:disabled) { transform: scale(.98); }
 .c-btn.small { min-height: 34px; padding: 4px 12px; font-size: 14px; }
 .c-btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 button.c-btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; }
 .c-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-.c-card { padding: 14px; margin: 12px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.c-card { padding: 14px; margin: 12px 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
 .c-label { display: grid; gap: 4px; margin: 0 0 12px; font-weight: 600; }
 .c-label input, .c-code, .c-share textarea {
-  box-sizing: border-box; width: 100%; font: 16px/1.4 var(--sans); padding: 10px 12px; border: 1px solid var(--line);
-  border-radius: 10px; background: var(--bg); color: var(--text);
+  box-sizing: border-box; width: 100%; min-height: 48px; font: 17px/1.4 var(--sans); padding: 10px 14px; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--bg); color: var(--text);
 }
 .c-label input { font-weight: 400; }
 .c-code { letter-spacing: .06em; margin-bottom: 4px; }
@@ -57,6 +58,9 @@ button.c-btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; }
 .c-amen.on { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); border-color: var(--accent); }
 .c-empty { margin: 18px 0; }
 .c-foot { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); }
+/* The quiet ways out at the foot of a card (Show my key, Leave this circle,
+   paste an invite link): still quiet, but big enough to read and to hit. */
+.c-foot > .link.small, .c-paste .link.small { min-height: 44px; padding: 8px 4px; font-size: 15px; }
 .c-key code { font-size: 17px; letter-spacing: .04em; word-break: break-word; }
 .c-share { display: grid; gap: 10px; }
 .c-share p { margin: 0; }
@@ -66,7 +70,7 @@ button.c-btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; }
 .c-replies { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
 .c-replies li, .pray-list .c-replies li { display: block; padding: 2px 0 2px 12px; border-radius: 0; border-left: 2px solid var(--line); white-space: pre-wrap; }
 .c-reply { margin-top: 10px; }
-.c-reply textarea { box-sizing: border-box; width: 100%; font: 16px/1.4 var(--sans); padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); }
+.c-reply textarea { box-sizing: border-box; width: 100%; font: 17px/1.4 var(--sans); padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); }
 .c-reply .c-row { margin: 6px 0 0; }
 /* Two plain buttons under what was shared: Reply, and React, which opens
    the big round reaction buttons and the rest. */
@@ -83,7 +87,7 @@ button.c-btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; }
 .c-tray .c-item-foot { margin-top: 10px; }
 .c-item-foot .c-amen { min-height: 44px; }
 /* The two halves of a circle, and its days. */
-.c-tabs { display: flex; margin: 4px 0 6px; border-radius: 12px; }
+.c-tabs { display: flex; margin: 4px 0 8px; }
 .c-tabs button { flex: 1; min-height: 46px; font: 600 16px var(--sans); }
 .c-members { margin: 14px 0 4px; font-weight: 600; }
 .c-day { margin-top: 14px; }
@@ -106,9 +110,10 @@ button.c-btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; }
 .c-paste { margin: 14px 0; }
 .c-paste input { flex: 1; min-width: 0; }
 .c-notes { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-.c-notes label { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; white-space: pre-wrap; }
+.c-notes label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; white-space: pre-wrap; cursor: pointer; }
 .c-list .c-open { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); -webkit-tap-highlight-color: transparent; }
+  padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--text); -webkit-tap-highlight-color: transparent; }
+.c-list .c-open:active { transform: scale(.99); }
 .settings .circles { padding: 0; }
 .c-streaks { padding: 10px 14px; }
 .c-streak-list { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 2px; }
@@ -116,11 +121,11 @@ button.c-btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; }
 .c-streak-list li + li { border-top: 1px solid var(--line); }
 .c-streak-list li span { min-width: 3.6em; font-variant-numeric: tabular-nums; font-weight: 600; }
 .c-streak-list .streak-check { min-width: 0; margin-left: 3px; color: var(--accent); }
-.c-streak-toggle { display: flex; gap: 10px; align-items: flex-start; }
-.c-streak-toggle input { margin-top: 4px; flex: none; }
+.c-streak-toggle { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.c-streak-toggle input { margin-top: 1px; }
 
 /* Something new since you last looked: a warm edge and a word, no counts. */
-.c-item.c-new, .pray-list li.c-item.c-new { border: 2px solid var(--accent); padding: 13px 13px 11px; }
+.c-item.c-new, .pray-list li.c-item.c-new { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
 .c-new-word { color: var(--accent); font-weight: 600; }
 .c-new-tag { display: inline-block; margin: 0 8px; padding: 1px 9px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 700 13px/1.5 var(--sans); vertical-align: middle; }
 .c-replies .c-new-tag { margin-left: 0; }
@@ -149,7 +154,7 @@ button.c-btn.danger { background: #b3261e; border-color: #b3261e; color: #fff; }
 .c-codebox .c-two, .c-codebox .c-label { text-align: left; }
 .c-bigcode { margin: 6px 0 10px; font: 700 44px/1.1 var(--sans); letter-spacing: .12em; font-variant-numeric: tabular-nums; }
 .c-code-input {
-  box-sizing: border-box; width: 100%; margin: 4px 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px;
+  box-sizing: border-box; width: 100%; margin: 4px 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px;
   background: var(--bg); color: var(--text); font: 700 34px var(--sans); letter-spacing: .3em; text-align: center; font-variant-numeric: tabular-nums;
 }
 
@@ -186,12 +191,12 @@ button.c-btn.c-del-quiet { background: var(--surface); border: 1.5px solid #b326
 .c-door-link { margin: 8px 0; padding: 8px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); overflow-wrap: anywhere; font-size: 13px; }
 .c-door-name { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
 /* The address's first part stays put; the name is typed after it. */
-.c-prefix-field { display: flex; align-items: center; gap: 2px; padding-left: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-weight: 400; }
+.c-prefix-field { display: flex; align-items: center; gap: 2px; padding-left: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-weight: 400; }
 .c-prefix-field > span { flex: none; font-size: 15px; }
 .c-label .c-prefix-field input { flex: 1; min-width: 0; border: 0; background: transparent; padding-left: 0; outline: none; }
-.c-prefix-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.c-prefix-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
 .c-ask-btn { width: 100%; }
-.c-ask textarea, .c-edit textarea, .c-lead-ask textarea, .c-carry textarea { width: 100%; box-sizing: border-box; font: 400 17px/1.4 var(--sans); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); }
+.c-ask textarea, .c-edit textarea, .c-lead-ask textarea, .c-carry textarea { width: 100%; box-sizing: border-box; font: 400 17px/1.4 var(--sans); padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); }
 .c-my-asks { list-style: none; margin: 14px 0 0; padding: 0; }
 .c-my-asks > li { border-top: 1px solid var(--line); padding: 10px 0 4px; }
 .c-my-asks p { margin: 0 0 4px; }
@@ -203,7 +208,7 @@ button.c-btn.c-del-quiet { background: var(--surface); border: 1.5px solid #b326
 .c-guest-end { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .c-guest-end > .c-sure, .c-guest-end > .confirm-card { flex: 1 1 100%; }
 /* Small circle | Open door: the two halves fill the row, nothing left over. */
-.c-kind-pick { border-radius: 12px; margin: 0 0 10px; }
+.c-kind-pick { margin: 0 0 10px; }
 .c-kind-pick button { flex: 1; min-height: 46px; font: 600 16px var(--sans); }
 .c-email { display: block; min-height: 46px; margin: 6px 0 0; padding: 6px 0; font: 600 16px var(--sans); }
 /* Sharing: a thick bar that fills as it goes; it turns red and stays where
@@ -313,7 +318,10 @@ button.c-btn.c-del-quiet { background: var(--surface); border: 1.5px solid #b326
 .c-more-btn { all: unset; box-sizing: border-box; flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
   border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .c-more-btn.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
-.c-respond-row .c-prayed-quiet { flex: 0 1 auto; margin-right: 0; }
+/* "I already prayed" has a line of its own, right under the big Pray button:
+   beside Reply and React it broke in two on a phone. */
+.c-respond-row:has(.c-prayed-quiet) { flex-wrap: wrap; }
+.c-respond-row .c-prayed-quiet { order: -1; flex: 1 0 100%; margin: -2px 0 2px; min-height: 40px; text-align: center; }
 .c-react-at { position: relative; flex: none; }
 .c-respond { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .c-react-pop { position: absolute; right: 0; bottom: calc(100% + 10px); z-index: 3; display: flex; gap: 8px; padding: 8px; border-radius: 999px;
@@ -335,7 +343,7 @@ button.c-btn.danger-quiet { background: transparent; border-color: #b3261e; colo
 /* Change the order: each circle with big up and down buttons. */
 .c-arrange li, .pray-list .c-arrange li { display: block; padding: 0; }
 .c-arrange-done { width: 100%; min-height: 50px; font-size: 18px; }
-.c-arrange-row { box-sizing: border-box; width: 100%; background: var(--surface); display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border: 1px solid var(--line); border-radius: 14px; }
+.c-arrange-row { box-sizing: border-box; width: 100%; background: var(--surface); display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border: 1px solid var(--line); border-radius: 16px; }
 .c-arrange-row strong { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .c-move { all: unset; box-sizing: border-box; cursor: pointer; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; font-weight: 700; border: 1px solid var(--line); background: var(--glass, transparent); color: var(--text); }
 .c-move:disabled { opacity: .25; cursor: default; }
@@ -374,7 +382,7 @@ body:has(.c-arrange) header.top .done-btn { visibility: hidden; }
 .c-carry-sent svg { color: var(--accent); }
 .c-after-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; margin-top: 8px; }
 .c-after-send { display: grid; gap: 8px; margin-top: 8px; }
-.c-after-send textarea { width: 100%; box-sizing: border-box; font: 400 17px/1.4 var(--sans); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); }
+.c-after-send textarea { width: 100%; box-sizing: border-box; font: 400 17px/1.4 var(--sans); padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); }
 .c-after-sent { margin: 8px 0 0; font-weight: 600; }
 
 /* Graduation: inviting someone from the Open door into its Remnant. */

@@ -621,7 +621,7 @@ function SettingsBody({ nav }: { nav: SettingsNav }) {
 
   if (page === 'data') return <>
     <DataTools />
-    <h2>{t('Settings')}</h2>
+    <h2 class="set-kicker">{t('Settings')}</h2>
     <ResetSettings synced={!!sync.account} onReset={() => {
       // Only the settings: highlights, notes, history and the account stay.
       // The language stays: a reset shouldn't leave you in one you can't read.

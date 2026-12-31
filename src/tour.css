@@ -10,12 +10,12 @@
 }
 .tour-card {
   position: absolute; left: 16px; right: 16px; max-width: 26em; margin: 0 auto;
-  padding: 18px 20px 16px; border-radius: 20px; background: var(--surface); color: var(--text);
+  padding: 18px 20px 16px; border-radius: 22px; background: var(--surface); color: var(--text);
   border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(0,0,0,.3);
   animation: tour-in .2s ease-out;
 }
 .tour-mid { top: 50%; transform: translateY(-50%); }
-.tour-card h2 { margin: 0 0 6px; font: 700 22px/1.25 var(--sans); }
+.tour-card h2 { margin: 0 0 6px; font: 600 23px/1.25 var(--title); }
 .tour-card p { margin: 0; font-size: 18px; line-height: 1.45; }
 .tour-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: -4px -6px 0 0; }
 .tour-card .tour-count { margin: 4px 0 4px; font-size: 14px; font-weight: 600; color: var(--muted); }

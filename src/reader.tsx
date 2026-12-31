@@ -1950,9 +1950,10 @@ function SelectionBar({ book, chapter, verses, versions, bibles, onClose, onNote
         </div>
         {askUnmark ? <div class="confirm-card selbar-ask" role="alertdialog" aria-labelledby="unmark-title">
           <p id="unmark-title" class="confirm-title"><strong>{t('Remove this bookmark?')}</strong></p>
-          <div class="confirm-buttons">
-            <button class="leave-confirm" onClick={() => { apply({ b: null }); onClose() }}>{t('Remove bookmark')}</button>
-            <button onClick={() => setAskUnmark(false)}>{t('Cancel')}</button>
+          {/* The way out on the left, outlined; Keep bold on the right: as for anything deleted. */}
+          <div class="confirm-buttons sure">
+            <button class="sure-del" onClick={() => { apply({ b: null }); onClose() }}>{t('Remove bookmark')}</button>
+            <button class="sure-keep" onClick={() => setAskUnmark(false)}>{t('Keep')}</button>
           </div>
         </div> : askShare ? <div class="confirm-card selbar-ask" role="alertdialog" aria-labelledby="share-title">
           <p id="share-title" class="confirm-title"><strong>{t('Share {ref}', { ref })}</strong></p>
@@ -2222,9 +2223,9 @@ function NoteEditor({ at: markK, id, verses, passage, onDone, share }: {
         {asking ? <div class="confirm-card danger" role="alertdialog" aria-labelledby="del-note">
           <p id="del-note" class="confirm-title"><strong>{t('Delete this note?')}</strong></p>
           <p>{t('It can’t be brought back.')}</p>
-          <div class="confirm-buttons">
-            <button class="leave-confirm" onClick={() => { latest.current = ''; save('', true); onDone() }}>{t('Delete note')}</button>
-            <button onClick={() => setAsking(false)}>{t('Cancel')}</button>
+          <div class="confirm-buttons sure">
+            <button class="sure-del" onClick={() => { latest.current = ''; save('', true); onDone() }}>{t('Delete note')}</button>
+            <button class="sure-keep" onClick={() => setAsking(false)}>{t('Keep')}</button>
           </div>
         </div> : sharing ? <NoteShareCard note={draft} what={share} onClose={() => setSharing(false)} /> : <div class="row">
           <button class="primary" onClick={onDone}>{t('Done')}</button>

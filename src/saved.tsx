@@ -492,9 +492,9 @@ export function Saved({ onImport }: { onImport?: () => void } = {}) {
               </div>
               {active && askBm === id && <div class="confirm-card danger" role="alertdialog" aria-labelledby={'bm-' + id}>
                 <p id={'bm-' + id} class="confirm-title"><strong>{t('Remove this bookmark?')}</strong></p>
-                <div class="confirm-buttons">
-                  <button class="leave-confirm" onClick={() => { setAskBm(undefined); change(b.keys, { b: undefined }, t('Bookmark on {ref} removed.', { ref: refOf(b.book, b.chapter, b.verses) })) }}>{t('Remove bookmark')}</button>
-                  <button onClick={() => setAskBm(undefined)}>{t('Cancel')}</button>
+                <div class="confirm-buttons sure">
+                  <button class="sure-del" onClick={() => { setAskBm(undefined); change(b.keys, { b: undefined }, t('Bookmark on {ref} removed.', { ref: refOf(b.book, b.chapter, b.verses) })) }}>{t('Remove bookmark')}</button>
+                  <button class="sure-keep" onClick={() => setAskBm(undefined)}>{t('Keep')}</button>
                 </div>
               </div>}
               {active && shared?.at === at && (shared.msg

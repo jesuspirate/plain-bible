@@ -1,5 +1,9 @@
 /* Loaded with the prayer overlay, not at startup. */
 html.praying { overflow: hidden; }
+/* The search bar and the two round buttons step out while this layer is up:
+   they can't be used under it, and they showed through the dimming right
+   where "Your prayers", "Pray" and the small note sit. */
+html.praying .sb { opacity: 0; pointer-events: none; }
 .pray {
   position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: max(16px, calc(var(--cut) + 12px), env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
@@ -99,7 +103,7 @@ a.pray-pill { display: inline-flex; align-items: center; margin-top: 4px; text-d
 .pray-private { margin: 0; padding: 4px 12px; border-radius: 99px; font-size: 13px; color: rgba(255, 255, 255, .85); background: var(--pray-note); }
 .pray-list {
   margin-top: auto; width: min(480px, 100%); max-height: min(64vh, 100%); overflow: auto; overscroll-behavior: contain;
-  padding: 0 8px 8px; border-radius: 20px; background: var(--surface); color: var(--text); box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
+  padding: 0 8px 8px; border-radius: 22px; background: var(--surface); color: var(--text); box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
   /* The same rim as the open search panel: light along the top and bottom, darker down the sides. */
   border: 1.5px solid; border-color: var(--rim-light) var(--rim-dark) color-mix(in srgb, var(--rim-light) 70%, transparent) var(--rim-dark);
   animation: sb-rise .22s cubic-bezier(.2, .8, .2, 1);
@@ -107,7 +111,8 @@ a.pray-pill { display: inline-flex; align-items: center; margin-top: 4px; text-d
 /* Same top as Settings: a grabber to pull it down, the title, and a big Done. */
 .pray-head { position: sticky; top: 0; z-index: 1; margin: 0 -8px 4px; padding: 0 14px 10px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .pray-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.pray-list h2 { margin: 0; font-size: 22px; }
+.pray-list h2 { margin: 0; font: 600 23px/1.2 var(--title); letter-spacing: -.005em; }
+@media (max-width: 359.98px) { .pray-list h2 { font-size: 21px; } }
 .pray-circles .circles { padding: 4px 8px 8px; }
 .pray-list > p { margin: 8px 10px 12px; }
 .pray-list ol { list-style: none; margin: 0; padding: 0; }
@@ -161,10 +166,12 @@ div.pray-over { flex-direction: column; align-items: stretch; gap: 2px; padding:
 button.pray-list-verse { display: block; margin: 0; padding: 2px 0 0; font-size: 14px; text-align: left; }
 .pray-shared { display: block; padding-top: 2px; font-size: 14px; }
 /* Your prayers as a journal: taller, with favorites, a find box, and earlier months folded away. */
-.pray-list.pray-journal { max-height: min(80vh, 100%); }
+.pray-list.pray-journal, .pray-list.pray-circles { max-height: min(80vh, 100%); }
 .pray-tools { display: flex; flex-direction: column; gap: 10px; padding: 10px 6px 4px; }
-.pray-tools .seg { display: flex; border-radius: 14px; }
-.pray-tools .seg button { flex: 1; min-height: 48px; padding: 8px 4px; font: 600 17px var(--sans); }
+.pray-tools .seg { display: flex; }
+.pray-tools .seg button { flex: 1 1 auto; min-height: 46px; padding: 8px 6px; font: 600 16px var(--sans); }
+/* The size they always had, wherever three of them fit on one line. */
+@media (min-width: 380px) { .pray-tools .seg button { font-size: 17px; } }
 .pray-tools .saved-find { flex: none; min-height: 48px; font-size: 17px; border-radius: 14px; }
 .pray-list li.pray-row { padding: 10px 4px 10px 8px; gap: 8px; }
 .pray-list li.pray-row.open { background: var(--chip); }
@@ -175,9 +182,12 @@ button.pray-list-verse { display: block; margin: 0; padding: 2px 0 0; font-size:
 /* Closing the open row: the same solid round button as every other close. */
 .pray-shut { margin: 0 1px; }
 /* What the three dots open: each action a whole button with its name. */
-.pray-acts { flex-basis: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 4px; }
+.pray-acts { flex-basis: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding-top: 4px; }
 .pray-act { display: flex; align-items: center; gap: 9px; min-height: 52px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); font: 600 16px/1.2 var(--sans); text-align: left; }
 .pray-act svg { flex: none; }
+.pray-act span { min-width: 0; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
+/* On the narrowest phones the two columns keep whole words. */
+@media (max-width: 359.98px) { .pray-act { gap: 6px; padding: 6px 8px; font-size: 15px; } }
 .pray-act.pray-bin { color: #b3261e; }
 /* Delete is always on the right, also when it's alone on its line. */
 .pray-act.pray-bin:nth-child(odd) { grid-column: 2; }
@@ -262,7 +272,7 @@ button.pray-btn.danger-quiet { background: var(--surface); border: 1.5px solid #
 .world-card .world-on-dot { fill: var(--accent); }
 .world-note { margin: 0 6px 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 15px; line-height: 1.5; }
 .world-tick { display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 0 8px; font-size: 17px; }
-.world-tick input { width: 26px; height: 26px; flex: none; accent-color: var(--accent); }
+.world-tick input { flex: none; }
 
 /* Back from picking verses on the page: the prayer or post you were changing
    glows a moment, so your eyes land on it. */
