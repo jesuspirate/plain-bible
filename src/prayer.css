@@ -112,6 +112,7 @@ a.pray-pill { display: inline-flex; align-items: center; margin-top: 4px; text-d
 .pray-head { position: sticky; top: 0; z-index: 1; margin: 0 -8px 4px; padding: 0 14px 10px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .pray-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .pray-list h2 { margin: 0; font: 600 23px/1.2 var(--title); letter-spacing: -.005em; }
+@media (max-width: 359.98px) { .pray-list h2 { font-size: 21px; } }
 .pray-circles .circles { padding: 4px 8px 8px; }
 .pray-list > p { margin: 8px 10px 12px; }
 .pray-list ol { list-style: none; margin: 0; padding: 0; }
@@ -184,7 +185,9 @@ button.pray-list-verse { display: block; margin: 0; padding: 2px 0 0; font-size:
 .pray-acts { flex-basis: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding-top: 4px; }
 .pray-act { display: flex; align-items: center; gap: 9px; min-height: 52px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); font: 600 16px/1.2 var(--sans); text-align: left; }
 .pray-act svg { flex: none; }
-.pray-act span { min-width: 0; overflow-wrap: anywhere; }
+.pray-act span { min-width: 0; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
+/* On the narrowest phones the two columns keep whole words. */
+@media (max-width: 359.98px) { .pray-act { gap: 6px; padding: 6px 8px; font-size: 15px; } }
 .pray-act.pray-bin { color: #b3261e; }
 /* Delete is always on the right, also when it's alone on its line. */
 .pray-act.pray-bin:nth-child(odd) { grid-column: 2; }

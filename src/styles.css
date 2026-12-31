@@ -779,6 +779,8 @@ mark.hl-part { color: inherit; background: color-mix(in srgb, var(--hl) var(--hl
 .saved-tabs svg { height: 24px; }
 .saved-tabs button.on { background: var(--surface); box-shadow: 0 0 0 2px var(--accent) inset, 0 1px 4px rgba(0,0,0,.14); }
 .saved-tabs button:focus-visible { outline: 2px solid var(--accent); }
+/* The narrowest phones: a long name (Markierungen) stays inside its tab. */
+@media (max-width: 359.98px) { .saved-tabs { gap: 2px; } .saved-tabs button { padding-inline: 2px; } .saved-tabs .st-label { font-size: 13px; letter-spacing: -.01em; } }
 .st-label { font: 700 15px var(--sans); color: var(--text); }
 .st-count { font: 600 13px var(--sans); color: var(--muted); }
 .saved-tabs button.on .st-count { color: var(--accent); }
@@ -926,7 +928,9 @@ button.danger, .set-row.danger { color: #b3261e; }
    the left, Keep bold on the right, side by side (the rule everywhere else:
    prayers, circles, Study pages). */
 .confirm-buttons.sure { flex-direction: row; }
-.confirm-buttons.sure button { flex: 1 1 0; min-width: 0; padding: 6px 10px; line-height: 1.2; }
+.confirm-buttons.sure button { flex: 1 1 0; min-width: 0; padding: 6px 10px; line-height: 1.2; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
+/* The narrowest phones: long words (German, French) stay inside both buttons. */
+@media (max-width: 359.98px) { .confirm-buttons.sure button { padding: 6px; font-size: 15px; } }
 .confirm-buttons.sure .sure-del { background: var(--surface); border: 1.5px solid #b3261e; color: #b3261e; font-weight: 500; }
 .confirm-buttons.sure .sure-keep { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
 :root[data-theme='dark'] .confirm-buttons.sure .sure-del { border-color: #ff8a80; color: #ff8a80; }
@@ -1260,6 +1264,8 @@ html.updating::after, html.arriving::after { opacity: 1; visibility: visible; po
 .settings-head { position: sticky; top: 0; z-index: 2; background: var(--bg); margin: 0 -16px; padding: 0 16px 6px; border-bottom: 1px solid var(--line); }
 .settings-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 46rem; margin: 0 auto; }
 .settings-title h1 { margin: 0; font: 600 28px/1.15 var(--title); letter-spacing: -.01em; }
+/* A long title (Einstellungen, Paramètres) leaves room for Done on the narrowest phones. */
+@media (max-width: 359.98px) { .settings-title h1 { font-size: 24px; } }
 .settings-sheet .settings { padding-top: 14px; }
 /* Done: big and plain, easy to find and to hit. */
 .done-btn { min-height: 50px; padding: 8px 26px; border-radius: 25px; border: none; background: var(--accent); color: var(--accent-ink); font: 700 19px var(--sans); box-shadow: 0 2px 8px rgba(0,0,0,.18); -webkit-tap-highlight-color: transparent; }
