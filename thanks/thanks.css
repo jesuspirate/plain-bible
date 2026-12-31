@@ -1,27 +1,26 @@
 /* The thank-you page: the support page's look, plus the badge. */
-.thanks-hero { border-top: none; padding-top: 16px; padding-bottom: 20px; max-width: 760px; }
-.thanks-hero h1 { font-size: 44px; line-height: 1.1; margin: 0 0 14px; }
-@media (min-width: 900px) { .thanks-hero h1 { font-size: 60px; } }
+.thanks-hero { padding-top: 16px; padding-bottom: 24px; max-width: 760px; }
 .thanks-hero .sub { font-size: 21px; max-width: 32em; margin: 0; }
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* The badge, big; beside its buttons on a wide screen, above them on a phone. */
-.badge-box { display: grid; gap: 28px; align-items: center; padding-top: 28px; }
+.badge-box { display: grid; gap: 28px; align-items: center; padding-top: 32px; }
+.badge-box::before { content: none; }
 @media (min-width: 820px) { .badge-box { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 48px; } }
 .badge { margin: 0; }
 .badge img {
   display: block; width: 100%; max-width: 460px; height: auto; aspect-ratio: 1080 / 1350; margin: 0 auto;
-  border-radius: 26px; box-shadow: 0 18px 48px rgba(40,25,5,.22), 0 2px 6px rgba(0,0,0,.08); background: var(--surface);
+  border-radius: 28px; box-shadow: 0 2px 6px rgb(var(--shade) / .12), 0 30px 56px -28px rgb(var(--shade) / .55); background: var(--surface);
   -webkit-touch-callout: default;
 }
 .badge-side .section-sub { margin-bottom: 20px; }
 .name { display: grid; gap: 8px; max-width: 420px; font: 600 19px var(--sans); }
 .name input {
-  min-height: 56px; padding: 0 18px; border-radius: 16px; border: 2px solid var(--line); background: var(--surface);
-  color: var(--text); font: 500 21px var(--serif);
+  width: 100%; min-height: 58px; padding: 0 18px; border-radius: 18px; border: 2px solid var(--line); background: var(--surface);
+  color: var(--text); font: 500 21px var(--serif); transition: border-color .2s ease, box-shadow .2s ease;
 }
-.name input:focus { outline: none; border-color: var(--accent); }
+.name input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
 .badge-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
 .badge-btns .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 26px; font-size: 20px; }
 .badge-btns .btn svg { width: 24px; height: 24px; flex: none; }

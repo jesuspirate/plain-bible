@@ -2,16 +2,75 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy · My Quiet Bible</title>
+<meta name="theme-color" content="#f4ecd8">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>
+  // Before the first paint: the page takes the theme of the Bible on this device, or the
+  // one picked on the welcome page. With neither, a device set to dark gets Dark, and any
+  // other gets the app's own Sepia.
+  (function () {
+    var t = null
+    try {
+      var settings = localStorage.getItem('plain-bible:settings')
+      t = (settings && JSON.parse(settings).theme) || localStorage.getItem('plain-bible:welcome-theme')
+    } catch (e) {}
+    var dark = matchMedia('(prefers-color-scheme: dark)').matches
+    if (t === 'system') t = dark ? 'dark' : 'light'
+    if (t !== 'light' && t !== 'dark' && t !== 'sepia') t = dark ? 'dark' : 'sepia'
+    document.documentElement.dataset.theme = t
+    document.querySelector('meta[name="theme-color"]').content = { light: '#faf8f3', sepia: '#f4ecd8', dark: '#16161a' }[t]
+  })()
+</script>
 <style>
-  body { font: 17px/1.6 Georgia, serif; max-width: 40em; margin: 0 auto; padding: 24px 16px 48px; background: #faf8f3; color: #22211f; }
-  h1 { font-size: 1.6em; } h2 { font-size: 1.15em; margin-top: 1.6em; }
-  a { color: #8a5a2b; }
-  @media (prefers-color-scheme: dark) { body { background: #16161a; color: #e6e3dc; } a { color: #e0a96d; } }
+  /* The same colors and shapes as the welcome page (welcome/welcome.css), in one file that
+     needs nothing else: the stores link straight here. */
+  :root { --bg: #f4ecd8; --surface: #fbf5e6; --text: #3b2f22; --soft: #5e503d; --line: #e0d3b6; --accent: #7a4b1e; --accent-ink: #fff; --flame: #7a4b1e; --bowl: #3b2f22; --glow: #f2b56a; color-scheme: light; }
+  :root[data-theme='light'] { --bg: #faf8f3; --surface: #fff; --text: #22211f; --soft: #57534c; --line: #e4dfd4; --bowl: #22211f; }
+  :root[data-theme='dark'] { --bg: #16161a; --surface: #1f1f24; --text: #e6e3dc; --soft: #b4afa4; --line: #2f2f36; --accent: #e0a96d; --accent-ink: #16161a; --flame: #e0a96d; --bowl: #e6e3dc; --glow: #e0a96d; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 19px/1.65 system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif; overflow-wrap: break-word; }
+  header, main, footer { max-width: 46rem; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: 8px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--text); font: 600 20px Georgia, 'Iowan Old Style', 'Noto Serif', serif; text-decoration: none; }
+  .brand svg { width: 40px; height: 40px; flex: none; }
+  .open { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 24px; border: 2px solid var(--line); background: var(--surface); color: var(--text); font-weight: 700; font-size: 18px; text-decoration: none; }
+  .open svg { width: 20px; height: 20px; flex: none; color: var(--accent); }
+  h1, h2 { font-family: Georgia, 'Iowan Old Style', 'Noto Serif', serif; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
+  h1 { font-size: 46px; line-height: 1.1; margin: 28px 0 20px; }
+  h2 { font-size: 26px; line-height: 1.25; margin: 1.9em 0 .45em; }
+  p { margin: 0 0 1em; }
+  /* The first lines say it all; the rest is the detail. */
+  h1 + p { font-size: 22px; line-height: 1.5; }
+  a { color: var(--accent); text-underline-offset: .18em; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  footer { margin-top: 44px; padding-top: 26px; padding-bottom: calc(44px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--soft); font-size: 18px; }
+  footer p { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; color: var(--text); font: 600 20px Georgia, 'Iowan Old Style', 'Noto Serif', serif; }
+  footer svg { width: 30px; height: 30px; flex: none; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  footer nav a { display: inline-flex; align-items: center; min-height: 46px; font-weight: 600; }
+  @media (max-width: 480px) {
+    body { font-size: 18.5px; } h1 { font-size: 40px; } h2 { font-size: 24px; }
+    /* Name and button share one line on most phones; on the narrowest the button steps under. */
+    header { gap: 8px; } .brand { gap: 6px; font-size: 19px; } .brand svg { width: 34px; height: 34px; }
+    .open { padding: 0 15px; gap: 6px; font-size: 17px; } .open svg { width: 18px; height: 18px; }
+  }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lamp" viewBox="0 0 512 512">
+    <path fill="var(--flame)" fill-rule="evenodd" d="M272.1 72C264.9 115.2 303.8 144 321 180C336.9 213.1 332.6 256.3 306.6 280.8C292.2 295.2 276.4 302.4 257.7 302.4C217.4 302.4 191.4 272.2 191.4 236.2C191.4 201.6 213 177.1 231.8 157C251.9 135.4 269.2 110.9 272.1 72Z M264.9 185.8C270.6 210.2 290.8 223.2 290.8 249.1C290.8 269.3 276.4 283.7 257.7 283.7C239 283.7 224.6 269.3 224.6 250.6C224.6 226.1 249 213.1 264.9 185.8Z" />
+    <path fill="var(--bowl)" d="M104 326H408C408 390 340 436 256 436C172 436 104 390 104 326Z" />
+  </symbol>
+</svg>
+<header>
+  <a class="brand" href="welcome/"><svg aria-hidden="true"><use href="#lamp" /></svg>My Quiet Bible</a>
+  <a class="open" href="./#/read">Open the Bible<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+</header>
+<main>
 <h1>Privacy</h1>
 <p>My Quiet Bible has no ads or cookies. We collect anonymous usage counts to understand which parts of the app are useful. We do not use advertising identifiers or send the words of your prayers, notes or searches with these counts. Details are below.</p>
 <p>These privacy principles apply to the website and the store apps. Optional sync, circles and recordings are described below.</p>
@@ -82,5 +141,13 @@ the network address for one day (never the address itself), only to limit how ma
 
 <h2>Contact</h2>
 <p>Questions: open an issue at <a href="https://github.com/jesuspirate/plain-bible/issues">github.com/jesuspirate/plain-bible</a>.</p>
+</main>
+<footer>
+  <p><svg aria-hidden="true"><use href="#lamp" /></svg> My Quiet Bible · myquietbible.com</p>
+  <nav aria-label="More">
+    <a href="./#/read">Open the Bible</a>
+    <a href="welcome/">What is My Quiet Bible?</a>
+  </nav>
+</footer>
 </body>
 </html>

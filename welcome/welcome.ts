@@ -5,7 +5,7 @@ import '@fontsource-variable/literata'
 import '@fontsource-variable/inter'
 import './welcome.css'
 import { appleHelp, google } from '../src/lib/helpLinks'
-import { known, langPicker, loadWords, type Lang } from './pageLang'
+import { dissolve, known, langPicker, loadWords, type Lang } from './pageLang'
 
 const THEME_KEY = 'plain-bible:welcome-theme'
 const WELCOMED_KEY = 'plain-bible:welcomed'
@@ -38,9 +38,9 @@ applyTheme((document.documentElement.dataset.theme as Theme) || 'sepia', false)
 try {
   if (sessionStorage.getItem('plain-bible:play-app') === '1') for (const a of $$<HTMLAnchorElement>('a[href="../support/"]')) (a.closest('p') ?? a).remove()
 } catch { /* private mode */ }
-for (const b of $$<HTMLButtonElement>('.themes button[data-theme]')) b.addEventListener('click', () => applyTheme(b.dataset.theme as Theme, true))
+for (const b of $$<HTMLButtonElement>('.themes button[data-theme]')) b.addEventListener('click', () => dissolve(() => applyTheme(b.dataset.theme as Theme, true)))
 // On a phone the three are one small list, so the way in fits on the first screen.
-$<HTMLSelectElement>('.theme-pick')?.addEventListener('change', e => applyTheme((e.target as HTMLSelectElement).value as Theme, true))
+$<HTMLSelectElement>('.theme-pick')?.addEventListener('change', e => { const t = (e.target as HTMLSelectElement).value as Theme; dissolve(() => applyTheme(t, true)) })
 
 // ---- the way in ----
 // The old address still serves this page while devices move. Someone new
@@ -134,6 +134,9 @@ const root = document.documentElement
 const description = $<HTMLMetaElement>('meta[name="description"]')!
 const mock = $$<HTMLParagraphElement>('.m-chapter p')
 const closing = $('#closing-verse')!
+// A verse reads in its own direction: an English Bible inside an Arabic page
+// still runs left to right, with its full stop at the right end.
+for (const el of [...mock, closing]) el.dir = 'auto'
 const EN: Words = {
   title: document.title,
   description: description.content,
@@ -168,6 +171,20 @@ const fill = (s: string, svgs: string[] = []) => {
     .replace(/\{(versions|languages)\}/g, (_, k: 'versions' | 'languages') => root.dataset[k] ?? '')
 }
 
+// The top bar on a phone: the globe beside the language's letters is drawn only
+// where the name still fits next to it. With a long word for the theme the name
+// matters more; where the name has no room either way, the globe may as well stay.
+const bar = $('header.top'), brand = $('.brand'), brandName = $('.brand span')
+function fitTop() {
+  if (!bar || !brand || !brandName) return
+  // The name that doesn't fit wraps under the bar's one line, out of sight (welcome.css).
+  const out = () => brandName.getBoundingClientRect().top - brand.getBoundingClientRect().top > 20
+  bar.classList.add('roomy')
+  if (out()) { bar.classList.remove('roomy'); if (out()) bar.classList.add('roomy') }
+}
+addEventListener('resize', fitTop)
+document.fonts?.ready.then(fitTop)
+
 const shown = langPicker(l => applyLang(l, true))
 async function applyLang(l: Lang, remember: boolean) {
   try { words = await loadWords<Words>('welcome', l) } catch { words = {}; l = 'en' }
@@ -201,6 +218,7 @@ async function applyLang(l: Lang, remember: boolean) {
   for (const el of $$<HTMLAnchorElement>('[data-help]')) el.href = el.dataset.help === 'apple' ? appleHelp(l) : google(el.dataset.help === 'android' ? 'Android' : 'Desktop', l)
   wireLinks()
   root.classList.remove('i18n-wait')
+  fitTop()
   // The Bible starts in this language too, the first time (src/state.ts).
   if (remember) set(LANG_KEY, l)
 }
@@ -289,24 +307,43 @@ function installed() {
 }
 addEventListener('appinstalled', installed)
 
-// The demo film: once it plays, the controls step away so the whole video
-// shows with nothing over it (some browsers keep them up until the mouse
-// leaves). A click or tap pauses it and brings them back; Space/Enter too.
-// Full screen keeps them, so there is always a way out.
-const film = $<HTMLVideoElement>('video.film')
+// The demo film. Before it has played, one drawn button starts it: the
+// browser's own bar would sit over the words in the first picture. Once it
+// plays, the controls step away so the whole video shows with nothing over it
+// (some browsers keep them up until the mouse leaves). A click or tap pauses
+// it and brings them back; Space/Enter too. Full screen keeps them, so there
+// is always a way out. Without this script the browser's controls are simply there.
+const film = $<HTMLVideoElement>('video.film'), start = $<HTMLButtonElement>('.film-play')
 if (film) {
-  const quiet = () => { film.controls = film.paused || film.ended || document.fullscreenElement === film }
-  for (const ev of ['play', 'playing', 'pause', 'ended']) film.addEventListener(ev, quiet)
+  let started = !start
+  const quiet = () => { film.controls = started && (film.paused || film.ended || document.fullscreenElement === film) }
+  const go = () => {
+    started = true
+    if (start) start.hidden = true
+    film.tabIndex = 0
+    // A film that can't start (no connection) shows the browser's controls, which say so.
+    film.play().then(() => film.focus({ preventScroll: true }), () => { film.controls = true })
+  }
+  if (start) {
+    film.controls = false
+    film.tabIndex = -1
+    start.hidden = false
+    start.addEventListener('click', go)
+  }
+  for (const ev of ['play', 'playing', 'pause', 'ended']) film.addEventListener(ev, () => {
+    if (!started && ev !== 'pause') { started = true; if (start) start.hidden = true; film.tabIndex = 0 }
+    quiet()
+  })
   document.addEventListener('fullscreenchange', quiet)
   film.addEventListener('click', e => {
     if (film.controls) return
     e.preventDefault()
-    film.pause()
+    if (started) film.pause(); else go()
   })
   film.addEventListener('keydown', e => {
     if (film.controls || (e.key !== ' ' && e.key !== 'Enter')) return
     e.preventDefault()
-    film.pause()
+    if (started) film.pause(); else go()
   })
 }
 

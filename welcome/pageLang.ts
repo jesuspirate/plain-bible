@@ -44,3 +44,11 @@ export function langPicker(pick: (l: Lang) => void) {
     }
   }
 }
+
+// Picking another theme dissolves the page into it where the browser can
+// (and the reader hasn't asked for less motion); elsewhere it simply changes.
+export function dissolve(change: () => void) {
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown }
+  if (doc.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) doc.startViewTransition(change)
+  else change()
+}

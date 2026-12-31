@@ -84,10 +84,16 @@
       </symbol>
     </svg>
 
-    <header class="top">
+    <header class="top compact inner">
       <!-- In a Home Screen app there is no browser Back button: this is the way back. -->
-      <a class="back" href="../#/read" data-t="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>Back to the Bible</a>
+      <a class="back" href="../#/read"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg><svg class="back-lamp" aria-hidden="true"><use href="#lamp" /></svg><span data-t="back">Back to the Bible</span></a>
       <div class="pickers">
+        <!-- On a phone the three themes are one small list, so the way back and the pickers fit on one line. -->
+        <select class="theme-pick" aria-label="Theme" data-t-label="theme">
+          <option value="light" data-t="light">Light</option>
+          <option value="sepia" data-t="sepia">Sepia</option>
+          <option value="dark" data-t="dark">Dark</option>
+        </select>
         <div class="themes" role="group" aria-label="Theme" data-t-label="theme">
           <button type="button" data-theme="light" aria-pressed="false" data-t="light">Light</button>
           <button type="button" data-theme="sepia" aria-pressed="false" data-t="sepia">Sepia</button>
@@ -122,7 +128,17 @@
       <section id="live" aria-labelledby="live-h">
         <h2 id="live-h" data-t="liveH">Preach, and the room follows</h2>
         <p class="section-sub" data-t="liveSub">Write your sermon in Study mode. Each passage you show moves every phone to it, in that person’s own Bible: one reads in Spanish, another in French, while you preach in English.</p>
-        <figure class="shot"><img src="../church-img/live.webp" width="1440" height="581" loading="lazy" decoding="async" alt="A preacher’s laptop on Romans 8:26, with an English phone and a Spanish phone open at the same verse." data-t-alt="liveAlt" /></figure>
+        <!-- The same picture in the app's Sepia for the Light and Sepia pages, and with its screens dark for the Dark page; on a phone, the tablet above the two phones (scripts/church_picture.py). Only the one in use is loaded. -->
+        <figure class="shot themed">
+          <picture class="for-light">
+            <source media="(max-width: 599px)" srcset="../church-img/live-tall.webp" width="760" height="1263" />
+            <img src="../church-img/live.webp" width="1440" height="581" loading="lazy" decoding="async" alt="A preacher’s laptop on Romans 8:26, with an English phone and a Spanish phone open at the same verse." data-t-alt="liveAlt" />
+          </picture>
+          <picture class="for-dark">
+            <source media="(max-width: 599px)" srcset="../church-img/live-dark-tall.webp" width="760" height="1263" />
+            <img src="../church-img/live-dark.webp" width="1440" height="581" loading="lazy" decoding="async" alt="A preacher’s laptop on Romans 8:26, with an English phone and a Spanish phone open at the same verse." data-t-alt="liveAlt" />
+          </picture>
+        </figure>
         <ul class="ticks" data-t="liveTicks">
           <li>Only the passages go out, never your notes.</li>
           <li>People follow by scanning a square or typing 4 numbers.</li>
