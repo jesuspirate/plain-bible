@@ -3056,6 +3056,11 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
       const body = await readJson<{ challengeId: string; response: RegistrationResponseJSON }>(req)
       const ch = await takeChallenge(env, body.challengeId)
       if (!ch.user_id) throw new HttpError(400, 'Bad challenge')
+      // Adding to an account that's there: still signed in to it now, not only
+      // when the challenge was asked for. A device signed out in between
+      // ("Sign out other devices") must not leave a passkey behind.
+      const isNew = !(await env.DB.prepare('SELECT 1 FROM users WHERE id = ?').bind(ch.user_id).first())
+      if (!isNew && await session(req, env) !== ch.user_id) throw new HttpError(400, 'Bad challenge')
       const v = await verifyRegistrationResponse({
         response: body.response, expectedChallenge: ch.challenge,
         expectedOrigin: origin, expectedRPID: rpID, requireUserVerification: false,
@@ -3063,7 +3068,6 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
       if (!v.verified) throw new HttpError(400, 'Passkey could not be verified')
       const { credential } = v.registrationInfo
       const now = Date.now()
-      const isNew = !(await env.DB.prepare('SELECT 1 FROM users WHERE id = ?').bind(ch.user_id).first())
       await env.DB.batch([
         ...(isNew ? [env.DB.prepare('INSERT INTO users (id, created) VALUES (?, ?)').bind(ch.user_id, now)] : []),
         env.DB.prepare('INSERT INTO credentials (id, user_id, public_key, counter, transports, created, rp_id, name) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
