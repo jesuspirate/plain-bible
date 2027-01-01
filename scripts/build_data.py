@@ -589,6 +589,55 @@ def build_ebible(ebid, numbering):
     return out
 
 
+# Bibles from scrollmapper that are numbered as the Hebrew Bible is, and are
+# turned into the KJV's numbering. EthFr is built on FreCrampon's text, so it
+# follows. (Crampon's Nehemiah 4:6 was everyone else's 4:12, and each psalm's
+# title was its first verse.)
+RENUMBER = ("FreCrampon",)
+OLD_TESTAMENT = {code for code, _, _ in BOOKS[:39]}
+
+
+def to_english_numbering(books, numbering):
+    """The books with the Hebrew Bible's verse numbers turned into the KJV's.
+    No words are lost: two verses that become one are joined, and a psalm's
+    title goes with its first verse."""
+    moves, eng, org = numbering
+    usfm = {code: u for u, code in EBIBLE_BOOKS.items()}
+    out = {}
+    for code, chapters in books.items():
+        u = usfm.get(code)
+        if u not in org or code not in OLD_TESTAMENT:
+            out[code] = chapters
+            continue
+        placed = {}
+        for c, verses in enumerate(chapters, 1):
+            last = max((v for v, t in enumerate(verses, 1) if t), default=0)
+            count = lambda ref: ref[u][c - 1] if c <= len(ref[u]) else 0
+            # A chapter already divided as the KJV's is (Crampon's Nehemiah 7
+            # and 1 Chronicles 12) has nothing to move.
+            same = last == count(eng) and last != count(org)
+            for v, t in enumerate(verses, 1):
+                if not t:
+                    continue
+                to = (c, v)
+                if u == "DAN" and c == 3:
+                    # With the Greek's prayer and song (3:24-90) in the
+                    # chapter, 4:1-3 are 3:98-100.
+                    if last == 100 and v > 97:
+                        to = (4, v - 97)
+                    elif last < 90:
+                        to = moves.get((u, c, v), (u, c, v))[1:]
+                elif not same:
+                    to = moves.get((u, c, v), (u, c, v))[1:]
+                placed.setdefault((to[0], max(to[1], 1)), []).append(t)
+        done = [[] for _ in range(max(c for c, _ in placed))]
+        for (c, v), texts in sorted(placed.items()):
+            done[c - 1] += [""] * (v - len(done[c - 1]))
+            done[c - 1][v - 1] = " ".join(texts)
+        out[code] = done
+    return out
+
+
 # ---------- Books of the Ethiopian canon in English ----------
 
 # github.com/scrollmapper/bible_databases_deuterocanonical, public domain:
@@ -765,6 +814,8 @@ def main():
         apply_corrections(tid, books)
         if "1En" in books:
             tidy_enoch(books["1En"])
+        if tid in RENUMBER:
+            books = to_english_numbering(books, ebible_numbering())
         if tid in parts:
             built[tid] = books
         if only and tid not in only:
