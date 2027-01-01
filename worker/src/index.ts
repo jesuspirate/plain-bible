@@ -133,11 +133,11 @@ async function ipKey(req: Request, env?: Env) {
  *  is reached. The check and the write are one statement, so requests sent
  *  side by side can't all slip under. `is`: whose; a limit with no `by` is for
  *  everyone together. Answers with the way to take it back out. */
-async function countOne(db: D1Database, table: 'email_sends' | 'suggest_sends' | 'card_sends' | 'live_claims', is: Record<string, string>, now: number,
-  limits: { by?: string; ms: number; max: number }[]) {
+async function countOne(db: D1Database, table: 'email_sends' | 'suggest_sends' | 'card_sends' | 'live_claims' | 'nostr_tries', is: Record<string, string | number>, now: number,
+  limits: { by?: string | string[]; ms: number; max: number }[]) {
   const cols = Object.keys(is), args: (string | number)[] = [...Object.values(is), now]
   const arg = (v: number) => `?${args.push(v)}`
-  const room = limits.map(l => `(SELECT COUNT(*) FROM ${table} WHERE ${l.by ? `${l.by} = ?${cols.indexOf(l.by) + 1} AND ` : ''}at > ${arg(now - l.ms)}) < ${arg(l.max)}`)
+  const room = limits.map(l => `(SELECT COUNT(*) FROM ${table} WHERE ${[l.by ?? []].flat().map(c => `${c} = ?${cols.indexOf(c) + 1} AND `).join('')}at > ${arg(now - l.ms)}) < ${arg(l.max)}`)
   const row = await db.prepare(`INSERT INTO ${table} (${cols.join(', ')}, at) SELECT ${[...cols, 'at'].map((_, i) => `?${i + 1}`).join(', ')}
     WHERE ${room.join(' AND ')} RETURNING rowid AS id`).bind(...args).first<{ id: number }>()
   return row && { undo: () => db.prepare(`DELETE FROM ${table} WHERE rowid = ?`).bind(row.id).run() }
@@ -506,12 +506,10 @@ const NOSTR_NEW_PER_DAY = 50
 
 async function nostrStart(req: Request, env: Env) {
   const db = env.DB, now = Date.now(), ip = await ipKey(req, env)
-  const here = await db.prepare('SELECT COUNT(*) AS n FROM nostr_tries WHERE ip = ? AND at > ? AND made = 0').bind(ip, now - HOUR).first<{ n: number }>()
-  if ((here?.n ?? 0) >= NOSTR_TRIES_PER_HOUR) throw new HttpError(429, 'Too many sign-ins from here. Try again later.')
-  await db.batch([
-    db.prepare('DELETE FROM nostr_tries WHERE at < ?').bind(now - DAY),
-    db.prepare('INSERT INTO nostr_tries (ip, at, made) VALUES (?, ?, 0)').bind(ip, now),
-  ])
+  if (!await countOne(db, 'nostr_tries', { ip, made: 0 }, now, [{ by: ['ip', 'made'], ms: HOUR, max: NOSTR_TRIES_PER_HOUR }])) {
+    throw new HttpError(429, 'Too many sign-ins from here. Try again later.')
+  }
+  await db.prepare('DELETE FROM nostr_tries WHERE at < ?').bind(now - DAY).run()
   const challenge = random(32)
   return json({ challengeId: await saveChallenge(env, challenge, null, 'nostr'), challenge })
 }
@@ -548,12 +546,10 @@ async function nostrVerify(req: Request, env: Env) {
   }
   // A key not seen before makes a new account, a limited number per address.
   const ip = await ipKey(req, env)
-  const made = await db.prepare('SELECT COUNT(*) AS n, SUM(at > ?) AS h FROM nostr_tries WHERE ip = ? AND at > ? AND made = 1')
-    .bind(now - HOUR, ip, now - DAY).first<{ n: number; h: number | null }>()
-  if ((made?.h ?? 0) >= NOSTR_NEW_PER_HOUR || (made?.n ?? 0) >= NOSTR_NEW_PER_DAY) throw new HttpError(429, 'Too many sign-ins from here. Try again later.')
+  const made = await countOne(db, 'nostr_tries', { ip, made: 1 }, now, [{ by: ['ip', 'made'], ms: HOUR, max: NOSTR_NEW_PER_HOUR }, { by: ['ip', 'made'], ms: DAY, max: NOSTR_NEW_PER_DAY }])
+  if (!made) throw new HttpError(429, 'Too many sign-ins from here. Try again later.')
   const userId = random(16)
   await db.batch([
-    db.prepare('INSERT INTO nostr_tries (ip, at, made) VALUES (?, ?, 1)').bind(ip, now),
     db.prepare('INSERT INTO users (id, created) VALUES (?, ?)').bind(userId, now),
     db.prepare('INSERT INTO nostr_keys (pubkey, user_id, created, last_used) VALUES (?, ?, ?, ?)').bind(pubkey, userId, now, now),
   ])
@@ -1433,9 +1429,15 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
       if (leading) throw new HttpError(400, 'Bad request')
       const { epk, body, help } = await readJson<{ epk: string; body: string; help?: unknown }>(req)
       if (!sealedText(epk, 200) || !sealedText(body, 6000)) throw new HttpError(400, 'Bad request')
-      const sent = await db.prepare('SELECT COUNT(*) AS n FROM circle_requests WHERE circle_id = ? AND user_id = ? AND at > ?').bind(circle, userId, now - DAY).first<{ n: number }>()
-      if ((sent?.n ?? 0) >= ASKS_PER_DAY) throw new HttpError(429, 'That’s all the prayer requests for today. Try again tomorrow.')
-      const res = await db.prepare('INSERT INTO circle_requests (circle_id, id, user_id, at, epk, body) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING').bind(circle, c, userId, now, epk, body).run()
+      // The check and the write are one statement, so requests sent side by
+      // side can't all slip under the day's limit.
+      const res = await db.prepare(`INSERT INTO circle_requests (circle_id, id, user_id, at, epk, body) SELECT ?1, ?2, ?3, ?4, ?5, ?6
+        WHERE (SELECT COUNT(*) FROM circle_requests WHERE circle_id = ?1 AND user_id = ?3 AND at > ?7) < ?8 ON CONFLICT DO NOTHING`)
+        .bind(circle, c, userId, now, epk, body, now - DAY, ASKS_PER_DAY).run()
+      // Nothing written: the same request again (a retry) is fine, one more isn't.
+      if (!res.meta.changes && !(await db.prepare('SELECT 1 FROM circle_requests WHERE circle_id = ? AND id = ?').bind(circle, c).first())) {
+        throw new HttpError(429, 'That’s all the prayer requests for today. Try again tomorrow.')
+      }
       // The leader is told, and its Remnant, if it has one ("something new", as always).
       const remnant = res.meta.changes ? (await db.prepare('SELECT id FROM circles WHERE remnant_of = ?').bind(circle).first<{ id: string }>())?.id : undefined
       const loud = !!res.meta.changes && help === true && await helpOk(db, 'circle_requests', circle, userId, now)
@@ -1637,10 +1639,10 @@ async function circleRoute(req: Request, env: Env, parts: string[], ctx: Executi
     if (typeof r.mid !== 'string' || r.mid === mid || !what || item === undefined || reply === undefined) throw new HttpError(400, 'Bad request')
     const about = await db.prepare('SELECT user_id FROM circle_members WHERE circle_id = ? AND mid = ?').bind(circle, r.mid).first<{ user_id: string }>()
     if (!about) throw new HttpError(404, 'They’re no longer in this circle.')
-    const sent = await db.prepare('SELECT COUNT(*) AS n FROM circle_reports WHERE by_user = ? AND at > ?').bind(userId, now - DAY).first<{ n: number }>()
-    if ((sent?.n ?? 0) >= REPORTS_PER_DAY) throw new HttpError(429, 'Too many reports today. Try again tomorrow.')
-    await db.prepare('INSERT INTO circle_reports (id, circle_id, by_user, about, item, reply, what, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-      .bind(random(12), circle, userId, about.user_id, item, reply, what, now).run()
+    const res = await db.prepare(`INSERT INTO circle_reports (id, circle_id, by_user, about, item, reply, what, at) SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8
+      WHERE (SELECT COUNT(*) FROM circle_reports WHERE by_user = ?3 AND at > ?9) < ?10`)
+      .bind(random(12), circle, userId, about.user_id, item, reply, what, now, now - DAY, REPORTS_PER_DAY).run()
+    if (!res.meta.changes) throw new HttpError(429, 'Too many reports today. Try again tomorrow.')
     ctx.waitUntil(tellAboutReport(env, what))
     return json({ ok: true })
   }

@@ -1,9 +1,11 @@
-// Limits on sign-in emails, messages to the app's maker, verse pictures and
-// live codes hold when requests are sent side by side, not only one after
+// Limits on sign-in emails, messages to the app's maker, verse pictures, live
+// codes, Nostr sign-ins, prayer requests and reports hold when requests are sent side by side, not only one after
 // another. Against a real in-memory SQLite database with every migration.
 import { beforeEach, describe, expect, it, vi, afterEach } from 'vitest'
 import worker, { LivePair, LiveRoom, LiveScreen, SCREEN_DIGITS_PER_HOUR, SERMONS_PER_HOUR, b64url, type Env } from './index'
 import { CARD_H, CARD_W } from './card'
+import { NOSTR_KIND, nostrEventId } from './nostr'
+import { schnorr } from '@noble/curves/secp256k1.js'
 
 interface Sqlite {
   exec(sql: string): void
@@ -53,10 +55,11 @@ function namespace(make: (state: unknown) => { fetch(req: Request): Promise<Resp
 }
 
 let sql: Sqlite, env: Env, mails: number, stored: Set<string>
-const post = (path: string, body: unknown, ip = '203.0.113.7', token?: string) => worker.fetch(new Request(`https://sync.example${path}`, {
-  method: 'POST', body: body instanceof Uint8Array ? body as Uint8Array<ArrayBuffer> : JSON.stringify(body),
+const send = (path: string, body: unknown, ip = '203.0.113.7', token?: string, method = 'POST') => worker.fetch(new Request(`https://sync.example${path}`, {
+  method, body: body instanceof Uint8Array ? body as Uint8Array<ArrayBuffer> : JSON.stringify(body),
   headers: { Origin: 'https://example.com', 'CF-Connecting-IP': ip, ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-}), env, { waitUntil() {} } as unknown as ExecutionContext).then(r => r.status)
+}), env, { waitUntil() {} } as unknown as ExecutionContext)
+const post = (...a: Parameters<typeof send>) => send(...a).then(r => r.status)
 /** How many of `n` requests, all sent at once, were let through. */
 const atOnce = async (n: number, one: (i: number) => Promise<number>) => {
   const said = await Promise.all(Array.from({ length: n }, (_, i) => one(i)))
@@ -115,7 +118,50 @@ describe('sent side by side', () => {
     expect(await atOnce(60, () => post('/live/screen', {}))).toBe(SCREEN_DIGITS_PER_HOUR)
     expect(await atOnce(40, () => post('/live', {}, undefined, 'tok'))).toBe(SERMONS_PER_HOUR)
   })
+  it('Nostr sign-ins stop at 60 from one network', async () => {
+    expect(await atOnce(90, () => post('/auth/nostr/options', {}))).toBe(60)
+  })
+  it('new accounts by Nostr key stop at 20 from one network, and an account already there still signs in', async () => {
+    const signIns = await Promise.all(Array.from({ length: 30 }, () => nostrSignIn()))
+    expect(await atOnce(30, i => post('/auth/nostr/verify', signIns[i].body))).toBe(20)
+    expect(sql.prepare('SELECT COUNT(*) AS n FROM nostr_keys').get()).toEqual({ n: 20 })
+    const kept = signIns.find(s => sql.prepare('SELECT 1 FROM nostr_keys WHERE pubkey = ?').get(s.pubkey))!
+    expect(await post('/auth/nostr/verify', (await nostrSignIn(kept.secret)).body)).toBe(200)
+  })
+  it('prayer requests to an Open door stop at 5 a day each, and a retry is still fine', async () => {
+    circle('leader')
+    const ask = (i: number) => post(`/circles/circle01/requests/request${i}`, { epk: 'k', body: 'b' }, undefined, 'tok', 'PUT')
+    expect(await atOnce(30, ask)).toBe(5)
+    const { id } = sql.prepare('SELECT id FROM circle_requests').get() as { id: string }
+    expect(await ask(Number(id.slice(7)))).toBe(200)
+    expect(sql.prepare('SELECT COUNT(*) AS n FROM circle_requests').get()).toEqual({ n: 5 })
+  })
+  it('reports stop at 30 a day each', async () => {
+    circle(null)
+    expect(await atOnce(50, () => post('/circles/circle01/report', { mid: 'mid-leader', what: 'words' }, undefined, 'tok'))).toBe(30)
+    expect(sql.prepare('SELECT COUNT(*) AS n FROM circle_reports').get()).toEqual({ n: 30 })
+  })
 })
+
+/** A circle with the signed-in account in it and one other person, who leads it if it's an Open door. */
+function circle(leader: string | null) {
+  const now = Date.now()
+  sql.prepare('INSERT INTO users (id, created) VALUES (?, ?)').run('leader', now)
+  sql.prepare('INSERT INTO circles (id, name, created, leader) VALUES (?, ?, ?, ?)').run('circle01', 'n', now, leader)
+  for (const u of ['leader', 'u1']) sql.prepare('INSERT INTO circle_members (circle_id, user_id, mid, wrapped, name, joined) VALUES (?, ?, ?, ?, ?, ?)').run('circle01', u, `mid-${u}`, 'w', 'n', now)
+}
+
+/** A sign-in signed with a Nostr key, as Fedi does it, ready to send. Each asks from its own network. */
+let asked = 0
+async function nostrSignIn(secret = schnorr.utils.randomSecretKey()) {
+  const hex = (b: Uint8Array) => Array.from(b, x => x.toString(16).padStart(2, '0')).join('')
+  const { challengeId, challenge } = await (await send('/auth/nostr/options', {}, `198.51.100.${asked++ % 250}`)).json<{ challengeId: string; challenge: string }>()
+  const e = { pubkey: hex(schnorr.getPublicKey(secret)), created_at: Math.floor(Date.now() / 1000), kind: NOSTR_KIND, content: '',
+    tags: [['u', 'https://sync.example/auth/nostr/verify'], ['method', 'POST'], ['challenge', challenge]] }
+  const id = await nostrEventId(e)
+  const sig = hex(schnorr.sign(Uint8Array.from(id.match(/../g)!, b => parseInt(b, 16)), secret))
+  return { secret, pubkey: e.pubkey, body: { challengeId, event: { ...e, id, sig } } }
+}
 
 /** The smallest thing the service takes for a picture, each a different one. */
 function picture(i: number) {
