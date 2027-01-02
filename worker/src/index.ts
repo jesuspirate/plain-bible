@@ -189,7 +189,9 @@ async function session(req: Request, env: Env): Promise<string> {
   return row.user_id
 }
 
-/** A sign-in made with a passkey remembers which one, for "This one". */
+/** A sign-in made with a passkey remembers which one, for "This one", and one
+ *  made with a Nostr key which key ("nostr:<pubkey>"): removing either signs out
+ *  the devices that came in with it. */
 async function newSession(env: Env, userId: string, credId: string | null = null) {
   const token = random(32), now = Date.now()
   await env.DB.prepare('INSERT INTO sessions (token_hash, user_id, created, expires, cred_id) VALUES (?, ?, ?, ?, ?)')
@@ -544,7 +546,7 @@ async function nostrVerify(req: Request, env: Env) {
       db.prepare('UPDATE nostr_keys SET last_used = ? WHERE pubkey = ?').bind(now, pubkey).run(),
     ])
     await countWay(db, 'in:nostr')
-    return json({ token: await newSession(env, owner.user_id), passkeys: n?.n ?? 0, pubkey })
+    return json({ token: await newSession(env, owner.user_id, NOSTR_WRAP + pubkey), passkeys: n?.n ?? 0, pubkey })
   }
   // A key not seen before makes a new account, a limited number per address.
   const ip = await ipKey(req, env)
@@ -558,7 +560,7 @@ async function nostrVerify(req: Request, env: Env) {
     db.prepare('INSERT INTO nostr_keys (pubkey, user_id, created, last_used) VALUES (?, ?, ?, ?)').bind(pubkey, userId, now, now),
   ])
   await countWay(db, 'made:nostr')
-  return json({ token: await newSession(env, userId), created: true, passkeys: 0, pubkey })
+  return json({ token: await newSession(env, userId, NOSTR_WRAP + pubkey), created: true, passkeys: 0, pubkey })
 }
 
 // ---------------------------------------------------------------------------
@@ -3136,7 +3138,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     }
 
     // Forget one Fedi app's Nostr key, and the copy of the prayer key it
-    // sealed. Not the last way in.
+    // sealed. Not the last way in. That app is signed out too, as with a passkey.
     case 'DELETE /auth/nostr': {
       const userId = await session(req, env)
       const { pubkey } = await readJson<{ pubkey: string }>(req)
@@ -3148,9 +3150,12 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
       ])
       if (!nostr.results.some(k => k.pubkey === pubkey)) throw new HttpError(404, 'Bad request')
       if (nostr.results.length === 1 && !keys && !mail) throw new HttpError(400, 'This is your only way to sign in. Add another passkey or an email first.')
+      const curHash = await sha256(bearer(req)!)
       await env.DB.batch([
         env.DB.prepare('DELETE FROM nostr_keys WHERE pubkey = ? AND user_id = ?').bind(pubkey, userId),
         env.DB.prepare('DELETE FROM prayer_wraps WHERE cred_id = ? AND user_id = ?').bind(NOSTR_WRAP + pubkey, userId),
+        env.DB.prepare('DELETE FROM sessions WHERE cred_id = ? AND user_id = ? AND token_hash != ?').bind(NOSTR_WRAP + pubkey, userId, curHash),
+        env.DB.prepare('UPDATE sessions SET cred_id = NULL WHERE cred_id = ? AND user_id = ?').bind(NOSTR_WRAP + pubkey, userId),
       ])
       return json({ ok: true })
     }
